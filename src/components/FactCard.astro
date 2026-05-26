@@ -1,0 +1,49 @@
+---
+export interface Props {
+  label: string;
+  value: string;
+  description: string;
+  tone?: 'accent' | 'accent2' | 'gold' | 'rose' | 'teal' | 'amber';
+}
+const { label, value, description, tone = 'accent' } = Astro.props;
+---
+
+<article class={`fact-card reveal tone-${tone}`}>
+  <div class="fact-label">{label}</div>
+  <div class="fact-val">{value}</div>
+  <div class="fact-desc">{description}</div>
+</article>
+
+<style>
+  .fact-card {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.4rem;
+    transition:.3s var(--ease-out);
+  }
+  .fact-card:hover { transform:translateY(-3px); }
+  .fact-val {
+    font-family:var(--serif);
+    font-size:2.2rem;
+    line-height:1;
+    margin-bottom:.4rem;
+    color:var(--accent);
+  }
+  .fact-label {
+    font-family:var(--mono); font-size:.65rem;
+    color:var(--muted2);
+    text-transform:uppercase; letter-spacing:.1em;
+    margin-bottom:.5rem;
+  }
+  .fact-desc {
+    font-size:.8rem; color:var(--muted);
+    line-height:1.55;
+  }
+
+  .tone-accent2 .fact-val { color:var(--accent2); }
+  .tone-gold .fact-val { color:var(--gold); }
+  .tone-rose .fact-val { color:var(--rose); }
+  .tone-teal .fact-val { color:var(--teal); }
+  .tone-amber .fact-val { color:var(--amber); }
+</style>

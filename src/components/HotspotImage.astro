@@ -1,0 +1,164 @@
+---
+/**
+ * HotspotImage — background SVG with hoverable hotspots that reveal labels.
+ * Provide the SVG as default slot. Define hotspots[] with positions & info.
+ */
+
+export interface Hotspot {
+  id: string;
+  /** Position as percentages on the visual */
+  x: string;
+  y: string;
+  label: string;
+  description?: string;
+  color?: string;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  hotspots: Hotspot[];
+}
+
+const { title, caption, hotspots } = Astro.props;
+const compId = `hs-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<figure class="hotspot-image reveal" id={compId}>
+  {title && <h3 class="hi-title">{title}</h3>}
+  {caption && <p class="hi-caption">{caption}</p>}
+
+  <div class="hi-stage">
+    <div class="hi-visual">
+      <slot />
+      {hotspots.map(h => (
+        <button
+          class="hi-dot"
+          data-hotspot={h.id}
+          style={`left:${h.x};top:${h.y};--c:${h.color || 'var(--accent)'}`}
+          aria-label={h.label}
+        >
+          <span class="hi-pulse"></span>
+        </button>
+      ))}
+    </div>
+
+    <ul class="hi-list">
+      {hotspots.map(h => (
+        <li class="hi-item" data-hotspot={h.id} style={`--c:${h.color || 'var(--accent)'}`}>
+          <div class="hi-item-marker"></div>
+          <div>
+            <div class="hi-item-label">{h.label}</div>
+            {h.description && <p class="hi-item-desc">{h.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</figure>
+
+<script define:vars={{ compId }}>
+  const root = document.getElementById(compId);
+  if (root) {
+    const sync = (id, on) => {
+      root.querySelectorAll(`[data-hotspot="${id}"]`).forEach(el => el.classList.toggle('is-active', on));
+    };
+    root.querySelectorAll('[data-hotspot]').forEach(el => {
+      const id = el.dataset.hotspot;
+      el.addEventListener('mouseenter', () => sync(id, true));
+      el.addEventListener('mouseleave', () => sync(id, false));
+      el.addEventListener('focus', () => sync(id, true));
+      el.addEventListener('blur', () => sync(id, false));
+    });
+  }
+</script>
+
+<style>
+  .hotspot-image {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .hi-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .hi-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .hi-stage {
+    display:grid; grid-template-columns:1fr 1fr; gap:2rem;
+    align-items:center;
+  }
+  @media(max-width:780px) {
+    .hi-stage { grid-template-columns:1fr; }
+  }
+  .hi-visual {
+    position:relative;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1rem;
+    min-height:280px;
+    display:flex; justify-content:center; align-items:center;
+  }
+  .hi-visual :global(svg) { width:100%; height:auto; max-width:340px; }
+
+  .hi-dot {
+    position:absolute;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--c);
+    border:2px solid var(--cream);
+    box-shadow:0 0 0 2px var(--c);
+    cursor:pointer;
+    padding:0;
+    transition:.2s var(--ease-out);
+    transform:translate(-50%, -50%);
+  }
+  .hi-dot:hover, .hi-dot:focus, .hi-dot.is-active {
+    transform:translate(-50%, -50%) scale(1.4);
+    outline:none;
+  }
+  .hi-pulse {
+    position:absolute; inset:-4px;
+    border-radius:50%;
+    background:var(--c);
+    opacity:.35;
+    animation:hpulse 1.8s var(--ease-out) infinite;
+  }
+  @keyframes hpulse {
+    0% { transform:scale(1); opacity:.45; }
+    100% { transform:scale(2.2); opacity:0; }
+  }
+
+  .hi-list {
+    list-style:none;
+    display:flex; flex-direction:column; gap:.55rem;
+  }
+  .hi-item {
+    display:grid; grid-template-columns:10px 1fr; gap:.7rem;
+    padding:.6rem .9rem;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:10px;
+    cursor:default;
+    transition:.2s var(--ease-out);
+  }
+  .hi-item:hover, .hi-item.is-active {
+    border-color:var(--c);
+    background:var(--cream2);
+    transform:translateX(2px);
+  }
+  .hi-item-marker {
+    width:10px; height:10px; border-radius:3px;
+    background:var(--c); margin-top:5px;
+  }
+  .hi-item-label {
+    font-family:var(--serif); font-weight:700; font-size:.92rem;
+  }
+  .hi-item-desc {
+    font-size:.78rem; color:var(--muted);
+    line-height:1.5; margin-top:.2rem;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+export interface Props {
+  chapter?: string;
+  tagline: string;
+  title: string;
+  highlight?: string;
+  body?: string;
+}
+const { chapter, tagline, title, highlight, body } = Astro.props;
+const titleHtml = highlight
+  ? title.replace(highlight, `<em>${highlight}</em>`)
+  : title;
+---
+
+<header class="section-header">
+  <div class="sec-tag reveal">
+    {chapter && <span class="chapter">Chapter {chapter} · </span>}
+    {tagline}
+  </div>
+  <h2 class="sec-title reveal" set:html={titleHtml}></h2>
+  {body && <p class="sec-body reveal">{body}</p>}
+</header>
+
+<style>
+  .section-header { margin-bottom:2.5rem; }
+  .chapter { font-weight:600; color:var(--accent); }
+</style>

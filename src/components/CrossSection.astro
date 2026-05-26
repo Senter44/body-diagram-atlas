@@ -1,0 +1,125 @@
+---
+/**
+ * CrossSection — a labelled SVG/figure with side callouts.
+ * Provide the SVG (or image) as the default slot.
+ * Pass labels[] for positioned callouts that point into the diagram.
+ */
+
+export interface Callout {
+  label: string;
+  description?: string;
+  /** Position of the callout box, percentage from top */
+  top: string;
+  /** 'left' | 'right' — which side of the diagram */
+  side: 'left' | 'right';
+  /** Hex / CSS color for the leader line + dot */
+  color?: string;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  callouts?: Callout[];
+}
+
+const { title, caption, callouts = [] } = Astro.props;
+---
+
+<figure class="cross-section reveal">
+  {title && <h3 class="xs-title">{title}</h3>}
+  {caption && <p class="xs-caption">{caption}</p>}
+  <div class="xs-stage">
+    <div class="xs-callouts xs-callouts-left">
+      {callouts.filter(c => c.side === 'left').map(c => (
+        <div class="xs-callout" style={`top:${c.top};--c:${c.color || 'var(--accent)'}`}>
+          <div class="xs-callout-line"></div>
+          <div class="xs-callout-text">
+            <div class="xs-callout-label">{c.label}</div>
+            {c.description && <div class="xs-callout-desc">{c.description}</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="xs-visual"><slot /></div>
+    <div class="xs-callouts xs-callouts-right">
+      {callouts.filter(c => c.side === 'right').map(c => (
+        <div class="xs-callout" style={`top:${c.top};--c:${c.color || 'var(--accent)'}`}>
+          <div class="xs-callout-line"></div>
+          <div class="xs-callout-text">
+            <div class="xs-callout-label">{c.label}</div>
+            {c.description && <div class="xs-callout-desc">{c.description}</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .cross-section {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .xs-title {
+    font-family:var(--serif);
+    font-size:1.4rem;
+    margin-bottom:.4rem;
+  }
+  .xs-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .xs-stage {
+    display:grid;
+    grid-template-columns:1fr minmax(280px, 360px) 1fr;
+    gap:1.5rem;
+    align-items:start;
+  }
+  @media(max-width:780px) {
+    .xs-stage { grid-template-columns:1fr; }
+  }
+  .xs-callouts { position:relative; min-height:200px; }
+  .xs-callouts-left { text-align:right; }
+  .xs-callout {
+    position:absolute;
+    display:flex; align-items:center; gap:.5rem;
+    width:100%;
+  }
+  .xs-callouts-left .xs-callout { flex-direction:row-reverse; right:0; }
+  .xs-callout-line {
+    flex-shrink:0; width:40px; height:1px;
+    background:var(--c);
+    position:relative;
+  }
+  .xs-callout-line::before {
+    content:''; position:absolute; right:-3px; top:-3px;
+    width:7px; height:7px; border-radius:50%;
+    background:var(--c);
+  }
+  .xs-callouts-left .xs-callout-line::before {
+    left:-3px; right:auto;
+  }
+  .xs-callout-text { flex:1; }
+  .xs-callout-label {
+    font-family:var(--mono); font-size:.72rem;
+    color:var(--c);
+    font-weight:700;
+    text-transform:uppercase; letter-spacing:.06em;
+  }
+  .xs-callout-desc {
+    font-size:.72rem; color:var(--muted);
+    line-height:1.4; margin-top:.15rem;
+  }
+  .xs-visual {
+    display:flex; justify-content:center; align-items:center;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1rem;
+    min-height:300px;
+  }
+  .xs-visual :global(svg) { width:100%; height:auto; max-width:340px; }
+</style>

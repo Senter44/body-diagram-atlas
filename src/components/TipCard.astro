@@ -1,0 +1,38 @@
+---
+export interface Props {
+  emoji: string;
+  title: string;
+  body: string;
+}
+const { emoji, title, body } = Astro.props;
+---
+
+<article class="tip-card reveal">
+  <div class="tip-emoji">{emoji}</div>
+  <h4>{title}</h4>
+  <p>{body}</p>
+</article>
+
+<style>
+  .tip-card {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.5rem;
+    transition:.3s var(--ease-out);
+  }
+  .tip-card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.07);
+  }
+  .tip-emoji { font-size:2rem; margin-bottom:.6rem; line-height:1; }
+  .tip-card h4 {
+    font-size:.95rem; font-weight:700;
+    margin-bottom:.4rem;
+    font-family:var(--serif);
+  }
+  .tip-card p {
+    font-size:.82rem; color:var(--muted);
+    line-height:1.6;
+  }
+</style>

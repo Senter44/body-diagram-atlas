@@ -1,0 +1,105 @@
+---
+export interface HeroStat { value: string; label: string }
+export interface Props {
+  eyebrow?: string;
+  titleMain: string;
+  titleEm: string;
+  titleSuffix?: string;
+  subtitle: string;
+  stats?: HeroStat[];
+}
+const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle, stats = [] } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">{eyebrow}</div>
+      <h1>
+        {titleMain}<br />
+        <em>{titleEm}</em>
+        {titleSuffix && <><br />{titleSuffix}</>}
+      </h1>
+      <p class="hero-sub">{subtitle}</p>
+      {stats.length > 0 && (
+        <div class="hero-stats">
+          {stats.map(s => (
+            <div class="hs">
+              <span class="hs-val">{s.value}</span>
+              <span class="hs-label">{s.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+    <div class="hero-visual">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:80px 2rem 4rem;
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse 100% 80% at 50% -10%, var(--accent-soft) 0%, transparent 60%),
+      var(--cream);
+  }
+  .hero-inner {
+    max-width:1200px; width:100%;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:5rem; align-items:center;
+    position:relative; z-index:1;
+  }
+  @media(max-width:880px) {
+    .hero-inner { grid-template-columns:1fr; gap:3rem; }
+  }
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:var(--accent-soft);
+    border:1px solid var(--accent-border);
+    border-radius:30px; padding:.35rem 1rem;
+    font-family:var(--mono); font-size:.68rem; color:var(--accent);
+    letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.5rem;
+    animation:fadeUp .5s .05s both;
+  }
+  .hero h1 {
+    font-family:var(--serif);
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    line-height:.95; letter-spacing:-.02em;
+    margin-bottom:1.5rem;
+    animation:fadeUp .7s .1s both;
+  }
+  .hero h1 em {
+    color:var(--accent);
+    font-style:italic;
+    display:block;
+  }
+  .hero-sub {
+    font-size:1rem; color:var(--muted);
+    line-height:1.8; max-width:480px;
+    margin-bottom:2.5rem;
+    animation:fadeUp .7s .25s both;
+  }
+  .hero-stats {
+    display:flex; gap:2.5rem;
+    animation:fadeUp .7s .4s both;
+    flex-wrap:wrap;
+  }
+  .hs-val {
+    font-family:var(--serif);
+    font-size:2rem; color:var(--accent2);
+    display:block; line-height:1;
+  }
+  .hs-label {
+    font-size:.7rem; color:var(--muted2);
+    text-transform:uppercase; letter-spacing:.1em;
+    margin-top:.3rem;
+  }
+  .hero-visual {
+    display:flex; justify-content:center; align-items:center;
+    animation:fadeUp .7s .2s both;
+  }
+</style>

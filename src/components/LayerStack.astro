@@ -1,0 +1,163 @@
+---
+/**
+ * LayerStack — horizontal stacked layers (skin, atmosphere, soil-style).
+ * Each layer is a horizontal band with a depth indicator + description card.
+ */
+
+export interface Layer {
+  name: string;
+  /** Approximate thickness label, e.g. "20 µm" */
+  thickness?: string;
+  description: string;
+  color: string;
+  /** Optional Latin / sub-label */
+  sublabel?: string;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  layers: Layer[];
+  /** Top-down depth scale (e.g. 'Surface' to 'Deep tissue') */
+  topLabel?: string;
+  bottomLabel?: string;
+}
+
+const { title, caption, layers, topLabel, bottomLabel } = Astro.props;
+---
+
+<figure class="layer-stack reveal">
+  {title && <h3 class="ls-title">{title}</h3>}
+  {caption && <p class="ls-caption">{caption}</p>}
+  <div class="ls-stage">
+    <div class="ls-scale">
+      {topLabel && <div class="ls-scale-top">↑ {topLabel}</div>}
+      <div class="ls-scale-line"></div>
+      {bottomLabel && <div class="ls-scale-bottom">{bottomLabel} ↓</div>}
+    </div>
+    <div class="ls-bars">
+      {layers.map(l => (
+        <div class="ls-bar" style={`--bg:${l.color}`}>
+          <div class="ls-bar-strip">
+            <span class="ls-bar-name">{l.name}</span>
+            {l.thickness && <span class="ls-bar-thickness">{l.thickness}</span>}
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="ls-details">
+      {layers.map(l => (
+        <div class="ls-detail">
+          <div class="ls-detail-marker" style={`background:${l.color}`}></div>
+          <div class="ls-detail-text">
+            <div class="ls-detail-name">{l.name}</div>
+            {l.sublabel && <div class="ls-detail-sub">{l.sublabel}</div>}
+            <p>{l.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .layer-stack {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .ls-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .ls-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .ls-stage {
+    display:grid;
+    grid-template-columns:40px 1fr 1.6fr;
+    gap:1.2rem;
+  }
+  @media(max-width:780px) {
+    .ls-stage { grid-template-columns:30px 1fr; }
+    .ls-details { grid-column:1 / -1; }
+  }
+
+  /* Scale gutter */
+  .ls-scale {
+    position:relative;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:space-between;
+  }
+  .ls-scale-line {
+    flex:1; width:2px;
+    background:linear-gradient(180deg, var(--muted2), transparent);
+    margin:.5rem 0;
+  }
+  .ls-scale-top, .ls-scale-bottom {
+    font-family:var(--mono);
+    font-size:.6rem;
+    color:var(--muted2);
+    writing-mode:vertical-rl;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    white-space:nowrap;
+  }
+  .ls-scale-top { transform:rotate(180deg); }
+
+  /* Layer bars */
+  .ls-bars {
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .ls-bar {
+    background:var(--bg);
+    flex:1; min-height:42px;
+    border-radius:6px;
+    display:flex; align-items:center;
+    padding:0 1rem;
+    position:relative;
+    transition:.2s var(--ease-out);
+  }
+  .ls-bar:hover { transform:translateX(4px); }
+  .ls-bar-strip {
+    display:flex; justify-content:space-between; align-items:center;
+    width:100%; gap:1rem;
+    color:rgba(255,255,255,.95);
+  }
+  .ls-bar-name {
+    font-family:var(--serif); font-size:.9rem; font-weight:700;
+  }
+  .ls-bar-thickness {
+    font-family:var(--mono); font-size:.65rem;
+    background:rgba(0,0,0,.18);
+    padding:.15rem .45rem; border-radius:3px;
+  }
+
+  /* Details list */
+  .ls-details { display:flex; flex-direction:column; gap:.7rem; }
+  .ls-detail {
+    display:grid; grid-template-columns:10px 1fr;
+    gap:.7rem;
+    padding:.6rem .8rem;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+  .ls-detail-marker {
+    width:10px; height:10px; margin-top:5px;
+    border-radius:3px;
+  }
+  .ls-detail-name {
+    font-family:var(--serif);
+    font-weight:700; font-size:.92rem;
+  }
+  .ls-detail-sub {
+    font-family:var(--mono); font-size:.6rem;
+    color:var(--muted2); font-style:italic;
+    margin-bottom:.25rem;
+  }
+  .ls-detail-text p {
+    font-size:.78rem; color:var(--muted);
+    line-height:1.5;
+  }
+</style>

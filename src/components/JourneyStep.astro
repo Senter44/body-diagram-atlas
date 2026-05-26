@@ -1,0 +1,115 @@
+---
+export interface InfoItem { label: string; value: string }
+export interface Props {
+  num: string;
+  emoji: string;
+  title: string;
+  body: string;
+  tags?: string[];
+  info?: InfoItem[];
+  isLast?: boolean;
+}
+const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.props;
+---
+
+<div class={`journey-step reveal ${isLast ? 'is-last' : ''}`}>
+  <div class="j-line">
+    <div class="j-circle">
+      <span class="emoji">{emoji}</span>
+      <span class="num">{num}</span>
+    </div>
+  </div>
+  <div class="j-content">
+    <h3>{title}</h3>
+    <p set:html={body}></p>
+    {tags.length > 0 && (
+      <div class="j-meta">
+        {tags.map(t => <span class="j-tag">{t}</span>)}
+      </div>
+    )}
+    {info.length > 0 && (
+      <div class="j-info-box">
+        {info.map(i => (
+          <div class="j-info-item">
+            <label>{i.label}</label>
+            <span>{i.value}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</div>
+
+<style>
+  .journey-step {
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:0 2.5rem;
+    position:relative;
+  }
+  .journey-step:not(.is-last) .j-line::after {
+    content:''; position:absolute;
+    left:38px; top:76px; bottom:0;
+    width:2px;
+    background:linear-gradient(180deg, var(--accent2), var(--accent3), transparent);
+  }
+  .j-line {
+    display:flex; flex-direction:column; align-items:center;
+    position:relative;
+  }
+  .j-circle {
+    width:76px; height:76px; border-radius:50%;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    border:2px solid var(--accent);
+    flex-shrink:0; z-index:1;
+    background:var(--cream); position:relative;
+    transition:.3s var(--ease-out); cursor:default;
+  }
+  .j-circle:hover { transform:scale(1.08); }
+  .j-circle .emoji { font-size:1.8rem; line-height:1; }
+  .j-circle .num {
+    font-family:var(--mono); font-size:.58rem;
+    position:absolute; top:5px; right:8px;
+    opacity:.6;
+    color:var(--accent);
+  }
+  .j-content { padding:0 0 3.5rem; }
+  .j-content h3 {
+    font-family:var(--serif);
+    font-size:1.35rem;
+    margin:.9rem 0 .5rem;
+  }
+  .j-content p {
+    color:var(--muted);
+    font-size:.9rem; line-height:1.75;
+  }
+  .j-meta { display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap; }
+  .j-tag {
+    font-family:var(--mono); font-size:.68rem;
+    padding:.2rem .7rem; border-radius:4px;
+    background:var(--accent-soft);
+    border:1px solid var(--accent-border);
+    color:var(--accent);
+  }
+  .j-info-box {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:1.2rem 1.5rem;
+    margin-top:1.2rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:1rem;
+  }
+  .j-info-item label {
+    font-size:.66rem; color:var(--muted2);
+    text-transform:uppercase; letter-spacing:.1em;
+    display:block; margin-bottom:.2rem;
+    font-family:var(--mono);
+  }
+  .j-info-item span {
+    font-size:.86rem; font-weight:600;
+    color:var(--text);
+  }
+</style>
