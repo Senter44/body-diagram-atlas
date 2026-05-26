@@ -1,0 +1,134 @@
+---
+/**
+ * DonutChart — single SVG donut with proportions; legend on the side.
+ * Values are normalized to 100%.
+ */
+
+export interface Slice {
+  label: string;
+  value: number;
+  color: string;
+  sublabel?: string;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  slices: Slice[];
+  centerValue?: string;
+  centerLabel?: string;
+}
+
+const { title, caption, slices, centerValue, centerLabel } = Astro.props;
+
+const total = slices.reduce((sum, s) => sum + s.value, 0);
+const radius = 70;
+const cx = 90, cy = 90;
+const circumference = 2 * Math.PI * radius;
+
+let cumulative = 0;
+const arcs = slices.map(s => {
+  const fraction = s.value / total;
+  const dashArray = `${circumference * fraction} ${circumference}`;
+  const dashOffset = -circumference * cumulative;
+  cumulative += fraction;
+  return { ...s, dashArray, dashOffset, percent: (fraction * 100).toFixed(1) };
+});
+---
+
+<figure class="donut-chart reveal">
+  {title && <h3 class="dc-title">{title}</h3>}
+  {caption && <p class="dc-caption">{caption}</p>}
+
+  <div class="dc-stage">
+    <svg viewBox="0 0 180 180" class="dc-svg">
+      <!-- Background ring -->
+      <circle cx={cx} cy={cy} r={radius} fill="none" stroke="var(--cream3)" stroke-width="22" />
+      <!-- Slices -->
+      {arcs.map(a => (
+        <circle
+          cx={cx} cy={cy} r={radius}
+          fill="none"
+          stroke={a.color}
+          stroke-width="22"
+          stroke-dasharray={a.dashArray}
+          stroke-dashoffset={a.dashOffset}
+          transform={`rotate(-90 ${cx} ${cy})`}
+          style="transition: stroke-width .2s;"
+        />
+      ))}
+      {/* Center text */}
+      {centerValue && (
+        <text x={cx} y={cy - 2} text-anchor="middle"
+          font-family="var(--serif)" font-size="22" font-weight="700"
+          fill="var(--text)">{centerValue}</text>
+      )}
+      {centerLabel && (
+        <text x={cx} y={cy + 18} text-anchor="middle"
+          font-family="var(--mono)" font-size="8"
+          fill="var(--muted2)" letter-spacing="1.5">{centerLabel.toUpperCase()}</text>
+      )}
+    </svg>
+
+    <ul class="dc-legend">
+      {arcs.map(a => (
+        <li>
+          <span class="dc-marker" style={`background:${a.color}`}></span>
+          <div>
+            <span class="dc-leg-label">{a.label}</span>
+            <span class="dc-leg-pct">{a.percent}%</span>
+            {a.sublabel && <div class="dc-leg-sub">{a.sublabel}</div>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</figure>
+
+<style>
+  .donut-chart {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .dc-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .dc-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .dc-stage {
+    display:grid; grid-template-columns:200px 1fr; gap:2rem;
+    align-items:center;
+  }
+  @media(max-width:600px) {
+    .dc-stage { grid-template-columns:1fr; justify-items:center; }
+  }
+  .dc-svg { width:200px; height:200px; }
+  .dc-legend {
+    list-style:none;
+    display:flex; flex-direction:column; gap:.55rem;
+  }
+  .dc-legend li {
+    display:grid; grid-template-columns:14px 1fr; gap:.7rem;
+    align-items:start;
+  }
+  .dc-marker {
+    width:14px; height:14px; border-radius:3px; margin-top:3px;
+  }
+  .dc-leg-label {
+    font-family:var(--serif); font-weight:700;
+    font-size:.92rem;
+    margin-right:.5rem;
+  }
+  .dc-leg-pct {
+    font-family:var(--mono); font-size:.75rem;
+    color:var(--muted2);
+  }
+  .dc-leg-sub {
+    font-size:.74rem; color:var(--muted);
+    margin-top:.15rem;
+    line-height:1.45;
+  }
+</style>

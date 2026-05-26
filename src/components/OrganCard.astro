@@ -1,0 +1,73 @@
+---
+export interface OrganStat { label: string; value: string }
+export interface Props {
+  icon: string;
+  name: string;
+  latin?: string;
+  description: string;
+  stats?: OrganStat[];
+}
+const { icon, name, latin, description, stats = [] } = Astro.props;
+---
+
+<article class="organ-card reveal">
+  <span class="oc-icon">{icon}</span>
+  <h4 class="oc-name">{name}</h4>
+  {latin && <div class="oc-latin">{latin}</div>}
+  <p class="oc-desc">{description}</p>
+  {stats.length > 0 && (
+    <div class="oc-stats">
+      {stats.map(s => (
+        <div class="oc-stat">
+          <div class="oc-stat-label">{s.label}</div>
+          <div class="oc-stat-val">{s.value}</div>
+        </div>
+      ))}
+    </div>
+  )}
+</article>
+
+<style>
+  .organ-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1.8rem;
+    transition:.3s var(--ease-out);
+    cursor:default; position:relative; overflow:hidden;
+  }
+  .organ-card::before {
+    content:''; position:absolute; top:0; left:0; right:0;
+    height:3px; background:var(--accent);
+  }
+  .organ-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 16px 40px rgba(0,0,0,.08);
+  }
+  .oc-icon { font-size:2.2rem; margin-bottom:.75rem; display:block; line-height:1; }
+  .oc-name { font-family:var(--serif); font-size:1.1rem; font-weight:700; margin-bottom:.3rem; }
+  .oc-latin {
+    font-family:var(--mono); font-size:.65rem;
+    color:var(--muted2);
+    margin-bottom:.75rem;
+    font-style:italic;
+  }
+  .oc-desc {
+    font-size:.83rem; color:var(--muted);
+    line-height:1.65; margin-bottom:1rem;
+  }
+  .oc-stats {
+    display:grid; grid-template-columns:1fr 1fr; gap:.5rem;
+  }
+  .oc-stat {
+    background:var(--cream2);
+    border-radius:8px;
+    padding:.5rem .7rem;
+  }
+  .oc-stat-label {
+    font-size:.62rem; color:var(--muted2);
+    text-transform:uppercase; letter-spacing:.08em;
+    font-family:var(--mono);
+  }
+  .oc-stat-val { font-size:.82rem; font-weight:600; }
+</style>

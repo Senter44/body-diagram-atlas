@@ -1,0 +1,103 @@
+---
+/**
+ * ComparisonGrid — N-column comparison (muscle types, innate vs adaptive, etc.)
+ * Rows are attributes; columns are items being compared.
+ */
+
+export interface CompareItem {
+  name: string;
+  emoji?: string;
+  color: string;
+  values: Record<string, string>;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  attributes: { key: string; label: string }[];
+  items: CompareItem[];
+}
+
+const { title, caption, attributes, items } = Astro.props;
+---
+
+<figure class="compare-grid reveal">
+  {title && <h3 class="cg-title">{title}</h3>}
+  {caption && <p class="cg-caption">{caption}</p>}
+
+  <div class="cg-table" style={`grid-template-columns:160px repeat(${items.length}, 1fr)`}>
+    <!-- Header row -->
+    <div class="cg-cell cg-corner"></div>
+    {items.map(it => (
+      <div class="cg-cell cg-header" style={`--c:${it.color}`}>
+        {it.emoji && <div class="cg-emoji">{it.emoji}</div>}
+        <div class="cg-head-name">{it.name}</div>
+      </div>
+    ))}
+
+    <!-- Attribute rows -->
+    {attributes.map((attr, idx) => (
+      <>
+        <div class={`cg-cell cg-attr ${idx % 2 === 0 ? 'cg-stripe' : ''}`}>{attr.label}</div>
+        {items.map(it => (
+          <div class={`cg-cell cg-val ${idx % 2 === 0 ? 'cg-stripe' : ''}`} style={`--c:${it.color}`}>
+            {it.values[attr.key] ?? '—'}
+          </div>
+        ))}
+      </>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .compare-grid {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .cg-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .cg-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .cg-table {
+    display:grid;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .cg-cell {
+    padding:.85rem 1rem;
+    border-right:1px solid var(--border);
+    font-size:.85rem;
+    color:var(--text);
+    min-width:0;
+  }
+  .cg-cell:last-child { border-right:none; }
+  .cg-stripe { background:var(--cream2); }
+  .cg-corner { background:var(--cream2); border-bottom:1px solid var(--border); }
+  .cg-header {
+    background:var(--cream2);
+    border-bottom:2px solid var(--c);
+    text-align:center;
+    padding:1rem;
+  }
+  .cg-emoji { font-size:1.5rem; line-height:1; margin-bottom:.3rem; }
+  .cg-head-name {
+    font-family:var(--serif); font-weight:700; font-size:.95rem;
+    color:var(--c);
+  }
+  .cg-attr {
+    font-family:var(--mono); font-size:.7rem;
+    text-transform:uppercase; letter-spacing:.08em;
+    color:var(--muted2);
+  }
+  .cg-val { font-size:.82rem; color:var(--muted); line-height:1.5; }
+  @media(max-width:780px) {
+    .cg-table { grid-template-columns:1fr !important; }
+    .cg-cell { border-right:none; border-bottom:1px solid var(--border); }
+  }
+</style>

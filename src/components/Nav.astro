@@ -1,0 +1,93 @@
+---
+export interface Props {
+  label: string;
+  anchors?: { href: string; label: string }[];
+}
+const { label, anchors = [] } = Astro.props;
+
+const systems = [
+  { slug: '/', label: 'Atlas' },
+  { slug: '/digestive', label: 'Digestive' },
+  { slug: '/nervous', label: 'Nervous' },
+  { slug: '/circulatory', label: 'Circulatory' },
+  { slug: '/respiratory', label: 'Respiratory' },
+  { slug: '/skeletal', label: 'Skeletal' },
+  { slug: '/muscular', label: 'Muscular' },
+  { slug: '/endocrine', label: 'Endocrine' },
+  { slug: '/lymphatic-immune', label: 'Lymphatic' },
+  { slug: '/urinary', label: 'Urinary' },
+  { slug: '/reproductive', label: 'Reproductive' },
+  { slug: '/integumentary', label: 'Integumentary' },
+];
+---
+
+<nav class="site-nav">
+  <div class="nav-logo">{label}</div>
+  {anchors.length > 0 && (
+    <ul class="nav-anchors">
+      {anchors.map(a => <li><a href={a.href}>{a.label}</a></li>)}
+    </ul>
+  )}
+  <details class="systems-switcher">
+    <summary>Systems ↓</summary>
+    <ul>
+      {systems.map(s => <li><a href={s.slug}>{s.label}</a></li>)}
+    </ul>
+  </details>
+</nav>
+
+<style>
+  .site-nav {
+    position:fixed; top:0; left:0; right:0; z-index:300;
+    background:rgba(250,246,239,.92); backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    padding:0 2rem; height:58px;
+    display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+  }
+  .nav-logo {
+    font-family:var(--serif); font-size:1.05rem; color:var(--accent);
+    font-style:italic; white-space:nowrap;
+  }
+  .nav-anchors {
+    display:flex; gap:1.6rem; list-style:none;
+    flex:1; justify-content:center;
+  }
+  .nav-anchors a {
+    font-size:.78rem; color:var(--muted); text-decoration:none;
+    letter-spacing:.04em; transition:color .2s; font-weight:500;
+  }
+  .nav-anchors a:hover { color:var(--accent); }
+
+  .systems-switcher {
+    position:relative;
+  }
+  .systems-switcher summary {
+    list-style:none; cursor:pointer;
+    font-family:var(--mono); font-size:.7rem; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.12em;
+    padding:.4rem .8rem; border:1px solid var(--border); border-radius:30px;
+    background:var(--cream2);
+    transition:.2s;
+  }
+  .systems-switcher summary::-webkit-details-marker { display:none; }
+  .systems-switcher summary:hover { color:var(--accent); border-color:var(--accent-border); }
+  .systems-switcher[open] summary { color:var(--accent); border-color:var(--accent); }
+  .systems-switcher ul {
+    position:absolute; right:0; top:calc(100% + 8px); list-style:none;
+    background:var(--cream); border:1px solid var(--border); border-radius:12px;
+    padding:.4rem; min-width:200px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    display:grid; gap:.1rem;
+  }
+  .systems-switcher li a {
+    display:block; padding:.45rem .8rem; border-radius:8px;
+    font-size:.82rem; color:var(--text); text-decoration:none;
+    transition:.15s;
+  }
+  .systems-switcher li a:hover { background:var(--accent-soft); color:var(--accent); }
+
+  @media (max-width:800px) {
+    .site-nav { padding:0 1.2rem; }
+    .nav-anchors { display:none; }
+  }
+</style>

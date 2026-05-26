@@ -1,0 +1,93 @@
+---
+/**
+ * BarChart — horizontal bars with label, value, and where/sub-label.
+ */
+
+export interface Bar {
+  label: string;
+  /** Numeric value 0–100 (will be clamped); used as bar width % */
+  value: number;
+  /** Display string for the value (e.g., "85%" or "1.2 L") */
+  display?: string;
+  /** Where / sub-label below the bar */
+  where?: string;
+  color?: string;
+}
+
+export interface Props {
+  title?: string;
+  caption?: string;
+  bars: Bar[];
+  scaleNote?: string;
+}
+
+const { title, caption, bars, scaleNote } = Astro.props;
+---
+
+<figure class="bar-chart reveal">
+  {title && <h3 class="bc-title">{title}</h3>}
+  {caption && <p class="bc-caption">{caption}</p>}
+  <div class="bc-bars">
+    {bars.map(b => {
+      const w = Math.max(0, Math.min(100, b.value));
+      const color = b.color || 'var(--accent)';
+      return (
+        <div class="bc-row">
+          <div class="bc-header">
+            <span class="bc-label">{b.label}</span>
+            <span class="bc-value">{b.display ?? `${b.value}%`}</span>
+          </div>
+          <div class="bc-track">
+            <div class="bc-fill" style={`width:${w}%;background:${color}`}></div>
+          </div>
+          {b.where && <div class="bc-where">{b.where}</div>}
+        </div>
+      );
+    })}
+  </div>
+  {scaleNote && <p class="bc-note">{scaleNote}</p>}
+</figure>
+
+<style>
+  .bar-chart {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .bc-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .bc-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.5rem; max-width:60ch;
+  }
+  .bc-bars { display:flex; flex-direction:column; gap:1rem; }
+  .bc-row {}
+  .bc-header {
+    display:flex; justify-content:space-between;
+    font-size:.84rem; margin-bottom:.35rem;
+  }
+  .bc-label { font-weight:600; }
+  .bc-value { font-family:var(--mono); font-size:.74rem; color:var(--muted2); }
+  .bc-track {
+    height:12px;
+    background:rgba(0,0,0,.05);
+    border-radius:6px; overflow:hidden;
+  }
+  .bc-fill {
+    height:100%; border-radius:6px;
+    animation:bcFill 1.4s var(--ease-out) both;
+    transform-origin:left;
+  }
+  @keyframes bcFill { from { width:0 !important; } }
+  .bc-where {
+    font-size:.7rem; color:var(--muted2);
+    margin-top:.3rem;
+    font-family:var(--mono);
+  }
+  .bc-note {
+    font-family:var(--mono); font-size:.7rem;
+    color:var(--muted2);
+    margin-top:1rem;
+  }
+</style>

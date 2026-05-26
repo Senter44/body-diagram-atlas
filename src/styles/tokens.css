@@ -1,0 +1,129 @@
+/* =====================================================================
+   Atlas of the Human Body — Design Tokens
+   Shared by every page. Override per-system via --accent on a wrapper.
+   ===================================================================== */
+
+:root {
+  /* ── PAPER ── */
+  --cream:  #faf6ef;
+  --cream2: #f3ede2;
+  --cream3: #ede4d3;
+
+  /* ── INK ── */
+  --text:   #2a1f1a;
+  --muted:  #7a6a5e;
+  --muted2: #a89880;
+
+  /* ── PALETTE (per-system accents) ── */
+  --teal:        #1a6b5a;
+  --teal2:       #2a8a72;
+  --teal3:       #3eac8f;
+  --amber:       #c8681a;
+  --amber2:      #e07a25;
+  --rose:        #c24e4e;
+  --rose2:       #d9605f;
+  --gold:        #c49a3a;
+  --navy:        #1e2d40;
+  --plum:        #6d3f6b;
+  --plum2:       #8b5e89;
+  --indigo:      #3b4d8a;
+  --indigo2:     #5b6db0;
+  --moss:        #5b7a3a;
+  --moss2:       #7a9b58;
+  --terracotta:  #b25c3d;
+  --terracotta2: #c87a5d;
+
+  /* ── DEFAULT ACCENT (overridden by .system-circulatory etc.) ── */
+  --accent:        var(--teal);
+  --accent2:       var(--teal2);
+  --accent3:       var(--teal3);
+  --accent-soft:   rgba(26,107,90,.08);
+  --accent-border: rgba(26,107,90,.2);
+
+  /* ── SURFACE ── */
+  --border: rgba(120,90,60,.15);
+  --card:   rgba(255,252,245,.8);
+
+  /* ── TYPOGRAPHY ── */
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'DM Sans', sans-serif;
+  --mono:  'DM Mono', monospace;
+
+  /* ── MOTION ── */
+  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --fade-dur: .65s;
+}
+
+/* ── PER-SYSTEM ACCENT OVERRIDES ── */
+.system-digestive    { --accent:var(--teal);       --accent2:var(--teal2);    --accent3:var(--teal3);  --accent-soft:rgba(26,107,90,.08);  --accent-border:rgba(26,107,90,.22); }
+.system-nervous      { --accent:var(--plum);       --accent2:var(--plum2);    --accent3:#a87aa6;       --accent-soft:rgba(109,63,107,.08); --accent-border:rgba(109,63,107,.22); }
+.system-circulatory  { --accent:var(--rose);       --accent2:var(--rose2);    --accent3:#e88a89;       --accent-soft:rgba(194,78,78,.08);  --accent-border:rgba(194,78,78,.22); }
+.system-respiratory  { --accent:var(--indigo);     --accent2:var(--indigo2);  --accent3:#8395c8;       --accent-soft:rgba(59,77,138,.08);  --accent-border:rgba(59,77,138,.22); }
+.system-skeletal     { --accent:#7a6a5e;           --accent2:var(--muted2);   --accent3:#cbbda6;       --accent-soft:rgba(122,106,94,.08); --accent-border:rgba(122,106,94,.22); }
+.system-muscular     { --accent:var(--terracotta); --accent2:var(--terracotta2); --accent3:#d9a08a;    --accent-soft:rgba(178,92,61,.08);  --accent-border:rgba(178,92,61,.22); }
+.system-endocrine    { --accent:var(--gold);       --accent2:#d6ad53;         --accent3:#e7c87e;       --accent-soft:rgba(196,154,58,.08); --accent-border:rgba(196,154,58,.22); }
+.system-lymphatic    { --accent:var(--teal2);      --accent2:var(--teal3);    --accent3:#7ccfb6;       --accent-soft:rgba(42,138,114,.08); --accent-border:rgba(42,138,114,.22); }
+.system-urinary      { --accent:var(--amber);      --accent2:var(--amber2);   --accent3:#f0a06a;       --accent-soft:rgba(200,104,26,.08); --accent-border:rgba(200,104,26,.22); }
+.system-reproductive { --accent:var(--rose2);      --accent2:#e88a89;         --accent3:#f3b1b0;       --accent-soft:rgba(217,96,95,.08);  --accent-border:rgba(217,96,95,.22); }
+.system-integumentary{ --accent:var(--moss);       --accent2:var(--moss2);    --accent3:#a9c187;       --accent-soft:rgba(91,122,58,.08);  --accent-border:rgba(91,122,58,.22); }
+
+/* ── RESET ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:var(--cream2); }
+::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+
+/* ── TEXTURE OVERLAY ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  opacity:.5;
+}
+
+/* ── LAYOUT HELPERS ── */
+.wrap { max-width:1200px; margin:0 auto; padding:5rem 2rem; position:relative; z-index:1; }
+.wrap-narrow { max-width:780px; margin:0 auto; padding:5rem 2rem; position:relative; z-index:1; }
+.hr { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); max-width:1200px; margin:0 auto; }
+
+/* ── COMMON SECTION HEADER ── */
+.sec-tag {
+  font-family:var(--mono); font-size:.66rem; color:var(--accent);
+  letter-spacing:.25em; text-transform:uppercase;
+  display:flex; align-items:center; gap:.75rem; margin-bottom:1rem;
+}
+.sec-tag::before { content:''; width:28px; height:1px; background:var(--accent); }
+h2.sec-title {
+  font-family:var(--serif); font-size:clamp(2rem,5vw,3.2rem);
+  line-height:1.05; margin-bottom:1.2rem; letter-spacing:-.02em;
+}
+h2.sec-title em { color:var(--accent); font-style:italic; font-family:var(--serif); }
+p.sec-body { color:var(--muted); font-size:.98rem; max-width:660px; line-height:1.85; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity:0; transform:translateY(18px); transition:.65s var(--ease-out); }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ── FADE-UP ANIMATION ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity:1; transform:none; }
+}

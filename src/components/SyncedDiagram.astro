@@ -1,0 +1,286 @@
+---
+/**
+ * SyncedDiagram — generic reusable synced visualization shell
+ *
+ * Usage:
+ * <SyncedDiagram segments={...} title="ECG × Heart anatomy" cycleMs={4000}>
+ *   <svg slot="trace" ...>  ← elements with data-segment="<id>" highlight on sync
+ *   <svg slot="anatomy" ...>  ← elements with data-segment="<id>" highlight on sync
+ * </SyncedDiagram>
+ *
+ * Static by default, hover any segment label / trace region / anatomy region to
+ * sync-highlight the matching elements. Press the ▶ Play button to auto-cycle.
+ */
+
+export interface Segment {
+  id: string;
+  label: string;
+  description: string;
+  duration?: string;
+  color?: string;
+}
+
+export interface Props {
+  segments: Segment[];
+  title?: string;
+  caption?: string;
+  cycleMs?: number;
+  traceLabel?: string;
+  anatomyLabel?: string;
+}
+
+const {
+  segments,
+  title,
+  caption,
+  cycleMs = 4000,
+  traceLabel = 'Trace',
+  anatomyLabel = 'Anatomy',
+} = Astro.props;
+
+const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div class={`synced-diagram reveal`} id={id} data-cycle-ms={cycleMs}>
+  {title && <h3 class="sd-title">{title}</h3>}
+  {caption && <p class="sd-caption">{caption}</p>}
+
+  <div class="sd-controls">
+    <button class="sd-play" data-action="play" aria-label="Play animation">
+      <span class="play-icon">▶</span>
+      <span class="play-label">Play cardiac cycle</span>
+    </button>
+    <button class="sd-reset" data-action="reset" aria-label="Reset highlight">↺ Reset</button>
+  </div>
+
+  <div class="sd-canvas">
+    <div class="sd-panel sd-trace">
+      <div class="sd-panel-label">{traceLabel}</div>
+      <div class="sd-svg-host"><slot name="trace" /></div>
+    </div>
+    <div class="sd-panel sd-anatomy">
+      <div class="sd-panel-label">{anatomyLabel}</div>
+      <div class="sd-svg-host"><slot name="anatomy" /></div>
+    </div>
+  </div>
+
+  <ul class="sd-legend" role="list">
+    {segments.map(seg => (
+      <li
+        class="sd-seg"
+        data-segment={seg.id}
+        style={seg.color ? `--seg-color:${seg.color}` : ''}
+      >
+        <div class="sd-seg-marker"></div>
+        <div class="sd-seg-text">
+          <span class="sd-seg-label">{seg.label}</span>
+          {seg.duration && <span class="sd-seg-dur">{seg.duration}</span>}
+          <p class="sd-seg-desc">{seg.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script define:vars={{ id, segments, cycleMs }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root) return;
+
+    const segs = segments.map(s => s.id);
+    let playTimer = null;
+    let playIndex = 0;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const setActive = (segId) => {
+      root.querySelectorAll('[data-segment]').forEach(el => {
+        const match = el.dataset.segment === segId;
+        el.classList.toggle('is-active', match);
+      });
+    };
+
+    const clearActive = () => {
+      root.querySelectorAll('[data-segment].is-active').forEach(el => el.classList.remove('is-active'));
+    };
+
+    // Hover sync (every data-segment element across legend, trace SVG, anatomy SVG)
+    root.querySelectorAll('[data-segment]').forEach(el => {
+      const segId = el.dataset.segment;
+      el.addEventListener('mouseenter', () => {
+        if (!playTimer) setActive(segId);
+      });
+      el.addEventListener('mouseleave', () => {
+        if (!playTimer) clearActive();
+      });
+      el.addEventListener('focus', () => {
+        if (!playTimer) setActive(segId);
+      });
+      el.addEventListener('blur', () => {
+        if (!playTimer) clearActive();
+      });
+    });
+
+    // Play / Stop
+    const playBtn = root.querySelector('[data-action="play"]');
+    const playLabel = playBtn.querySelector('.play-label');
+    const playIcon = playBtn.querySelector('.play-icon');
+    const resetBtn = root.querySelector('[data-action="reset"]');
+
+    const stopPlay = () => {
+      clearInterval(playTimer);
+      playTimer = null;
+      playIcon.textContent = '▶';
+      playLabel.textContent = playLabel.dataset.playText || playLabel.textContent;
+      playBtn.classList.remove('is-playing');
+      clearActive();
+    };
+
+    const startPlay = () => {
+      if (reduceMotion) {
+        // For reduced motion: jump to first segment and stop
+        setActive(segs[0]);
+        return;
+      }
+      playLabel.dataset.playText = playLabel.textContent;
+      playIcon.textContent = '■';
+      playLabel.textContent = 'Stop';
+      playBtn.classList.add('is-playing');
+      playIndex = 0;
+      setActive(segs[0]);
+      const step = cycleMs / segs.length;
+      playTimer = setInterval(() => {
+        playIndex = (playIndex + 1) % segs.length;
+        setActive(segs[playIndex]);
+      }, step);
+    };
+
+    playBtn.addEventListener('click', () => {
+      if (playTimer) stopPlay();
+      else startPlay();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stopPlay();
+      clearActive();
+    });
+  })();
+</script>
+
+<style>
+  .synced-diagram {
+    background:var(--cream2);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:1.8rem;
+    margin-top:2rem;
+  }
+  .sd-title {
+    font-family:var(--serif);
+    font-size:1.4rem;
+    margin-bottom:.4rem;
+  }
+  .sd-caption {
+    font-size:.85rem; color:var(--muted);
+    margin-bottom:1.2rem;
+    max-width:60ch;
+  }
+
+  /* Controls */
+  .sd-controls {
+    display:flex; gap:.6rem; margin-bottom:1.2rem; flex-wrap:wrap;
+  }
+  .sd-play, .sd-reset {
+    font-family:var(--mono); font-size:.72rem;
+    text-transform:uppercase; letter-spacing:.12em;
+    padding:.45rem .9rem; border-radius:30px;
+    border:1px solid var(--accent-border);
+    background:var(--cream);
+    color:var(--accent);
+    cursor:pointer;
+    transition:.2s var(--ease-out);
+    display:inline-flex; align-items:center; gap:.4rem;
+  }
+  .sd-play:hover, .sd-reset:hover {
+    background:var(--accent);
+    color:var(--cream);
+  }
+  .sd-play.is-playing {
+    background:var(--accent);
+    color:var(--cream);
+  }
+  .play-icon { font-size:.65rem; }
+
+  /* Canvas */
+  .sd-canvas {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.2rem;
+    margin-bottom:1.5rem;
+  }
+  @media(max-width:740px) {
+    .sd-canvas { grid-template-columns:1fr; }
+  }
+  .sd-panel {
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:1.2rem;
+    position:relative;
+  }
+  .sd-panel-label {
+    font-family:var(--mono); font-size:.62rem;
+    color:var(--muted2);
+    text-transform:uppercase; letter-spacing:.15em;
+    margin-bottom:.8rem;
+  }
+  .sd-svg-host { display:flex; justify-content:center; }
+  .sd-svg-host :global(svg) { max-width:100%; height:auto; display:block; }
+
+  /* Cross-SVG segment styling — host pages add per-segment <style> for fills */
+  :global([data-segment]) { transition:.3s var(--ease-out); }
+  :global([data-segment]:not(.is-active)) { opacity:.55; }
+  :global([data-segment].is-active) { opacity:1; filter:drop-shadow(0 0 6px var(--seg-color, var(--accent))); }
+  /* Stroke-based segments brighten */
+  :global([data-segment].is-active) text { font-weight:700; }
+
+  /* Legend */
+  .sd-legend {
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:.6rem;
+  }
+  .sd-seg {
+    display:grid; grid-template-columns:14px 1fr; gap:.7rem;
+    padding:.7rem .9rem;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s var(--ease-out);
+  }
+  .sd-seg:hover, .sd-seg.is-active {
+    background:var(--cream2);
+    border-color:var(--seg-color, var(--accent));
+    transform:translateY(-1px);
+  }
+  .sd-seg-marker {
+    width:14px; height:14px; border-radius:4px;
+    background:var(--seg-color, var(--accent));
+    margin-top:4px;
+  }
+  .sd-seg-label {
+    font-family:var(--serif);
+    font-size:.92rem; font-weight:700;
+    display:inline-block;
+    margin-right:.5rem;
+  }
+  .sd-seg-dur {
+    font-family:var(--mono); font-size:.65rem;
+    color:var(--muted2);
+  }
+  .sd-seg-desc {
+    font-size:.78rem; color:var(--muted);
+    line-height:1.5; margin-top:.25rem;
+  }
+</style>
