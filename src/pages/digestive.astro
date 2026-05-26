@@ -1,0 +1,454 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import BarChart from '../components/BarChart.astro';
+import DonutChart from '../components/DonutChart.astro';
+import CycleDiagram from '../components/CycleDiagram.astro';
+import HotspotImage from '../components/HotspotImage.astro';
+import CrossSection from '../components/CrossSection.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Journey' },
+  { href: '#organs', label: 'Organs' },
+  { href: '#nutrients', label: 'Nutrients' },
+  { href: '#enzymes', label: 'Enzymes' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num: '01', emoji: '👄', title: 'Mouth — Where Digestion Begins', body: 'Digestion starts the moment food enters your mouth. Your <strong>32 teeth</strong> mechanically break food into smaller pieces — a process called mastication. Three pairs of salivary glands release up to <strong>1.5 litres of saliva per day</strong>, containing <em>salivary amylase</em>, which immediately begins breaking down starch into simpler sugars.', tags:['Mechanical digestion','Salivary amylase','pH ~6.8'], info:[{label:'Time spent',value:'30–60 seconds'},{label:'Saliva/day',value:'0.75–1.5 L'},{label:'Chewing force',value:'up to 70 kg/cm²'},{label:'Enzyme',value:'Salivary amylase'}] },
+  { num: '02', emoji: '🔽', title: 'Esophagus — The Food Highway', body: 'Once swallowed, food (a <em>bolus</em>) travels down the 25 cm esophagus. <strong>Peristalsis</strong> — waves of muscular contractions — actively pushes food downward, which is why you can swallow upside down. The lower esophageal sphincter (LES) acts as a one-way valve to prevent acid reflux.', tags:['Peristalsis','25 cm long','LES valve'], info:[{label:'Transit time',value:'4–8 seconds'},{label:'Length',value:'~25 cm'},{label:'Peristalsis',value:'2–4 cm/sec'}] },
+  { num: '03', emoji: '🥣', title: 'Stomach — The Acid Vat', body: 'The stomach holds 1–1.5 L and produces <strong>hydrochloric acid</strong> (pH 1.5) that can dissolve zinc. <em>Pepsin</em> begins breaking down proteins. The stomach lining replaces itself every 3–5 days to avoid being digested by its own acid. Food becomes a creamy paste called <em>chyme</em>.', tags:['HCl pH 1.5','Pepsin','Chyme'], info:[{label:'Time spent',value:'2–4 hours'},{label:'Capacity',value:'1–1.5 L'},{label:'pH',value:'1.5–3.5'},{label:'Lining renewal',value:'3–5 days'}] },
+  { num: '04', emoji: '🌀', title: 'Small Intestine — The Absorption Factory', body: 'At 6–7 metres long, this is where <strong>90% of nutrient absorption</strong> happens. The walls are covered in <em>villi</em> and <em>microvilli</em>, giving a surface area of <strong>~250 m²</strong> — larger than a tennis court. Bile (from the liver) and enzymes (from the pancreas) finish breaking down fats, carbs, and proteins.', tags:['Villi + microvilli','Bile + pancreatic enzymes','pH 7.5'], info:[{label:'Time spent',value:'3–5 hours'},{label:'Length',value:'6–7 m'},{label:'Surface area',value:'~250 m²'},{label:'% absorption',value:'~90%'}] },
+  { num: '05', emoji: '💧', title: 'Large Intestine — Water Reclamation', body: 'The 1.5 m colon reabsorbs water and electrolytes, turning liquid chyme into solid stool. It also houses <strong>30 trillion bacteria</strong> — the microbiome — which ferment fibre into short-chain fatty acids and produce vitamins K and B12.', tags:['Water reabsorption','Microbiome','SCFA production'], info:[{label:'Time spent',value:'12–48 hours'},{label:'Length',value:'~1.5 m'},{label:'Bacteria',value:'~30 trillion'},{label:'Water reabsorbed',value:'~1.5 L/day'}] },
+  { num: '06', emoji: '🚪', title: 'Rectum & Anus — The Final Exit', body: 'The last 15 cm of the digestive tract stores faecal material until elimination. Two sphincters (one involuntary, one voluntary) give you conscious control over defecation.', tags:['~15 cm','Two sphincters','Voluntary control'], info:[{label:'Final transit',value:'minutes'},{label:'Length',value:'~15 cm'},{label:'Sphincters',value:'2 (1 voluntary)'}] },
+];
+
+const organs = [
+  { icon:'👅', name:'Salivary Glands', latin:'glandulae salivariae', description:'Three pairs (parotid, submandibular, sublingual) produce up to 1.5 L of saliva daily, kick-starting carb digestion.', stats:[{label:'Number',value:'3 pairs'},{label:'Output',value:'1.5 L/day'}] },
+  { icon:'🫘', name:'Liver', latin:'hepar', description:'The body\'s largest internal organ (1.5 kg) produces bile, filters blood, stores glycogen, and detoxifies hundreds of compounds.', stats:[{label:'Weight',value:'~1.5 kg'},{label:'Functions',value:'500+'}] },
+  { icon:'🧪', name:'Gallbladder', latin:'vesica biliaris', description:'A small pear-shaped sac that stores and concentrates bile from the liver, releasing it when fats arrive in the small intestine.', stats:[{label:'Capacity',value:'~50 mL'},{label:'Bile stored',value:'10× concentrated'}] },
+  { icon:'⚗️', name:'Pancreas', latin:'pancreas', description:'A dual-role gland: it secretes digestive enzymes into the small intestine AND insulin/glucagon into the bloodstream.', stats:[{label:'Length',value:'~15 cm'},{label:'Enzyme output',value:'1.5 L/day'}] },
+  { icon:'🌐', name:'Stomach Lining', latin:'mucosa gastrica', description:'A self-renewing mucous-coated wall that produces HCl and pepsin while replacing its own cells every 3–5 days.', stats:[{label:'Renewal',value:'3–5 days'},{label:'pH',value:'1.5–3.5'}] },
+  { icon:'🔬', name:'Appendix', latin:'appendix vermiformis', description:'Once thought vestigial, now believed to be a reserve for beneficial gut bacteria — a microbial safe house.', stats:[{label:'Length',value:'~9 cm'},{label:'Role',value:'Bacterial reserve'}] },
+];
+
+const tips = [
+  { emoji:'💧', title:'Stay Hydrated', body:'Water is essential for saliva, gastric juices, and lubricating waste. Aim for 2–2.5 L of fluids daily — more if active or in heat.' },
+  { emoji:'🌾', title:'Eat the Rainbow & Fibre', body:'30+ different plant foods per week feeds a diverse microbiome. Soluble + insoluble fibre regulates transit and feeds beneficial bacteria.' },
+  { emoji:'🍽️', title:'Chew Thoroughly', body:'Aim for 20–30 chews per bite. Chewing is the only digestive step under your conscious control — it slows eating and aids absorption.' },
+  { emoji:'🏃', title:'Move Your Body', body:'Exercise speeds gut transit, reduces constipation risk, and increases microbiome diversity. Athletes have notably more diverse gut bacteria.' },
+  { emoji:'😴', title:'Prioritise Sleep', body:'Your gut has its own circadian rhythm. 7–9 hours supports microbiome diversity and gut barrier function.' },
+  { emoji:'⏰', title:'Try Time-Restricted Eating', body:'A 10–12 hour eating window lets the gut\'s Migrating Motor Complex (the cleaning wave) do its work overnight.' },
+];
+---
+
+<BaseLayout title="The Human Digestive System — A Visual Guide" systemClass="system-digestive" navLabel="Digestive System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 01 · Digestive"
+    titleMain="The Human"
+    titleEm="Digestive"
+    titleSuffix="System"
+    subtitle="From the first bite to final absorption — a visual journey through 9 metres of the body's most sophisticated chemical factory."
+    stats={[
+      { value: '9 m', label: 'Total Length' },
+      { value: '24 h', label: 'Full Transit' },
+      { value: '30 T', label: 'Gut Bacteria' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Mouth -->
+      <ellipse cx="180" cy="78" rx="14" ry="7" fill="rgba(200,104,26,.3)" stroke="rgba(200,104,26,.6)" stroke-width="1.5"/>
+      <!-- Esophagus -->
+      <path d="M175,115 Q173,140 173,180" stroke="#e07a25" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Stomach -->
+      <path d="M168,182 Q145,185 140,205 Q135,225 150,240 Q170,253 188,250 Q205,245 210,228 Q214,208 200,190 Q188,180 178,182 Z" fill="rgba(194,78,78,.7)" stroke="#c24e4e" stroke-width="1.5"/>
+      <!-- Liver -->
+      <path d="M118,170 Q104,174 102,195 Q102,215 118,220 Q140,222 150,210 Q154,192 146,176 Q132,168 118,170Z" fill="rgba(139,90,43,.65)" stroke="#8b5a2b" stroke-width="1.5"/>
+      <!-- Gallbladder -->
+      <ellipse cx="144" cy="226" rx="8" ry="10" fill="rgba(196,154,58,.8)" stroke="#c49a3a" stroke-width="1.5"/>
+      <!-- Pancreas -->
+      <path d="M158,250 Q172,246 192,248 Q207,250 212,258 Q204,266 187,266 Q170,266 160,258 Z" fill="rgba(200,104,26,.55)" stroke="#c86818" stroke-width="1.5"/>
+      <!-- Small intestine (coiled) -->
+      <path d="M138,275 Q120,280 118,298 Q116,318 132,322 Q150,328 162,316 Q172,304 168,288 Q164,274 152,272 Q140,272 132,280 Q123,292 125,306 Q128,322 142,326 Q160,332 172,322 Q184,310 180,294 Q176,278 162,275" fill="none" stroke="rgba(62,172,143,.85)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Large intestine -->
+      <path d="M190,276 Q214,276 222,260 Q230,238 228,212 Q224,194 212,188" fill="none" stroke="rgba(42,138,114,.8)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M212,188 Q190,180 168,182" fill="none" stroke="rgba(42,138,114,.8)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M118,278 Q112,300 112,330 Q112,358 118,378 Q124,392 134,396" fill="none" stroke="rgba(42,138,114,.8)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M134,396 Q152,402 172,398 Q186,396 192,386 Q196,378 192,374" fill="none" stroke="rgba(42,138,114,.75)" stroke-width="7" stroke-linecap="round"/>
+      <!-- Rectum -->
+      <path d="M172,398 Q174,406 176,418" stroke="#a89880" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+      <!-- Labels -->
+      <line x1="184" y1="78" x2="220" y2="68" stroke="rgba(200,104,26,.4)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="223" y="70" fill="rgba(200,104,26,.8)" font-size="9" font-family="monospace">Mouth</text>
+      <line x1="177" y1="140" x2="220" y2="130" stroke="rgba(224,122,37,.4)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="223" y="132" fill="rgba(224,122,37,.8)" font-size="9" font-family="monospace">Esophagus</text>
+      <line x1="195" y1="215" x2="240" y2="210" stroke="rgba(194,78,78,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="243" y="212" fill="rgba(194,78,78,.9)" font-size="9" font-family="monospace">Stomach</text>
+      <line x1="118" y1="195" x2="80" y2="190" stroke="rgba(139,90,43,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="20" y="192" fill="rgba(139,90,43,.9)" font-size="9" font-family="monospace">Liver</text>
+      <line x1="186" y1="258" x2="240" y2="262" stroke="rgba(200,104,26,.4)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="243" y="264" fill="rgba(200,104,26,.8)" font-size="9" font-family="monospace">Pancreas</text>
+      <line x1="155" y1="312" x2="80" y2="312" stroke="rgba(62,172,143,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="20" y="314" fill="rgba(62,172,143,.9)" font-size="9" font-family="monospace">Sm. Intestine</text>
+      <line x1="215" y1="240" x2="245" y2="248" stroke="rgba(42,138,114,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="248" y="250" fill="rgba(42,138,114,.9)" font-size="9" font-family="monospace">Lg. Intestine</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader
+        chapter="01"
+        tagline="The Journey"
+        title="Food's Epic Journey Through Your Body"
+        highlight="Epic Journey"
+        body="Every meal travels through 9 metres of digestive tract. Here's the complete story — organ by organ, transit time by transit time."
+      />
+      <div class="journey-list">
+        {journey.map((step, i) => (
+          <JourneyStep {...step} isLast={i === journey.length - 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- ORGANS -->
+  <section id="organs">
+    <div class="wrap">
+      <SectionHeader
+        chapter="02"
+        tagline="The Supporting Cast"
+        title="Glands & Accessory Organs"
+        highlight="Accessory"
+        body="Not every digestive organ sits in the GI tract. These supporting players produce the enzymes, bile, and hormones that keep the whole system running."
+      />
+      <div class="organ-grid">
+        {organs.map(o => <OrganCard {...o} />)}
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- NUTRIENT ABSORPTION -->
+  <section id="nutrients">
+    <div class="wrap">
+      <SectionHeader
+        chapter="03"
+        tagline="Where Nutrients Enter the Blood"
+        title="The Absorption Map"
+        highlight="Absorption"
+        body="The small intestine does 90% of the work, but each segment specialises in specific nutrients."
+      />
+      <BarChart
+        bars={[
+          { label:'Carbohydrates', value:90, display:'~90%', where:'Small intestine (jejunum)', color:'#1a6b5a' },
+          { label:'Proteins (amino acids)', value:95, display:'~95%', where:'Small intestine (duodenum + jejunum)', color:'#2a8a72' },
+          { label:'Fats', value:95, display:'~95%', where:'Small intestine (jejunum + ileum)', color:'#c8681a' },
+          { label:'Water', value:90, display:'~90%', where:'Small intestine (80%) + colon (10%)', color:'#3b4d8a' },
+          { label:'Vitamin B12', value:100, display:'100%', where:'Ileum (with intrinsic factor)', color:'#c49a3a' },
+          { label:'Iron', value:30, display:'10–30%', where:'Duodenum', color:'#c24e4e' },
+          { label:'Electrolytes (Na+, K+)', value:90, display:'~90%', where:'Colon (final reclamation)', color:'#6d3f6b' },
+        ]}
+        scaleNote="Approximate percentages — varies by health, age, and meal composition."
+      />
+    </div>
+  </section>
+
+  <!-- ENZYME MAP -->
+  <section id="enzymes">
+    <div class="wrap">
+      <SectionHeader
+        chapter="04"
+        tagline="Chemical Workforce"
+        title="Where Each Enzyme Acts"
+        highlight="Each Enzyme"
+        body="Hover any hotspot to see which enzyme is released at that station and what it breaks down."
+      />
+      <HotspotImage
+        hotspots={[
+          { id:'amylase', x:'35%', y:'15%', label:'Salivary amylase', description:'Released in the MOUTH. Begins breaking starch into maltose.', color:'#c8681a' },
+          { id:'pepsin', x:'48%', y:'42%', label:'Pepsin', description:'Released in the STOMACH (activated by HCl). Breaks proteins into peptides.', color:'#c24e4e' },
+          { id:'lipase', x:'42%', y:'58%', label:'Pancreatic lipase', description:'Pancreas → small intestine. Breaks triglycerides into fatty acids + monoglycerides.', color:'#e07a25' },
+          { id:'trypsin', x:'58%', y:'58%', label:'Trypsin & chymotrypsin', description:'Pancreas → small intestine. Continues protein digestion into amino acids.', color:'#c49a3a' },
+          { id:'pamylase', x:'30%', y:'58%', label:'Pancreatic amylase', description:'Pancreas → small intestine. Completes starch → maltose breakdown.', color:'#1a6b5a' },
+          { id:'lactase', x:'48%', y:'78%', label:'Lactase, maltase, sucrase', description:'Brush border of small intestine villi. Final breakdown of disaccharides.', color:'#2a8a72' },
+        ]}
+      >
+        <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <!-- Mini GI tract -->
+          <ellipse cx="140" cy="40" rx="35" ry="35" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <ellipse cx="140" cy="65" rx="12" ry="6" fill="rgba(200,104,26,.4)" stroke="rgba(200,104,26,.7)" stroke-width="1"/>
+          <path d="M135,75 Q133,110 133,180" stroke="#e07a25" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- Stomach -->
+          <path d="M128,180 Q105,184 100,205 Q95,228 110,245 Q132,260 153,255 Q172,250 178,232 Q183,210 168,190 Q150,178 138,180 Z" fill="rgba(194,78,78,.7)" stroke="#c24e4e" stroke-width="1.5"/>
+          <!-- Pancreas -->
+          <path d="M115,260 Q140,255 175,258 Q190,262 180,272 Q150,278 120,272 Z" fill="rgba(200,104,26,.6)" stroke="#c86818" stroke-width="1.5"/>
+          <!-- Small intestine -->
+          <path d="M100,285 Q80,292 80,315 Q80,340 105,348 Q132,355 152,342 Q170,328 165,308 Q160,292 142,288 Q120,286 108,298 Q95,315 100,335 Q108,355 130,360 Q155,365 175,352 Q195,338 188,316 Q180,295 158,290" fill="none" stroke="rgba(62,172,143,.85)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Colon outline -->
+          <path d="M175,290 Q200,280 210,260 Q215,238 210,215" stroke="rgba(42,138,114,.7)" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </svg>
+      </HotspotImage>
+    </div>
+  </section>
+
+  <!-- pH JOURNEY -->
+  <section>
+    <div class="wrap">
+      <SectionHeader
+        chapter="05"
+        tagline="The Acid Highway"
+        title="pH Across the Tract"
+        highlight="pH"
+        body="The digestive tract changes chemistry dramatically as food moves through. Acid in the stomach, base in the small intestine, slightly acidic again in the colon."
+      />
+      <div class="ph-chart reveal">
+        <div class="ph-grid">
+          {[
+            { name:'Mouth', ph:6.8, color:'#c8681a', detail:'Slightly acidic' },
+            { name:'Stomach', ph:1.5, color:'#c24e4e', detail:'Highly acidic — HCl' },
+            { name:'Duodenum', ph:6.0, color:'#e07a25', detail:'Bile + bicarb neutralise' },
+            { name:'Jejunum', ph:7.4, color:'#1a6b5a', detail:'Slightly alkaline' },
+            { name:'Ileum', ph:7.5, color:'#2a8a72', detail:'Neutral to alkaline' },
+            { name:'Colon', ph:5.5, color:'#6d3f6b', detail:'Bacterial fermentation' },
+          ].map(s => (
+            <div class="ph-col">
+              <div class="ph-bar" style={`--c:${s.color};height:${(14 - s.ph) * 18}px`}></div>
+              <div class="ph-val">pH {s.ph}</div>
+              <div class="ph-name">{s.name}</div>
+              <div class="ph-detail">{s.detail}</div>
+            </div>
+          ))}
+        </div>
+        <div class="ph-scale">
+          <span>Acidic</span><span>Neutral</span><span>Basic</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VILLI CROSS-SECTION -->
+  <section>
+    <div class="wrap">
+      <SectionHeader
+        chapter="06"
+        tagline="The Absorption Surface"
+        title="Villi & Microvilli"
+        highlight="Villi"
+        body="The small intestine wall is folded, then folded again, then again at microscopic scale. The result: 250 m² of absorption surface in a 6-metre tube."
+      />
+      <CrossSection
+        title="From organ to nanometre"
+        caption="Each villus is ~1 mm tall and covered in 600+ microvilli, multiplying surface area 600× over a flat wall."
+        callouts={[
+          { side:'left', top:'10%', label:'Intestinal wall', description:'Outer muscular & serosal layers', color:'#c8681a' },
+          { side:'left', top:'45%', label:'Villi', description:'Finger-like projections, ~1 mm tall', color:'#1a6b5a' },
+          { side:'left', top:'78%', label:'Capillary + lacteal', description:'Nutrients absorbed enter blood / lymph here', color:'#c24e4e' },
+          { side:'right', top:'25%', label:'Microvilli (brush border)', description:'10× smaller than villi — final enzymes live here', color:'#2a8a72' },
+          { side:'right', top:'55%', label:'Goblet cells', description:'Secrete mucus to protect wall', color:'#3b4d8a' },
+          { side:'right', top:'82%', label:'Lymphatic vessel', description:'Carries absorbed fats as chyle', color:'#c49a3a' },
+        ]}
+      >
+        <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
+          <!-- Wall band -->
+          <rect x="20" y="20" width="280" height="22" fill="#c8681a" opacity=".25" rx="3"/>
+          <text x="160" y="36" font-size="9" font-family="monospace" text-anchor="middle" fill="#8b5a2b">intestinal wall</text>
+          <!-- Villi -->
+          <g>
+            {Array.from({length: 6}).map((_, i) => {
+              const x = 35 + i * 45;
+              return (
+                <g>
+                  <path d={`M${x},42 Q${x-12},150 ${x-4},220 Q${x},230 ${x+4},220 Q${x+12},150 ${x},42`} fill="rgba(26,107,90,.45)" stroke="#1a6b5a" stroke-width="1.2"/>
+                  <!-- microvilli brush -->
+                  {Array.from({length: 12}).map((__, j) => (
+                    <line x1={x - 10 + j * 1.5} y1={50 + j} x2={x - 10 + j * 1.5} y2={45 + j} stroke="#2a8a72" stroke-width=".6"/>
+                  ))}
+                  <!-- Capillary inside villus -->
+                  <path d={`M${x-2},90 Q${x},180 ${x-2},210`} stroke="#c24e4e" stroke-width="1.5" fill="none"/>
+                  <path d={`M${x+2},90 Q${x},180 ${x+2},210`} stroke="#3b4d8a" stroke-width="1.5" fill="none"/>
+                  <!-- Lacteal center -->
+                  <path d={`M${x},80 L${x},215`} stroke="#c49a3a" stroke-width="1" stroke-dasharray="2,2"/>
+                </g>
+              );
+            })}
+          </g>
+          <!-- Capillary bed below -->
+          <rect x="20" y="232" width="280" height="40" fill="#c24e4e" opacity=".15" rx="6"/>
+          <text x="160" y="256" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e">capillary network</text>
+          <!-- Lymphatic vessel below -->
+          <rect x="20" y="280" width="280" height="28" fill="#c49a3a" opacity=".18" rx="6"/>
+          <text x="160" y="298" font-size="9" font-family="monospace" text-anchor="middle" fill="#c49a3a">lymphatic vessel</text>
+          <!-- Scale -->
+          <line x1="30" y1="328" x2="80" y2="328" stroke="#7a6a5e" stroke-width="1"/>
+          <text x="55" y="345" font-size="8" font-family="monospace" text-anchor="middle" fill="#7a6a5e">~1 mm</text>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- DIGESTION CLOCK -->
+  <section>
+    <div class="wrap">
+      <SectionHeader
+        chapter="07"
+        tagline="The Timeline"
+        title="A Meal's Day-Long Journey"
+        highlight="Day-Long"
+        body="From the moment you swallow to the moment of elimination — a full meal typically transits in 24 hours."
+      />
+      <CycleDiagram
+        title="Cumulative time at each station"
+        caption="Times vary with meal composition, hydration, exercise, and individual physiology."
+        centerLabel="24 h"
+        steps={[
+          { label:'Mouth', description:'30–60 seconds — chewing & saliva', emoji:'👄', color:'#c8681a' },
+          { label:'Esophagus', description:'4–8 seconds — peristalsis', emoji:'🔽', color:'#e07a25' },
+          { label:'Stomach', description:'2–4 hours — acid + pepsin', emoji:'🥣', color:'#c24e4e' },
+          { label:'Small intestine', description:'3–5 hours — main absorption', emoji:'🌀', color:'#1a6b5a' },
+          { label:'Large intestine', description:'12–48 hours — water + microbiome', emoji:'💧', color:'#2a8a72' },
+          { label:'Rectum', description:'Minutes — exit', emoji:'🚪', color:'#a89880' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- MICROBIOME -->
+  <section>
+    <div class="wrap">
+      <SectionHeader
+        chapter="08"
+        tagline="Your Inner Garden"
+        title="The Microbiome"
+        highlight="Microbiome"
+        body="30 trillion bacteria of 1000+ species live in your gut — collectively weighing 1–2 kg. They train your immune system, make vitamins, and even talk to your brain."
+      />
+      <DonutChart
+        title="A healthy adult gut microbiome — by phylum"
+        caption="The 'big four' phyla dominate, but species-level diversity within them is what matters most for health."
+        centerValue="30 T"
+        centerLabel="Bacteria"
+        slices={[
+          { label:'Firmicutes', value:55, color:'#1a6b5a', sublabel:'Lactobacillus, Faecalibacterium — short-chain fatty acid producers' },
+          { label:'Bacteroidetes', value:30, color:'#c8681a', sublabel:'Bacteroides — break down complex carbs' },
+          { label:'Actinobacteria', value:8, color:'#c49a3a', sublabel:'Bifidobacterium — common in probiotics' },
+          { label:'Proteobacteria', value:4, color:'#c24e4e', sublabel:'Includes some pathogens — should be minority' },
+          { label:'Other', value:3, color:'#6d3f6b', sublabel:'Verrucomicrobia, Archaea, yeasts' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section>
+    <div class="wrap">
+      <SectionHeader
+        chapter="09"
+        tagline="By the Numbers"
+        title="Digestive System, Measured"
+        highlight="Measured"
+      />
+      <div class="facts-row">
+        <FactCard label="Total length" value="9 m" description="From mouth to anus — coiled tightly into your torso." />
+        <FactCard label="Transit time" value="24 h" description="Average end-to-end transit for a typical meal." tone="amber" />
+        <FactCard label="Saliva / day" value="1.5 L" description="Produced by three pairs of salivary glands." tone="accent2" />
+        <FactCard label="Stomach acid pH" value="1.5" description="Strong enough to dissolve zinc — the lining renews every 3–5 days." tone="rose" />
+        <FactCard label="Absorption area" value="250 m²" description="The small intestine's villi + microvilli surface — bigger than a tennis court." />
+        <FactCard label="Gut bacteria" value="30 T" description="More bacterial cells in your gut than human cells in your body." tone="gold" />
+        <FactCard label="Bile / day" value="1 L" description="The liver makes ~1 L of bile daily; the gallbladder concentrates it 10×." tone="amber" />
+        <FactCard label="Serotonin in gut" value="90%" description="Most of your body's serotonin is produced in the gut — the gut-brain axis." tone="rose" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader
+        chapter="10"
+        tagline="Care & Curiosities"
+        title="Caring for Your Inner Factory"
+        highlight="Inner Factory"
+        body="Gut health is deeply tied to immunity, mood, and overall wellbeing. A few habits go further than any supplement."
+      />
+      <div class="tips-grid">
+        {tips.map(t => <TipCard {...t} />)}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid {
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
+    margin-top:1rem;
+  }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row {
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem;
+  }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+
+  /* pH chart */
+  .ph-chart {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:20px; padding:2rem; margin-top:2rem;
+  }
+  .ph-grid {
+    display:grid; grid-template-columns:repeat(6, 1fr); gap:1rem;
+    align-items:end; min-height:240px;
+    border-bottom:2px solid var(--border);
+    padding-bottom:.5rem;
+  }
+  @media(max-width:700px) { .ph-grid { grid-template-columns:repeat(3, 1fr); } }
+  .ph-col {
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+  }
+  .ph-bar {
+    width:42px; min-height:30px;
+    background:var(--c);
+    border-radius:6px 6px 0 0;
+    transition:.4s var(--ease-out);
+  }
+  .ph-val { font-family:var(--mono); font-size:.78rem; margin-top:.5rem; font-weight:600; }
+  .ph-name { font-family:var(--serif); font-weight:700; font-size:.95rem; margin-top:.25rem; }
+  .ph-detail { font-size:.7rem; color:var(--muted); margin-top:.25rem; }
+  .ph-scale {
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:.7rem;
+    color:var(--muted2);
+    margin-top:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+  }
+</style>

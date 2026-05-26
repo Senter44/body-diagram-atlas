@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import CrossSection from '../components/CrossSection.astro';
+import HotspotImage from '../components/HotspotImage.astro';
+import ComparisonGrid from '../components/ComparisonGrid.astro';
+import CycleDiagram from '../components/CycleDiagram.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Tour' },
+  { href: '#map', label: 'Full Map' },
+  { href: '#bone', label: 'Inside a Bone' },
+  { href: '#joints', label: 'Joints' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'💀', title:'Skull — The Brain\'s Helmet', body:'22 fused bones (8 cranial + 14 facial). The cranium protects the brain; sutures fuse in infancy. The mandible is the only movable skull bone.', tags:['22 bones','Sutures','Mandible movable'], info:[{label:'Cranial bones',value:'8'},{label:'Facial bones',value:'14'},{label:'Weight',value:'~1 kg'}] },
+  { num:'02', emoji:'🦴', title:'Spine — 33 Stacked Vertebrae', body:'Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility.', tags:['33 vertebrae','5 regions','Disks absorb shock'], info:[{label:'Length',value:'~70 cm'},{label:'Curves',value:'4 natural'},{label:'Discs',value:'23'}] },
+  { num:'03', emoji:'🛡️', title:'Ribcage — Lung & Heart Shield', body:'12 pairs of ribs articulating with the thoracic spine. Top 7 connect directly to the sternum; next 3 share cartilage; last 2 are "floating".', tags:['12 pairs','Sternum','Floating ribs'], info:[{label:'True ribs',value:'7 pairs'},{label:'False ribs',value:'3 pairs'},{label:'Floating',value:'2 pairs'}] },
+  { num:'04', emoji:'🦵', title:'Pelvis — The Bowl', body:'Three fused bones each side (ilium, ischium, pubis) form the pelvic girdle. Transfers weight from spine to legs; differs significantly between sexes for childbirth.', tags:['3 fused bones','Weight transfer','Sex differences'], info:[{label:'Diameter',value:'~25–35 cm'},{label:'Articulates with',value:'Spine + femur'}] },
+  { num:'05', emoji:'🏃', title:'Limbs — Movers & Reachers', body:'Each leg = femur + patella + tibia/fibula + 26 foot bones. Each arm = humerus + radius/ulna + 27 hand bones. The femur is the body\'s longest and strongest bone.', tags:['Long bones','Humerus + femur','120+ small bones'], info:[{label:'Hand bones',value:'27 each'},{label:'Foot bones',value:'26 each'},{label:'Femur length',value:'~46 cm'}] },
+];
+
+const organs = [
+  { icon:'💀', name:'Skull', latin:'cranium', description:'22 bones protecting the brain. Adult sutures are immobile but newborn skulls have gaps (fontanelles) for birth and brain growth.', stats:[{label:'Bones',value:'22'},{label:'Sutures',value:'Major: 4'}] },
+  { icon:'🦴', name:'Vertebral Column', latin:'columna vertebralis', description:'33 stacked vertebrae with cartilage discs. Houses and protects the spinal cord.', stats:[{label:'Vertebrae',value:'33'},{label:'Length',value:'~70 cm'}] },
+  { icon:'🛡️', name:'Ribcage', latin:'thorax', description:'12 pairs of ribs + sternum. Protects heart and lungs, and expands during inhalation.', stats:[{label:'Ribs',value:'24 (12 pairs)'},{label:'Expandable',value:'Yes — for breathing'}] },
+  { icon:'🦵', name:'Femur', latin:'femur', description:'The body\'s longest, heaviest, and strongest bone. Can withstand ~30× body weight in compression.', stats:[{label:'Length',value:'~46 cm'},{label:'Strength',value:'30× body weight'}] },
+  { icon:'🩻', name:'Bone Marrow', latin:'medulla ossium', description:'Red marrow makes ~2 million red blood cells / second. Yellow marrow stores fat.', stats:[{label:'RBC made/sec',value:'~2 M'},{label:'Found in',value:'Pelvis, sternum, vertebrae, femur'}] },
+  { icon:'🔗', name:'Joints', latin:'articulationes', description:'~360 joints, from immovable cranial sutures to highly mobile ball-and-socket shoulders.', stats:[{label:'Total',value:'~360'},{label:'Types',value:'6 main'}] },
+];
+
+const tips = [
+  { emoji:'🥛', title:'Calcium + Vit D', body:'~1000 mg calcium / day from dairy, leafy greens, fortified foods. Vitamin D (sun + diet) helps absorption. Both peak in young adulthood, then maintenance is critical.' },
+  { emoji:'🏋️', title:'Weight-Bearing Exercise', body:'Bone strengthens under load. Walking, jogging, dancing, weights — all signal bone to remodel stronger. Swimming is great for joints but does less for bone.' },
+  { emoji:'🪑', title:'Posture', body:'Sustained poor posture compresses discs unevenly and stresses muscles attached to bone. Stand tall, ergonomic workstation, regular movement breaks.' },
+  { emoji:'⚠️', title:'Fall Prevention', body:'In older adults, hip fractures are devastating. Remove tripping hazards, good lighting, balance training (tai chi, yoga), strong quads.' },
+  { emoji:'😴', title:'Sleep', body:'Bone remodelling peaks during sleep. Chronic sleep deprivation lowers bone density independent of other factors.' },
+  { emoji:'🚭', title:'No Smoking', body:'Smoking accelerates bone loss by impairing blood supply, calcium absorption, and oestrogen production. Heavy alcohol also reduces bone density.' },
+];
+---
+
+<BaseLayout title="The Human Skeletal System — A Visual Guide" systemClass="system-skeletal" navLabel="Skeletal System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 05 · Skeletal"
+    titleMain="The Human"
+    titleEm="Skeletal"
+    titleSuffix="System"
+    subtitle="206 living bones — a scaffold that stores minerals, makes blood, and gives every other system the shape and support to function. Living tissue, not dead stone."
+    stats={[
+      { value: '206', label: 'Bones' },
+      { value: '14%', label: 'Body Weight' },
+      { value: '~360', label: 'Joints' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+
+      <!-- Skull outline -->
+      <ellipse cx="180" cy="60" rx="44" ry="48" fill="none" stroke="#7a6a5e" stroke-width="2"/>
+      <path d="M155,75 Q180,80 205,75" stroke="#7a6a5e" stroke-width="1" fill="none"/>
+      <!-- Mandible -->
+      <path d="M158,100 Q180,118 202,100" stroke="#7a6a5e" stroke-width="2" fill="none"/>
+      <!-- Cervical spine -->
+      <g stroke="#a89880" stroke-width="2.5" fill="none">
+        <line x1="180" y1="115" x2="180" y2="138"/>
+        {[0,1,2,3,4,5,6].map(i => <circle cx="180" cy={117 + i*3} r="1.5" fill="#a89880"/>)}
+      </g>
+      <!-- Spine -->
+      <path d="M180,138 Q180,200 180,300 Q180,360 180,388" stroke="#a89880" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Vertebrae -->
+      <g fill="#7a6a5e">
+        {Array.from({length: 18}).map((_, i) => (
+          <ellipse cx="180" cy={150 + i * 13} rx="5" ry="3"/>
+        ))}
+      </g>
+      <!-- Ribs -->
+      <g stroke="#a89880" stroke-width="2" fill="none" opacity=".75">
+        <path d="M180,165 Q140,170 120,205 Q115,225 130,235"/>
+        <path d="M180,165 Q220,170 240,205 Q245,225 230,235"/>
+        <path d="M180,185 Q135,192 115,225 Q110,250 125,260"/>
+        <path d="M180,185 Q225,192 245,225 Q250,250 235,260"/>
+        <path d="M180,205 Q130,215 110,250 Q108,275 125,285"/>
+        <path d="M180,205 Q230,215 250,250 Q252,275 235,285"/>
+        <path d="M180,225 Q128,235 110,275 Q108,295 130,300"/>
+        <path d="M180,225 Q232,235 250,275 Q252,295 230,300"/>
+      </g>
+      <!-- Sternum -->
+      <rect x="174" y="170" width="12" height="100" rx="3" fill="rgba(168,152,128,.45)" stroke="#7a6a5e" stroke-width="1"/>
+      <!-- Pelvis -->
+      <path d="M130,370 Q120,395 130,420 Q160,432 200,432 Q240,432 230,420 Q240,395 230,370 Q200,378 180,378 Q160,378 130,370Z" fill="rgba(168,152,128,.35)" stroke="#7a6a5e" stroke-width="2"/>
+      <!-- Femurs -->
+      <line x1="155" y1="420" x2="148" y2="510" stroke="#a89880" stroke-width="5" stroke-linecap="round"/>
+      <line x1="205" y1="420" x2="212" y2="510" stroke="#a89880" stroke-width="5" stroke-linecap="round"/>
+      <!-- Tibia / fibula -->
+      <line x1="148" y1="515" x2="142" y2="560" stroke="#a89880" stroke-width="4" stroke-linecap="round"/>
+      <line x1="212" y1="515" x2="218" y2="560" stroke="#a89880" stroke-width="4" stroke-linecap="round"/>
+      <!-- Arms (humerus + radius/ulna) -->
+      <line x1="115" y1="160" x2="85" y2="240" stroke="#a89880" stroke-width="4" stroke-linecap="round"/>
+      <line x1="245" y1="160" x2="275" y2="240" stroke="#a89880" stroke-width="4" stroke-linecap="round"/>
+      <line x1="85" y1="240" x2="76" y2="262" stroke="#a89880" stroke-width="3" stroke-linecap="round"/>
+      <line x1="275" y1="240" x2="284" y2="262" stroke="#a89880" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Labels -->
+      <line x1="220" y1="55" x2="260" y2="50" stroke="rgba(122,106,94,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="52" fill="rgba(122,106,94,.9)" font-size="9" font-family="monospace">Skull</text>
+      <line x1="180" y1="260" x2="60" y2="260" stroke="rgba(122,106,94,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="22" y="262" fill="rgba(122,106,94,.9)" font-size="9" font-family="monospace">Spine</text>
+      <line x1="240" y1="240" x2="280" y2="240" stroke="rgba(122,106,94,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="283" y="242" fill="rgba(122,106,94,.9)" font-size="9" font-family="monospace">Ribs</text>
+      <line x1="240" y1="410" x2="280" y2="410" stroke="rgba(122,106,94,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="283" y="412" fill="rgba(122,106,94,.9)" font-size="9" font-family="monospace">Pelvis</text>
+      <line x1="212" y1="475" x2="280" y2="475" stroke="rgba(122,106,94,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="283" y="477" fill="rgba(122,106,94,.9)" font-size="9" font-family="monospace">Femur</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="A Tour" title="A Tour of the Skeleton" highlight="Tour"
+        body="From skull to toe — five major regions, each with its own structural job." />
+      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="Key Structures" title="The Big Six" highlight="Big Six"
+        body="Six structures define the skeletal system — every other bone supports one of them." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- AXIAL vs APPENDICULAR -->
+  <section id="map">
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="Two Divisions"
+        title="Axial & Appendicular"
+        highlight="Two Divisions"
+        body="The skeleton splits cleanly into two systems: the axial (head + trunk, 80 bones) protecting vital organs, and the appendicular (limbs + girdles, 126 bones) for movement." />
+      <HotspotImage
+        hotspots={[
+          { id:'skull', x:'50%', y:'8%', label:'Skull · Axial', description:'22 bones — 8 cranial + 14 facial. Protects brain & senses.', color:'#7a6a5e' },
+          { id:'spine', x:'50%', y:'45%', label:'Vertebral column · Axial', description:'33 vertebrae stacked from neck to tailbone. Houses spinal cord.', color:'#a89880' },
+          { id:'rib', x:'30%', y:'30%', label:'Ribs · Axial', description:'12 pairs forming the thoracic cage. Protects heart & lungs.', color:'#7a6a5e' },
+          { id:'arm', x:'18%', y:'40%', label:'Upper limb · Appendicular', description:'Humerus + radius/ulna + 27 hand bones (per side).', color:'#3b4d8a' },
+          { id:'leg', x:'42%', y:'78%', label:'Lower limb · Appendicular', description:'Femur + tibia/fibula + patella + 26 foot bones (per side).', color:'#3b4d8a' },
+          { id:'pelvis', x:'50%', y:'62%', label:'Pelvis · Appendicular', description:'Connects spine to legs; transfers all upper-body weight to femurs.', color:'#5b6db0' },
+          { id:'shoulder', x:'72%', y:'25%', label:'Shoulder girdle · Appendicular', description:'Clavicle + scapula on each side — connects arms to thorax.', color:'#3b4d8a' },
+        ]}
+      >
+        <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body silhouette -->
+          <ellipse cx="140" cy="40" rx="32" ry="34" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <path d="M88,90 Q80,135 82,200 Q86,260 100,290 Q140,302 180,290 Q194,260 198,200 Q200,135 192,90 Q170,82 140,82 Q110,82 88,90Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <!-- Axial bones (warm) -->
+          <ellipse cx="140" cy="40" rx="28" ry="28" fill="rgba(122,106,94,.35)" stroke="#7a6a5e" stroke-width="1.5"/>
+          <line x1="140" y1="90" x2="140" y2="290" stroke="#a89880" stroke-width="5"/>
+          <g stroke="#7a6a5e" stroke-width="2" fill="none" opacity=".75">
+            <path d="M140,140 Q105,150 90,180"/>
+            <path d="M140,140 Q175,150 190,180"/>
+            <path d="M140,165 Q98,180 88,210"/>
+            <path d="M140,165 Q182,180 192,210"/>
+            <path d="M140,190 Q95,205 88,230"/>
+            <path d="M140,190 Q185,205 192,230"/>
+          </g>
+          <!-- Pelvis -->
+          <ellipse cx="140" cy="305" rx="42" ry="14" fill="rgba(91,109,176,.35)" stroke="#5b6db0" stroke-width="1.5"/>
+          <!-- Legs (appendicular - cool) -->
+          <line x1="120" y1="318" x2="115" y2="400" stroke="#3b4d8a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <line x1="160" y1="318" x2="165" y2="400" stroke="#3b4d8a" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <line x1="115" y1="405" x2="110" y2="445" stroke="#3b4d8a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <line x1="165" y1="405" x2="170" y2="445" stroke="#3b4d8a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+          <!-- Arms -->
+          <line x1="92" y1="115" x2="60" y2="200" stroke="#3b4d8a" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+          <line x1="188" y1="115" x2="220" y2="200" stroke="#3b4d8a" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+          <line x1="60" y1="200" x2="55" y2="225" stroke="#3b4d8a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <line x1="220" y1="200" x2="225" y2="225" stroke="#3b4d8a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <!-- Shoulder girdle -->
+          <line x1="100" y1="100" x2="180" y2="100" stroke="#5b6db0" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Legend -->
+          <rect x="20" y="20" width="14" height="14" fill="rgba(122,106,94,.4)" stroke="#7a6a5e"/>
+          <text x="40" y="32" font-size="9" font-family="monospace" fill="#7a6a5e">axial (80)</text>
+          <rect x="20" y="40" width="14" height="14" fill="rgba(59,77,138,.4)" stroke="#3b4d8a"/>
+          <text x="40" y="52" font-size="9" font-family="monospace" fill="#3b4d8a">appendicular (126)</text>
+        </svg>
+      </HotspotImage>
+    </div>
+  </section>
+
+  <!-- BONE CROSS-SECTION -->
+  <section id="bone">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="Living Tissue" title="Inside a Long Bone" highlight="Long Bone"
+        body="A bone is not solid stone. It's a living composite — hard cortical layer outside, light spongy bone inside, with marrow at the centre making blood." />
+      <CrossSection
+        title="Anatomy of a long bone"
+        caption="Femur cross-section. Cortical = dense outer; Spongy = lightweight lattice; Marrow = blood-cell factory."
+        callouts={[
+          { side:'left', top:'10%', label:'Epiphysis', description:'The expanded ends — articulate with other bones', color:'#7a6a5e' },
+          { side:'left', top:'30%', label:'Growth plate', description:'Cartilage zone where bones lengthen in childhood', color:'#3b4d8a' },
+          { side:'left', top:'55%', label:'Spongy (cancellous) bone', description:'Honeycomb structure — lightweight but strong', color:'#c8681a' },
+          { side:'right', top:'15%', label:'Articular cartilage', description:'Slippery covering at joints — reduces friction', color:'#1a6b5a' },
+          { side:'right', top:'45%', label:'Cortical (compact) bone', description:'Dense outer layer — 80% of skeletal mass', color:'#a89880' },
+          { side:'right', top:'75%', label:'Bone marrow', description:'Red marrow makes blood cells; yellow stores fat', color:'#c24e4e' },
+        ]}
+      >
+        <svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Long bone -->
+          <ellipse cx="100" cy="35" rx="55" ry="32" fill="rgba(168,152,128,.4)" stroke="#7a6a5e" stroke-width="2"/>
+          <!-- Articular cartilage cap -->
+          <path d="M55,30 Q100,15 145,30" stroke="#1a6b5a" stroke-width="3" fill="none"/>
+          <!-- Growth plate -->
+          <line x1="55" y1="55" x2="145" y2="55" stroke="#3b4d8a" stroke-width="2" stroke-dasharray="3,2"/>
+
+          <!-- Shaft -->
+          <rect x="78" y="65" width="44" height="240" fill="rgba(168,152,128,.4)" stroke="#7a6a5e" stroke-width="2"/>
+
+          <!-- Cortical band (outer dense) -->
+          <rect x="78" y="65" width="6" height="240" fill="rgba(168,152,128,.7)"/>
+          <rect x="116" y="65" width="6" height="240" fill="rgba(168,152,128,.7)"/>
+
+          <!-- Spongy bone (lattice) -->
+          <g stroke="#c8681a" stroke-width=".8" fill="none" opacity=".7">
+            {Array.from({length: 12}).map((_, i) => {
+              const y = 80 + i * 20;
+              return (
+                <g>
+                  <line x1={88} y1={y} x2={112} y2={y + 10}/>
+                  <line x1={112} y1={y} x2={88} y2={y + 10}/>
+                </g>
+              );
+            })}
+          </g>
+
+          <!-- Marrow cavity (central) -->
+          <rect x="93" y="100" width="14" height="180" fill="#c24e4e" opacity=".55" rx="6"/>
+          <text x="100" y="195" font-size="7" font-family="monospace" text-anchor="middle" fill="white" transform="rotate(-90 100 195)">marrow</text>
+
+          <!-- Lower epiphysis -->
+          <ellipse cx="100" cy="335" rx="55" ry="32" fill="rgba(168,152,128,.4)" stroke="#7a6a5e" stroke-width="2"/>
+          <path d="M55,345 Q100,360 145,345" stroke="#1a6b5a" stroke-width="3" fill="none"/>
+          <line x1="55" y1="320" x2="145" y2="320" stroke="#3b4d8a" stroke-width="2" stroke-dasharray="3,2"/>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- JOINT TYPES -->
+  <section id="joints">
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="Where Bones Meet" title="The 6 Joint Types" highlight="6 Joint Types"
+        body="Joints range from immovable (skull sutures) to highly mobile (shoulder ball-and-socket). Each type trades freedom of movement for stability." />
+      <ComparisonGrid
+        attributes={[
+          { key:'motion', label:'Motion' },
+          { key:'example', label:'Example' },
+          { key:'axes', label:'Axes' },
+        ]}
+        items={[
+          { name:'Ball & socket', emoji:'⚪', color:'#c24e4e', values:{ motion:'Full 360° rotation', example:'Shoulder, hip', axes:'3' }},
+          { name:'Hinge', emoji:'🚪', color:'#c8681a', values:{ motion:'Flex/extend only', example:'Elbow, knee', axes:'1' }},
+          { name:'Pivot', emoji:'🔁', color:'#c49a3a', values:{ motion:'Rotational', example:'Atlas-axis (neck), radioulnar', axes:'1' }},
+          { name:'Saddle', emoji:'🐎', color:'#1a6b5a', values:{ motion:'2-axis curvilinear', example:'Thumb base (carpometacarpal)', axes:'2' }},
+          { name:'Plane (gliding)', emoji:'➡️', color:'#3b4d8a', values:{ motion:'Sliding', example:'Wrist carpals, intervertebral facets', axes:'2' }},
+          { name:'Condyloid', emoji:'🥚', color:'#6d3f6b', values:{ motion:'Flex/extend + side-to-side', example:'Knuckle, wrist', axes:'2' }},
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- BONE REMODELLING CYCLE -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="Always Changing" title="The Bone Remodelling Cycle" highlight="Remodelling"
+        body="Your skeleton replaces ~10% of itself every year. Osteoclasts demolish old bone; osteoblasts build new bone. The balance is what determines bone density." />
+      <CycleDiagram
+        title="The 4-month renewal cycle"
+        caption="In adults, bone is constantly broken down and rebuilt — keeping the skeleton responsive to load and chemistry."
+        centerLabel="~10 %/yr"
+        steps={[
+          { label:'Activation', description:'Mechanical or hormonal trigger signals remodelling at a specific site.', color:'#3b4d8a' },
+          { label:'Resorption', description:'Osteoclasts dissolve old bone matrix (~2 weeks).', color:'#c24e4e' },
+          { label:'Reversal', description:'Macrophages clean up debris (~1 week).', color:'#c8681a' },
+          { label:'Formation', description:'Osteoblasts lay down new collagen + minerals (~3 months).', color:'#1a6b5a' },
+          { label:'Mineralisation', description:'Calcium hydroxyapatite hardens new tissue.', color:'#c49a3a' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="By the Numbers" title="Skeletal System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Bones (adult)" value="206" description="Babies are born with ~270 — many fuse during growth." />
+        <FactCard label="Bones (newborn)" value="~270" description="Excess flexibility for birth; bones fuse over the first 25 years." tone="amber" />
+        <FactCard label="Strongest bone" value="Femur" description="The femur can withstand ~30× body weight in compression." tone="accent2" />
+        <FactCard label="Smallest bone" value="Stapes" description="~3 mm long, inside the middle ear — part of hearing." tone="rose" />
+        <FactCard label="Bone weight" value="~14%" description="Of total body weight. Lower than you'd think — bone is partly hollow." />
+        <FactCard label="Renewal rate" value="~10 %/yr" description="Adult skeleton turns over ~10% per year via remodelling." tone="gold" />
+        <FactCard label="RBC made / sec" value="~2 M" description="In red bone marrow — pelvis, sternum, vertebrae, femur head." tone="rose" />
+        <FactCard label="Joints" value="~360" description="From fixed cranial sutures to free-rotating shoulders." tone="accent2" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="Care & Curiosities" title="Caring for Your Frame" highlight="Your Frame"
+        body="Bone density peaks around age 30. Everything before that builds; everything after that maintains." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+</style>

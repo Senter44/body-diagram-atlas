@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import SyncedDiagram from '../components/SyncedDiagram.astro';
+import CrossSection from '../components/CrossSection.astro';
+import HotspotImage from '../components/HotspotImage.astro';
+import ComparisonGrid from '../components/ComparisonGrid.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Contraction' },
+  { href: '#map', label: 'Muscle Map' },
+  { href: '#types', label: '3 Types' },
+  { href: '#sarcomere', label: 'Sarcomere' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'🧠', title:'Motor Neuron Signal', body:'A motor neuron fires from the brain or spinal cord. The action potential races down its axon to the neuromuscular junction — the meeting point between nerve and muscle.', tags:['Action potential','NMJ'], info:[{label:'Signal speed',value:'~100 m/s'}] },
+  { num:'02', emoji:'⚡', title:'Acetylcholine Released', body:'At the NMJ, the neuron releases <strong>acetylcholine</strong> into the synaptic cleft. ACh binds to receptors on the muscle fibre, triggering its own action potential.', tags:['Acetylcholine','Receptor binding'], info:[{label:'Delay',value:'~0.5 ms'},{label:'Vesicles released',value:'~200'}] },
+  { num:'03', emoji:'💧', title:'Calcium Released', body:'The muscle\'s action potential races along the sarcolemma into T-tubules, triggering the sarcoplasmic reticulum to dump <strong>calcium ions (Ca²⁺)</strong> into the cytoplasm.', tags:['T-tubules','Sarcoplasmic reticulum'], info:[{label:'Ca²⁺ rise',value:'100×'}] },
+  { num:'04', emoji:'🔗', title:'Cross-Bridges Form', body:'Ca²⁺ binds troponin, moving tropomyosin off actin binding sites. Myosin heads (powered by ATP) attach to actin and pull — the <em>sliding filament</em> mechanism.', tags:['Sliding filaments','ATP-powered'], info:[{label:'Force/fibre',value:'~30 µN'}] },
+  { num:'05', emoji:'💪', title:'Contraction', body:'Millions of sarcomeres shorten in parallel. The muscle pulls on its tendon, which pulls on bone. Motion happens. To relax, calcium is pumped back into storage — also ATP-powered.', tags:['Sarcomere shortens','Motion'], info:[{label:'Contraction time',value:'~50 ms'}] },
+];
+
+const organs = [
+  { icon:'💪', name:'Biceps Brachii', latin:'biceps brachii', description:'Flexes elbow, supinates forearm. Famous for the "make a muscle" pose.', stats:[{label:'Type',value:'Skeletal'},{label:'Origin',value:'Scapula'}] },
+  { icon:'🦵', name:'Quadriceps', latin:'quadriceps femoris', description:'Largest muscle group — 4 heads. Extends the knee; key for walking and standing.', stats:[{label:'Heads',value:'4'},{label:'Role',value:'Knee extension'}] },
+  { icon:'🍑', name:'Gluteus Maximus', latin:'gluteus maximus', description:'The largest single muscle by mass. Hip extension, posture, climbing stairs.', stats:[{label:'Size',value:'Largest single'},{label:'Role',value:'Hip extension'}] },
+  { icon:'❤️', name:'Cardiac Muscle', latin:'myocardium', description:'A unique striated, involuntary muscle found only in the heart. Never tires, beats ~100,000×/day.', stats:[{label:'Type',value:'Cardiac (own)'},{label:'Beats/day',value:'~100k'}] },
+  { icon:'🫁', name:'Diaphragm', latin:'diaphragma', description:'Domed skeletal muscle below the lungs. Contracts to inhale. The body\'s only skeletal muscle under involuntary control during sleep.', stats:[{label:'Type',value:'Skeletal'},{label:'Cycles/day',value:'~20k'}] },
+  { icon:'🌀', name:'GI Smooth Muscle', latin:'tunica muscularis', description:'Smooth, involuntary muscle in the walls of digestive tract, vessels, uterus, bladder. Sustained, rhythmic contractions.', stats:[{label:'Type',value:'Smooth'},{label:'Control',value:'Involuntary'}] },
+];
+
+const contractionSegments = [
+  { id:'signal', label:'1. Nerve signal arrives', description:'Motor neuron fires; AP reaches axon terminal at NMJ.', duration:'~0 ms', color:'#6d3f6b' },
+  { id:'ach', label:'2. ACh release', description:'Vesicles fuse with membrane; acetylcholine floods the synaptic cleft.', duration:'~0.5 ms', color:'#c49a3a' },
+  { id:'ca', label:'3. Ca²⁺ released', description:'Muscle AP propagates; sarcoplasmic reticulum dumps Ca²⁺ into cytoplasm.', duration:'~2 ms', color:'#3b4d8a' },
+  { id:'bridge', label:'4. Cross-bridges form', description:'Myosin grabs actin; powered stroke pulls thin filaments inward.', duration:'~5 ms', color:'#c8681a' },
+  { id:'contract', label:'5. Sarcomere shortens', description:'Z-discs pulled together; muscle fibre + whole muscle shorten.', duration:'~50 ms', color:'#b25c3d' },
+];
+
+const tips = [
+  { emoji:'🥩', title:'Adequate Protein', body:'~1.2–2 g/kg body weight daily for active adults. Distribute across meals. Critical for muscle repair and growth.' },
+  { emoji:'🏋️', title:'Strength Train', body:'Resistance 2–3×/week preserves muscle mass into old age. After 30, you lose ~1% muscle/year without it (sarcopenia).' },
+  { emoji:'😴', title:'Recover', body:'Most muscle repair happens during sleep. 48 hours between training the same muscle group. Overtraining stalls progress.' },
+  { emoji:'💧', title:'Hydrate', body:'Muscles are ~75% water. Even mild dehydration reduces strength 5–10% and increases cramp risk.' },
+  { emoji:'🧘', title:'Stretch & Mobilise', body:'Daily mobility work preserves range of motion. Tight muscles → poor posture → joint stress.' },
+  { emoji:'☀️', title:'Vitamin D', body:'Low vit D is strongly linked to muscle weakness and falls in older adults. 15 min of sun daily, or supplement if deficient.' },
+];
+---
+
+<BaseLayout title="The Human Muscular System — A Visual Guide" systemClass="system-muscular" navLabel="Muscular System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 06 · Muscular"
+    titleMain="The Human"
+    titleEm="Muscular"
+    titleSuffix="System"
+    subtitle="More than 600 muscles — skeletal, smooth, and cardiac — converting the chemistry of food into every motion you make, every breath you take, every beat of your heart."
+    stats={[
+      { value: '600+', label: 'Muscles' },
+      { value: '40 %', label: 'Body Weight' },
+      { value: '3', label: 'Muscle Types' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+
+      <!-- Pectorals -->
+      <path d="M125,150 Q150,148 175,150 L175,195 Q150,200 130,195 Z" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
+      <path d="M185,150 Q210,148 235,150 L235,195 Q210,200 185,195 Z" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
+      <!-- Abs -->
+      <g fill="rgba(178,92,61,.45)" stroke="#b25c3d" stroke-width="1">
+        <rect x="165" y="205" width="14" height="20" rx="3"/>
+        <rect x="181" y="205" width="14" height="20" rx="3"/>
+        <rect x="165" y="230" width="14" height="20" rx="3"/>
+        <rect x="181" y="230" width="14" height="20" rx="3"/>
+        <rect x="165" y="255" width="14" height="20" rx="3"/>
+        <rect x="181" y="255" width="14" height="20" rx="3"/>
+      </g>
+      <!-- Biceps -->
+      <ellipse cx="100" cy="180" rx="14" ry="28" fill="rgba(178,92,61,.55)" stroke="#b25c3d" stroke-width="1.5"/>
+      <ellipse cx="260" cy="180" rx="14" ry="28" fill="rgba(178,92,61,.55)" stroke="#b25c3d" stroke-width="1.5"/>
+      <!-- Forearms -->
+      <ellipse cx="80" cy="240" rx="11" ry="22" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
+      <ellipse cx="280" cy="240" rx="11" ry="22" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
+      <!-- Quads -->
+      <ellipse cx="148" cy="430" rx="22" ry="50" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
+      <ellipse cx="212" cy="430" rx="22" ry="50" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
+      <!-- Calves -->
+      <ellipse cx="140" cy="510" rx="15" ry="30" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
+      <ellipse cx="220" cy="510" rx="15" ry="30" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
+
+      <!-- Labels -->
+      <line x1="155" y1="170" x2="60" y2="170" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="22" y="172" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Pectoral</text>
+      <line x1="100" y1="180" x2="48" y2="200" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="10" y="202" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Biceps</text>
+      <line x1="195" y1="230" x2="260" y2="240" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="242" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Rectus abd.</text>
+      <line x1="170" y1="430" x2="80" y2="450" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="22" y="452" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Quadriceps</text>
+      <line x1="220" y1="510" x2="280" y2="510" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="283" y="512" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Calves</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="How a Muscle Fires" title="From Thought to Movement" highlight="Thought to Movement"
+        body="It takes ~50 ms from the brain's command to a visible twitch. Here's the molecular cascade in between." />
+      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="Key Muscles" title="A Sampler of Muscles" highlight="Sampler"
+        body="There are 600+ skeletal muscles plus smooth + cardiac. These represent the major groups and the three muscle types." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- MUSCLE MAP -->
+  <section id="map">
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="The Atlas" title="Major Muscle Groups" highlight="Major Muscle Groups"
+        body="Front view, simplified. Hover any region to see the major muscle group there." />
+      <HotspotImage
+        hotspots={[
+          { id:'pec', x:'50%', y:'20%', label:'Pectorals', description:'Pec major + minor. Push movements, shoulder adduction.', color:'#b25c3d' },
+          { id:'delt', x:'25%', y:'18%', label:'Deltoids', description:'Shoulder caps — 3 heads (anterior, lateral, posterior). Overhead motion.', color:'#c87a5d' },
+          { id:'biceps', x:'18%', y:'30%', label:'Biceps', description:'Elbow flexion + forearm supination.', color:'#d9a08a' },
+          { id:'abs', x:'50%', y:'42%', label:'Rectus Abdominis', description:'Trunk flexion. The "six-pack" muscle.', color:'#b25c3d' },
+          { id:'quads', x:'40%', y:'68%', label:'Quadriceps', description:'4 heads. Knee extension, hip flexion.', color:'#c87a5d' },
+          { id:'glutes', x:'70%', y:'56%', label:'Gluteals', description:'Largest single muscle. Hip extension, posture.', color:'#b25c3d' },
+          { id:'calves', x:'45%', y:'88%', label:'Calves', description:'Gastrocnemius + soleus. Plantar flexion.', color:'#d9a08a' },
+        ]}
+      >
+        <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
+          <!-- Simple body silhouette -->
+          <ellipse cx="140" cy="40" rx="30" ry="32" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <path d="M85,90 Q75,135 75,200 Q75,260 90,300 Q140,312 190,300 Q205,260 205,200 Q205,135 195,90 Q170,82 140,82 Q110,82 85,90Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <!-- Arms -->
+          <path d="M85,95 Q60,140 55,200" fill="none" stroke="#f0e8d8" stroke-width="22" stroke-linecap="round"/>
+          <path d="M195,95 Q220,140 225,200" fill="none" stroke="#f0e8d8" stroke-width="22" stroke-linecap="round"/>
+          <!-- Legs -->
+          <path d="M118,312 Q112,360 110,410 Q108,440 112,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
+          <path d="M162,312 Q168,360 170,410 Q172,440 168,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
+
+          <!-- Muscle shading -->
+          <ellipse cx="115" cy="120" rx="22" ry="35" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="165" cy="120" rx="22" ry="35" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="78" cy="135" rx="11" ry="18" fill="rgba(178,92,61,.45)"/>
+          <ellipse cx="202" cy="135" rx="11" ry="18" fill="rgba(178,92,61,.45)"/>
+          <rect x="130" y="170" width="20" height="80" rx="6" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="110" cy="380" rx="14" ry="42" fill="rgba(178,92,61,.45)"/>
+          <ellipse cx="170" cy="380" rx="14" ry="42" fill="rgba(178,92,61,.45)"/>
+          <ellipse cx="112" cy="445" rx="10" ry="20" fill="rgba(217,160,138,.5)"/>
+          <ellipse cx="168" cy="445" rx="10" ry="20" fill="rgba(217,160,138,.5)"/>
+        </svg>
+      </HotspotImage>
+    </div>
+  </section>
+
+  <!-- 3 MUSCLE TYPES -->
+  <section id="types">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="Three Tissues" title="Skeletal · Smooth · Cardiac" highlight="Three Tissues"
+        body="Your body has three different muscle tissues. Skeletal moves you; smooth runs your guts and vessels; cardiac never stops." />
+      <ComparisonGrid
+        attributes={[
+          { key:'cell', label:'Cell shape' },
+          { key:'control', label:'Control' },
+          { key:'striated', label:'Striated' },
+          { key:'speed', label:'Speed' },
+          { key:'where', label:'Where' },
+        ]}
+        items={[
+          { name:'Skeletal', emoji:'💪', color:'#b25c3d', values:{ cell:'Long, multinucleated', control:'Voluntary', striated:'Yes', speed:'Fast (twitch)', where:'Attached to bones (~40% body mass)' }},
+          { name:'Smooth', emoji:'🌀', color:'#1a6b5a', values:{ cell:'Spindle-shaped, single nucleus', control:'Involuntary', striated:'No', speed:'Slow, sustained', where:'GI tract, vessels, uterus, bladder' }},
+          { name:'Cardiac', emoji:'❤️', color:'#c24e4e', values:{ cell:'Branched, single nucleus, intercalated discs', control:'Involuntary, self-stimulating', striated:'Yes', speed:'Rhythmic, never tires', where:'Heart only' }},
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- SARCOMERE -->
+  <section id="sarcomere">
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="The Engine" title="Inside a Sarcomere" highlight="Sarcomere"
+        body="The sarcomere is the smallest contractile unit — actin and myosin filaments that slide past each other to shorten the muscle." />
+      <CrossSection
+        title="Relaxed vs contracted sarcomere"
+        caption="Top: relaxed (~2.5 µm). Bottom: contracted (~1.5 µm). Z-discs pull closer; thin filaments slide over thick."
+        callouts={[
+          { side:'left', top:'15%', label:'Z-disc', description:'End of the sarcomere; thin filaments anchor here', color:'#7a6a5e' },
+          { side:'left', top:'45%', label:'Thin filament (actin)', description:'Two intertwined strands of actin protein', color:'#1a6b5a' },
+          { side:'left', top:'78%', label:'Thick filament (myosin)', description:'Bundles with heads that "row" along actin', color:'#c24e4e' },
+          { side:'right', top:'15%', label:'M-line', description:'Center of sarcomere; thick filaments anchor here', color:'#7a6a5e' },
+          { side:'right', top:'48%', label:'Myosin heads', description:'ATP-powered "oars" that grab actin and pull', color:'#c8681a' },
+          { side:'right', top:'80%', label:'H-zone', description:'Region with only thick filaments (in relaxed state)', color:'#a89880' },
+        ]}
+      >
+        <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Relaxed sarcomere -->
+          <text x="180" y="20" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">RELAXED — ~2.5 µm</text>
+          <!-- Z-discs (top) -->
+          <line x1="30" y1="40" x2="30" y2="100" stroke="#7a6a5e" stroke-width="4"/>
+          <line x1="330" y1="40" x2="330" y2="100" stroke="#7a6a5e" stroke-width="4"/>
+          <!-- Thin filaments (actin) -->
+          <line x1="30" y1="55" x2="160" y2="55" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="30" y1="65" x2="160" y2="65" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="200" y1="55" x2="330" y2="55" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="200" y1="65" x2="330" y2="65" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="30" y1="80" x2="160" y2="80" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="200" y1="80" x2="330" y2="80" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="30" y1="90" x2="160" y2="90" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="200" y1="90" x2="330" y2="90" stroke="#1a6b5a" stroke-width="2"/>
+          <!-- Thick filament (myosin) -->
+          <rect x="115" y="68" width="130" height="6" fill="#c24e4e"/>
+          <!-- Myosin heads -->
+          <g fill="#c8681a">
+            {[120,135,150,170,190,210,225,240].map(x => (
+              <g>
+                <circle cx={x} cy="62" r="3"/>
+                <line x1={x} y1="65" x2={x} y2="68" stroke="#c8681a" stroke-width="2"/>
+                <circle cx={x} cy="82" r="3"/>
+                <line x1={x} y1="79" x2={x} y2="76" stroke="#c8681a" stroke-width="2"/>
+              </g>
+            ))}
+          </g>
+          <!-- M-line -->
+          <line x1="180" y1="55" x2="180" y2="90" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
+
+          <!-- Contracted sarcomere -->
+          <text x="180" y="150" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">CONTRACTED — ~1.5 µm</text>
+          <!-- Z-discs (closer together) -->
+          <line x1="80" y1="170" x2="80" y2="230" stroke="#7a6a5e" stroke-width="4"/>
+          <line x1="280" y1="170" x2="280" y2="230" stroke="#7a6a5e" stroke-width="4"/>
+          <!-- Overlapping thin + thick filaments -->
+          <line x1="80" y1="185" x2="280" y2="185" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="80" y1="195" x2="280" y2="195" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="80" y1="210" x2="280" y2="210" stroke="#1a6b5a" stroke-width="2"/>
+          <line x1="80" y1="220" x2="280" y2="220" stroke="#1a6b5a" stroke-width="2"/>
+          <rect x="115" y="198" width="130" height="6" fill="#c24e4e"/>
+          <g fill="#c8681a">
+            {[120,135,150,170,190,210,225,240].map(x => (
+              <g>
+                <circle cx={x} cy="192" r="3"/>
+                <line x1={x} y1="195" x2={x} y2="198" stroke="#c8681a" stroke-width="2"/>
+                <circle cx={x} cy="212" r="3"/>
+                <line x1={x} y1="209" x2={x} y2="206" stroke="#c8681a" stroke-width="2"/>
+              </g>
+            ))}
+          </g>
+          <line x1="180" y1="185" x2="180" y2="220" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
+
+          <!-- Arrows showing shortening -->
+          <path d="M50,260 L100,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
+          <path d="M310,260 L260,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
+          <text x="180" y="265" font-size="9" font-family="monospace" text-anchor="middle" fill="#b25c3d">Z-discs pull together</text>
+
+          <defs>
+            <marker id="arrow-right" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#b25c3d"/>
+            </marker>
+          </defs>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- AP × CONTRACTION SYNCED -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="Coupled Events" title="Action Potential × Contraction" highlight="Coupled"
+        body="The electrical signal arrives first; the mechanical contraction follows ~5 ms later. Press Play to walk through the cascade." />
+      <SyncedDiagram
+        title="Excitation–contraction coupling"
+        caption="Each event triggers the next — a precisely choreographed cascade from synapse to sarcomere."
+        segments={contractionSegments}
+        cycleMs={4500}
+        traceLabel="EVENT TIMELINE"
+        anatomyLabel="MUSCLE FIBRE"
+      >
+        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="100" x2="580" y2="100" stroke="#7a6a5e" stroke-width="1.5"/>
+          <polygon points="580,95 590,100 580,105" fill="#7a6a5e"/>
+          <text x="300" y="170" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time → (total ~55 ms)</text>
+          {[
+            { id:'signal', x:40, w:90, color:'#6d3f6b', label:'1. Nerve' },
+            { id:'ach', x:130, w:90, color:'#c49a3a', label:'2. ACh' },
+            { id:'ca', x:220, w:120, color:'#3b4d8a', label:'3. Ca²⁺' },
+            { id:'bridge', x:340, w:110, color:'#c8681a', label:'4. Cross-bridge' },
+            { id:'contract', x:450, w:130, color:'#b25c3d', label:'5. Contract' },
+          ].map((s, i) => (
+            <g data-segment={s.id}>
+              <rect x={s.x} y={50} width={s.w} height={100} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
+              <text x={s.x + s.w / 2} y={90} font-size="11" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
+              <text x={s.x + s.w / 2} y={108} font-size="8" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
+            </g>
+          ))}
+        </svg>
+
+        <svg slot="anatomy" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Motor neuron -->
+          <g data-segment="signal">
+            <line x1="20" y1="80" x2="120" y2="80" stroke="#6d3f6b" stroke-width="3"/>
+            <circle cx="20" cy="80" r="6" fill="#6d3f6b"/>
+            <text x="50" y="70" font-size="9" font-family="monospace" fill="#6d3f6b">motor neuron</text>
+          </g>
+          <!-- NMJ -->
+          <g data-segment="ach">
+            <rect x="120" y="65" width="40" height="30" rx="4" fill="rgba(196,154,58,.35)" stroke="#c49a3a" stroke-width="1.5"/>
+            <!-- ACh dots -->
+            <g fill="#c49a3a">
+              <circle cx="128" cy="82" r="2"/>
+              <circle cx="138" cy="78" r="2"/>
+              <circle cx="148" cy="86" r="2"/>
+              <circle cx="156" cy="80" r="2"/>
+            </g>
+            <text x="140" y="55" font-size="8" font-family="monospace" text-anchor="middle" fill="#c49a3a">NMJ</text>
+          </g>
+          <!-- Muscle fibre with T-tubules + SR (Ca²⁺) -->
+          <g data-segment="ca">
+            <rect x="160" y="40" width="140" height="80" rx="6" fill="rgba(178,92,61,.15)" stroke="#b25c3d" stroke-width="1.5"/>
+            <!-- T-tubule -->
+            <line x1="180" y1="40" x2="180" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
+            <line x1="220" y1="40" x2="220" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
+            <line x1="260" y1="40" x2="260" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
+            <!-- Ca²⁺ release -->
+            <g fill="#3b4d8a" opacity=".85">
+              <circle cx="190" cy="75" r="3"/>
+              <circle cx="200" cy="85" r="3"/>
+              <circle cx="230" cy="75" r="3"/>
+              <circle cx="245" cy="90" r="3"/>
+              <circle cx="270" cy="80" r="3"/>
+            </g>
+            <text x="230" y="30" font-size="8" font-family="monospace" text-anchor="middle" fill="#3b4d8a">Ca²⁺ release</text>
+          </g>
+          <!-- Sarcomere zoom (cross-bridge + contraction) -->
+          <g data-segment="bridge">
+            <rect x="60" y="180" width="240" height="60" rx="4" fill="rgba(200,104,26,.1)" stroke="#c8681a" stroke-width="1.5"/>
+            <line x1="60" y1="185" x2="300" y2="185" stroke="#1a6b5a" stroke-width="1.5"/>
+            <line x1="60" y1="235" x2="300" y2="235" stroke="#1a6b5a" stroke-width="1.5"/>
+            <rect x="110" y="205" width="140" height="6" fill="#c24e4e"/>
+            <g fill="#c8681a">
+              {[120,140,160,200,220,240].map(x => <circle cx={x} cy="200" r="2.5"/>)}
+            </g>
+            <text x="180" y="172" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a">cross-bridges form</text>
+          </g>
+          <g data-segment="contract">
+            <line x1="60" y1="270" x2="100" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
+            <line x1="260" y1="270" x2="300" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100,270 L260,270" stroke="#b25c3d" stroke-width="3" stroke-dasharray="4,3"/>
+            <text x="180" y="295" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#b25c3d" font-weight="700">muscle shortens</text>
+          </g>
+        </svg>
+      </SyncedDiagram>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="By the Numbers" title="Muscular System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Total muscles" value="600+" description="The exact count depends on how you split paired and compound muscles." />
+        <FactCard label="% body mass" value="~40 %" description="Skeletal muscle is the largest tissue type in a typical adult body." tone="amber" />
+        <FactCard label="Strongest muscle" value="Masseter" description="By force per area — the jaw closer can exceed 100 kg of bite force." tone="rose" />
+        <FactCard label="Largest muscle" value="Gluteus maximus" description="Single biggest by mass. Smallest? Stapedius — 1 mm in the middle ear." />
+        <FactCard label="Cardiac beats" value="~3 B" description="Total heartbeats in an average lifetime — cardiac muscle never tires." tone="rose" />
+        <FactCard label="Twitch speed" value="~20 ms" description="Fast-twitch fibre — a single contraction. Slow-twitch is ~100 ms." tone="accent2" />
+        <FactCard label="Sarcomere length" value="2.5 µm" description="Relaxed length. Contracts to ~1.5 µm — a 40% shortening per unit." tone="gold" />
+        <FactCard label="Energy at rest" value="~20 %" description="Of basal metabolic rate goes to muscle, even at rest." tone="accent2" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="Care & Curiosities" title="Caring for Your Muscles" highlight="Your Muscles"
+        body="Muscle is highly adaptable — train it and it grows; ignore it and it shrinks. Use it or lose it." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+</style>
