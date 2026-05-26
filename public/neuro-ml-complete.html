@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neuro × ML — Complete Dashboard</title>
+<style>
+:root {
+  --bg0:#0F172A; --bg1:#1E293B; --bg2:#162032;
+  --bd:rgba(255,255,255,0.08); --bd2:rgba(255,255,255,0.14);
+  --t0:#F1F5F9; --t1:#94A3B8; --t2:#64748B;
+  --pu:#7C3AED; --pul:#A78BFA; --gn:#10B981; --gnl:#34D399;
+  --rd:#EF4444; --am:#F59E0B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Courier New',monospace;background:var(--bg0);color:var(--t0);font-size:13px;min-height:100vh}
+#app{max-width:800px;margin:0 auto;padding:16px}
+#hdr{background:var(--bg1);border:1px solid var(--bd);border-radius:12px 12px 0 0;padding:10px 16px;display:flex;align-items:center;gap:12px;border-bottom:none}
+#nav{background:var(--bg1);border:1px solid var(--bd);display:flex;overflow-x:auto;border-top:.5px solid var(--bd);border-bottom:none;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+.t{padding:9px 11px;font-size:10px;cursor:pointer;border:none;background:transparent;color:var(--t2);border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:1px;font-family:inherit;transition:color .2s}
+.t:hover{color:var(--t1)}
+.t.on{color:var(--t0);border-bottom-color:var(--pu)}
+#ct{background:var(--bg1);border:1px solid var(--bd);border-radius:0 0 12px 12px;padding:18px 16px;min-height:300px}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.btn{padding:7px 13px;font-size:11px;cursor:pointer;border-radius:7px;font-family:inherit;letter-spacing:1px;border:1px solid var(--bd2);background:var(--bg1);color:var(--t1);margin-right:6px;transition:all .15s}
+.btn:hover{border-color:var(--pul);color:var(--t0)}
+.pri{background:var(--pu)!important;color:#fff!important;border-color:var(--pu)!important}
+.grn{background:var(--gn)!important;color:#fff!important;border-color:var(--gn)!important}
+h2{font-size:16px;font-weight:500;margin-bottom:4px}
+.sub{font-size:11px;color:var(--t2);margin-bottom:14px;line-height:1.65}
+.slbl{font-size:10px;color:var(--t2);letter-spacing:2px;margin:14px 0 8px}
+.ibox{padding:12px 13px;background:var(--bg0);border-radius:8px;min-height:80px;margin-top:10px;font-size:11px}
+/* Overview */
+.or{display:grid;grid-template-columns:1fr 22px 1fr;gap:0 5px;margin-bottom:6px}
+.ob,.om{background:var(--bg2);border:1px solid var(--bd);padding:9px 11px;font-size:11px;line-height:1.5}
+.ob{border-radius:8px 0 0 8px;border-right:none}.om{border-radius:0 8px 8px 0;border-left:none}
+.os{background:var(--bg0);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--t2)}
+/* CC cards */
+.cc{border:1px solid var(--bd);border-radius:0 10px 10px 0;padding:11px 12px;background:var(--bg2);margin-bottom:8px}
+.cn{border-left:3px solid var(--pu)}.cm{border-left:3px solid var(--gn)}
+.cct{font-size:11px;font-weight:500;margin-bottom:3px}.cn .cct{color:var(--pul)}.cm .cct{color:var(--gn)}
+.ccd{font-size:11px;color:var(--t2);line-height:1.6}
+/* Arch tabs */
+.atb{padding:5px 11px;font-size:10px;cursor:pointer;border-radius:5px;border:1px solid var(--bd);background:var(--bg2);color:var(--t2);font-family:inherit;letter-spacing:1px;margin-right:5px;margin-bottom:10px;transition:all .2s}
+.atb.on{background:var(--gn);color:#fff;border-color:var(--gn)}
+.ap{display:none}.ap.on{display:block}
+/* Flashcard */
+.fcs{perspective:800px;width:100%;height:155px;cursor:pointer;margin-bottom:11px}
+.fcc{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.fcc.flip{transform:rotateY(180deg)}
+.fcf{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:10px;border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:var(--bg2);text-align:center}
+.fcb{transform:rotateY(180deg);background:var(--bg0)}
+/* Quiz */
+.qo{width:100%;text-align:left;padding:10px 13px;margin-bottom:6px;font-size:12px;cursor:pointer;border-radius:8px;border:1px solid var(--bd);background:var(--bg2);color:var(--t1);font-family:inherit;transition:all .2s}
+.qo:hover:not([disabled]){border-color:var(--pul);color:var(--t0)}
+.qo.ok{background:rgba(5,46,22,.8);border-color:#22C55E;color:#86EFAC}
+.qo.no{background:rgba(69,10,10,.8);border-color:#EF4444;color:#FCA5A5}
+/* Glossary */
+.gs{width:100%;padding:8px 11px;font-size:12px;border-radius:8px;border:1px solid var(--bd2);background:var(--bg0);color:var(--t0);font-family:inherit;margin-bottom:9px;outline:none}
+.gs:focus{border-color:var(--pul)}
+.gfb{padding:4px 9px;font-size:10px;cursor:pointer;border-radius:5px;border:1px solid var(--bd);background:var(--bg2);color:var(--t2);font-family:inherit;margin-right:5px;margin-bottom:9px;letter-spacing:1px;display:inline-block;transition:all .2s}
+.gfb:hover{color:var(--t0)}.gfb.on{background:var(--pu);color:#fff;border-color:var(--pu)}
+/* Roadmap */
+.rph{padding-left:17px;border-left:2px solid var(--bd2);margin-bottom:20px;position:relative}
+.rdot{position:absolute;left:-7px;top:2px;width:13px;height:13px;border-radius:50%;border:2px solid var(--bg1)}
+/* Progress */
+.ck{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:5px;border-radius:8px;cursor:pointer;background:var(--bg2);border:1px solid var(--bd);transition:all .2s}
+.ck:hover{border-color:var(--bd2)}.ck.dn{background:rgba(5,46,22,.5);border-color:#166534}
+.ckb{width:17px;height:17px;border-radius:4px;border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;transition:all .2s}
+.ck.dn .ckb{background:#15803D;border-color:#22C55E;color:#fff}
+.ck-l{font-size:11px;color:var(--t2)}.ck.dn .ck-l{color:#86EFAC;text-decoration:line-through}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hdr">
+    <span style="font-size:14px;font-weight:500"><span style="color:var(--pul)">NEURO</span><span style="color:var(--t2)"> × </span><span style="color:var(--gn)">ML</span></span>
+    <span style="font-size:10px;color:var(--t2);letter-spacing:2px">COMPLETE DASHBOARD</span>
+    <span style="margin-left:auto;font-size:10px;color:var(--t2)" id="pg-lbl"></span>
+  </div>
+  <nav id="nav">
+    <button class="t on" onclick="sw('ov',this)">Overview</button>
+    <button class="t" onclick="sw('nr',this)">Neuron</button>
+    <button class="t" onclick="sw('br',this)">Brain map</button>
+    <button class="t" onclick="sw('fp',this)">Forward pass</button>
+    <button class="t" onclick="sw('ar',this)">Architectures</button>
+    <button class="t" onclick="sw('fc',this)">Flashcards</button>
+    <button class="t" onclick="sw('qz',this)">Quiz</button>
+    <button class="t" onclick="sw('gl',this)">Glossary</button>
+    <button class="t" onclick="sw('rm',this)">Roadmap</button>
+    <button class="t" onclick="sw('pg',this)">Progress</button>
+  </nav>
+  <div id="ct"></div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const OV=[
+['Neuron','Perceptron / node'],
+['Dendrites','Input weights'],
+['Axon hillock','Activation function'],
+['Soma','Weighted sum z = Wx + b'],
+['Action potential','Activation signal'],
+['Synaptic weight','Learned weight W'],
+['Myelin sheath','Batch normalisation'],
+['Neural circuit','Hidden layer'],
+['Cortical column','CNN feature map'],
+['Hippocampus','LSTM / external memory'],
+['Prefrontal cortex','Transformer decoder'],
+['Cerebellum','Gradient descent optimiser'],
+];
+
+const PARTS={
+dendrites:{t:'Dendrites + dendritic spines',d:'Branching extensions that receive electrochemical signals from neighbouring neurons. Dendritic spines are tiny protrusions — each is an individual synaptic contact site. Long-term potentiation (LTP) causes spine growth, physically encoding memory into structure.',ml:'Input layer + weighted connections. Each dendritic spine maps to a learned weight wᵢ. Stronger synaptic connections = higher weight values.',f:'A single neuron can have up to 10,000 dendritic spines, each receiving a separate signal.'},
+hillock:{t:'Axon hillock',d:'A specialised zone where the axon emerges from the soma. Integrates all incoming signals and decides whether to fire an action potential. If membrane potential exceeds the threshold (≈−55 mV), an action potential is triggered.',ml:'The activation function — decides whether to pass the signal forward, exactly like ReLU or sigmoid.',f:'The axon hillock has the highest density of voltage-gated sodium channels in the entire neuron.'},
+soma:{t:'Soma (cell body)',d:'The metabolic core of the neuron. Contains the nucleus (with DNA), ribosomes, and mitochondria. Computes the weighted sum of all dendritic inputs before passing the result to the axon hillock. Maintains the resting membrane potential (−70 mV).',ml:'The summation unit: z = Σ(wᵢ·xᵢ) + b. All inputs combine here, then the result passes to the activation function.',f:'Neurons are post-mitotic — they cannot divide after maturation. Some human neurons survive for an entire lifetime (70–100 years).'},
+myelin:{t:'Myelin sheath + Nodes of Ranvier',d:'A fatty insulating layer produced by Schwann cells (PNS) or oligodendrocytes (CNS), wrapping the axon in segments. Gaps between segments are called Nodes of Ranvier. Forces the electrical signal to jump between nodes (saltatory conduction), raising speed from ~1 m/s to ~120 m/s.',ml:'Batch normalisation + residual connections — normalises signal propagation, periodically refreshes/amplifies signal to prevent degradation over long distances.',f:'Multiple sclerosis (MS) is caused by autoimmune destruction of myelin, which slows and disrupts all neural signalling.'},
+terminal:{t:'Axon terminals + synaptic vesicles',d:'The branched endpoints of the axon. Each terminal contains hundreds of synaptic vesicles — membrane-bound sacs packed with neurotransmitter molecules (e.g. glutamate, dopamine). When an action potential arrives, voltage-gated Ca²⁺ channels open, triggering vesicle fusion and neurotransmitter release.',ml:'Output layer + softmax. Terminals vote on what to communicate downstream. Vesicle count and neurotransmitter concentration ≈ output class probabilities.',f:'A single action potential releases ~200 vesicles, each containing ~5,000 neurotransmitter molecules, in under 1 millisecond.'},
+};
+
+const BRAIN={
+frontal:{t:'Frontal lobe',fn:'Executive function, planning, working memory, decision-making, and voluntary motor control. Houses the prefrontal cortex (abstract reasoning) and primary motor cortex.',ml:'Transformer decoder — top-down, goal-directed processing. Maintains context across time (working memory = KV cache). Plans sequences of actions.',f:'The prefrontal cortex is the last brain region to fully mature — not complete until age 25.'},
+parietal:{t:'Parietal lobe',fn:'Integrates sensory information from the body, processes spatial awareness, and directs attention. Key for arithmetic, navigation, and visuospatial tasks.',ml:'Attention mechanism — computes relevance between the current query (task) and keys (sensory inputs), weighting which information to integrate.',f:'Damage to the right parietal lobe causes hemispatial neglect: patients completely ignore the entire left side of the world.'},
+temporal:{t:'Temporal lobe',fn:'Processes auditory information and is critical for language comprehension (Wernicke\'s area), face recognition, and semantic memory. Works with the hippocampus on episodic memory.',ml:'Embedding layers — converts raw sensory data into rich semantic representations, exactly what word embeddings do.',f:'The temporal lobe contains "face patches" — clusters of neurons that fire specifically when viewing faces.'},
+occipital:{t:'Occipital lobe',fn:'Entirely dedicated to visual processing. V1 detects edges and orientation; V2–V5 extract contours, colour, motion, and 3D shape in a strict hierarchy.',ml:'Convolutional neural networks (CNNs). V1 neurons behave like Gabor filters — the identical patterns that CNNs learn in their first convolutional layer.',f:'Stimulating a specific point in V1 causes a patient to see a flash of light at a precise, predictable visual location.'},
+hippocampus:{t:'Hippocampus',fn:'The brain\'s memory consolidation hub. Encodes new episodic and spatial memories, converts short-term to long-term memories, and contains place cells and grid cells.',ml:'LSTM — maintains state across time, deciding what to store, update, or forget. Input/forget/output gates mirror hippocampal memory consolidation.',f:'London taxi drivers have measurably larger hippocampi from memorising thousands of routes.'},
+amygdala:{t:'Amygdala',fn:'Processes threat detection, emotional learning (especially fear), and reward signalling. Triggers fight-or-flight by activating the autonomic nervous system.',ml:'Reward/threat signal in reinforcement learning — assigns emotional valence to stimuli, driving learning toward beneficial outcomes.',f:'The amygdala can trigger a fear response in ~10 ms — before conscious perception even begins.'},
+cerebellum:{t:'Cerebellum',fn:'Coordinates fine motor control, timing, and balance. Receives predictions, compares them to actual sensory feedback, and sends correction signals.',ml:'Gradient descent / error-correction — computes prediction errors and adjusts motor programs (∂L/∂W).',f:'The cerebellum contains 80% of the brain\'s neurons yet is only 10% of its volume.'},
+brainstem:{t:'Brainstem',fn:'Controls breathing, heart rate, sleep/wake cycles, and consciousness. Connects the brain to the spinal cord and regulates arousal levels.',ml:'System infrastructure / OS kernel — not the intelligent part, but nothing works without it.',f:'The brainstem is 500+ million years old — present in all vertebrates.'},
+};
+
+const FP=[
+{l:'Ready',d:'Network initialised: 3 inputs → 4 hidden → 4 hidden → 2 outputs. Weights randomly set. Input x = [0.8, 0.3, 0.5] is waiting. Click Next step or Auto-play to begin.',f:''},
+{l:'Input layer',d:'Input values are injected directly — no transformation. Activations: a⁰ = x = [0.8, 0.3, 0.5]. In image recognition these are pixel values; in NLP they are token embeddings.',f:'a⁰ = x'},
+{l:'Hidden layer 1',d:'Pre-activation: z¹ = W¹·a⁰ + b¹ (matrix multiply + bias). Apply ReLU: a¹ = max(0, z¹). ReLU kills all negatives, introducing non-linearity — without it, stacking layers is equivalent to a single linear transformation.',f:'z¹ = W¹·a⁰ + b¹   →   a¹ = ReLU(z¹)'},
+{l:'Hidden layer 2',d:'Same operation applied to a¹. Deeper layers combine early features into increasingly abstract representations — edges → shapes → objects. This hierarchical composition is what makes deep networks powerful.',f:'z² = W²·a¹ + b²   →   a² = ReLU(z²)'},
+{l:'Output layer',d:'Final transformation: z³ = W³·a² + b³. Apply softmax to convert raw logits into class probabilities: σ(zᵢ) = e^zᵢ / Σe^zⱼ. All output values sum to 1.0 — they are interpretable as class probabilities ŷ.',f:'z³ = W³·a² + b³   →   ŷ = softmax(z³)'},
+{l:'Loss + backprop',d:'Cross-entropy loss: L = −Σ yᵢ log(ŷᵢ). For correct class ŷ ≈ 0.73: L ≈ 0.31. This scalar error backpropagates via the chain rule to compute ∂L/∂W for every weight. Then W ← W − α·∂L/∂W.',f:'L = −Σ yᵢ log(ŷᵢ)   →   W ← W − α · ∂L/∂W'},
+];
+
+const CARDS=[
+{q:'What is an action potential?',a:'A rapid electrical spike (~+40 mV, ~1 ms) that propagates along the axon when the membrane potential crosses threshold (≈−55 mV). Powered by sequential opening of voltage-gated Na⁺ then K⁺ channels.'},
+{q:'What does ReLU do?',a:'f(x) = max(0, x). Passes positive values unchanged, maps all negatives to zero. Avoids vanishing gradients, introduces non-linearity, computationally trivial. The most widely used activation function.'},
+{q:'What is Hebbian learning?',a:'"Neurons that fire together, wire together." Synaptic strength increases with repeated co-activation. The biological basis of LTP and the intuition behind gradient descent weight updates.'},
+{q:'What is the vanishing gradient problem?',a:'Gradients shrink exponentially through many layers as sigmoid/tanh saturate near 0 and 1. Early layers barely learn. Solved by ReLU, residual connections, and batch normalisation.'},
+{q:'What is long-term potentiation (LTP)?',a:'Persistent synaptic strengthening after repeated co-stimulation. Requires NMDA receptor activation (Hebbian coincidence detection). Widely considered the cellular mechanism of learning and memory.'},
+{q:'What is the attention mechanism?',a:'Attention(Q,K,V) = softmax(QKᵀ/√dₖ)·V. Computes a weighted sum of values where weights reflect query–key similarity. Lets each output position focus on the most relevant input positions.'},
+{q:'What does myelin do and why does it matter?',a:'Fatty insulating sheath around axons. Forces action potentials to jump between Nodes of Ranvier (saltatory conduction). Raises signal speed from ~1 m/s to ~120 m/s. Destroyed in multiple sclerosis (MS).'},
+{q:'What is backpropagation?',a:'Algorithm computing ∂L/∂W for all weights via the chain rule, working backward from the output layer. Update rule: W ← W − α·(∂L/∂W). Mirrors the cerebellar prediction-error correction signal.'},
+{q:'What is an NMDA receptor?',a:'Glutamate-gated ion channel acting as a Hebbian coincidence detector: only opens when BOTH pre-synaptic glutamate is present AND the post-synaptic membrane is already depolarised. Essential for LTP.'},
+{q:'What is a convolutional layer?',a:'Applies learned filters across input with a sliding window. Detects local patterns, shares weights across all positions. Vastly fewer parameters than FC layers. Mirrors hierarchical visual cortex (V1→V4→IT).'},
+{q:'What is saltatory conduction?',a:'Action potentials jumping between Nodes of Ranvier, skipping myelinated segments. More energy-efficient — ion pumps only work at nodes. "Saltatory" from Latin saltare (to leap). Speed: ~1 → ~120 m/s.'},
+{q:'What is batch normalisation?',a:'Normalises each mini-batch\'s activations to zero mean and unit variance, then scales with learned γ and β. Reduces internal covariate shift, allows higher learning rates, acts as regularisation.'},
+{q:'What are place cells?',a:'Hippocampal neurons that fire when an animal is in a specific spatial location. Collectively they form a cognitive map — analogous to learned positional embeddings in Transformers.'},
+{q:'What is the Transformer?',a:'Seq-to-seq model using only self-attention (no recurrence or convolution). Multi-head attention, positional encoding, FFN sublayers, residual connections, layer norm. Foundation of GPT, BERT, T5.'},
+{q:'What is cross-entropy loss?',a:'L = −Σ yᵢ log(ŷᵢ). Penalises confident wrong predictions heavily (−log of small probability is large). Standard classification loss derived from maximum likelihood estimation.'},
+{q:'What is dropout?',a:'Randomly zeros p fraction of activations during training. Forces redundant representations — no single neuron can be relied upon. At inference, all neurons are active (inverted dropout pre-scales weights during training).'},
+{q:'What is an LSTM?',a:'Long Short-Term Memory: RNN with three gates — input (what to store), forget (what to erase), output (what to expose). Solves vanishing gradients for long sequences. Inspired by hippocampal memory consolidation.'},
+{q:'What is the resting membrane potential?',a:'Stable electrical potential of an inactive neuron: ≈−70 mV (inside negative relative to outside). Maintained by the Na⁺/K⁺ ATPase pump and differential ion permeability. The neuron\'s baseline state.'},
+{q:'What is the default mode network (DMN)?',a:'Brain regions (medial PFC, posterior cingulate, angular gyrus) most active during rest and self-referential thought. Associated with daydreaming and future planning. Analogous to a model\'s residual stream.'},
+{q:'What is the BOLD signal in fMRI?',a:'Blood-Oxygen-Level-Dependent signal. Active neurons consume O₂, triggering blood flow (neurovascular coupling). The oxy/deoxy-haemoglobin ratio shifts, altering MRI signal. Temporal resolution ~1–2 seconds.'},
+{q:'What is softmax?',a:'σ(zᵢ) = e^zᵢ / Σe^zⱼ. Converts raw logit vectors into probability distributions summing to 1. Amplifies differences via exponentiation. Used in output layers and within attention mechanisms.'},
+{q:'What is neuroplasticity?',a:'The brain\'s ability to reorganise structure and function in response to experience or injury. Types: synaptic (LTP/LTD), structural (axon/dendrite growth), cortical remapping. The biological basis of learning.'},
+{q:'What is weight initialisation?',a:'Strategy for setting initial weight values. All-zero → symmetry (all neurons learn identically). Good strategies (Xavier/He) scale variance to match layer size, preventing vanishing/exploding gradients from step 1.'},
+{q:'What is a residual connection?',a:'x + F(x): adds a block\'s input directly to its output. Enables gradients to bypass layers and reach early weights, solving vanishing gradients in very deep networks. Key innovation in ResNet and the Transformer.'},
+];
+
+const QUIZ=[
+{q:'What happens at the axon hillock?',o:['Neurotransmitters are released','Action potential initiation — fires if threshold exceeded','Signals from other neurons arrive','Myelin is produced'],a:1,e:'The axon hillock integrates all incoming signals. If membrane potential exceeds ≈−55 mV, it generates an action potential — the neuron\'s activation function.'},
+{q:'Which activation suffers most from vanishing gradients?',o:['ReLU','Leaky ReLU','Sigmoid / tanh','GELU'],a:2,e:'Sigmoid and tanh saturate at their extremes, compressing gradients toward zero. Early layers barely learn.'},
+{q:'The cerebellum mirrors backpropagation by:',o:['Storing long-term memories','Computing prediction errors and sending corrections downstream','Generating new neurons','Controlling attention'],a:1,e:'The cerebellum compares predictions to actual sensory feedback and sends error signals — structurally equivalent to computing ∂L/∂W.'},
+{q:'Why does attention divide by √dₖ?',o:['Normalise output to [0,1]','Match the batch size','Prevent large dot products pushing softmax into saturation','Apply positional encoding'],a:2,e:'In high dimensions dot products grow large, pushing softmax into near-zero gradient regions. Dividing by √dₖ keeps magnitudes stable.'},
+{q:'The primary reward neurotransmitter is:',o:['Serotonin','Acetylcholine','Dopamine','GABA'],a:2,e:'Dopamine signals "better than expected" outcomes in the mesolimbic pathway — the biological equivalent of a positive RL reward signal.'},
+{q:'Convolutional weight sharing achieves:',o:['Faster backprop','Translation invariance + drastically fewer parameters','Better memory consolidation','Gradient clipping'],a:1,e:'Each filter uses the same weights across the entire input — translation equivariance and massive parameter reduction vs fully-connected layers.'},
+{q:'Which region is most critical for episodic memory?',o:['Amygdala','Cerebellum','Occipital lobe','Hippocampus'],a:3,e:'The hippocampus consolidates new episodic memories and contains place cells. Damage causes anterograde amnesia — inability to form new long-term memories.'},
+{q:'Dropout at inference time:',o:['Drops 50% of neurons as in training','Uses full network — weights pre-scaled during training','Applies softmax to activations','Freezes batch norm statistics'],a:1,e:'Inverted dropout scales weights by (1−p) during training so no adjustment is needed at inference — the full network runs.'},
+{q:'How does myelin increase signal speed?',o:['Increases Na⁺ channels everywhere','Saltatory conduction — signal jumps Nodes of Ranvier','Lowers the firing threshold','Adds mitochondria to the axon'],a:1,e:'Myelin insulates between nodes; the signal jumps from node to node — raising speed from ~1 to ~120 m/s and reducing energy cost.'},
+{q:'The Transformer\'s key innovation over RNNs:',o:['Uses convolutional layers','Replaces sequential processing with parallel self-attention over the full sequence','Uses a deeper loss function','Adds skip connections at every layer'],a:1,e:'RNNs process tokens one at a time. Transformers attend to all tokens simultaneously — full GPU parallelism and direct long-range dependencies.'},
+{q:'What does BOLD measure in fMRI?',o:['Neuron firing rate directly','Blood oxygenation as a proxy for neural activity','Brain temperature changes','Electrical potential on the scalp'],a:1,e:'BOLD = Blood-Oxygen-Level-Dependent. Active neurons consume O₂, triggering blood flow and oxygenation changes that alter the MRI signal.'},
+{q:'Cross-entropy loss is largest when:',o:['The model is very confident and correct','The model assigns high probability to the wrong class','The learning rate is too low','The batch size is too large'],a:1,e:'−log(small probability) is a large number. If correct class has ŷ ≈ 0.01, loss ≈ 4.6 — a very heavy penalty for confident wrong predictions.'},
+];
+
+const GLOSS=[
+{t:'Action potential',d:'Brief electrical spike (~1 ms) propagating along the axon when membrane threshold is exceeded. The neuron\'s output signal.',c:'n'},
+{t:'Long-term potentiation',d:'Persistent synaptic strengthening after repeated co-stimulation. Requires NMDA receptor activation. The cellular mechanism of learning.',c:'n'},
+{t:'Myelin sheath',d:'Fatty insulating wrapping enabling saltatory conduction. Increases signal speed ~120×. Destroyed in multiple sclerosis.',c:'n'},
+{t:'Synapse',d:'Junction between two neurons where signals are transmitted chemically (neurotransmitters) or electrically.',c:'n'},
+{t:'Hippocampus',d:'Memory consolidation hub containing place cells and grid cells. Critical for episodic and spatial memory.',c:'n'},
+{t:'Neuroplasticity',d:'The brain\'s ability to reorganise structure and function in response to experience, learning, or injury.',c:'n'},
+{t:'Resting potential',d:'Stable membrane voltage of an inactive neuron: ≈−70 mV (inside negative). Maintained by the Na⁺/K⁺ pump.',c:'n'},
+{t:'Neurotransmitter',d:'Chemical messenger (e.g. glutamate, dopamine) released at synapses to transmit signals between neurons.',c:'n'},
+{t:'NMDA receptor',d:'Glutamate-gated coincidence detector: opens only when pre-synaptic glutamate is present AND the post-synaptic membrane is depolarised. Essential for LTP.',c:'n'},
+{t:'Place cell',d:'Hippocampal neuron that fires at a specific spatial location. Collectively they form a cognitive map of the environment.',c:'n'},
+{t:'Backpropagation',d:'Algorithm computing ∂L/∂W for all weights via the chain rule, propagating error backward from the output layer.',c:'m'},
+{t:'Batch normalisation',d:'Normalises mini-batch activations to zero mean, unit variance. Stabilises training, allows higher learning rates.',c:'m'},
+{t:'Dropout',d:'Randomly zeros activations during training to prevent co-adaptation and improve generalisation.',c:'m'},
+{t:'Gradient descent',d:'W ← W − α·∇L. Iteratively moves parameters in the direction of steepest loss decrease.',c:'m'},
+{t:'ReLU',d:'f(x) = max(0, x). Most widely used activation. Avoids vanishing gradients, introduces non-linearity, computationally trivial.',c:'m'},
+{t:'Softmax',d:'σ(zᵢ) = e^zᵢ / Σe^zⱼ. Converts logit vectors into probability distributions summing to 1.',c:'m'},
+{t:'Transformer',d:'Seq-to-seq model using only self-attention (no recurrence). Foundation of GPT, BERT, T5, and modern LLMs.',c:'m'},
+{t:'Cross-entropy loss',d:'L = −Σ yᵢ log(ŷᵢ). Standard classification loss. Penalises confident wrong predictions via the log function.',c:'m'},
+{t:'Embedding',d:'A learned dense vector representation of a discrete input (word, token). Encodes semantic relationships in continuous space.',c:'m'},
+{t:'Overfitting',d:'Model memorises training data rather than learning general patterns. Low training loss, high validation loss.',c:'m'},
+{t:'Chain rule',d:'d/dx[f(g(x))] = f\'(g(x))·g\'(x). The mathematical foundation that makes backpropagation possible.',c:'math'},
+{t:'Gradient',d:'∇L = [∂L/∂w₁,…]. Vector of partial derivatives pointing in the direction of steepest loss increase.',c:'math'},
+{t:'Dot product',d:'a·b = Σaᵢbᵢ. Measures vector alignment. The core operation in attention and fully-connected layers.',c:'math'},
+{t:'Residual connection',d:'x + F(x): adds block input to output. Solves vanishing gradients in very deep networks (ResNet, Transformer).',c:'arch'},
+{t:'Multi-head attention',d:'Runs attention h times in parallel with different Q/K/V projections. Each head captures different relationship types.',c:'arch'},
+];
+
+const ROAD=[
+{p:'Phase 1 — Foundations',w:'Weeks 1–2',col:'#7C3AED',items:[
+{l:'3Blue1Brown: Neural Networks series',u:'https://www.3blue1brown.com/topics/neural-networks'},
+{l:'Python + NumPy for ML',u:'https://numpy.org/learn/'},
+{l:'Crash Course Neuroscience (YouTube)',u:'https://www.youtube.com/watch?v=qPix_X-9t7E'},
+{l:'Khan Academy: Linear algebra + calculus',u:'https://www.khanacademy.org/math/linear-algebra'}]},
+{p:'Phase 2 — Core Neuroscience',w:'Weeks 3–5',col:'#6D28D9',items:[
+{l:'MIT OCW 9.01: Introduction to Neuroscience',u:'https://ocw.mit.edu/courses/9-01-introduction-to-neuroscience-fall-2007/'},
+{l:'Kandel: Principles of Neural Science (chs 1–10)',u:'https://www.mhprofessional.com/principles-of-neural-science-sixth-edition-9781259642234-usa'},
+{l:'NEURON software: simulate a Hodgkin-Huxley neuron',u:'https://neuron.yale.edu/neuron/'},
+{l:'Allen Brain Atlas: explore gene expression maps',u:'https://portal.brain-map.org'}]},
+{p:'Phase 3 — DL Fundamentals',w:'Weeks 4–7',col:'#10B981',items:[
+{l:'fast.ai: Practical Deep Learning for Coders',u:'https://course.fast.ai'},
+{l:'Karpathy: Neural Networks Zero to Hero',u:'https://karpathy.ai/zero-to-hero.html'},
+{l:'Implement backprop from scratch in NumPy',u:'https://cs231n.github.io/optimization-2/'},
+{l:'Chollet: Deep Learning with Python',u:'https://www.manning.com/books/deep-learning-with-python-second-edition'}]},
+{p:'Phase 4 — Advanced Topics',w:'Weeks 8–11',col:'#059669',items:[
+{l:'"Attention is All You Need" — Vaswani et al. 2017',u:'https://arxiv.org/abs/1706.03762'},
+{l:'Karpathy: Build nanoGPT from scratch',u:'https://github.com/karpathy/nanoGPT'},
+{l:'Goodfellow: Deep Learning (free online)',u:'https://www.deeplearningbook.org'},
+{l:'Stanford CS231n: CNNs for Visual Recognition',u:'https://cs231n.github.io'}]},
+{p:'Phase 5 — Computational Neuroscience',w:'Week 12+',col:'#3B82F6',items:[
+{l:'Neuromatch Academy (free, fully online)',u:'https://neuromatch.io/neuroscience/'},
+{l:'Dayan & Abbott: Theoretical Neuroscience (free PDF)',u:'https://boulderschool.yale.edu/sites/default/files/files/DayanAbbott.pdf'},
+{l:'Brian2: Python neural simulation library',u:'https://briansimulator.org'},
+{l:'Paper: Comparing fMRI activations to CNN features',u:'https://papers.nips.cc/paper/2014/hash/109d2dd3608f669ca17920c511c2a41e-Abstract.html'}]},
+];
+
+const PROG=[
+{l:'Explain what an action potential is',c:'n'},
+{l:'Label all 5 parts of a neuron from memory',c:'n'},
+{l:'Describe how LTP relates to learning',c:'n'},
+{l:'Name 5 brain regions and their ML parallels',c:'n'},
+{l:'Explain saltatory conduction and why it matters',c:'n'},
+{l:'Describe 3 neurotransmitters and their roles',c:'n'},
+{l:'Explain hippocampal memory consolidation',c:'n'},
+{l:'Implement a perceptron from scratch in Python',c:'m'},
+{l:'Code forward pass + backprop in NumPy',c:'m'},
+{l:'Build and train a CNN on CIFAR-10',c:'m'},
+{l:'Implement multi-head attention from scratch',c:'m'},
+{l:'Train an LSTM on a sequence prediction task',c:'m'},
+{l:'Fine-tune a pre-trained Transformer (HuggingFace)',c:'m'},
+{l:'Complete Neuromatch Academy Week 1',c:'m'},
+];
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+const S={
+  selPart:null, selBrain:null,
+  fpStep:-1, fpTimer:null,
+  arch:'cnn',
+  fcIdx:0, fcFlip:false,
+  qzIdx:0, qzScore:0, qzDone:false,
+  glCat:'all', glQ:'',
+  prog:new Array(14).fill(false),
+};
+let _tab='ov';
+
+// ── HELPERS ────────────────────────────────────────────────────────────────
+function pbar(v,mx,c){return`<div style="height:6px;background:var(--bg0);border-radius:3px;margin:11px 0;overflow:hidden"><div style="height:100%;width:${Math.round(v/mx*100)}%;background:${c||'var(--pu)'};border-radius:3px;transition:width .3s"></div></div>`}
+function tagBadge(c){const bg={n:'rgba(124,58,237,.25)',m:'rgba(16,185,129,.25)',math:'rgba(59,130,246,.25)',arch:'rgba(245,158,11,.25)'};const col={n:'#A78BFA',m:'#34D399',math:'#60A5FA',arch:'#F59E0B'};const lbl={n:'NEURO',m:'ML',math:'MATH',arch:'ARCH'};return`<span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;letter-spacing:1px;font-weight:500;background:${bg[c]};color:${col[c]}">${lbl[c]}</span>`}
+
+// ── SVGs ───────────────────────────────────────────────────────────────────
+const NSVG=`<svg viewBox="0 0 560 200" style="width:100%;display:block">
+<g onclick="selP('dendrites')" style="cursor:pointer">
+<line x1="91" y1="100" x2="39" y2="53" stroke="#5B21B6" stroke-width="3" stroke-linecap="round"/>
+<line x1="91" y1="100" x2="33" y2="100" stroke="#5B21B6" stroke-width="3" stroke-linecap="round"/>
+<line x1="91" y1="100" x2="39" y2="147" stroke="#5B21B6" stroke-width="3" stroke-linecap="round"/>
+<line x1="39" y1="53" x2="11" y2="35" stroke="#3B0764" stroke-width="2" stroke-linecap="round"/>
+<line x1="39" y1="53" x2="13" y2="66" stroke="#3B0764" stroke-width="2" stroke-linecap="round"/>
+<line x1="39" y1="147" x2="11" y2="135" stroke="#3B0764" stroke-width="2" stroke-linecap="round"/>
+<line x1="39" y1="147" x2="13" y2="161" stroke="#3B0764" stroke-width="2" stroke-linecap="round"/>
+<circle cx="25" cy="42" r="3" fill="#4C1D95" stroke="#A78BFA" stroke-width="1"/>
+<circle cx="15" cy="58" r="3" fill="#4C1D95" stroke="#A78BFA" stroke-width="1"/>
+<circle cx="15" cy="140" r="3" fill="#4C1D95" stroke="#A78BFA" stroke-width="1"/>
+<circle cx="12" cy="154" r="3" fill="#4C1D95" stroke="#A78BFA" stroke-width="1"/>
+<text x="45" y="192" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">DENDRITES</text>
+</g>
+<g onclick="selP('hillock')" style="cursor:pointer">
+<polygon points="129,78 171,90 171,110 129,122" fill="#1E293B" stroke="#6D28D9" stroke-width="1.5"/>
+<text x="150" y="192" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">HILLOCK</text>
+</g>
+<g onclick="selP('soma')" style="cursor:pointer">
+<circle cx="107" cy="100" r="38" fill="#1E293B" stroke="#6D28D9" stroke-width="2.5"/>
+<circle cx="107" cy="100" r="13" fill="#1E1B4B" stroke="#5B21B6" stroke-width="1.5"/>
+<text x="107" y="192" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">SOMA</text>
+</g>
+<line x1="171" y1="100" x2="205" y2="100" stroke="#4C1D95" stroke-width="3" stroke-linecap="round"/>
+<g onclick="selP('myelin')" style="cursor:pointer">
+<line x1="205" y1="100" x2="447" y2="100" stroke="#312E81" stroke-width="2"/>
+<rect x="205" y="88" width="48" height="24" rx="9" fill="#1E293B" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="261" y="88" width="48" height="24" rx="9" fill="#1E293B" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="317" y="88" width="48" height="24" rx="9" fill="#1E293B" stroke="#3730A3" stroke-width="1.5"/>
+<rect x="373" y="88" width="48" height="24" rx="9" fill="#1E293B" stroke="#3730A3" stroke-width="1.5"/>
+<circle cx="259" cy="100" r="4" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
+<circle cx="315" cy="100" r="4" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
+<circle cx="371" cy="100" r="4" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
+<circle cx="421" cy="100" r="4" fill="#0F172A" stroke="#6366F1" stroke-width="1.5"/>
+<text x="316" y="192" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">MYELIN + NODES OF RANVIER</text>
+</g>
+<line x1="447" y1="100" x2="481" y2="100" stroke="#4C1D95" stroke-width="3" stroke-linecap="round"/>
+<g onclick="selP('terminal')" style="cursor:pointer">
+<line x1="481" y1="100" x2="527" y2="57" stroke="#5B21B6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="481" y1="100" x2="539" y2="100" stroke="#5B21B6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="481" y1="100" x2="527" y2="143" stroke="#5B21B6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="529" cy="56" r="8" fill="#1E293B" stroke="#6D28D9" stroke-width="1.5"/>
+<circle cx="541" cy="100" r="8" fill="#1E293B" stroke="#6D28D9" stroke-width="1.5"/>
+<circle cx="529" cy="144" r="8" fill="#1E293B" stroke="#6D28D9" stroke-width="1.5"/>
+<circle cx="526" cy="53" r="2" fill="#7C3AED" opacity=".8"/>
+<circle cx="531" cy="58" r="2" fill="#7C3AED" opacity=".8"/>
+<circle cx="538" cy="97" r="2" fill="#7C3AED" opacity=".8"/>
+<circle cx="543" cy="102" r="2" fill="#7C3AED" opacity=".8"/>
+<text x="520" y="192" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">TERMINALS</text>
+</g>
+</svg>`;
+
+const BSVG=`<svg viewBox="0 0 560 315" style="width:100%;display:block">
+<defs><clipPath id="bc"><ellipse cx="218" cy="148" rx="150" ry="112"/></clipPath></defs>
+<ellipse cx="218" cy="148" rx="150" ry="112" fill="#162032" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+<ellipse cx="344" cy="255" rx="65" ry="44" fill="rgba(240,153,123,0.2)" stroke="#D85A30" stroke-width="1.5" onclick="selB('cerebellum')" style="cursor:pointer"/>
+<rect x="195" y="247" width="48" height="55" rx="6" fill="rgba(136,135,128,0.2)" stroke="#888780" stroke-width="1.5" onclick="selB('brainstem')" style="cursor:pointer"/>
+<line x1="243" y1="260" x2="279" y2="260" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+<g clip-path="url(#bc)">
+<rect x="68" y="36" width="126" height="224" fill="rgba(175,169,236,0.18)" onclick="selB('frontal')" style="cursor:pointer"/>
+<rect x="191" y="36" width="108" height="110" fill="rgba(133,183,235,0.18)" onclick="selB('parietal')" style="cursor:pointer"/>
+<rect x="294" y="36" width="80" height="224" fill="rgba(93,202,165,0.18)" onclick="selB('occipital')" style="cursor:pointer"/>
+<rect x="68" y="194" width="134" height="70" fill="rgba(239,159,39,0.18)" onclick="selB('temporal')" style="cursor:pointer"/>
+<ellipse cx="213" cy="197" rx="52" ry="17" fill="rgba(151,196,89,0.4)" stroke="#639922" stroke-width="1.2" onclick="selB('hippocampus')" style="cursor:pointer"/>
+<circle cx="149" cy="198" r="17" fill="rgba(240,149,149,0.4)" stroke="#E24B4A" stroke-width="1.2" onclick="selB('amygdala')" style="cursor:pointer"/>
+</g>
+<ellipse cx="218" cy="148" rx="150" ry="112" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+<line x1="191" y1="36" x2="191" y2="148" stroke="rgba(255,255,255,0.07)" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="294" y1="36" x2="294" y2="148" stroke="rgba(255,255,255,0.07)" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="68" y1="194" x2="294" y2="194" stroke="rgba(255,255,255,0.07)" stroke-width=".8" stroke-dasharray="4 3"/>
+<line x1="127" y1="100" x2="386" y2="78" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="81" fill="#64748B" font-size="10" font-family="monospace">Frontal</text>
+<line x1="244" y1="88" x2="386" y2="48" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="51" fill="#64748B" font-size="10" font-family="monospace">Parietal</text>
+<line x1="330" y1="95" x2="386" y2="115" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="118" fill="#64748B" font-size="10" font-family="monospace">Occipital</text>
+<line x1="130" y1="220" x2="386" y2="153" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="156" fill="#64748B" font-size="10" font-family="monospace">Temporal</text>
+<line x1="213" y1="197" x2="386" y2="188" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="191" fill="#64748B" font-size="10" font-family="monospace">Hippocampus</text>
+<line x1="149" y1="198" x2="386" y2="223" stroke="rgba(255,255,255,0.07)" stroke-width=".6" stroke-dasharray="3 3"/><text x="391" y="226" fill="#64748B" font-size="10" font-family="monospace">Amygdala</text>
+<text x="344" y="258" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Cerebellum</text>
+<text x="219" y="280" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Brainstem</text>
+</svg>`;
+
+// ── RENDER FUNCTIONS ───────────────────────────────────────────────────────
+function rOV(){
+  return`<h2>Overview</h2><p class="sub">Every deep learning mechanism has a biological counterpart in the brain. Biology on the left, deep learning on the right.</p>
+<div style="display:flex;gap:0;font-size:10px;font-weight:500;letter-spacing:2px;margin-bottom:8px"><div style="flex:1;color:var(--pul)">BIOLOGY</div><div style="width:22px"></div><div style="flex:1;color:var(--gn)">DEEP LEARNING</div></div>
+${OV.map(([b,m])=>`<div class="or"><div class="ob"><span style="color:var(--pul);margin-right:5px">▸</span>${b}</div><div class="os">↔</div><div class="om">${m}</div></div>`).join('')}`;
+}
+
+function rNR(){
+  const p=S.selPart, pt=PARTS[p];
+  const inf=p
+    ?`<div style="font-size:12px;font-weight:500;margin-bottom:5px;color:var(--t0)">${pt.t}</div>
+       <div style="font-size:11px;color:var(--t2);line-height:1.65;margin-bottom:7px">${pt.d}</div>
+       <div style="font-size:11px;color:var(--gn);margin-bottom:6px"><strong>ML parallel:</strong> ${pt.ml}</div>
+       <div style="font-size:10px;color:var(--t2);border-top:1px solid var(--bd);padding-top:6px;font-style:italic">Fact: ${pt.f}</div>`
+    :`<p style="font-size:11px;color:var(--t2);text-align:center;margin-top:12px">Click any component above to see detailed biology and its AI equivalent</p>`;
+  const kc=[
+    ['n','Membrane potential','Electrical charge across the cell membrane. At rest: −70 mV. At peak action potential: +40 mV.'],
+    ['n','Refractory period','Brief pause after firing where the neuron cannot re-fire. Enforces directionality of signal propagation.'],
+    ['m','Learning rate α','Step size in W ← W − α·∇L. Too high: weights diverge. Too low: very slow convergence.'],
+    ['m','Weight matrix W','Learned transformation: z = W·x + b. Each layer\'s weights are updated via gradient descent.'],
+  ];
+  return`<h2>Neuron</h2><p class="sub">Click any component of the diagram to explore detailed biology and its AI equivalent.</p>
+<div class="card"><p style="font-size:10px;color:var(--t2);letter-spacing:1px;margin-bottom:10px">CLICK ANY COMPONENT TO EXPLORE</p>${NSVG}<div class="ibox">${inf}</div></div>
+<p class="slbl">KEY CONCEPTS</p>
+<div class="g2">${kc.map(([c,t,d])=>`<div class="cc c${c}"><div class="cct">${t}</div><div class="ccd">${d}</div></div>`).join('')}</div>`;
+}
+
+function rBR(){
+  const b=S.selBrain, br=BRAIN[b];
+  const inf=b
+    ?`<div style="font-size:12px;font-weight:500;margin-bottom:5px;color:var(--t0)">${br.t}</div>
+       <div style="font-size:11px;color:var(--t2);line-height:1.65;margin-bottom:7px">${br.fn}</div>
+       <div style="font-size:11px;color:var(--gn);margin-bottom:6px"><strong>ML parallel:</strong> ${br.ml}</div>
+       <div style="font-size:10px;color:var(--t2);border-top:1px solid var(--bd);padding-top:6px;font-style:italic">Fact: ${br.f}</div>`
+    :`<p style="font-size:11px;color:var(--t2);text-align:center;margin-top:12px">Click a brain region to see its function and deep learning parallel</p>`;
+  return`<h2>Brain map</h2><p class="sub">8 major regions — each with a distinct computational role and a deep learning parallel. Click any region.</p>
+<div class="card">${BSVG}<div class="ibox">${inf}</div></div>`;
+}
+
+function rFP(){
+  const st=S.fpStep;
+  const xs=[65,175,285,390,475], nc=[3,4,4,4,2];
+  let edges='', nodes='';
+  for(let li=0;li<xs.length-1;li++){
+    const n1=nc[li],n2=nc[li+1],act=st>li;
+    const cy1=115-((n1-1)*25), cy2=115-((n2-1)*25);
+    for(let i=0;i<n1;i++) for(let j=0;j<n2;j++)
+      edges+=`<line x1="${xs[li]+15}" y1="${cy1+i*50}" x2="${xs[li+1]-15}" y2="${cy2+j*50}" stroke="${act?'#7C3AED':'rgba(255,255,255,0.08)'}" stroke-width="${act?1.2:.5}" opacity="${act?.8:.5}"/>`;
+  }
+  for(let li=0;li<xs.length;li++){
+    const n=nc[li], cy=115-((n-1)*25), act=st>=li;
+    for(let i=0;i<n;i++){
+      const y=cy+i*50;
+      nodes+=`<circle cx="${xs[li]}" cy="${y}" r="15" fill="${act?'rgba(124,58,237,0.25)':'#162032'}" stroke="${act?'#7C3AED':'rgba(255,255,255,0.1)'}" stroke-width="${act?2:1}"/>`;
+      if(act&&st===li) nodes+=`<circle cx="${xs[li]}" cy="${y}" r="8" fill="#7C3AED" opacity=".5"><animate attributeName="r" values="6;11;6" dur="1s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.2;.5" dur="1s" repeatCount="indefinite"/></circle>`;
+    }
+  }
+  const info=st<0
+    ?'Network ready. Click <strong>Next step</strong> or <strong>Auto-play</strong> to begin the forward pass.'
+    :`<strong style="color:var(--t0)">${FP[st].l}</strong><br><span style="color:var(--t2)">${FP[st].d}</span>${FP[st].f?`<br><br><span style="color:var(--gn);font-family:monospace">${FP[st].f}</span>`:''}`;
+  return`<h2>Forward pass</h2><p class="sub">Step through data flowing from input to prediction — layer by layer, formula by formula.</p>
+<div class="card">
+<div style="display:flex;gap:7px;margin-bottom:12px;align-items:center;flex-wrap:wrap">
+  <button class="btn pri" onclick="fpNext()">Next step</button>
+  <button class="btn" onclick="fpAuto()">${S.fpTimer?'⏸ Pause':'▶ Auto-play'}</button>
+  <button class="btn" onclick="fpReset()">↺ Reset</button>
+  <span style="font-size:10px;color:var(--t2);margin-left:auto">Step ${Math.max(0,st+1)} / 6</span>
+</div>
+<svg viewBox="0 0 560 250" style="width:100%;display:block">
+${edges}${nodes}
+<text x="65" y="235" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">INPUT</text>
+<text x="175" y="235" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">HIDDEN 1</text>
+<text x="285" y="235" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">HIDDEN 2</text>
+<text x="432" y="235" text-anchor="middle" fill="#475569" font-size="9" font-family="monospace">OUTPUT</text>
+${st>=5?'<text x="280" y="18" text-anchor="middle" fill="#10B981" font-size="11" font-family="monospace">Loss computed — ready for backprop ✓</text>':''}
+</svg>
+<div style="padding:12px 13px;background:var(--bg0);border-radius:8px;font-size:11px;line-height:1.75;min-height:60px">${info}</div>
+</div>`;
+}
+
+function rAR(){
+  const a=S.arch;
+  const tabs=['cnn','rnn','tf'].map(id=>`<button class="atb${a===id?' on':''}" onclick="setArch('${id}')">${{cnn:'CNN',rnn:'RNN',tf:'Transformer'}[id]}</button>`).join('');
+  const AR={
+cnn:{desc:`<strong>How it works:</strong> Convolutional layers apply learned filters (kernels) across the input with a sliding window. Each filter detects a local pattern (edge, curve, texture). Deeper layers combine early patterns into complex features. Max pooling reduces spatial dimensions while retaining key signals. FC layers map the extracted features to class probabilities.`,
+bp:`Visual cortex is hierarchical: V1 detects edges, V2 contours, V4 shapes, IT cortex recognises objects. CNN layers mirror this exactly. V1 neurons learn Gabor filter patterns — identical to what a CNN's first convolutional layer learns from image data.`,
+svg:`<svg viewBox="0 0 560 175" style="width:100%;display:block">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="280" y="18" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Convolutional Neural Network</text>
+<rect x="10" y="50" width="46" height="80" rx="4" fill="rgba(133,183,235,0.15)" stroke="#378ADD" stroke-width="1.5"/>
+<text x="33" y="144" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Input</text><text x="33" y="153" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">32×32×3</text>
+<line x1="56" y1="90" x2="72" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="74" y="40" width="54" height="100" rx="4" fill="rgba(175,169,236,0.15)" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="101" y="154" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Conv+ReLU</text><text x="101" y="163" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">32×32×32</text>
+<line x1="128" y1="90" x2="144" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="146" y="58" width="38" height="64" rx="4" fill="rgba(239,159,39,0.15)" stroke="#BA7517" stroke-width="1.5"/>
+<text x="165" y="135" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">MaxPool</text><text x="165" y="144" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">16×16×32</text>
+<line x1="184" y1="90" x2="200" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="202" y="45" width="54" height="90" rx="4" fill="rgba(175,169,236,0.15)" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="229" y="148" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Conv+ReLU</text><text x="229" y="157" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">16×16×64</text>
+<line x1="256" y1="90" x2="272" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="274" y="64" width="36" height="52" rx="4" fill="rgba(239,159,39,0.15)" stroke="#BA7517" stroke-width="1.5"/>
+<text x="292" y="129" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">MaxPool</text><text x="292" y="138" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">8×8×64</text>
+<line x1="310" y1="90" x2="326" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="328" y="74" width="28" height="32" rx="4" fill="rgba(93,202,165,0.15)" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="342" y="119" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Flatten</text><text x="342" y="128" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">4096</text>
+<line x1="356" y1="90" x2="372" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="374" y="62" width="50" height="56" rx="4" fill="rgba(240,153,123,0.15)" stroke="#D85A30" stroke-width="1.5"/>
+<text x="399" y="132" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">FC+ReLU</text><text x="399" y="141" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">512</text>
+<line x1="424" y1="90" x2="440" y2="90" stroke="#64748B" stroke-width="1" marker-end="url(#a1)"/>
+<rect x="442" y="72" width="48" height="36" rx="4" fill="rgba(151,196,89,0.15)" stroke="#639922" stroke-width="1.5"/>
+<text x="466" y="121" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">Softmax</text><text x="466" y="130" text-anchor="middle" fill="#64748B" font-size="8" font-family="monospace">10 classes</text>
+</svg>`},
+rnn:{desc:`<strong>How it works:</strong> At each time step, the RNN receives the current input x_t and its own previous hidden state h_{t-1}, producing a new hidden state h_t = tanh(W_h·h_{t-1} + W_x·x_t + b). This recurrent connection creates a form of sequential memory. However, the fixed-size hidden state is a bottleneck — information from early time steps fades over long sequences.`,
+bp:`Working memory in the prefrontal cortex maintains recent context — a fixed-capacity buffer analogous to the RNN hidden state. The LSTM's gating mechanism mirrors hippocampal memory consolidation: deciding what information to keep, update, or discard.`,
+svg:`<svg viewBox="0 0 560 200" style="width:100%;display:block">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="280" y="18" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Recurrent Neural Network (unrolled)</text>
+<text x="90" y="40" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">t − 1</text>
+<rect x="57" y="75" width="66" height="42" rx="6" fill="rgba(175,169,236,0.15)" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="90" y="101" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">h_{t-1}</text>
+<line x1="90" y1="155" x2="90" y2="117" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="90" y="168" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">x_{t-1}</text>
+<line x1="90" y1="29" x2="90" y2="22" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="90" y="16" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">y_{t-1}</text>
+<line x1="123" y1="96" x2="247" y2="96" stroke="#7F77DD" stroke-width="1.5" marker-end="url(#a2)" stroke-dasharray="5 3"/>
+<text x="185" y="90" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">h state</text>
+<text x="280" y="40" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">t</text>
+<rect x="247" y="75" width="66" height="42" rx="6" fill="rgba(175,169,236,0.35)" stroke="#7F77DD" stroke-width="2"/>
+<text x="280" y="101" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">h_t</text>
+<line x1="280" y1="155" x2="280" y2="117" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="280" y="168" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">x_t</text>
+<line x1="280" y1="29" x2="280" y2="22" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="280" y="16" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">y_t</text>
+<line x1="313" y1="96" x2="437" y2="96" stroke="#7F77DD" stroke-width="1.5" marker-end="url(#a2)" stroke-dasharray="5 3"/>
+<text x="375" y="90" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">h state</text>
+<text x="470" y="40" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">t + 1</text>
+<rect x="437" y="75" width="66" height="42" rx="6" fill="rgba(175,169,236,0.15)" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="470" y="101" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">h_{t+1}</text>
+<line x1="470" y1="155" x2="470" y2="117" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="470" y="168" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">x_{t+1}</text>
+<line x1="470" y1="29" x2="470" y2="22" stroke="#64748B" stroke-width="1.2" marker-end="url(#a2)"/>
+<text x="470" y="16" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">y_{t+1}</text>
+<text x="280" y="190" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace">h_t = tanh( W_h · h_{t-1} + W_x · x_t + b )</text>
+</svg>`},
+tf:{desc:`<strong>How it works:</strong> Every token attends to every other token simultaneously via multi-head self-attention: Attention(Q,K,V) = softmax(QKᵀ/√dₖ)·V. Results from h heads are concatenated and projected. Layer norm and residual connections (x + F(x)) stabilise training across dozens of stacked blocks.`,
+bp:`Multi-head attention mirrors parallel cortical processing streams — different heads specialise in syntax, semantics, and coreference, just as distinct cortical columns process different stimulus features simultaneously. Residual connections parallel corticothalamic feedback loops.`,
+svg:`<svg viewBox="0 0 560 300" style="width:100%;display:block">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<text x="280" y="18" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace">Transformer Encoder Block</text>
+<rect x="130" y="258" width="300" height="30" rx="5" fill="rgba(133,183,235,0.15)" stroke="#378ADD" stroke-width="1.5"/>
+<text x="280" y="277" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace">Input + Positional Encoding</text>
+<line x1="280" y1="258" x2="280" y2="241" stroke="#64748B" stroke-width="1.2" marker-end="url(#a3)"/>
+<rect x="130" y="208" width="300" height="30" rx="5" fill="rgba(175,169,236,0.25)" stroke="#7F77DD" stroke-width="1.5"/>
+<text x="280" y="227" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">Multi-head Self-Attention</text>
+<line x1="280" y1="208" x2="280" y2="191" stroke="#64748B" stroke-width="1.2" marker-end="url(#a3)"/>
+<rect x="130" y="158" width="300" height="30" rx="5" fill="rgba(93,202,165,0.15)" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="280" y="177" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace">Add &amp; Norm (residual connection)</text>
+<line x1="280" y1="158" x2="280" y2="141" stroke="#64748B" stroke-width="1.2" marker-end="url(#a3)"/>
+<rect x="130" y="108" width="300" height="30" rx="5" fill="rgba(240,153,123,0.15)" stroke="#D85A30" stroke-width="1.5"/>
+<text x="280" y="127" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace">Feed-Forward Network (ReLU)</text>
+<line x1="280" y1="108" x2="280" y2="91" stroke="#64748B" stroke-width="1.2" marker-end="url(#a3)"/>
+<rect x="130" y="58" width="300" height="30" rx="5" fill="rgba(93,202,165,0.15)" stroke="#1D9E75" stroke-width="1.5"/>
+<text x="280" y="77" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace">Add &amp; Norm (residual connection)</text>
+<path d="M430 223 Q498 223 498 168 Q498 108 430 108" fill="none" stroke="#7C3AED" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#a3)"/>
+<text x="510" y="168" fill="#64748B" font-size="9" font-family="monospace" text-anchor="middle">residual</text>
+<path d="M430 123 Q462 123 462 80 Q462 42 430 42" fill="none" stroke="#7C3AED" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#a3)"/>
+<text x="472" y="85" fill="#64748B" font-size="9" font-family="monospace">residual</text>
+<text x="280" y="295" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">× N blocks stacked</text>
+</svg>`},
+  };
+  const cur=AR[a];
+  return`<h2>Architectures</h2><p class="sub">The three most important deep learning architectures — each solving a different problem.</p>
+<div style="margin-bottom:10px">${tabs}</div>
+<div class="card">${cur.svg}</div>
+<div class="card">
+  <p style="font-size:11px;color:var(--t1);line-height:1.75">${cur.desc}</p>
+  <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--bd)">
+    <p style="font-size:10px;color:var(--t2);letter-spacing:1px;margin-bottom:5px">BRAIN PARALLEL</p>
+    <p style="font-size:11px;color:var(--gn);line-height:1.7">${cur.bp}</p>
+  </div>
+</div>`;
+}
+
+function rFC(){
+  const c=CARDS[S.fcIdx];
+  return`<h2>Flashcards</h2><p class="sub">Card ${S.fcIdx+1} of ${CARDS.length}. Click the card to flip and reveal the answer.</p>
+<div class="fcs" onclick="doFlip()">
+<div class="fcc${S.fcFlip?' flip':''}">
+<div class="fcf">
+  <p style="font-size:10px;color:var(--t2);letter-spacing:2px;margin-bottom:11px">QUESTION</p>
+  <p style="font-size:13px;font-weight:500;line-height:1.55">${c.q}</p>
+  <p style="font-size:10px;color:var(--t2);margin-top:13px">tap to flip</p>
+</div>
+<div class="fcf fcb">
+  <p style="font-size:10px;color:var(--gn);letter-spacing:2px;margin-bottom:10px">ANSWER</p>
+  <p style="font-size:11px;color:var(--t1);line-height:1.7">${c.a}</p>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:7px;align-items:center">
+  <button class="btn" onclick="fPrev()">← Prev</button>
+  <button class="btn" onclick="fNext()">Next →</button>
+  <button class="btn grn" onclick="fShuffle()">Shuffle</button>
+  <span style="font-size:10px;color:var(--t2);margin-left:auto">${S.fcIdx+1} / ${CARDS.length}</span>
+</div>
+${pbar(S.fcIdx+1,CARDS.length,'var(--pu)')}
+<div class="card" style="margin-top:2px">
+  <p style="font-size:10px;color:var(--t2);letter-spacing:2px;margin-bottom:7px">STUDY TIP</p>
+  <p style="font-size:11px;color:var(--t2);line-height:1.7">Try to answer before flipping. If you get it right, move on. If wrong, revisit it. After cycling through once, hit <strong>Shuffle</strong> to break the sequence and test real recall.</p>
+</div>`;
+}
+
+function rQZ(){
+  if(S.qzDone){
+    const pct=Math.round(S.qzScore/QUIZ.length*100);
+    const msg=pct>=90?'Outstanding — deep understanding across both fields.':pct>=70?'Great work — solid grasp of the core concepts.':pct>=50?'Good foundation. Review flashcards for anything you missed.':'Keep at it — every section of this dashboard is built to help.';
+    return`<h2>Quiz complete!</h2><p class="sub">${msg}</p>
+<div class="card" style="text-align:center;padding:32px 13px">
+  <div style="font-size:56px;font-weight:500;color:${pct>=70?'var(--gn)':'var(--pu)'}">${pct}%</div>
+  <div style="font-size:13px;color:var(--t2);margin-top:6px">${S.qzScore} correct out of ${QUIZ.length} questions</div>
+</div>
+<button class="btn pri" onclick="qRestart()">↺ Retake quiz</button>`;
+  }
+  const q=QUIZ[S.qzIdx];
+  return`<h2>Quiz</h2><p class="sub">Question ${S.qzIdx+1} of ${QUIZ.length} — ${S.qzScore} correct so far.</p>
+<div class="card">
+  <p style="font-size:13px;font-weight:500;line-height:1.55;margin-bottom:14px">${q.q}</p>
+  <div id="qo">${q.o.map((o,i)=>`<button class="qo" onclick="qAns(${i})">${o}</button>`).join('')}</div>
+  <div id="qe"></div>
+</div>
+${pbar(S.qzIdx,QUIZ.length,'var(--gn)')}`;
+}
+
+function rGL(){
+  const cats=['all','n','m','math','arch'];
+  const cl={all:'All',n:'Neuro',m:'ML',math:'Math',arch:'Arch'};
+  const bgc={n:'rgba(124,58,237,.25)',m:'rgba(16,185,129,.25)',math:'rgba(59,130,246,.25)',arch:'rgba(245,158,11,.25)'};
+  const tc={n:'#A78BFA',m:'#34D399',math:'#60A5FA',arch:'#F59E0B'};
+  const filtered=GLOSS.filter(g=>(S.glCat==='all'||g.c===S.glCat)&&(g.t.toLowerCase().includes(S.glQ)||g.d.toLowerCase().includes(S.glQ)));
+  return`<h2>Glossary</h2><p class="sub">${GLOSS.length} terms across neuroscience, machine learning, mathematics, and architecture.</p>
+<input class="gs" placeholder="Search terms and definitions..." oninput="gSearch(this.value)" value="${S.glQ}">
+<div style="margin-bottom:12px">${cats.map(c=>`<button class="gfb${S.glCat===c?' on':''}" onclick="gCat('${c}')">${cl[c]}</button>`).join('')}</div>
+${filtered.length
+  ? filtered.map(g=>`<div style="padding:10px 12px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;margin-bottom:6px"><div style="display:flex;align-items:center;gap:7px;margin-bottom:4px"><span style="display:inline-block;padding:1px 6px;border-radius:4px;font-size:9px;letter-spacing:1px;font-weight:500;background:${bgc[g.c]};color:${tc[g.c]}">${cl[g.c].toUpperCase()}</span><span style="font-size:12px;font-weight:500">${g.t}</span></div><div style="font-size:11px;color:var(--t2);line-height:1.65">${g.d}</div></div>`).join('')
+  : '<p style="font-size:11px;color:var(--t2)">No terms match your search.</p>'}`;
+}
+
+function rRM(){
+  return`<h2>Learning roadmap</h2><p class="sub">A structured 12+ week path from Python basics to computational neuroscience research. All links are live.</p>
+${ROAD.map(r=>`<div class="rph">
+<div class="rdot" style="background:${r.col}"></div>
+<div style="font-size:12px;font-weight:500;margin-bottom:2px">${r.p}</div>
+<div style="font-size:10px;color:var(--t2);margin-bottom:10px;letter-spacing:1px">${r.w}</div>
+${r.items.map(it=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 11px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;margin-bottom:5px"><span style="font-size:11px;color:var(--t1);flex:1">${it.l}</span><a href="${it.u}" target="_blank" style="font-size:10px;color:#818CF8;text-decoration:none;white-space:nowrap;flex-shrink:0">→ open</a></div>`).join('')}
+</div>`).join('')}`;
+}
+
+function rPG(){
+  const done=S.prog.filter(Boolean).length;
+  const pct=Math.round(done/PROG.length*100);
+  const nc=PROG.filter((p,i)=>p.c==='n'&&S.prog[i]).length;
+  const mc=PROG.filter((p,i)=>p.c==='m'&&S.prog[i]).length;
+  return`<h2>Progress</h2><p class="sub">${done} of ${PROG.length} topics completed (${pct}%). Click any item to mark it done.</p>
+<div class="g2">
+  <div class="card" style="text-align:center;padding:17px 13px"><div style="font-size:36px;font-weight:500;color:var(--pul)">${nc}<span style="font-size:17px">/7</span></div><div style="font-size:10px;color:var(--t2);letter-spacing:1px;margin-top:3px">NEUROSCIENCE</div></div>
+  <div class="card" style="text-align:center;padding:17px 13px"><div style="font-size:36px;font-weight:500;color:var(--gn)">${mc}<span style="font-size:17px">/7</span></div><div style="font-size:10px;color:var(--t2);letter-spacing:1px;margin-top:3px">MACHINE LEARNING</div></div>
+</div>
+${pbar(done,PROG.length,'linear-gradient(90deg,#7C3AED,#10B981)')}
+${PROG.map((p,i)=>`<div class="ck${S.prog[i]?' dn':''}" onclick="pgTog(${i})">
+  <div class="ckb">${S.prog[i]?'✓':''}</div>
+  <span class="ck-l">${p.l}</span>
+  <span style="font-size:9px;color:${p.c==='n'?'var(--pul)':'var(--gn)'};margin-left:auto;flex-shrink:0;letter-spacing:1px">${p.c==='n'?'NEURO':'ML'}</span>
+</div>`).join('')}`;
+}
+
+// ── ACTIONS ────────────────────────────────────────────────────────────────
+function selP(id){S.selPart=id;re();}
+function selB(id){S.selBrain=id;re();}
+function setArch(id){S.arch=id;re();}
+function fpNext(){if(S.fpStep<5){S.fpStep++;re();}}
+function fpReset(){if(S.fpTimer){clearInterval(S.fpTimer);S.fpTimer=null;}S.fpStep=-1;re();}
+function fpAuto(){
+  if(S.fpTimer){clearInterval(S.fpTimer);S.fpTimer=null;re();return;}
+  S.fpTimer=setInterval(()=>{if(S.fpStep<5){S.fpStep++;re();}else{clearInterval(S.fpTimer);S.fpTimer=null;re();}},1600);
+  re();
+}
+function doFlip(){S.fcFlip=!S.fcFlip;re();}
+function fNext(){S.fcIdx=(S.fcIdx+1)%CARDS.length;S.fcFlip=false;re();}
+function fPrev(){S.fcIdx=(S.fcIdx-1+CARDS.length)%CARDS.length;S.fcFlip=false;re();}
+function fShuffle(){S.fcIdx=Math.floor(Math.random()*CARDS.length);S.fcFlip=false;re();}
+function qAns(i){
+  const q=QUIZ[S.qzIdx];
+  document.querySelectorAll('.qo').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.a)b.classList.add('ok');
+    else if(j===i)b.classList.add('no');
+  });
+  if(i===q.a)S.qzScore++;
+  document.getElementById('qe').innerHTML=`<div style="padding:10px 12px;background:var(--bg0);border-radius:8px;font-size:11px;color:var(--t2);line-height:1.7;margin-top:10px">${q.e}<br><br><button class="btn pri" style="margin-top:5px" onclick="qNext()">Next question →</button></div>`;
+}
+function qNext(){if(S.qzIdx<QUIZ.length-1){S.qzIdx++;re();}else{S.qzDone=true;re();}}
+function qRestart(){S.qzIdx=0;S.qzScore=0;S.qzDone=false;re();}
+function gCat(c){S.glCat=c;re();}
+function gSearch(v){S.glQ=v.toLowerCase();re();}
+function pgTog(i){S.prog[i]=!S.prog[i];re();}
+
+// ── ROUTER ─────────────────────────────────────────────────────────────────
+const TABS={ov:rOV,nr:rNR,br:rBR,fp:rFP,ar:rAR,fc:rFC,qz:rQZ,gl:rGL,rm:rRM,pg:rPG};
+function sw(id,el){
+  document.querySelectorAll('.t').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  _tab=id;
+  re();
+}
+function re(){document.getElementById('ct').innerHTML=TABS[_tab]();}
+re();
+</script>
+</body>
+</html>
