@@ -1,0 +1,410 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import CrossSection from '../components/CrossSection.astro';
+import LayerStack from '../components/LayerStack.astro';
+import Timeline from '../components/Timeline.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Skin Layers' },
+  { href: '#crosssection', label: 'Cross-Section' },
+  { href: '#thermo', label: 'Temperature' },
+  { href: '#wound', label: 'Wound Healing' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'🛡️', title:'Epidermis — The Outer Wall', body:'The outermost layer, 0.05–1.5 mm thick. Five sub-layers in thick skin. Renews itself every ~28 days. Contains keratinocytes (95%), melanocytes (pigment), Langerhans cells (immune), and Merkel cells (touch).', tags:['No blood vessels','28-day turnover','Keratinocytes'], info:[{label:'Thickness',value:'0.05–1.5 mm'},{label:'Sub-layers',value:'5'},{label:'Renewal',value:'~28 days'}] },
+  { num:'02', emoji:'🏗️', title:'Dermis — The Engineered Layer', body:'The thick middle layer. Houses blood vessels, nerves, hair follicles, sweat glands, sebaceous glands, and collagen + elastin fibres that give skin strength and elasticity.', tags:['Blood vessels','Nerve endings','Glands + follicles'], info:[{label:'Thickness',value:'1.5–4 mm'},{label:'Contains',value:'Vessels, nerves, glands'}] },
+  { num:'03', emoji:'🌡️', title:'Hypodermis — Insulation & Padding', body:'The subcutaneous fat layer beneath dermis. Insulates against cold, cushions against impact, stores energy. Thickness varies widely across the body.', tags:['Subcutaneous fat','Insulation','Energy store'], info:[{label:'Function',value:'Insulation + cushion'},{label:'Composition',value:'Mostly adipose tissue'}] },
+  { num:'04', emoji:'💧', title:'Sweat Glands — Cooling', body:'~3 million sweat glands. Eccrine glands (everywhere) release watery sweat for temperature regulation. Apocrine glands (armpits, groin) release thicker, odor-prone sweat.', tags:['~3 M glands','Eccrine + apocrine'], info:[{label:'Glands',value:'~3 M'},{label:'Output',value:'up to 10 L/day (extreme heat)'}] },
+  { num:'05', emoji:'💆', title:'Sebaceous Glands — Lubrication', body:'Open into hair follicles. Secrete <em>sebum</em> — an oily mixture that waterproofs skin and hair. Most active during puberty (acne).', tags:['Sebum','Waterproofing','Hair follicles'], info:[{label:'Most active',value:'Puberty'},{label:'Location',value:'Skin + scalp'}] },
+];
+
+const organs = [
+  { icon:'🛡️', name:'Epidermis', latin:'epidermis', description:'The waterproof, antimicrobial barrier. Five layers in thick skin; renews itself every 28 days.', stats:[{label:'Layers',value:'5'},{label:'Turnover',value:'~28 days'}] },
+  { icon:'🏗️', name:'Dermis', latin:'dermis', description:'The structural layer — collagen + elastin scaffolding holding vessels, nerves, glands, and follicles.', stats:[{label:'Strength',value:'Collagen 70%'},{label:'Elasticity',value:'Elastin'}] },
+  { icon:'🧬', name:'Melanocytes', latin:'melanocytes', description:'Pigment-producing cells in the deepest epidermis. Transfer melanin to keratinocytes for UV protection.', stats:[{label:'Density',value:'~1500/mm²'},{label:'Same in all races',value:'Yes — varies in output'}] },
+  { icon:'💧', name:'Sweat Glands', latin:'glandulae sudoriferae', description:'~3 million glands. Eccrine for thermoregulation, apocrine in armpits/groin.', stats:[{label:'Count',value:'~3 M'},{label:'Types',value:'2'}] },
+  { icon:'💆', name:'Sebaceous Glands', latin:'glandulae sebaceae', description:'Open into hair follicles. Make sebum — oily, waterproof, antibacterial.', stats:[{label:'Located',value:'Most skin'},{label:'Most dense',value:'Face, scalp'}] },
+  { icon:'🦰', name:'Hair Follicles', latin:'folliculi pili', description:'~5 million on the body — only palms, soles, and lips lack them. Hair growth cycles: 2–7 years on the scalp.', stats:[{label:'Body total',value:'~5 M'},{label:'Scalp',value:'~100k'}] },
+];
+
+const tips = [
+  { emoji:'☀️', title:'SPF Daily', body:'Daily broad-spectrum SPF 30+ even on cloudy days reduces skin cancer, photoaging, and pigmentation. Reapply every 2 hours in direct sun.' },
+  { emoji:'💧', title:'Hydrate', body:'Topical moisturisers + adequate water support skin barrier function. Look for ceramides, hyaluronic acid, glycerin.' },
+  { emoji:'😴', title:'Sleep', body:'Skin barrier repair peaks at night. Chronic sleep deprivation increases trans-epidermal water loss and visible aging.' },
+  { emoji:'🧼', title:'Gentle Cleansing', body:'Hot showers, harsh soaps, and aggressive scrubbing damage the skin barrier. Lukewarm water, pH-balanced cleanser, pat dry.' },
+  { emoji:'🌅', title:'Avoid Peak Sun', body:'UV is strongest 10am–4pm. Hats, shade, long sleeves are more reliable than sunscreen alone. Avoid tanning beds entirely.' },
+  { emoji:'🔍', title:'Mole Checks', body:'Annual full-skin self-exams. Watch for ABCDE: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolution. See a derm if anything changes.' },
+];
+---
+
+<BaseLayout title="The Human Integumentary System — A Visual Guide" systemClass="system-integumentary" navLabel="Integumentary System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 11 · Integumentary"
+    titleMain="The Human"
+    titleEm="Integumentary"
+    titleSuffix="System"
+    subtitle="Two square metres of skin — your largest organ. A waterproof barrier, a temperature regulator, a sense organ, a vitamin D factory. Renewed entirely every month."
+    stats={[
+      { value: '~2 m²', label: 'Skin Area' },
+      { value: '~28 d', label: 'Turnover' },
+      { value: '1.5 kg', label: 'Shed / year' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+
+      <!-- Skin highlight outline -->
+      <path d="M130,138 Q118,162 116,222 Q114,294 120,365 Q140,385 180,388 Q220,385 240,365 Q246,294 244,222 Q242,162 230,138" fill="none" stroke="#5b7a3a" stroke-width="3" opacity=".75" stroke-dasharray="6,3"/>
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="none" stroke="#5b7a3a" stroke-width="2.5" opacity=".75" stroke-dasharray="6,3"/>
+
+      <!-- Decorative dots representing pores/follicles -->
+      <g fill="#5b7a3a" opacity=".5">
+        {Array.from({length: 25}).map((_, i) => {
+          const x = 100 + Math.random() * 160;
+          const y = 150 + Math.random() * 230;
+          return <circle cx={x} cy={y} r="1"/>;
+        })}
+      </g>
+
+      <!-- Stats overlay -->
+      <text x="180" y="260" fill="#5b7a3a" font-size="11" font-family="serif" font-style="italic" text-anchor="middle" opacity=".8">~ 2 m² skin</text>
+      <text x="180" y="278" fill="#5b7a3a" font-size="9" font-family="monospace" text-anchor="middle" opacity=".7">~ 5 M hair follicles</text>
+      <text x="180" y="294" fill="#5b7a3a" font-size="9" font-family="monospace" text-anchor="middle" opacity=".7">~ 3 M sweat glands</text>
+
+      <!-- Labels -->
+      <line x1="240" y1="200" x2="270" y2="195" stroke="rgba(91,122,58,.6)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="273" y="197" fill="rgba(91,122,58,.9)" font-size="9" font-family="monospace">Epidermis</text>
+      <line x1="244" y1="280" x2="270" y2="280" stroke="rgba(91,122,58,.6)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="273" y="282" fill="rgba(91,122,58,.9)" font-size="9" font-family="monospace">Dermis</text>
+      <line x1="240" y1="360" x2="270" y2="360" stroke="rgba(91,122,58,.6)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="273" y="362" fill="rgba(91,122,58,.9)" font-size="9" font-family="monospace">Hypodermis</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="Layer by Layer" title="The Skin's Five Functional Stations" highlight="Five Stations"
+        body="Skin is not one thing — it's a layered city, each level doing different jobs." />
+      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="The Players" title="Cells, Glands & Appendages" highlight="Appendages"
+        body="The integumentary system includes skin and its appendages — hair, nails, glands. All work as one organ system." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- SKIN LAYER STACK -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="The Five Epidermis Layers" title="From Surface to Base" highlight="Surface to Base"
+        body="The epidermis itself is five micro-layers. Skin cells are born at the bottom and migrate up, dying and flattening as they reach the surface." />
+      <LayerStack
+        title="Epidermal layers (thick skin)"
+        caption="In thin skin (most of body) the stratum lucidum is absent. Total epidermal thickness varies from 0.05 mm (eyelids) to 1.5 mm (soles)."
+        topLabel="Surface"
+        bottomLabel="Deep"
+        layers={[
+          { name:'Stratum Corneum', sublabel:'corneocytes — dead, flattened', thickness:'~15–30 layers', description:'Dead, flattened cells full of keratin. Sheds constantly — ~1 g per day. Forms the actual waterproof barrier.', color:'#d4c4a8' },
+          { name:'Stratum Lucidum', sublabel:'clear cells (thick skin only)', thickness:'~3 layers', description:'Thin transparent layer found only in palms and soles. Cells contain eleidin (a precursor to keratin).', color:'#c4b89c' },
+          { name:'Stratum Granulosum', sublabel:'granular cells', thickness:'~3–5 layers', description:'Cells start dying and filling with keratin granules. Also releases lipids that seal the layers above.', color:'#a89880' },
+          { name:'Stratum Spinosum', sublabel:'prickle cells', thickness:'~8–10 layers', description:'Spiny-looking cells linked by desmosomes. Langerhans (immune) cells live here.', color:'#8b7d65' },
+          { name:'Stratum Basale', sublabel:'germinal layer', thickness:'1 cell layer', description:'Where new skin cells are born by mitosis. Melanocytes and Merkel cells also live here.', color:'#5b7a3a' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- SKIN CROSS-SECTION -->
+  <section id="crosssection">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="The Whole Picture" title="Skin Cross-Section" highlight="Cross-Section"
+        body="Zoom out from the epidermis and you see the full skin organ — dermis with all its inhabitants, plus the fatty hypodermis below." />
+      <CrossSection
+        title="A patch of skin, top to bottom"
+        caption="Multiple organs in one — epidermis (barrier), dermis (vessels + nerves + glands + follicles), hypodermis (insulation)."
+        callouts={[
+          { side:'left', top:'8%', label:'Epidermis', description:'5-layer barrier, no blood vessels', color:'#5b7a3a' },
+          { side:'left', top:'30%', label:'Sebaceous gland', description:'Oils the hair shaft and surface', color:'#c8681a' },
+          { side:'left', top:'55%', label:'Sweat gland (eccrine)', description:'Coiled tube — secretes watery sweat for cooling', color:'#3b4d8a' },
+          { side:'left', top:'80%', label:'Hypodermis (fat)', description:'Insulation, padding, energy storage', color:'#c49a3a' },
+          { side:'right', top:'15%', label:'Hair shaft', description:'Dead keratin; growth from follicle below', color:'#7a6a5e' },
+          { side:'right', top:'40%', label:'Touch receptor', description:'Meissner, Pacinian, Merkel, Ruffini — different touch types', color:'#6d3f6b' },
+          { side:'right', top:'65%', label:'Blood capillaries', description:'Bring nutrients, take waste, regulate skin temperature', color:'#c24e4e' },
+          { side:'right', top:'88%', label:'Nerve fibres', description:'Free nerve endings sense temperature, pain, light touch', color:'#1a6b5a' },
+        ]}
+      >
+        <svg viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+          <!-- Epidermis bands -->
+          <rect x="20" y="20" width="280" height="14" fill="#d4c4a8" stroke="#a89880" stroke-width="1"/>
+          <rect x="20" y="34" width="280" height="10" fill="#a89880"/>
+          <rect x="20" y="44" width="280" height="14" fill="#8b7d65"/>
+          <rect x="20" y="58" width="280" height="8" fill="#5b7a3a"/>
+
+          <!-- Hair shaft above epidermis -->
+          <line x1="200" y1="22" x2="195" y2="-5" stroke="#7a6a5e" stroke-width="3"/>
+
+          <!-- Dermis -->
+          <rect x="20" y="66" width="280" height="200" fill="rgba(196,154,58,.18)" stroke="#a89880" stroke-width="1"/>
+
+          <!-- Hair follicle -->
+          <ellipse cx="195" cy="160" rx="10" ry="60" fill="rgba(122,106,94,.4)" stroke="#7a6a5e" stroke-width="1.5"/>
+          <line x1="195" y1="100" x2="195" y2="220" stroke="#7a6a5e" stroke-width="2"/>
+          <!-- Sebaceous gland attached to follicle -->
+          <ellipse cx="180" cy="110" rx="10" ry="14" fill="rgba(200,104,26,.55)" stroke="#c8681a" stroke-width="1.5"/>
+
+          <!-- Sweat gland (coiled tube) -->
+          <path d="M60,180 Q50,200 60,220 Q70,240 50,260 Q40,280 55,300" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
+          <path d="M60,180 Q60,140 80,100 Q90,80 90,66" stroke="#3b4d8a" stroke-width="2" fill="none"/>
+
+          <!-- Touch receptor (Pacinian corpuscle - layered onion shape) -->
+          <ellipse cx="120" cy="180" rx="14" ry="10" fill="none" stroke="#6d3f6b" stroke-width="1.5"/>
+          <ellipse cx="120" cy="180" rx="9" ry="6" fill="none" stroke="#6d3f6b" stroke-width="1"/>
+          <ellipse cx="120" cy="180" rx="4" ry="3" fill="#6d3f6b"/>
+          <text x="120" y="200" font-size="7" font-family="monospace" text-anchor="middle" fill="#6d3f6b">touch</text>
+
+          <!-- Blood capillaries (squiggles) -->
+          <g stroke="#c24e4e" stroke-width="1.5" fill="none">
+            <path d="M30,210 Q60,205 90,215 Q120,220 150,210"/>
+            <path d="M150,220 Q180,215 210,225 Q240,230 280,220"/>
+            <path d="M30,240 Q70,245 110,235 Q140,232 170,243"/>
+          </g>
+
+          <!-- Nerve fibres (dashed lines reaching up to surface) -->
+          <g stroke="#1a6b5a" stroke-width="1" fill="none" stroke-dasharray="2,2">
+            <path d="M250,260 Q255,200 245,140 Q240,90 230,66"/>
+            <path d="M270,260 Q265,180 280,100 Q280,80 275,66"/>
+          </g>
+
+          <!-- Hypodermis -->
+          <rect x="20" y="270" width="280" height="100" fill="rgba(196,154,58,.35)" stroke="#a89880" stroke-width="1"/>
+          <!-- Fat cells -->
+          <g fill="rgba(196,154,58,.55)" stroke="#a47e1e" stroke-width=".8">
+            {[40,80,120,160,200,240,280].map(x => (
+              <g>
+                <circle cx={x} cy="295" r="11"/>
+                <circle cx={x - 18} cy="320" r="11"/>
+                <circle cx={x} cy="345" r="11"/>
+              </g>
+            ))}
+          </g>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- THERMOREGULATION -->
+  <section id="thermo">
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="Living Thermostat" title="Hot · Cold · Just Right" highlight="Living Thermostat"
+        body="Skin keeps your core within 0.5°C of 37°C. Two main strategies: vasoreactions for heat, sweating for cooling, shivering for warming." />
+      <div class="thermo-grid reveal">
+        <div class="thermo-card thermo-hot">
+          <div class="thermo-emoji">🔥</div>
+          <h4>Too Hot</h4>
+          <ul>
+            <li><strong>Vasodilation</strong> — blood vessels widen, more heat radiates from skin (red flush)</li>
+            <li><strong>Sweat</strong> — evaporative cooling: 1 mL of sweat = ~580 cal of heat removed</li>
+            <li><strong>Behavioural</strong> — seek shade, remove clothing, drink cool water</li>
+          </ul>
+        </div>
+        <div class="thermo-card thermo-cold">
+          <div class="thermo-emoji">🥶</div>
+          <h4>Too Cold</h4>
+          <ul>
+            <li><strong>Vasoconstriction</strong> — vessels narrow, keep blood (and heat) deep (pale, blue tinge)</li>
+            <li><strong>Shivering</strong> — involuntary muscle contractions generate heat (up to 5× resting metabolism)</li>
+            <li><strong>Piloerection</strong> — hairs stand up (less effective in humans — goosebumps)</li>
+            <li><strong>Brown fat</strong> — specialised fat burns to make heat (esp. in infants)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOUND HEALING -->
+  <section id="wound">
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="Self-Repair" title="The Wound Healing Timeline" highlight="Wound Healing"
+        body="A cut to your skin starts a 4-stage repair process that can take weeks to months for full remodelling." />
+      <Timeline
+        title="A wound from cut to scar"
+        caption="The first three phases happen in days. Remodelling continues for up to a year."
+        startLabel="Hour 0"
+        totalLabel="Up to 1 year"
+        phases={[
+          { label:'Haemostasis', weight:1, color:'#c24e4e', anchor:'Min 0–10', detail:'Vessels constrict, platelets aggregate, fibrin clot forms. Bleeding stops.' },
+          { label:'Inflammation', weight:3, color:'#c8681a', anchor:'Day 0–3', detail:'Neutrophils + macrophages clear bacteria and debris. Redness, swelling, warmth, pain.' },
+          { label:'Proliferation', weight:6, color:'#1a6b5a', anchor:'Day 3–21', detail:'New blood vessels (angiogenesis), collagen lay-down, re-epithelialisation. Wound closes.' },
+          { label:'Remodelling', weight:20, color:'#6d3f6b', anchor:'Day 21 — 1 year', detail:'Collagen reorganises along stress lines. Scar matures and fades. Final tensile strength: ~80% of original.' },
+        ]}
+        overlays={[
+          { name:'Scab', color:'#c24e4e', description:'Forms by day 1' },
+          { name:'New skin', color:'#1a6b5a', description:'Re-epithelialised by ~day 14' },
+          { name:'Mature scar', color:'#6d3f6b', description:'Final form ~12 months' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- UV / MELANIN -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="Sun Defence" title="UV → Melanin Response" highlight="Melanin Response"
+        body="Melanocytes manufacture melanin and transfer it to keratinocytes, where it forms a cap over each cell's nucleus — physically shielding DNA from UV damage." />
+      <div class="melanin-diagram reveal">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- UV rays from sun -->
+          <text x="50" y="30" font-size="24">☀️</text>
+          <g stroke="#c49a3a" stroke-width="2" fill="none" opacity=".8">
+            <line x1="55" y1="40" x2="120" y2="100"/>
+            <line x1="65" y1="40" x2="160" y2="120"/>
+            <line x1="75" y1="40" x2="200" y2="110"/>
+            <line x1="85" y1="40" x2="240" y2="130"/>
+          </g>
+          <text x="170" y="80" font-size="10" font-family="monospace" fill="#c49a3a">UV-A / UV-B</text>
+
+          <!-- Skin -->
+          <rect x="100" y="100" width="450" height="20" fill="#d4c4a8"/>
+          <text x="105" y="115" font-size="9" font-family="monospace" fill="#7a6a5e">stratum corneum</text>
+          <rect x="100" y="120" width="450" height="30" fill="#a89880"/>
+          <text x="105" y="140" font-size="9" font-family="monospace" fill="#7a6a5e">spinosum + granulosum</text>
+          <rect x="100" y="150" width="450" height="20" fill="#5b7a3a" opacity=".5"/>
+          <text x="105" y="165" font-size="9" font-family="monospace" fill="white">stratum basale</text>
+
+          <!-- Melanocyte (basale, branching) -->
+          <g transform="translate(280,165)">
+            <circle cx="0" cy="0" r="10" fill="#3a2820" stroke="#1e1410" stroke-width="1.5"/>
+            <!-- Dendrites reaching up into keratinocytes -->
+            <line x1="-3" y1="-8" x2="-15" y2="-30" stroke="#3a2820" stroke-width="2"/>
+            <line x1="3" y1="-8" x2="15" y2="-25" stroke="#3a2820" stroke-width="2"/>
+            <line x1="0" y1="-10" x2="0" y2="-40" stroke="#3a2820" stroke-width="2"/>
+            <text x="0" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#3a2820">melanocyte</text>
+          </g>
+
+          <!-- Keratinocytes with melanin caps over nuclei -->
+          <g transform="translate(380,140)">
+            <ellipse cx="0" cy="0" rx="15" ry="12" fill="rgba(168,152,128,.7)" stroke="#7a6a5e" stroke-width="1"/>
+            <circle cx="0" cy="2" r="4" fill="#7a6a5e"/>
+            <!-- Melanin cap over nucleus -->
+            <path d="M-5,-2 Q0,-8 5,-2" fill="#3a2820"/>
+          </g>
+          <g transform="translate(420,135)">
+            <ellipse cx="0" cy="0" rx="15" ry="12" fill="rgba(168,152,128,.7)" stroke="#7a6a5e" stroke-width="1"/>
+            <circle cx="0" cy="2" r="4" fill="#7a6a5e"/>
+            <path d="M-5,-2 Q0,-8 5,-2" fill="#3a2820"/>
+          </g>
+          <g transform="translate(460,140)">
+            <ellipse cx="0" cy="0" rx="15" ry="12" fill="rgba(168,152,128,.7)" stroke="#7a6a5e" stroke-width="1"/>
+            <circle cx="0" cy="2" r="4" fill="#7a6a5e"/>
+            <path d="M-5,-2 Q0,-8 5,-2" fill="#3a2820"/>
+          </g>
+          <text x="430" y="175" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a6a5e">keratinocytes w/ melanin shields</text>
+
+          <!-- Arrows from melanocyte to keratinocytes -->
+          <g stroke="#3a2820" stroke-width="1" fill="none" stroke-dasharray="3,2">
+            <path d="M300,160 L370,140"/>
+            <path d="M305,158 L410,135"/>
+            <path d="M310,156 L450,140"/>
+          </g>
+
+          <!-- Step labels -->
+          <text x="60" y="200" font-size="10" font-family="serif" fill="#c49a3a">1. UV hits skin →</text>
+          <text x="200" y="200" font-size="10" font-family="serif" fill="#3a2820">2. Melanocyte makes melanin →</text>
+          <text x="400" y="200" font-size="10" font-family="serif" fill="#3a2820">3. Caps over keratinocyte nucleus →</text>
+          <text x="220" y="245" font-size="11" font-family="serif" font-style="italic" fill="#5b7a3a">"Tanning" is your DNA being shielded from further UV damage.</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="By the Numbers" title="Integumentary System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Total area" value="~2 m²" description="Surface area of an adult's skin — the body's largest organ." />
+        <FactCard label="Weight" value="~4 kg" description="Skin accounts for about 16% of body weight." tone="amber" />
+        <FactCard label="Renewal" value="~28 d" description="The epidermis completely replaces itself every 4 weeks." tone="gold" />
+        <FactCard label="Sheds / year" value="~1.5 kg" description="Dead skin cells make up a major share of household dust." tone="rose" />
+        <FactCard label="Sweat / day" value="0.5–1 L" description="Up to 10 L in extreme heat or heavy exercise." tone="accent2" />
+        <FactCard label="Hair on head" value="~100k" description="Total body hair ~5 million. Only palms, soles, lips lack follicles." />
+        <FactCard label="Hair growth" value="~1 cm/mo" description="Scalp hair grows ~1 cm/month; nails grow ~3 mm/month." tone="amber" />
+        <FactCard label="Cells/cm²" value="~1500" description="Approximate sensory receptor density on fingertips — among the highest in the body." tone="accent2" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Skin" highlight="Your Skin"
+        body="Skin reflects total-body health, and many skin conditions respond strongly to sleep, sun protection, hydration, and gentle care." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+
+  .thermo-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;
+  }
+  @media(max-width:700px) { .thermo-grid { grid-template-columns:1fr; } }
+  .thermo-card {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:16px; padding:1.6rem;
+    border-left:4px solid var(--accent);
+  }
+  .thermo-hot { border-left-color:#c24e4e; }
+  .thermo-cold { border-left-color:#3b4d8a; }
+  .thermo-emoji { font-size:2rem; line-height:1; }
+  .thermo-card h4 {
+    font-family:var(--serif); font-size:1.2rem; margin:.4rem 0 1rem;
+  }
+  .thermo-card ul {
+    list-style:none; padding:0;
+    display:flex; flex-direction:column; gap:.5rem;
+    font-size:.86rem; color:var(--muted); line-height:1.55;
+  }
+  .thermo-card ul li::before {
+    content:'→ '; color:var(--accent); font-family:var(--mono);
+  }
+  .thermo-hot li::before { color:#c24e4e; }
+  .thermo-cold li::before { color:#3b4d8a; }
+
+  .melanin-diagram {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:20px; padding:1.8rem; margin-top:2rem;
+  }
+  .melanin-diagram svg { width:100%; height:auto; max-width:700px; display:block; margin:0 auto; }
+</style>

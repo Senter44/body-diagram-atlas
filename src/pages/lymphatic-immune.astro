@@ -1,0 +1,418 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import HotspotImage from '../components/HotspotImage.astro';
+import ComparisonGrid from '../components/ComparisonGrid.astro';
+import Timeline from '../components/Timeline.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Defense Stages' },
+  { href: '#nodes', label: 'Lymph Map' },
+  { href: '#cells', label: 'White Cells' },
+  { href: '#timeline', label: 'Response Timeline' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'🛡️', title:'Physical Barriers', body:'Skin (your largest organ), mucus, stomach acid, tears, saliva — most pathogens never get past these. Skin alone blocks 99% of would-be invaders.', tags:['Skin','Mucus','Acid','Tears'], info:[{label:'Skin barrier',value:'~2 m²'},{label:'Stomach pH',value:'1.5'}] },
+  { num:'02', emoji:'🚨', title:'Innate Response — Within Minutes', body:'If a pathogen breaches the barrier, innate immune cells (neutrophils, macrophages) recognise generic "pathogen patterns" and attack within minutes. Inflammation, fever, swelling.', tags:['Neutrophils','Macrophages','Inflammation','Non-specific'], info:[{label:'Response time',value:'minutes'},{label:'Memory',value:'None'}] },
+  { num:'03', emoji:'🎯', title:'Antigen Presentation', body:'Dendritic cells gulp the pathogen and carry pieces (antigens) to lymph nodes, where they display them to T cells.', tags:['Dendritic cells','Antigen display','Lymph nodes'], info:[{label:'Travel time',value:'hours'},{label:'Antigens',value:'unique to pathogen'}] },
+  { num:'04', emoji:'🧬', title:'Adaptive Response — Specific Strike', body:'T cells that match the antigen multiply and coordinate the attack. B cells produce <strong>antibodies</strong> targeting the specific pathogen. Takes ~1 week first time.', tags:['T cells','B cells','Antibodies','Specific'], info:[{label:'First exposure',value:'~7–14 days'},{label:'Antibody types',value:'5'}] },
+  { num:'05', emoji:'🧠', title:'Memory Cells', body:'After the threat clears, some T and B cells become <em>memory cells</em>. Next exposure to the same pathogen — response is faster (hours) and stronger. This is how vaccines work.', tags:['Memory cells','Lifelong protection','Vaccination'], info:[{label:'Second response',value:'hours'},{label:'Duration',value:'years–life'}] },
+];
+
+const organs = [
+  { icon:'🫘', name:'Spleen', latin:'lien', description:'Largest lymphatic organ. Filters blood, recycles old red cells, stages immune responses to blood-borne pathogens.', stats:[{label:'Size',value:'~12 cm'},{label:'Location',value:'Upper-left abdomen'}] },
+  { icon:'🌿', name:'Thymus', latin:'thymus', description:'Where T cells mature and learn to distinguish self from non-self. Largest in childhood; shrinks with age.', stats:[{label:'Peak size',value:'Puberty'},{label:'After 50',value:'Mostly fat'}] },
+  { icon:'⭕', name:'Lymph Nodes', latin:'nodi lymphoidei', description:'~600 bean-shaped filter stations along lymph vessels. Where dendritic cells present antigens to T cells.', stats:[{label:'Count',value:'~600'},{label:'Size',value:'1–25 mm'}] },
+  { icon:'🦴', name:'Bone Marrow', latin:'medulla ossium', description:'Where all immune cells are born. Stem cells differentiate into white cells, red cells, and platelets.', stats:[{label:'Cells/sec',value:'~M new immune cells'},{label:'Cell types',value:'All blood lineages'}] },
+  { icon:'🦠', name:'Tonsils', latin:'tonsillae', description:'Lymphoid tissue at the throat — first line against airborne and ingested pathogens. Largest in childhood.', stats:[{label:'Number',value:'3 pairs'},{label:'Role',value:'Throat sentinel'}] },
+  { icon:'📡', name:'Lymph Vessels', latin:'vasa lymphatica', description:'Thin-walled vessels that carry lymph (filtered tissue fluid) from tissues back to bloodstream. No central pump — relies on muscle movement.', stats:[{label:'Length',value:'~total: ~hundreds of km'},{label:'Direction',value:'One-way (toward heart)'}] },
+];
+
+const tips = [
+  { emoji:'😴', title:'Sleep', body:'Immune cells are heavily produced and re-equipped during sleep. <7h doubles cold susceptibility. Consistent 7–9h is one of the strongest immune supports.' },
+  { emoji:'💉', title:'Vaccinate', body:'Vaccines train memory cells without the disease. Annual flu, scheduled boosters, travel-specific, COVID — discuss with your doctor.' },
+  { emoji:'🧼', title:'Hygiene', body:'Handwashing remains the single most effective intervention against respiratory + GI infections. 20 seconds with soap.' },
+  { emoji:'🌾', title:'Fibre + Diversity', body:'A diverse gut microbiome trains and modulates immunity. 30+ plant foods per week. Fermented foods (kimchi, yoghurt, kefir) help.' },
+  { emoji:'🏃', title:'Moderate Exercise', body:'Daily movement boosts immune surveillance. But avoid overtraining — extreme endurance temporarily suppresses immunity.' },
+  { emoji:'☀️', title:'Vitamin D', body:'Low vit D is linked to higher infection rates. Sun, oily fish, fortified foods, or supplement (if levels are low).' },
+];
+---
+
+<BaseLayout title="The Human Lymphatic & Immune System — A Visual Guide" systemClass="system-lymphatic" navLabel="Lymphatic / Immune" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 08 · Lymphatic / Immune"
+    titleMain="The Human"
+    titleEm="Immune"
+    titleSuffix="System"
+    subtitle="A standing army of 100 billion cells, 600 lymph nodes, and a memory that lasts a lifetime — recognising self from non-self, remembering every past invader."
+    stats={[
+      { value: '~600', label: 'Lymph Nodes' },
+      { value: '100 B', label: 'Immune Cells' },
+      { value: '5', label: 'White Cell Types' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+
+      <!-- Lymph nodes (scattered) -->
+      <g fill="#2a8a72">
+        <circle cx="155" cy="135" r="4" opacity=".85"/>
+        <circle cx="205" cy="135" r="4" opacity=".85"/>
+        <circle cx="125" cy="175" r="4" opacity=".85"/>
+        <circle cx="235" cy="175" r="4" opacity=".85"/>
+        <circle cx="148" cy="350" r="4" opacity=".85"/>
+        <circle cx="212" cy="350" r="4" opacity=".85"/>
+        <circle cx="180" cy="195" r="4" opacity=".75"/>
+        <circle cx="180" cy="295" r="4" opacity=".75"/>
+      </g>
+      <!-- Spleen (upper left abdomen) -->
+      <ellipse cx="218" cy="220" rx="11" ry="16" fill="#2a8a72" opacity=".65" stroke="#1f6b58" stroke-width="1"/>
+      <!-- Thymus -->
+      <ellipse cx="180" cy="160" rx="9" ry="12" fill="#2a8a72" opacity=".55" stroke="#1f6b58" stroke-width="1"/>
+      <!-- Tonsils -->
+      <circle cx="173" cy="100" r="3" fill="#2a8a72" opacity=".8"/>
+      <circle cx="187" cy="100" r="3" fill="#2a8a72" opacity=".8"/>
+      <!-- Lymph vessels (dashed) -->
+      <g stroke="#2a8a72" stroke-width="1.2" fill="none" opacity=".5" stroke-dasharray="2,3">
+        <path d="M180,140 Q170,200 165,300"/>
+        <path d="M180,140 Q190,200 195,300"/>
+        <path d="M155,135 Q140,200 148,350"/>
+        <path d="M205,135 Q220,200 212,350"/>
+      </g>
+      <!-- Bone marrow indicator (hip) -->
+      <ellipse cx="180" cy="378" rx="32" ry="8" fill="#a83838" opacity=".25"/>
+      <text x="245" y="380" font-size="8" font-family="monospace" fill="#a83838">marrow</text>
+
+      <!-- Labels -->
+      <line x1="190" y1="100" x2="260" y2="92" stroke="rgba(42,138,114,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="94" fill="rgba(42,138,114,.9)" font-size="9" font-family="monospace">Tonsils</text>
+      <line x1="195" y1="160" x2="260" y2="160" stroke="rgba(42,138,114,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="162" fill="rgba(42,138,114,.9)" font-size="9" font-family="monospace">Thymus</text>
+      <line x1="229" y1="220" x2="265" y2="220" stroke="rgba(42,138,114,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="268" y="222" fill="rgba(42,138,114,.9)" font-size="9" font-family="monospace">Spleen</text>
+      <line x1="155" y1="135" x2="60" y2="135" stroke="rgba(42,138,114,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="20" y="137" fill="rgba(42,138,114,.9)" font-size="9" font-family="monospace">Lymph nodes</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="Defense in Depth" title="The Five-Stage Defense" highlight="Five-Stage Defense"
+        body="Your immune system doesn't have one strategy — it has five overlapping layers, from passive barriers to lifelong memory." />
+      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="The Organs" title="Where the Army Lives" highlight="Army Lives"
+        body="Immune cells are made, trained, stored, and deployed across multiple specialised organs and vessels." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- LYMPH NODE DISTRIBUTION -->
+  <section id="nodes">
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="The Network" title="Lymph Node Distribution" highlight="Distribution"
+        body="Your ~600 lymph nodes cluster in strategic regions — wherever lymph drains from key tissues. Many are palpable when swollen." />
+      <HotspotImage
+        hotspots={[
+          { id:'cervical', x:'50%', y:'14%', label:'Cervical (neck)', description:'~30 nodes drain head and neck. Swell with throat infections.', color:'#2a8a72' },
+          { id:'axillary', x:'25%', y:'30%', label:'Axillary (armpit)', description:'~30 nodes drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
+          { id:'mediastinal', x:'50%', y:'40%', label:'Mediastinal (chest)', description:'Around heart and great vessels. Drain lungs and chest organs.', color:'#1a6b5a' },
+          { id:'mesenteric', x:'50%', y:'58%', label:'Mesenteric (abdomen)', description:'Embedded in mesentery of small intestine. Filter gut-derived antigens.', color:'#2a8a72' },
+          { id:'inguinal', x:'40%', y:'72%', label:'Inguinal (groin)', description:'Drain legs, lower abdomen, external genitalia.', color:'#3eac8f' },
+          { id:'popliteal', x:'47%', y:'90%', label:'Popliteal (behind knee)', description:'Drain foot and lower leg.', color:'#1a6b5a' },
+        ]}
+      >
+        <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="140" cy="40" rx="30" ry="32" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <path d="M88,90 Q80,135 82,200 Q86,260 100,290 Q140,302 180,290 Q194,260 198,200 Q200,135 192,90 Q170,82 140,82 Q110,82 88,90Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+          <path d="M88,95 Q60,140 52,200" fill="none" stroke="#f0e8d8" stroke-width="22" stroke-linecap="round"/>
+          <path d="M192,95 Q220,140 228,200" fill="none" stroke="#f0e8d8" stroke-width="22" stroke-linecap="round"/>
+          <path d="M118,302 Q112,360 110,410 Q108,440 112,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
+          <path d="M162,302 Q168,360 170,410 Q172,440 168,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
+
+          <!-- Cervical cluster -->
+          <g fill="#2a8a72">
+            <circle cx="125" cy="68" r="3.5"/><circle cx="155" cy="68" r="3.5"/>
+            <circle cx="130" cy="80" r="3"/><circle cx="150" cy="80" r="3"/>
+          </g>
+          <!-- Axillary -->
+          <g fill="#3eac8f">
+            <circle cx="80" cy="125" r="3.5"/><circle cx="88" cy="135" r="3"/>
+            <circle cx="200" cy="125" r="3.5"/><circle cx="192" cy="135" r="3"/>
+          </g>
+          <!-- Mediastinal (chest) -->
+          <g fill="#1a6b5a">
+            <circle cx="130" cy="170" r="3.5"/><circle cx="150" cy="170" r="3.5"/>
+            <circle cx="140" cy="190" r="3.5"/>
+          </g>
+          <!-- Mesenteric -->
+          <g fill="#2a8a72">
+            <circle cx="125" cy="240" r="3"/><circle cx="155" cy="240" r="3"/>
+            <circle cx="140" cy="250" r="3"/><circle cx="120" cy="260" r="3"/><circle cx="160" cy="260" r="3"/>
+          </g>
+          <!-- Inguinal -->
+          <g fill="#3eac8f">
+            <circle cx="118" cy="320" r="3.5"/><circle cx="162" cy="320" r="3.5"/>
+          </g>
+          <!-- Popliteal -->
+          <g fill="#1a6b5a">
+            <circle cx="115" cy="410" r="3"/><circle cx="165" cy="410" r="3"/>
+          </g>
+          <!-- Lymph vessels -->
+          <g stroke="#2a8a72" stroke-width="1" fill="none" opacity=".5" stroke-dasharray="2,3">
+            <line x1="140" y1="80" x2="140" y2="170"/>
+            <line x1="140" y1="195" x2="140" y2="245"/>
+            <line x1="140" y1="265" x2="140" y2="310"/>
+            <line x1="118" y1="325" x2="115" y2="405"/>
+            <line x1="162" y1="325" x2="165" y2="405"/>
+          </g>
+        </svg>
+      </HotspotImage>
+    </div>
+  </section>
+
+  <!-- WHITE CELL TYPES -->
+  <section id="cells">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="The Specialists" title="The White Cell Zoo" highlight="White Cell Zoo"
+        body="Five types of white blood cells, each with its own shape, lifespan, and role. They circulate in blood + lymph, swarm to infection sites, and coordinate response." />
+      <div class="cell-grid reveal">
+        {[
+          { name:'Neutrophil', emoji:'⚪', count:'40–70%', life:'~6 hours', role:'First responder. Phagocytoses bacteria. Pus is mostly dead neutrophils.', color:'#1a6b5a' },
+          { name:'Lymphocyte', emoji:'🎯', count:'20–40%', life:'days–years', role:'Adaptive immunity. T cells coordinate, B cells make antibodies, NK cells kill virus-infected cells.', color:'#2a8a72' },
+          { name:'Monocyte', emoji:'🦠', count:'2–8%', life:'days', role:'Becomes macrophage in tissue — engulfs debris, presents antigens, lives for months.', color:'#3eac8f' },
+          { name:'Eosinophil', emoji:'🪱', count:'1–4%', life:'8–12 days', role:'Targets parasites. Active in allergic reactions. Elevated in asthma and parasitic infection.', color:'#c8681a' },
+          { name:'Basophil', emoji:'🌶️', count:'<1%', life:'days', role:'Releases histamine in allergies and inflammation. Rarest white cell type.', color:'#c24e4e' },
+        ].map(c => (
+          <div class="cell-card" style={`--c:${c.color}`}>
+            <div class="cell-emoji">{c.emoji}</div>
+            <h4>{c.name}</h4>
+            <div class="cell-meta">
+              <div><span class="m-lbl">% of WBCs</span><span class="m-val">{c.count}</span></div>
+              <div><span class="m-lbl">Lifespan</span><span class="m-val">{c.life}</span></div>
+            </div>
+            <p>{c.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- INNATE vs ADAPTIVE -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="Two Strategies" title="Innate vs Adaptive" highlight="Two Strategies"
+        body="Innate is fast, broad, and forgetful. Adaptive is slow, specific, and remembers forever." />
+      <ComparisonGrid
+        attributes={[
+          { key:'speed', label:'Speed' },
+          { key:'specificity', label:'Specificity' },
+          { key:'memory', label:'Memory' },
+          { key:'cells', label:'Key cells' },
+          { key:'molecules', label:'Key molecules' },
+          { key:'examples', label:'Examples' },
+        ]}
+        items={[
+          { name:'Innate (built-in)', emoji:'🚨', color:'#c8681a', values:{
+            speed:'Minutes to hours',
+            specificity:'Broad — recognises generic pathogen patterns',
+            memory:'No — same response every time',
+            cells:'Neutrophils, macrophages, dendritic, NK cells',
+            molecules:'Complement, cytokines, defensins',
+            examples:'Inflammation, fever, pus',
+          }},
+          { name:'Adaptive (learned)', emoji:'🎯', color:'#1a6b5a', values:{
+            speed:'Days (first time); hours (next time)',
+            specificity:'Precise — matches one antigen',
+            memory:'Yes — lifelong for many pathogens',
+            cells:'T cells, B cells, plasma cells',
+            molecules:'Antibodies, T-cell receptors',
+            examples:'Vaccine response, post-infection immunity',
+          }},
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- IMMUNE RESPONSE TIMELINE -->
+  <section id="timeline">
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="Day by Day" title="Immune Response Timeline" highlight="Timeline"
+        body="A typical primary infection — say flu. Innate peaks first; adaptive takes ~7 days to ramp up; memory persists for years." />
+      <Timeline
+        title="Primary infection — 21 days"
+        caption="Innate response is immediate but capped. Adaptive arrives late but precisely. Memory forms in the final week."
+        startLabel="Day 0 — exposure"
+        totalLabel="Day 21 — recovery"
+        phases={[
+          { label:'Innate Response', weight:5, color:'#c8681a', anchor:'Day 0–5', detail:'Fast, generic — neutrophils + macrophages + inflammation. Symptoms peak.' },
+          { label:'Antigen Presentation', weight:2, color:'#c49a3a', anchor:'Day 3–5', detail:'Dendritic cells travel to lymph nodes, display antigens to T cells.' },
+          { label:'Adaptive Activation', weight:5, color:'#2a8a72', anchor:'Day 5–10', detail:'T and B cells specific to this antigen clone and arm. First antibodies appear ~Day 7.' },
+          { label:'Adaptive Peak', weight:5, color:'#1a6b5a', anchor:'Day 10–14', detail:'Antibody flood, infected cells killed by cytotoxic T cells. Pathogen cleared.' },
+          { label:'Memory Formation', weight:4, color:'#3b4d8a', anchor:'Day 14–21+', detail:'Most cells die. A small fraction become memory T/B cells — protection for years.' },
+        ]}
+        overlays={[
+          { name:'Fever', color:'#c24e4e', description:'Peaks early; clears with infection' },
+          { name:'Antibodies', color:'#1a6b5a', description:'Detectable ~Day 7' },
+          { name:'Memory cells', color:'#6d3f6b', description:'Persist for years' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- ANTIBODY-ANTIGEN BINDING -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="The Molecular Lock" title="Antibody × Antigen" highlight="Lock"
+        body="An antibody is a Y-shaped protein. Its tips have a unique 3D shape that fits exactly one antigen — like a key in a lock. Each B cell makes only one antibody design." />
+      <div class="antibody-diagram reveal">
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- Antibody Y -->
+          <g transform="translate(180,30)">
+            <!-- Heavy chain -->
+            <path d="M0,0 L40,80 L40,180" stroke="#1a6b5a" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M80,0 L40,80" stroke="#1a6b5a" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <!-- Light chains -->
+            <path d="M-10,-10 L5,5" stroke="#3eac8f" stroke-width="8" stroke-linecap="round"/>
+            <path d="M85,-10 L75,5" stroke="#3eac8f" stroke-width="8" stroke-linecap="round"/>
+            <!-- Variable region (binding tips) -->
+            <circle cx="-8" cy="-10" r="10" fill="#c49a3a" stroke="#a47e1e" stroke-width="2"/>
+            <circle cx="88" cy="-10" r="10" fill="#c49a3a" stroke="#a47e1e" stroke-width="2"/>
+
+            <!-- Labels -->
+            <text x="-50" y="-15" font-size="9" font-family="monospace" fill="#c49a3a">variable</text>
+            <text x="-50" y="-3" font-size="9" font-family="monospace" fill="#c49a3a">region</text>
+            <text x="55" y="120" font-size="9" font-family="monospace" fill="#1a6b5a">heavy chain</text>
+            <text x="55" y="205" font-size="9" font-family="monospace" fill="#1a6b5a">constant region</text>
+            <text x="-50" y="10" font-size="9" font-family="monospace" fill="#3eac8f">light</text>
+          </g>
+
+          <!-- Antigen (pathogen surface) -->
+          <g transform="translate(450,40)">
+            <ellipse cx="40" cy="80" rx="50" ry="40" fill="rgba(194,78,78,.3)" stroke="#c24e4e" stroke-width="2"/>
+            <text x="40" y="84" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#c24e4e">virus</text>
+            <text x="40" y="100" font-size="8" font-family="monospace" text-anchor="middle" fill="#c24e4e" opacity=".7">/ bacterium</text>
+            <!-- Surface antigens (spikes) -->
+            <g fill="#c49a3a" stroke="#a47e1e" stroke-width="1.5">
+              <path d="M5,50 l-8,-15 l16,0 z"/>
+              <path d="M75,50 l-8,-15 l16,0 z" transform="scale(-1,1) translate(-150,0)"/>
+              <path d="M40,30 l-8,-12 l16,0 z"/>
+            </g>
+            <text x="40" y="170" font-size="9" font-family="monospace" text-anchor="middle" fill="#c49a3a">surface antigens</text>
+          </g>
+
+          <!-- Lock-and-key arrow -->
+          <path d="M310,40 L420,40" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#abarrow)"/>
+          <text x="365" y="32" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">binds</text>
+
+          <!-- Title -->
+          <text x="300" y="20" font-size="11" font-family="serif" text-anchor="middle" fill="#7a6a5e" font-style="italic">Lock-and-key recognition</text>
+
+          <defs>
+            <marker id="abarrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#7a6a5e"/>
+            </marker>
+          </defs>
+        </svg>
+        <p class="ab-caption">Once bound, the antibody marks the pathogen for destruction — by phagocytosis (macrophages eat it), complement (membrane attack), or neutralisation (blocks the virus from entering cells).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="By the Numbers" title="Immune System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Lymph nodes" value="~600" description="Scattered along lymph vessels — clusters in neck, armpit, groin, abdomen." />
+        <FactCard label="Immune cells" value="~100 B" description="Roughly 1 immune cell for every 4 other body cells." tone="accent2" />
+        <FactCard label="Antibody types" value="5" description="IgM, IgG, IgA, IgE, IgD — each with a different role." tone="gold" />
+        <FactCard label="Antibody specificities" value="10¹⁰" description="The theoretical antibody repertoire — enough to recognise any antigen ever made." tone="amber" />
+        <FactCard label="WBC count" value="4–11 k" description="White blood cells per µL of blood in a healthy adult." />
+        <FactCard label="Pus" value="Dead neutrophils" description="The yellow-white of pus is mostly used-up neutrophils after a successful battle." tone="rose" />
+        <FactCard label="Vaccine response" value="~14 days" description="Time for measurable antibody response after vaccination." tone="accent2" />
+        <FactCard label="Memory" value="Years" description="Childhood vaccines can confer immunity for decades — measles is essentially lifelong." tone="amber" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="09" tagline="Care & Curiosities" title="Supporting Your Immunity" highlight="Your Immunity"
+        body="There's no immune-system 'booster' supplement worth its label. What works: sleep, food, movement, hygiene, vaccines." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+
+  /* Cell type grid */
+  .cell-grid {
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;
+    margin-top:2rem;
+  }
+  .cell-card {
+    background:var(--cream); border:1px solid var(--border);
+    border-radius:14px; padding:1.4rem;
+    border-top:4px solid var(--c);
+    transition:.3s var(--ease-out);
+  }
+  .cell-card:hover { transform:translateY(-4px); }
+  .cell-emoji { font-size:2.2rem; line-height:1; margin-bottom:.5rem; }
+  .cell-card h4 {
+    font-family:var(--serif); font-size:1.1rem; font-weight:700;
+    color:var(--c); margin-bottom:.6rem;
+  }
+  .cell-meta {
+    display:flex; gap:.6rem; margin-bottom:.7rem; flex-wrap:wrap;
+  }
+  .cell-meta > div {
+    background:var(--cream2); padding:.4rem .6rem; border-radius:6px;
+    font-size:.72rem;
+  }
+  .m-lbl { display:block; font-family:var(--mono); color:var(--muted2); font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; }
+  .m-val { font-weight:700; color:var(--text); }
+  .cell-card p { font-size:.8rem; color:var(--muted); line-height:1.55; }
+
+  /* Antibody */
+  .antibody-diagram {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:20px; padding:1.8rem; margin-top:2rem;
+  }
+  .antibody-diagram svg { width:100%; height:auto; max-width:700px; display:block; margin:0 auto; }
+  .ab-caption {
+    font-size:.85rem; color:var(--muted); line-height:1.65;
+    max-width:60ch; margin:1.5rem auto 0; text-align:center;
+  }
+</style>

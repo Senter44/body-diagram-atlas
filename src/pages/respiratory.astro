@@ -1,0 +1,521 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import SyncedDiagram from '../components/SyncedDiagram.astro';
+import CrossSection from '../components/CrossSection.astro';
+import HotspotImage from '../components/HotspotImage.astro';
+import BarChart from '../components/BarChart.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Air Path' },
+  { href: '#tree', label: 'Bronchial Tree' },
+  { href: '#alveolus', label: 'Alveolus' },
+  { href: '#cycle', label: 'Breath Cycle' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'👃', title:'Nose & Sinuses — Filter, Warm, Humidify', body:'Air enters through nostrils lined with hair and mucus that filter dust and microbes. Sinuses warm the air to body temperature and humidify it. Olfactory receptors here also give you smell.', tags:['Filter','Warm','Humidify'], info:[{label:'Sinus cavities',value:'4 pairs'},{label:'Olfactory receptors',value:'~12 M'},{label:'Mucus production',value:'~1 L/day'}] },
+  { num:'02', emoji:'🗣️', title:'Pharynx & Larynx — Shared Path, Then Split', body:'The pharynx is a shared chamber for both food and air. The larynx contains your vocal cords AND the epiglottis — a flap that closes off the airway when you swallow.', tags:['Vocal cords','Epiglottis','Voice production'], info:[{label:'Vocal cord length',value:'1.5–2.5 cm'},{label:'Pitch range',value:'2 octaves typical'}] },
+  { num:'03', emoji:'🪈', title:'Trachea — The Windpipe', body:'A 12 cm tube lined with cartilage rings (which keep it from collapsing) and cilia that sweep mucus upward. The trachea splits into the left and right primary bronchi.', tags:['Cartilage rings','Mucociliary escalator','Splits at carina'], info:[{label:'Length',value:'~12 cm'},{label:'Diameter',value:'~2 cm'},{label:'Cartilage rings',value:'16–20 C-shaped'}] },
+  { num:'04', emoji:'🌳', title:'Bronchi & Bronchioles — Branching Tree', body:'Each main bronchus splits into smaller bronchi, then bronchioles — over <strong>23 generations of branching</strong>. The smallest bronchioles are under 1 mm wide and lined with smooth muscle that can constrict (asthma) or dilate.', tags:['23 branches','Smooth muscle','Bronchodilation'], info:[{label:'Branching levels',value:'~23'},{label:'Smallest diameter',value:'<1 mm'},{label:'Total air passages',value:'>250 M'}] },
+  { num:'05', emoji:'🫧', title:'Alveoli — Where Air Meets Blood', body:'<strong>480 million alveoli</strong> — tiny grape-cluster sacs only one cell thick — provide the final gas exchange surface. O₂ diffuses into capillaries; CO₂ diffuses out. Total surface area: <strong>70 m²</strong>, the size of a tennis court.', tags:['480 M sacs','70 m² total surface','Single-cell wall'], info:[{label:'Diameter',value:'~0.2 mm each'},{label:'Surface area',value:'~70 m²'},{label:'Diffusion time',value:'<0.3 sec'}] },
+];
+
+const organs = [
+  { icon:'🫁', name:'Lungs', latin:'pulmones', description:'Two spongy organs — the right has 3 lobes, the left has 2 (to make room for the heart). Together they hold ~6 L of air.', stats:[{label:'Lobes',value:'5 (3R + 2L)'},{label:'Capacity',value:'~6 L'}] },
+  { icon:'🎯', name:'Diaphragm', latin:'diaphragma', description:'The dome-shaped muscle below your lungs. Contracts (flattens) to pull air in — accounts for 75% of breathing work.', stats:[{label:'Type',value:'Skeletal muscle'},{label:'% of breath work',value:'~75%'}] },
+  { icon:'🪈', name:'Trachea', latin:'trachea', description:'Cartilage-ringed windpipe with mucociliary escalator that sweeps debris up to the throat for swallowing.', stats:[{label:'Length',value:'~12 cm'},{label:'Cilia sweep',value:'~1 cm/min'}] },
+  { icon:'🗣️', name:'Larynx', latin:'larynx', description:'The "voice box" — houses the vocal cords and the epiglottis. Sits between pharynx and trachea.', stats:[{label:'Cords',value:'2'},{label:'Frequency range',value:'80–1100 Hz'}] },
+  { icon:'🌳', name:'Bronchi', latin:'bronchi', description:'Left and right primary bronchi branch into smaller bronchi, then bronchioles — a fractal tree 23 generations deep.', stats:[{label:'Generations',value:'23'},{label:'Smallest',value:'<1 mm'}] },
+  { icon:'🫧', name:'Alveoli', latin:'alveoli pulmonis', description:'480 million tiny sacs where actual gas exchange happens. Surrounded by pulmonary capillaries 1 cell thick.', stats:[{label:'Count',value:'~480 M'},{label:'Total area',value:'~70 m²'}] },
+];
+
+const breathSegments = [
+  { id:'inhale-start', label:'1. Inhale begins', description:'Diaphragm contracts and flattens; rib muscles lift ribs upward and outward.', duration:'0 → 0.5 s', color:'#3b4d8a' },
+  { id:'inhale-peak', label:'2. Inhale peak', description:'Lung volume expands to ~3 L; intrapleural pressure drops; air rushes in.', duration:'~1 s', color:'#5b6db0' },
+  { id:'pause', label:'3. Brief pause', description:'Brief moment at full inhale before exhale begins.', duration:'~0.2 s', color:'#a89880' },
+  { id:'exhale', label:'4. Passive exhale', description:'Diaphragm relaxes back to dome; ribs drop; elastic recoil pushes air out.', duration:'~1.5 s', color:'#c8681a' },
+  { id:'rest', label:'5. Rest', description:'Brief pause before next breath. ~12–18 cycles per minute at rest.', duration:'~0.5 s', color:'#7a6a5e' },
+];
+
+const tips = [
+  { emoji:'🏃', title:'Cardio', body:'Aerobic exercise strengthens diaphragm and intercostals, increases lung capacity 5–15%, and improves O₂ extraction efficiency.' },
+  { emoji:'🚭', title:'Smoke-Free Life', body:'Smoking destroys cilia, scars alveoli (COPD), and is the leading preventable cause of lung cancer. Cessation begins repair within weeks.' },
+  { emoji:'🌬️', title:'Air Quality', body:'PM2.5 from traffic, wildfires, indoor cooking damages lung tissue. HEPA filters, masks, and good ventilation matter.' },
+  { emoji:'🧘', title:'Breathing Exercises', body:'Box breathing, diaphragmatic breathing, pursed-lip breathing — all reduce stress and improve O₂ efficiency. Try 4-4-4-4 (in-hold-out-hold) for calm.' },
+  { emoji:'🪑', title:'Sit Tall', body:'Slouching compresses the diaphragm and reduces tidal volume by up to 30%. Posture matters for breath.' },
+  { emoji:'💉', title:'Vaccinate', body:'Flu, pneumococcal, COVID-19 — vaccines prevent some of the leading respiratory infections, especially important if you have asthma or COPD.' },
+];
+---
+
+<BaseLayout title="The Human Respiratory System — A Visual Guide" systemClass="system-respiratory" navLabel="Respiratory System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 04 · Respiratory"
+    titleMain="The Human"
+    titleEm="Respiratory"
+    titleSuffix="System"
+    subtitle="Two lungs containing 480 million alveoli — a gas-exchange surface the size of a tennis court, folded into your chest. 20,000 breaths a day, your whole life."
+    stats={[
+      { value: '6 L', label: 'Lung Capacity' },
+      { value: '480 M', label: 'Alveoli' },
+      { value: '~20k', label: 'Breaths / Day' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
+      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Nose marker -->
+      <ellipse cx="180" cy="68" rx="6" ry="3" fill="rgba(59,77,138,.5)"/>
+      <!-- Trachea -->
+      <path d="M178,118 Q176,150 175,180" stroke="#3b4d8a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Larynx -->
+      <ellipse cx="178" cy="125" rx="8" ry="6" fill="rgba(59,77,138,.6)" stroke="#2d3d7a" stroke-width="1"/>
+      <!-- Bronchi split -->
+      <path d="M175,180 Q160,190 145,205 M180,180 Q200,190 218,205" stroke="#3b4d8a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Lungs -->
+      <path d="M140,200 Q115,210 110,260 Q108,300 116,330 Q132,348 148,346 Q166,340 164,310 Q162,265 156,225 Q150,205 145,200 Z" fill="rgba(59,77,138,.5)" stroke="#3b4d8a" stroke-width="1.5"/>
+      <path d="M220,200 Q245,210 250,260 Q252,300 244,330 Q228,348 212,346 Q194,340 196,310 Q198,265 204,225 Q210,205 215,200 Z" fill="rgba(59,77,138,.5)" stroke="#3b4d8a" stroke-width="1.5"/>
+
+      <!-- Bronchial branches inside lungs -->
+      <g stroke="#2d3d7a" stroke-width="1.5" fill="none" opacity=".6">
+        <path d="M145,205 Q135,225 125,245 M145,205 Q150,230 145,260 M145,205 Q130,255 122,290"/>
+        <path d="M218,205 Q228,225 238,245 M218,205 Q213,230 218,260 M218,205 Q233,255 240,290"/>
+      </g>
+
+      <!-- Diaphragm -->
+      <path d="M118,355 Q180,372 244,355" stroke="#c8681a" stroke-width="3" fill="none"/>
+
+      <!-- Labels -->
+      <line x1="178" y1="125" x2="240" y2="115" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="243" y="117" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Larynx</text>
+      <line x1="178" y1="155" x2="240" y2="155" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="243" y="157" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Trachea</text>
+      <line x1="120" y1="280" x2="60" y2="280" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="20" y="282" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Lungs</text>
+      <line x1="180" y1="362" x2="240" y2="370" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="243" y="372" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Diaphragm</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="The Path of a Breath"
+        title="From Nostril to Alveolus"
+        highlight="Nostril to Alveolus"
+        body="A single inhale takes ~1 second to reach 480 million tiny sacs at the depths of your lungs. Here's the path." />
+      <div class="journey-list">
+        {journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}
+      </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="The Plumbing"
+        title="Organs of the Breath"
+        highlight="The Breath"
+        body="From muscle pump to gas-exchange grape clusters — six structures define respiration." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- BRONCHIAL TREE -->
+  <section id="tree">
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="A Fractal Inside You"
+        title="The Bronchial Tree"
+        highlight="Bronchial Tree"
+        body="The airway branches like an inverted tree — 23 generations from trachea to alveolus. Hover any branch to see what lives there." />
+      <HotspotImage
+        hotspots={[
+          { id:'trachea', x:'50%', y:'10%', label:'Trachea (G0)', description:'~12 cm windpipe with cartilage rings. Splits at the carina into left & right main bronchi.', color:'#3b4d8a' },
+          { id:'mainbronchi', x:'50%', y:'28%', label:'Main bronchi (G1)', description:'Right bronchus is wider and more vertical — why aspirated objects usually end up on the right.', color:'#5b6db0' },
+          { id:'lobar', x:'30%', y:'45%', label:'Lobar bronchi (G2)', description:'One per lung lobe: 3 on the right, 2 on the left.', color:'#6d3f6b' },
+          { id:'segmental', x:'70%', y:'58%', label:'Segmental bronchi (G3–4)', description:'Supply individual bronchopulmonary segments — surgically resectable units.', color:'#c8681a' },
+          { id:'bronchioles', x:'25%', y:'72%', label:'Bronchioles (G5–16)', description:'No cartilage; smooth muscle controls airway diameter (bronchodilation/constriction).', color:'#1a6b5a' },
+          { id:'terminal', x:'75%', y:'82%', label:'Terminal bronchioles (G17–19)', description:'Last conducting airways — past this, gas exchange begins.', color:'#2a8a72' },
+          { id:'alveolarsac', x:'50%', y:'92%', label:'Alveolar sacs (G20–23)', description:'Clusters of 480 M alveoli — the actual respiratory surface.', color:'#c49a3a' },
+        ]}
+      >
+        <svg viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg">
+          <!-- Trachea -->
+          <rect x="155" y="20" width="14" height="80" rx="4" fill="#3b4d8a" opacity=".7"/>
+          <text x="180" y="60" font-size="8" font-family="monospace" fill="#3b4d8a">G0</text>
+          <!-- Main bronchi -->
+          <line x1="162" y1="100" x2="100" y2="140" stroke="#5b6db0" stroke-width="6"/>
+          <line x1="162" y1="100" x2="220" y2="140" stroke="#5b6db0" stroke-width="6"/>
+          <!-- Lobar -->
+          <g stroke="#6d3f6b" stroke-width="4" fill="none">
+            <line x1="100" y1="140" x2="70" y2="180"/>
+            <line x1="100" y1="140" x2="115" y2="190"/>
+            <line x1="220" y1="140" x2="195" y2="190"/>
+            <line x1="220" y1="140" x2="250" y2="180"/>
+            <line x1="220" y1="140" x2="240" y2="200"/>
+          </g>
+          <!-- Segmental -->
+          <g stroke="#c8681a" stroke-width="3" fill="none">
+            <line x1="70" y1="180" x2="50" y2="220"/>
+            <line x1="70" y1="180" x2="80" y2="225"/>
+            <line x1="115" y1="190" x2="105" y2="230"/>
+            <line x1="115" y1="190" x2="130" y2="235"/>
+            <line x1="195" y1="190" x2="185" y2="230"/>
+            <line x1="195" y1="190" x2="210" y2="240"/>
+            <line x1="250" y1="180" x2="245" y2="225"/>
+            <line x1="240" y1="200" x2="260" y2="240"/>
+          </g>
+          <!-- Bronchioles -->
+          <g stroke="#1a6b5a" stroke-width="2" fill="none">
+            {[50,80,105,130,185,210,245,260].map((x, i) => {
+              const baseY = 220 + (i % 2) * 20;
+              return (
+                <g>
+                  <line x1={x} y1={baseY} x2={x - 8} y2={baseY + 25}/>
+                  <line x1={x} y1={baseY} x2={x + 8} y2={baseY + 25}/>
+                  <line x1={x - 8} y1={baseY + 25} x2={x - 12} y2={baseY + 45}/>
+                  <line x1={x + 8} y1={baseY + 25} x2={x + 12} y2={baseY + 45}/>
+                </g>
+              );
+            })}
+          </g>
+          <!-- Alveolar sacs at bottom -->
+          <g fill="rgba(196,154,58,.5)" stroke="#c49a3a" stroke-width="1">
+            {Array.from({length: 8}).map((_, i) => (
+              <g>
+                <circle cx={40 + i * 35} cy="430" r="6"/>
+                <circle cx={46 + i * 35} cy="436" r="6"/>
+                <circle cx={34 + i * 35} cy="436" r="6"/>
+                <circle cx={40 + i * 35} cy="442" r="6"/>
+              </g>
+            ))}
+          </g>
+        </svg>
+      </HotspotImage>
+    </div>
+  </section>
+
+  <!-- ALVEOLUS CROSS-SECTION -->
+  <section id="alveolus">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="Where Air Meets Blood"
+        title="Inside a Single Alveolus"
+        highlight="Single Alveolus"
+        body="At 0.2 mm across, each alveolus is wrapped in pulmonary capillaries. The total gas-exchange membrane is only 1 µm thin — thinner than a sheet of paper." />
+      <CrossSection
+        title="Gas exchange across the alveolar membrane"
+        caption="O₂ flows IN to the blood; CO₂ flows OUT to the air. Both via simple diffusion down concentration gradients."
+        callouts={[
+          { side:'left', top:'10%', label:'Alveolar air', description:'After inhale: high O₂, low CO₂', color:'#3b4d8a' },
+          { side:'left', top:'45%', label:'Alveolar epithelium', description:'Single layer of Type I + Type II cells (Type II makes surfactant)', color:'#c49a3a' },
+          { side:'left', top:'78%', label:'Capillary', description:'Pulmonary capillary — only 1 cell wide', color:'#c24e4e' },
+          { side:'right', top:'15%', label:'O₂ diffusion', description:'Oxygen moves from air → plasma → red blood cell → haemoglobin', color:'#1a6b5a' },
+          { side:'right', top:'48%', label:'Surfactant', description:'Thin lipid layer reduces surface tension — without it alveoli collapse', color:'#6d3f6b' },
+          { side:'right', top:'80%', label:'CO₂ diffusion', description:'Carbon dioxide moves from blood → air, ready to be exhaled', color:'#c8681a' },
+        ]}
+      >
+        <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
+          <!-- Alveolus -->
+          <circle cx="160" cy="120" r="90" fill="rgba(59,77,138,.12)" stroke="#3b4d8a" stroke-width="2"/>
+          <text x="160" y="125" font-size="10" font-family="monospace" text-anchor="middle" fill="#3b4d8a">alveolar lumen (air)</text>
+          <text x="160" y="100" font-size="9" font-family="monospace" text-anchor="middle" fill="#3b4d8a" opacity=".7">~0.2 mm</text>
+
+          <!-- Alveolar wall -->
+          <ellipse cx="160" cy="220" rx="90" ry="10" fill="rgba(196,154,58,.4)" stroke="#c49a3a" stroke-width="1"/>
+          <text x="160" y="225" font-size="8" font-family="monospace" text-anchor="middle" fill="#a47e1e">alveolar epithelium + surfactant</text>
+
+          <!-- Capillary -->
+          <ellipse cx="160" cy="265" rx="85" ry="14" fill="rgba(194,78,78,.25)" stroke="#c24e4e" stroke-width="1.5"/>
+          <text x="160" y="270" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e">capillary lumen (blood)</text>
+
+          <!-- RBCs in capillary -->
+          <g fill="#c24e4e" opacity=".75">
+            <ellipse cx="95" cy="265" rx="11" ry="6"/>
+            <ellipse cx="130" cy="265" rx="11" ry="6"/>
+            <ellipse cx="170" cy="265" rx="11" ry="6"/>
+            <ellipse cx="210" cy="265" rx="11" ry="6"/>
+          </g>
+
+          <!-- O2 arrows (down) -->
+          <g stroke="#1a6b5a" stroke-width="2" fill="none">
+            <path d="M120,180 L120,245" marker-end="url(#arrow-down-green)"/>
+            <path d="M180,180 L180,245" marker-end="url(#arrow-down-green)"/>
+          </g>
+          <text x="120" y="172" font-size="11" font-family="monospace" text-anchor="middle" fill="#1a6b5a" font-weight="700">O₂</text>
+          <text x="180" y="172" font-size="11" font-family="monospace" text-anchor="middle" fill="#1a6b5a" font-weight="700">O₂</text>
+
+          <!-- CO2 arrows (up) -->
+          <g stroke="#c8681a" stroke-width="2" fill="none">
+            <path d="M145,245 L145,180" marker-end="url(#arrow-up-orange)"/>
+            <path d="M205,245 L205,180" marker-end="url(#arrow-up-orange)"/>
+          </g>
+          <text x="145" y="295" font-size="11" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">CO₂</text>
+          <text x="205" y="295" font-size="11" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">CO₂</text>
+
+          <!-- Membrane thickness -->
+          <line x1="270" y1="210" x2="270" y2="280" stroke="#7a6a5e" stroke-width="1" stroke-dasharray="2,2"/>
+          <text x="277" y="248" font-size="8" font-family="monospace" fill="#7a6a5e">~1 µm membrane</text>
+
+          <defs>
+            <marker id="arrow-down-green" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
+              <path d="M0,0 L8,0 L4,8 Z" fill="#1a6b5a"/>
+            </marker>
+            <marker id="arrow-up-orange" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
+              <path d="M0,8 L4,0 L8,8 Z" fill="#c8681a"/>
+            </marker>
+          </defs>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- BREATH CYCLE SYNCED -->
+  <section id="cycle">
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="The Rhythm"
+        title="Breath Cycle × Lung Volume"
+        highlight="Breath Cycle"
+        body="Hover any phase to see the diaphragm + ribs at that moment. Press Play to watch a full breath." />
+      <SyncedDiagram
+        title="One breath cycle (~3.2 seconds at rest)"
+        caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min."
+        segments={breathSegments}
+        cycleMs={3200}
+        traceLabel="LUNG VOLUME OVER TIME"
+        anatomyLabel="DIAPHRAGM + RIBS"
+      >
+        <!-- Trace: lung volume curve -->
+        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="30" x2="40" y2="150" stroke="#7a6a5e" stroke-width="1"/>
+          <line x1="40" y1="150" x2="580" y2="150" stroke="#7a6a5e" stroke-width="1"/>
+          <text x="20" y="40" font-size="8" font-family="monospace" fill="#7a6a5e">3 L</text>
+          <text x="20" y="155" font-size="8" font-family="monospace" fill="#7a6a5e">0</text>
+
+          <!-- Volume curve -->
+          <path d="M40,150 Q100,90 200,40 L260,38 Q320,40 400,100 Q460,140 540,150 L580,150"
+            stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
+
+          <!-- Segment regions -->
+          <g data-segment="inhale-start">
+            <rect x="40" y="30" width="80" height="120" fill="#3b4d8a" opacity=".08"/>
+            <text x="80" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#3b4d8a">inhale start</text>
+          </g>
+          <g data-segment="inhale-peak">
+            <rect x="120" y="30" width="120" height="120" fill="#5b6db0" opacity=".08"/>
+            <text x="180" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#5b6db0">inhale peak</text>
+          </g>
+          <g data-segment="pause">
+            <rect x="240" y="30" width="40" height="120" fill="#a89880" opacity=".08"/>
+            <text x="260" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#a89880">pause</text>
+          </g>
+          <g data-segment="exhale">
+            <rect x="280" y="30" width="200" height="120" fill="#c8681a" opacity=".08"/>
+            <text x="380" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a">exhale</text>
+          </g>
+          <g data-segment="rest">
+            <rect x="480" y="30" width="100" height="120" fill="#7a6a5e" opacity=".06"/>
+            <text x="530" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a6a5e">rest</text>
+          </g>
+        </svg>
+
+        <!-- Anatomy: diaphragm + ribs -->
+        <svg slot="anatomy" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Torso outline -->
+          <path d="M80,50 Q70,90 70,180 Q70,240 90,260 Q180,275 270,260 Q290,240 290,180 Q290,90 280,50" fill="none" stroke="#7a6a5e" stroke-width="1.5"/>
+
+          <!-- Ribs — inhale state (raised) -->
+          <g data-segment="inhale-start">
+            <g stroke="#a89880" stroke-width="2" fill="none" opacity=".6">
+              <path d="M85,80 Q180,72 275,80"/>
+              <path d="M82,105 Q180,98 278,105"/>
+              <path d="M80,130 Q180,123 280,130"/>
+            </g>
+          </g>
+          <g data-segment="inhale-peak">
+            <g stroke="#5b6db0" stroke-width="2.5" fill="none">
+              <path d="M80,72 Q180,60 280,72"/>
+              <path d="M78,98 Q180,86 282,98"/>
+              <path d="M76,122 Q180,110 284,122"/>
+            </g>
+            <text x="180" y="45" font-size="9" font-family="monospace" text-anchor="middle" fill="#5b6db0" font-weight="700">ribs lifted</text>
+          </g>
+
+          <!-- Lungs (volume varies by segment) -->
+          <g data-segment="inhale-peak">
+            <path d="M105,80 Q90,140 95,210 Q110,228 130,225 Q148,218 145,180 Q142,120 132,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,80 Q270,140 265,210 Q250,228 230,225 Q212,218 215,180 Q218,120 228,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <text x="180" y="165" font-size="11" font-family="serif" font-style="italic" text-anchor="middle" fill="#3b4d8a">full</text>
+          </g>
+          <g data-segment="inhale-start">
+            <path d="M105,90 Q90,140 95,205 Q110,222 130,220 Q148,215 145,180 Q142,125 132,98Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,90 Q270,140 265,205 Q250,222 230,220 Q212,215 215,180 Q218,125 228,98Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+          <g data-segment="pause">
+            <path d="M105,82 Q90,140 95,208 Q110,225 130,223 Q148,217 145,180 Q142,120 132,92Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,82 Q270,140 265,208 Q250,225 230,223 Q212,217 215,180 Q218,120 228,92Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+          <g data-segment="exhale">
+            <path d="M110,110 Q98,140 102,195 Q116,215 134,213 Q150,208 147,180 Q144,135 138,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M250,110 Q262,140 258,195 Q244,215 226,213 Q210,208 213,180 Q216,135 222,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <text x="180" y="165" font-size="11" font-family="serif" font-style="italic" text-anchor="middle" fill="#c8681a">emptying</text>
+          </g>
+          <g data-segment="rest">
+            <path d="M108,100 Q94,140 98,200 Q112,218 132,216 Q148,210 145,180 Q142,128 134,105Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M252,100 Q266,140 262,200 Q248,218 228,216 Q212,210 215,180 Q218,128 226,105Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+
+          <!-- Diaphragm — flat during inhale, dome during exhale -->
+          <g data-segment="inhale-peak">
+            <line x1="80" y1="248" x2="280" y2="248" stroke="#c8681a" stroke-width="4" stroke-linecap="round"/>
+            <text x="180" y="278" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">diaphragm flat</text>
+          </g>
+          <g data-segment="inhale-start">
+            <path d="M80,242 Q180,250 280,242" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+          </g>
+          <g data-segment="pause">
+            <line x1="80" y1="248" x2="280" y2="248" stroke="#c8681a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g data-segment="exhale">
+            <path d="M80,238 Q180,210 280,238" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+            <text x="180" y="278" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">diaphragm domed</text>
+          </g>
+          <g data-segment="rest">
+            <path d="M80,240 Q180,222 280,240" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+          </g>
+        </svg>
+      </SyncedDiagram>
+    </div>
+  </section>
+
+  <!-- LUNG CAPACITIES -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="The Four Lung Volumes"
+        title="Lung Capacities Explained"
+        highlight="Capacities"
+        body="Your lungs hold ~6 L but you only use ~500 mL per normal breath. The reserves matter — during exercise, panic, or coughing." />
+      <BarChart
+        bars={[
+          { label:'Tidal Volume (TV)', value:10, display:'500 mL', where:'Normal quiet breath in/out', color:'#3b4d8a' },
+          { label:'Inspiratory Reserve (IRV)', value:60, display:'3,000 mL', where:'Extra you CAN inhale beyond tidal', color:'#5b6db0' },
+          { label:'Expiratory Reserve (ERV)', value:24, display:'1,200 mL', where:'Extra you can FORCEFULLY exhale', color:'#c8681a' },
+          { label:'Residual Volume (RV)', value:24, display:'1,200 mL', where:'Always remains — keeps alveoli open', color:'#7a6a5e' },
+          { label:'Vital Capacity (VC)', value:94, display:'4,700 mL', where:'IRV + TV + ERV = full conscious range', color:'#1a6b5a' },
+          { label:'Total Lung Capacity', value:118, display:'5,900 mL', where:'Everything — VC + RV', color:'#6d3f6b' },
+        ]}
+        scaleNote="Approximate values for a healthy 70 kg adult male. Bar widths indicate proportional volume."
+      />
+    </div>
+  </section>
+
+  <!-- O2/CO2 TRANSPORT -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="The Cargo"
+        title="How Blood Carries Gases"
+        highlight="Carries Gases"
+        body="O₂ rides almost entirely on haemoglobin. CO₂ travels three ways — mostly as bicarbonate dissolved in plasma." />
+      <div class="transport-grid reveal">
+        <div class="transport-card">
+          <div class="tc-emoji">🫧</div>
+          <h4>Oxygen (O₂)</h4>
+          <ul>
+            <li><strong>98.5%</strong> bound to haemoglobin (as oxyhaemoglobin)</li>
+            <li><strong>1.5%</strong> dissolved in plasma</li>
+          </ul>
+          <p>Each Hb molecule carries 4 O₂. Normal saturation: 95–100%.</p>
+        </div>
+        <div class="transport-card">
+          <div class="tc-emoji">💨</div>
+          <h4>Carbon Dioxide (CO₂)</h4>
+          <ul>
+            <li><strong>70%</strong> as bicarbonate (HCO₃⁻) in plasma</li>
+            <li><strong>23%</strong> bound to haemoglobin (as carbaminohaemoglobin)</li>
+            <li><strong>7%</strong> dissolved in plasma</li>
+          </ul>
+          <p>The bicarbonate buffer also stabilises blood pH.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="By the Numbers" title="Respiratory System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Breaths / day" value="~20k" description="Around 20,000 breaths daily — about 7.5 million per year." />
+        <FactCard label="Air moved / day" value="10,000 L" description="Roughly 10,000 litres pass through your lungs daily — far more during exercise." tone="accent2" />
+        <FactCard label="Resting rate" value="12–18" description="Breaths per minute in a healthy adult at rest." tone="amber" />
+        <FactCard label="Lung surface area" value="~70 m²" description="Total alveolar surface — about the size of a tennis court." tone="gold" />
+        <FactCard label="Alveolar count" value="~480 M" description="Each alveolus is just 0.2 mm across." tone="rose" />
+        <FactCard label="O₂ in air" value="21%" description="The other 78% is mostly nitrogen. Exhaled air is ~16% O₂, ~4% CO₂." />
+        <FactCard label="Diffusion time" value="<0.3 s" description="O₂ crosses the alveolar membrane in less than a third of a second." tone="accent2" />
+        <FactCard label="Max ventilation" value="~150 L/min" description="During elite exercise — 15× the resting rate." tone="amber" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Lungs" highlight="Your Lungs"
+        body="The lungs heal slowly. Prevention dominates treatment for nearly every respiratory disease." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+
+  .transport-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;
+  }
+  @media(max-width:780px) { .transport-grid { grid-template-columns:1fr; } }
+  .transport-card {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:16px; padding:1.6rem;
+    border-left:4px solid var(--accent);
+  }
+  .transport-card h4 {
+    font-family:var(--serif); font-size:1.2rem; margin:.4rem 0 1rem;
+  }
+  .tc-emoji { font-size:2rem; line-height:1; }
+  .transport-card ul {
+    list-style:none; padding:0; margin-bottom:1rem;
+    font-size:.85rem; color:var(--muted);
+    display:flex; flex-direction:column; gap:.3rem;
+  }
+  .transport-card ul li::before {
+    content:'→ '; color:var(--accent); font-family:var(--mono);
+  }
+  .transport-card p { font-size:.78rem; color:var(--muted); font-style:italic; }
+</style>

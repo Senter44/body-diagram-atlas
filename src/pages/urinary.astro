@@ -1,0 +1,419 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import JourneyStep from '../components/JourneyStep.astro';
+import OrganCard from '../components/OrganCard.astro';
+import FactCard from '../components/FactCard.astro';
+import TipCard from '../components/TipCard.astro';
+import SyncedDiagram from '../components/SyncedDiagram.astro';
+import CrossSection from '../components/CrossSection.astro';
+import BarChart from '../components/BarChart.astro';
+
+const navAnchors = [
+  { href: '#journey', label: 'Filtration Path' },
+  { href: '#kidney', label: 'Kidney' },
+  { href: '#nephron', label: 'Nephron' },
+  { href: '#composition', label: 'Urine vs Blood' },
+  { href: '#tips', label: 'Tips' },
+];
+
+const journey = [
+  { num:'01', emoji:'🩸', title:'Renal Artery — Blood Arrives', body:'Each kidney receives ~25% of cardiac output through the renal artery. That\'s ~1.2 L of blood per minute, just for filtering.', tags:['25% of cardiac output','Renal artery'], info:[{label:'Flow/min',value:'~1.2 L'},{label:'Daily',value:'~1700 L blood'}] },
+  { num:'02', emoji:'🔬', title:'Glomerulus — Coarse Filter', body:'In Bowman\'s capsule, the glomerulus (a knot of capillaries) leaks ~180 L of plasma per day under pressure — water, salts, glucose, urea, amino acids all pass through. Cells and proteins stay in blood.', tags:['Pressure-driven','180 L/day'], info:[{label:'GFR',value:'~125 mL/min'},{label:'Pore size',value:'~3 nm'}] },
+  { num:'03', emoji:'⬇️', title:'Proximal Tubule — Reabsorb the Good', body:'~65% of the filtrate is reclaimed here. Glucose, amino acids, most water, sodium — all actively transported back into blood. Without this, you\'d urinate sugar.', tags:['Active transport','Glucose reabsorbed','99% of useful stuff'], info:[{label:'% reabsorbed',value:'~65%'},{label:'Glucose',value:'100% (normally)'}] },
+  { num:'04', emoji:'🔁', title:'Loop of Henle — Concentrate', body:'A counter-current system that builds a salt gradient in the medulla. Water exits in the descending limb; sodium pumps out in the ascending. Lets the body produce concentrated urine when dehydrated.', tags:['Counter-current','Concentration gradient'], info:[{label:'Length',value:'~10–14 mm'},{label:'Concentration',value:'up to 4× plasma'}] },
+  { num:'05', emoji:'🎛️', title:'Distal Tubule + Collecting Duct — Fine Tune', body:'Hormones (ADH for water, aldosterone for sodium, parathyroid for calcium) make final adjustments. The final concentration of urine depends on hydration state.', tags:['Hormone-controlled','ADH + aldosterone'], info:[{label:'Final volume',value:'1–2 L/day'},{label:'Concentration',value:'tunable'}] },
+  { num:'06', emoji:'💧', title:'Ureter → Bladder → Urethra', body:'Urine drains through 25 cm ureters (peristalsis pushes it) to the bladder (holds 400–600 mL), then out via the urethra during voluntary voiding.', tags:['Ureters','Bladder','Urethra'], info:[{label:'Bladder capacity',value:'400–600 mL'},{label:'Urge at',value:'~150 mL'}] },
+];
+
+const organs = [
+  { icon:'🫘', name:'Kidneys', latin:'renes', description:'Two bean-shaped organs, ~12 cm each, on either side of the spine. Each contains ~1 million filtering units (nephrons).', stats:[{label:'Pair',value:'Yes'},{label:'Nephrons each',value:'~1 M'}] },
+  { icon:'🔬', name:'Nephron', latin:'nephron', description:'The functional unit of the kidney. ~1 million per kidney. Includes glomerulus, Bowman\'s capsule, tubules, collecting duct.', stats:[{label:'Length',value:'~30 mm'},{label:'Function',value:'Filter + reabsorb + secrete'}] },
+  { icon:'📡', name:'Ureters', latin:'ureteres', description:'25 cm muscular tubes carrying urine from kidneys to bladder. Peristaltic contractions push urine downward.', stats:[{label:'Length',value:'~25 cm'},{label:'Diameter',value:'3–4 mm'}] },
+  { icon:'🪣', name:'Bladder', latin:'vesica urinaria', description:'A muscular sac storing 400–600 mL of urine. Lined with stretchy transitional epithelium. Two sphincters control voiding.', stats:[{label:'Capacity',value:'400–600 mL'},{label:'Sphincters',value:'2'}] },
+  { icon:'➡️', name:'Urethra', latin:'urethra', description:'The exit tube. Shorter in females (4 cm) than males (~20 cm) — why UTIs are more common in females.', stats:[{label:'Female',value:'~4 cm'},{label:'Male',value:'~20 cm'}] },
+  { icon:'🧬', name:'Glomerulus', latin:'glomerulus', description:'A tuft of capillaries in each nephron where filtration happens. Holds blood pressure high to drive water + solutes across.', stats:[{label:'Per nephron',value:'1'},{label:'Pressure',value:'~50 mmHg'}] },
+];
+
+const filtrationSegments = [
+  { id:'arrive', label:'1. Blood arrives at glomerulus', description:'Renal artery → afferent arteriole → glomerular capillaries. High pressure.', color:'#c24e4e' },
+  { id:'filter', label:'2. Filtration into Bowman\'s capsule', description:'Water + small solutes (urea, glucose, salts) cross. Cells + proteins stay.', color:'#c8681a' },
+  { id:'reabsorb', label:'3. Reabsorption in tubules', description:'Glucose, amino acids, most water + Na⁺ pulled back into blood. ~99% of filtrate reclaimed.', color:'#1a6b5a' },
+  { id:'secrete', label:'4. Secretion', description:'Additional waste (K⁺, H⁺, some drugs) actively dumped from blood INTO the tubule.', color:'#3b4d8a' },
+  { id:'concentrate', label:'5. Concentration in collecting duct', description:'ADH controls water reabsorption — concentrated urine when dehydrated.', color:'#6d3f6b' },
+];
+
+const tips = [
+  { emoji:'💧', title:'Hydrate', body:'2–2.5 L of fluids per day baseline. Pale-yellow urine = well hydrated. Concentrated dark urine stresses the kidneys and raises stone risk.' },
+  { emoji:'🧂', title:'Low Salt', body:'High sodium raises blood pressure → strains kidneys long-term. <2,300 mg/day. Watch for hidden sodium in processed foods.' },
+  { emoji:'📊', title:'BP & Blood Sugar', body:'High BP and diabetes are the two leading causes of kidney failure. Annual screening, treat early.' },
+  { emoji:'💊', title:'NSAID Caution', body:'Long-term NSAIDs (ibuprofen, naproxen) can damage kidneys, especially when dehydrated. Use sparingly; ask about alternatives.' },
+  { emoji:'🚽', title:'UTI Prevention', body:'For females: wipe front to back, urinate after sex, stay hydrated, don\'t hold urine. Cranberry has weak evidence; hydration is strongest.' },
+  { emoji:'🏃', title:'Move', body:'Exercise improves blood pressure, blood sugar, weight — all kidney-protective. Avoid extreme dehydration during long endurance events.' },
+];
+---
+
+<BaseLayout title="The Human Urinary System — A Visual Guide" systemClass="system-urinary" navLabel="Urinary System" navAnchors={navAnchors}>
+
+  <Hero
+    eyebrow="⬡ System 09 · Urinary"
+    titleMain="The Human"
+    titleEm="Urinary"
+    titleSuffix="System"
+    subtitle="Two kidneys filter 180 litres of blood every day, distilling waste into urine while keeping water, salt, and pH in delicate balance. The body's water-treatment plant."
+    stats={[
+      { value: '180 L', label: 'Filtered / Day' },
+      { value: '1.5 L', label: 'Urine / Day' },
+      { value: '~1 M', label: 'Nephrons / Kidney' },
+    ]}
+  >
+    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
+      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
+      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
+
+      <!-- Kidneys -->
+      <path d="M148,228 Q138,232 138,260 Q138,285 152,288 Q165,285 162,260 Q160,235 152,228 Z" fill="rgba(200,104,26,.7)" stroke="#a45614" stroke-width="1.5"/>
+      <path d="M212,228 Q222,232 222,260 Q222,285 208,288 Q195,285 198,260 Q200,235 208,228 Z" fill="rgba(200,104,26,.7)" stroke="#a45614" stroke-width="1.5"/>
+      <!-- Indent of kidney bean -->
+      <path d="M152,256 Q156,260 158,256" stroke="#a45614" stroke-width="1.5" fill="none"/>
+      <path d="M208,256 Q204,260 202,256" stroke="#a45614" stroke-width="1.5" fill="none"/>
+
+      <!-- Ureters -->
+      <path d="M152,288 Q165,330 175,360" stroke="#c8681a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M208,288 Q195,330 185,360" stroke="#c8681a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Bladder -->
+      <ellipse cx="180" cy="375" rx="24" ry="16" fill="rgba(200,104,26,.55)" stroke="#a45614" stroke-width="1.5"/>
+      <!-- Urethra -->
+      <line x1="180" y1="391" x2="180" y2="410" stroke="#a45614" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Renal artery (incoming, red) -->
+      <path d="M180,235 L160,245" stroke="#c24e4e" stroke-width="2.5"/>
+      <path d="M180,235 L200,245" stroke="#c24e4e" stroke-width="2.5"/>
+
+      <!-- Labels -->
+      <line x1="138" y1="260" x2="60" y2="260" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="20" y="262" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Kidneys</text>
+      <line x1="222" y1="260" x2="280" y2="260" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="283" y="262" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">(both)</text>
+      <line x1="180" y1="330" x2="260" y2="330" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="332" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Ureters</text>
+      <line x1="200" y1="375" x2="260" y2="375" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="263" y="377" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Bladder</text>
+      <line x1="178" y1="408" x2="120" y2="420" stroke="rgba(164,86,20,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
+      <text x="80" y="422" fill="rgba(164,86,20,.9)" font-size="9" font-family="monospace">Urethra</text>
+    </svg>
+  </Hero>
+
+  <div class="hr"></div>
+
+  <section id="journey">
+    <div class="wrap">
+      <SectionHeader chapter="01" tagline="From Blood to Urine" title="A Drop's Journey Through the Kidney" highlight="Drop's Journey"
+        body="A single drop of blood entering the kidney is filtered, reabsorbed, secreted, and concentrated — emerging minutes later as a few drops of urine." />
+      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="02" tagline="The Plumbing" title="Organs of the Urinary Tract" highlight="Urinary Tract"
+        body="Two kidneys, two ureters, one bladder, one urethra — plus the microscopic nephron that does the real work." />
+      <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- KIDNEY CROSS-SECTION -->
+  <section id="kidney">
+    <div class="wrap">
+      <SectionHeader chapter="03" tagline="Inside the Kidney" title="Kidney Cross-Section" highlight="Cross-Section"
+        body="A kidney has three layers — outer cortex, inner medulla (with pyramids), and central pelvis where urine collects before draining to the ureter." />
+      <CrossSection
+        title="Anatomy of a kidney"
+        caption="Each kidney filters ~90 L of blood per day. Nephrons span cortex + medulla."
+        callouts={[
+          { side:'left', top:'12%', label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
+          { side:'left', top:'38%', label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
+          { side:'left', top:'70%', label:'Medullary pyramids', description:'Cone-shaped inner structures; tips drain into calyces', color:'#e07a25' },
+          { side:'right', top:'15%', label:'Renal artery', description:'Brings blood in (~25% of cardiac output)', color:'#c24e4e' },
+          { side:'right', top:'42%', label:'Renal pelvis', description:'Funnel that collects urine before the ureter', color:'#c49a3a' },
+          { side:'right', top:'80%', label:'Ureter', description:'Carries urine downward to the bladder', color:'#a45614' },
+        ]}
+      >
+        <svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
+          <!-- Kidney outline -->
+          <path d="M140,30 Q70,40 60,150 Q60,260 130,320 Q160,330 200,310 Q230,250 230,180 Q230,80 200,40 Q170,28 140,30Z"
+            fill="rgba(200,104,26,.18)" stroke="#a45614" stroke-width="2"/>
+
+          <!-- Capsule line -->
+          <path d="M140,40 Q80,48 70,150 Q70,255 135,310 Q160,318 195,300 Q220,250 220,180 Q220,86 195,50 Q170,40 140,40Z"
+            fill="none" stroke="#7a6a5e" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+          <!-- Cortex (outer band) -->
+          <path d="M140,55 Q90,62 80,150 Q80,250 138,300 Q160,308 190,292 Q210,250 210,180 Q210,90 190,60 Q170,53 140,55Z"
+            fill="rgba(200,104,26,.32)" stroke="#c8681a" stroke-width="1"/>
+
+          <!-- Medullary pyramids -->
+          <g fill="rgba(224,122,37,.5)" stroke="#e07a25" stroke-width="1.2">
+            <path d="M115,90 L125,160 L105,160 Z"/>
+            <path d="M155,80 L165,155 L145,155 Z"/>
+            <path d="M195,110 L200,180 L180,180 Z"/>
+            <path d="M105,200 L115,275 L95,275 Z"/>
+            <path d="M155,210 L165,285 L145,285 Z"/>
+            <path d="M195,200 L195,265 L175,265 Z"/>
+          </g>
+
+          <!-- Renal pelvis (central) -->
+          <ellipse cx="160" cy="180" rx="14" ry="42" fill="rgba(196,154,58,.7)" stroke="#a47e1e" stroke-width="1.5"/>
+
+          <!-- Renal artery (entering) -->
+          <rect x="20" y="100" width="50" height="10" rx="5" fill="#c24e4e" opacity=".8"/>
+          <text x="20" y="95" font-size="8" font-family="monospace" fill="#c24e4e">renal artery</text>
+
+          <!-- Ureter (exiting) -->
+          <rect x="155" y="320" width="12" height="30" rx="4" fill="#a45614" opacity=".7"/>
+          <text x="175" y="345" font-size="8" font-family="monospace" fill="#a45614">ureter</text>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- NEPHRON -->
+  <section id="nephron">
+    <div class="wrap">
+      <SectionHeader chapter="04" tagline="The Functional Unit" title="Inside a Single Nephron" highlight="Single Nephron"
+        body="1 million per kidney. Each is a microscopic factory that filters, reabsorbs, secretes, and concentrates — independently, in parallel." />
+      <CrossSection
+        title="A nephron, end to end"
+        caption="The filtrate's journey: glomerulus → Bowman's capsule → PCT → Loop of Henle → DCT → collecting duct → urine."
+        callouts={[
+          { side:'left', top:'15%', label:'Glomerulus', description:'Capillary tuft — coarse filter under pressure', color:'#c24e4e' },
+          { side:'left', top:'40%', label:'PCT (proximal)', description:'65% reabsorption — glucose, amino acids, water', color:'#c8681a' },
+          { side:'left', top:'72%', label:'Descending limb', description:'Water exits — concentrates the filtrate', color:'#1a6b5a' },
+          { side:'right', top:'18%', label:'Bowman\'s capsule', description:'Catches the filtrate as it leaks out', color:'#c49a3a' },
+          { side:'right', top:'48%', label:'Ascending limb', description:'Na⁺ pumps out, water stays — dilutes filtrate', color:'#2a8a72' },
+          { side:'right', top:'80%', label:'Collecting duct', description:'ADH-controlled final water reabsorption → urine', color:'#6d3f6b' },
+        ]}
+      >
+        <svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glomerulus (capillary tuft) -->
+          <circle cx="60" cy="60" r="25" fill="rgba(194,78,78,.25)" stroke="#c24e4e" stroke-width="1.5"/>
+          <g stroke="#c24e4e" stroke-width="1" fill="none">
+            <path d="M45,55 Q55,50 60,60 Q70,70 75,55"/>
+            <path d="M45,65 Q55,75 60,60 Q70,50 75,65"/>
+          </g>
+          <text x="60" y="35" font-size="8" font-family="monospace" text-anchor="middle" fill="#c24e4e">glomerulus</text>
+
+          <!-- Bowman's capsule -->
+          <circle cx="60" cy="60" r="35" fill="none" stroke="#c49a3a" stroke-width="2"/>
+          <text x="60" y="105" font-size="8" font-family="monospace" text-anchor="middle" fill="#c49a3a">Bowman's capsule</text>
+
+          <!-- PCT (proximal convoluted) -->
+          <path d="M85,85 Q120,80 130,110 Q120,140 90,135 Q70,160 100,170" stroke="#c8681a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="120" y="120" font-size="8" font-family="monospace" fill="#c8681a">PCT</text>
+
+          <!-- Loop of Henle descending -->
+          <path d="M100,170 L100,260" stroke="#1a6b5a" stroke-width="5"/>
+          <!-- Hairpin -->
+          <path d="M100,260 Q100,275 115,275 Q130,275 130,260" stroke="#7a6a5e" stroke-width="5" fill="none"/>
+          <!-- Ascending limb -->
+          <path d="M130,260 L130,180" stroke="#2a8a72" stroke-width="5"/>
+          <text x="80" y="220" font-size="8" font-family="monospace" fill="#1a6b5a">descending</text>
+          <text x="150" y="220" font-size="8" font-family="monospace" fill="#2a8a72">ascending</text>
+
+          <!-- DCT (distal convoluted) -->
+          <path d="M130,180 Q160,170 165,150 Q160,130 180,135" stroke="#3b4d8a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <text x="160" y="115" font-size="8" font-family="monospace" fill="#3b4d8a">DCT</text>
+
+          <!-- Collecting duct -->
+          <path d="M180,135 L180,330" stroke="#6d3f6b" stroke-width="7"/>
+          <text x="200" y="240" font-size="8" font-family="monospace" fill="#6d3f6b">collecting duct</text>
+
+          <!-- Urine exit -->
+          <polygon points="173,330 180,345 187,330" fill="#a45614"/>
+          <text x="180" y="358" font-size="8" font-family="monospace" text-anchor="middle" fill="#a45614">urine →</text>
+        </svg>
+      </CrossSection>
+    </div>
+  </section>
+
+  <!-- FILTRATION SYNCED -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="05" tagline="Three Processes" title="Filtration · Reabsorption · Secretion" highlight="Three Processes"
+        body="The kidney does three jobs in sequence. Watch each step light up on the nephron as it happens." />
+      <SyncedDiagram
+        title="What happens at each nephron stage"
+        caption="180 L of plasma enters as filtrate. ~178.5 L is reabsorbed. 1.5 L exits as urine — concentrated waste."
+        segments={filtrationSegments}
+        cycleMs={5500}
+        traceLabel="STAGES OF URINE FORMATION"
+        anatomyLabel="NEPHRON LOCATIONS"
+      >
+        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+          <line x1="40" y1="100" x2="580" y2="100" stroke="#7a6a5e" stroke-width="1.5"/>
+          {[
+            { id:'arrive', x:40, w:100, color:'#c24e4e', label:'Blood in' },
+            { id:'filter', x:145, w:110, color:'#c8681a', label:'Filter' },
+            { id:'reabsorb', x:260, w:110, color:'#1a6b5a', label:'Reabsorb' },
+            { id:'secrete', x:375, w:90, color:'#3b4d8a', label:'Secrete' },
+            { id:'concentrate', x:470, w:110, color:'#6d3f6b', label:'Concentrate' },
+          ].map((s, i) => (
+            <g data-segment={s.id}>
+              <rect x={s.x} y={50} width={s.w} height={100} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
+              <text x={s.x + s.w / 2} y={90} font-size="11" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
+              <text x={s.x + s.w / 2} y={108} font-size="8" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
+            </g>
+          ))}
+        </svg>
+
+        <svg slot="anatomy" viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
+          <g data-segment="arrive">
+            <line x1="20" y1="60" x2="40" y2="60" stroke="#c24e4e" stroke-width="3"/>
+            <circle cx="40" cy="60" r="6" fill="#c24e4e"/>
+          </g>
+          <g data-segment="filter">
+            <circle cx="60" cy="60" r="22" fill="rgba(200,104,26,.3)" stroke="#c8681a" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="32" fill="none" stroke="#c49a3a" stroke-width="2"/>
+          </g>
+          <path d="M85,80 Q120,85 125,115 Q115,140 90,135 Q70,165 100,175" stroke="#7a6a5e" stroke-width="6" fill="none" opacity=".4"/>
+          <g data-segment="reabsorb">
+            <path d="M85,80 Q120,85 125,115 Q115,140 90,135 Q70,165 100,175" stroke="#1a6b5a" stroke-width="6" fill="none"/>
+            <text x="155" y="125" font-size="9" font-family="monospace" fill="#1a6b5a">reabsorb</text>
+            <g fill="#1a6b5a">
+              <circle cx="140" cy="105" r="2.5"/><circle cx="148" cy="115" r="2.5"/>
+              <circle cx="138" cy="125" r="2.5"/>
+            </g>
+          </g>
+          <path d="M100,175 L100,265 Q100,278 115,278 Q130,278 130,265 L130,180" stroke="#7a6a5e" stroke-width="5" fill="none" opacity=".4"/>
+          <g data-segment="secrete">
+            <path d="M130,180 Q165,170 165,150 Q160,130 180,135" stroke="#3b4d8a" stroke-width="6" fill="none"/>
+            <text x="200" y="155" font-size="9" font-family="monospace" fill="#3b4d8a">secrete K⁺ H⁺</text>
+            <g fill="#3b4d8a">
+              <circle cx="195" cy="170" r="2"/><circle cx="200" cy="178" r="2"/>
+            </g>
+          </g>
+          <g data-segment="concentrate">
+            <path d="M180,135 L180,330" stroke="#6d3f6b" stroke-width="7"/>
+            <text x="200" y="240" font-size="9" font-family="monospace" fill="#6d3f6b">concentrate ↓</text>
+            <polygon points="173,330 180,345 187,330" fill="#a45614"/>
+          </g>
+        </svg>
+      </SyncedDiagram>
+    </div>
+  </section>
+
+  <!-- URINE vs PLASMA -->
+  <section id="composition">
+    <div class="wrap">
+      <SectionHeader chapter="06" tagline="What's in It" title="Urine vs Blood Plasma" highlight="Urine vs Blood"
+        body="A healthy kidney concentrates waste many times over while reclaiming everything useful. Compare what's in plasma (filtered in) vs urine (let out)." />
+      <BarChart
+        title="Concentration ratio: urine / plasma"
+        bars={[
+          { label:'Urea (waste)', value:60, display:'~60×', where:'CONCENTRATED for excretion', color:'#c24e4e' },
+          { label:'Creatinine (waste)', value:140, display:'~140×', where:'Used to measure GFR', color:'#a45614' },
+          { label:'K⁺', value:7, display:'~7×', where:'Excess potassium dumped', color:'#c49a3a' },
+          { label:'Na⁺', value:1, display:'~1×', where:'Tightly conserved', color:'#3b4d8a' },
+          { label:'Glucose', value:0, display:'0×', where:'Normally 100% reabsorbed', color:'#1a6b5a' },
+          { label:'Protein', value:0, display:'~0×', where:'Too big to filter', color:'#2a8a72' },
+        ]}
+        scaleNote="Bar widths show concentration ratio. Higher = more concentrated relative to plasma."
+      />
+    </div>
+  </section>
+
+  <!-- WATER BALANCE -->
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="07" tagline="The Daily Ledger" title="Water In, Water Out" highlight="Water Balance"
+        body="The body strictly balances water input and output. Anti-diuretic hormone (ADH) fine-tunes the kidneys to match." />
+      <div class="balance-grid reveal">
+        <div class="balance-card balance-in">
+          <h4>Inputs · ~2.5 L / day</h4>
+          <ul>
+            <li><strong>Drinks</strong> — 1.6 L (water, tea, coffee, juice)</li>
+            <li><strong>Food</strong> — 700 mL (fruits, vegetables, soups)</li>
+            <li><strong>Metabolic water</strong> — 200 mL (from cellular respiration)</li>
+          </ul>
+        </div>
+        <div class="balance-card balance-out">
+          <h4>Outputs · ~2.5 L / day</h4>
+          <ul>
+            <li><strong>Urine</strong> — 1.5 L (kidney-controlled)</li>
+            <li><strong>Insensible loss (skin + breath)</strong> — 700 mL</li>
+            <li><strong>Sweat</strong> — 100–200 mL (more in heat/exercise)</li>
+            <li><strong>Faeces</strong> — 100 mL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <SectionHeader chapter="08" tagline="By the Numbers" title="Urinary System, Measured" highlight="Measured" />
+      <div class="facts-row">
+        <FactCard label="Filtered / day" value="180 L" description="That's ~36× your blood volume passed through kidneys daily." />
+        <FactCard label="Urine / day" value="1–2 L" description="99% of filtrate is reabsorbed. Only ~1% exits as urine." tone="amber" />
+        <FactCard label="Nephrons / kidney" value="~1 M" description="Each microscopic, working in parallel." tone="gold" />
+        <FactCard label="Kidney blood flow" value="25 %" description="Of total cardiac output goes to the kidneys at rest." tone="rose" />
+        <FactCard label="Bladder capacity" value="400–600 mL" description="Initial urge to void around 150 mL." tone="accent2" />
+        <FactCard label="GFR (normal)" value="~125 mL/min" description="Glomerular filtration rate — the key kidney function metric." />
+        <FactCard label="Urine pH" value="4.5–8.0" description="Varies with diet. Vegetarian diet → more alkaline." tone="accent2" />
+        <FactCard label="Yellow color from" value="Urobilin" description="A breakdown product of haemoglobin. Pale = hydrated; dark = concentrated." tone="amber" />
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="wrap">
+      <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Kidneys" highlight="Your Kidneys"
+        body="Kidney damage is often silent until late. Prevention pays — these six habits protect kidney function for life." />
+      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .journey-list { margin-top:1rem; }
+  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
+  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
+
+  .balance-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;
+  }
+  @media(max-width:700px) { .balance-grid { grid-template-columns:1fr; } }
+  .balance-card {
+    background:var(--cream2); border:1px solid var(--border);
+    border-radius:16px; padding:1.6rem;
+    border-left:4px solid var(--accent);
+  }
+  .balance-in { border-left-color:#1a6b5a; }
+  .balance-out { border-left-color:#c8681a; }
+  .balance-card h4 {
+    font-family:var(--serif); font-size:1.2rem; margin-bottom:1rem;
+  }
+  .balance-card ul {
+    list-style:none; padding:0;
+    display:flex; flex-direction:column; gap:.5rem;
+    font-size:.86rem; color:var(--muted);
+    line-height:1.55;
+  }
+  .balance-card ul li::before {
+    content:'→ '; color:var(--accent); font-family:var(--mono);
+  }
+  .balance-in li::before { color:#1a6b5a; }
+  .balance-out li::before { color:#c8681a; }
+</style>
