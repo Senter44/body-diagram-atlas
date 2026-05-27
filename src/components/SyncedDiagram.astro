@@ -27,6 +27,9 @@ export interface Props {
   cycleMs?: number;
   traceLabel?: string;
   anatomyLabel?: string;
+  playLabel?: string;
+  /** Plain-language hint shown in the readout before any interaction */
+  hint?: string;
 }
 
 const {
@@ -36,6 +39,8 @@ const {
   cycleMs = 4000,
   traceLabel = 'Trace',
   anatomyLabel = 'Anatomy',
+  playLabel = 'Play animation',
+  hint = 'Hover a coloured band below — or press Play — to see what happens at each step.',
 } = Astro.props;
 
 const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
@@ -46,11 +51,20 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
   {caption && <p class="sd-caption">{caption}</p>}
 
   <div class="sd-controls">
-    <button class="sd-play" data-action="play" aria-label="Play animation">
+    <button class="sd-play" data-action="play" aria-label={playLabel}>
       <span class="play-icon">▶</span>
-      <span class="play-label">Play cardiac cycle</span>
+      <span class="play-label">{playLabel}</span>
     </button>
     <button class="sd-reset" data-action="reset" aria-label="Reset highlight">↺ Reset</button>
+  </div>
+
+  <!-- Live readout — updates on hover and during playback -->
+  <div class="sd-readout" data-default-hint={hint}>
+    <div class="sd-readout-badge">?</div>
+    <div class="sd-readout-text">
+      <div class="sd-readout-label">What's happening</div>
+      <div class="sd-readout-desc">{hint}</div>
+    </div>
   </div>
 
   <div class="sd-canvas">
@@ -64,14 +78,14 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
     </div>
   </div>
 
-  <ul class="sd-legend" role="list">
-    {segments.map(seg => (
+  <ol class="sd-legend" role="list">
+    {segments.map((seg, i) => (
       <li
         class="sd-seg"
         data-segment={seg.id}
         style={seg.color ? `--seg-color:${seg.color}` : ''}
       >
-        <div class="sd-seg-marker"></div>
+        <div class="sd-seg-marker">{i + 1}</div>
         <div class="sd-seg-text">
           <span class="sd-seg-label">{seg.label}</span>
           {seg.duration && <span class="sd-seg-dur">{seg.duration}</span>}
@@ -79,7 +93,7 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
         </div>
       </li>
     ))}
-  </ul>
+  </ol>
 </div>
 
 <script define:vars={{ id, segments, cycleMs }}>
@@ -92,15 +106,44 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
     let playIndex = 0;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // Readout elements
+    const readout = root.querySelector('.sd-readout');
+    const readoutBadge = root.querySelector('.sd-readout-badge');
+    const readoutLabel = root.querySelector('.sd-readout-label');
+    const readoutDesc = root.querySelector('.sd-readout-desc');
+    const defaultHint = readout ? readout.dataset.defaultHint : '';
+    const byId = Object.fromEntries(segments.map((s, i) => [s.id, { ...s, n: i + 1 }]));
+
+    const updateReadout = (segId) => {
+      const s = byId[segId];
+      if (!s || !readout) return;
+      readout.classList.add('is-filled');
+      readout.style.setProperty('--seg-color', s.color || 'var(--accent)');
+      readoutBadge.textContent = s.n;
+      readoutLabel.textContent = s.duration ? `${s.label} · ${s.duration}` : s.label;
+      readoutDesc.textContent = s.description;
+    };
+
+    const resetReadout = () => {
+      if (!readout) return;
+      readout.classList.remove('is-filled');
+      readout.style.removeProperty('--seg-color');
+      readoutBadge.textContent = '?';
+      readoutLabel.textContent = "What's happening";
+      readoutDesc.textContent = defaultHint;
+    };
+
     const setActive = (segId) => {
       root.querySelectorAll('[data-segment]').forEach(el => {
         const match = el.dataset.segment === segId;
         el.classList.toggle('is-active', match);
       });
+      updateReadout(segId);
     };
 
     const clearActive = () => {
       root.querySelectorAll('[data-segment].is-active').forEach(el => el.classList.remove('is-active'));
+      resetReadout();
     };
 
     // Hover sync (every data-segment element across legend, trace SVG, anatomy SVG)
@@ -251,7 +294,7 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
     gap:.6rem;
   }
   .sd-seg {
-    display:grid; grid-template-columns:14px 1fr; gap:.7rem;
+    display:grid; grid-template-columns:26px 1fr; gap:.7rem;
     padding:.7rem .9rem;
     background:var(--cream);
     border:1px solid var(--border);
@@ -265,22 +308,56 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
     transform:translateY(-1px);
   }
   .sd-seg-marker {
-    width:14px; height:14px; border-radius:4px;
+    width:24px; height:24px; border-radius:50%;
     background:var(--seg-color, var(--accent));
-    margin-top:4px;
+    color:#fff; font-family:var(--mono); font-size:.75rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px;
   }
   .sd-seg-label {
     font-family:var(--serif);
-    font-size:.92rem; font-weight:700;
+    font-size:1rem; font-weight:700;
     display:inline-block;
     margin-right:.5rem;
   }
   .sd-seg-dur {
-    font-family:var(--mono); font-size:.65rem;
+    font-family:var(--mono); font-size:.68rem;
     color:var(--muted2);
   }
   .sd-seg-desc {
-    font-size:.78rem; color:var(--muted);
-    line-height:1.5; margin-top:.25rem;
+    font-size:.86rem; color:var(--muted);
+    line-height:1.55; margin-top:.25rem;
   }
+
+  /* Live readout panel */
+  .sd-readout {
+    display:flex; align-items:center; gap:1rem;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-left:4px solid var(--seg-color, var(--muted2));
+    border-radius:14px;
+    padding:1rem 1.2rem;
+    margin-bottom:1.2rem;
+    transition:.25s var(--ease-out);
+    min-height:78px;
+  }
+  .sd-readout.is-filled { border-left-color:var(--seg-color, var(--accent)); }
+  .sd-readout-badge {
+    flex-shrink:0;
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:1.1rem; font-weight:700;
+    background:var(--seg-color, var(--muted2));
+    color:#fff;
+    transition:.25s var(--ease-out);
+  }
+  .sd-readout-label {
+    font-family:var(--serif); font-size:1.05rem; font-weight:700;
+    color:var(--text); margin-bottom:.15rem;
+  }
+  .sd-readout.is-filled .sd-readout-label { color:var(--seg-color, var(--accent)); }
+  .sd-readout-desc {
+    font-size:.92rem; color:var(--muted); line-height:1.5;
+  }
+  .sd-caption { font-size:.92rem; }
 </style>
