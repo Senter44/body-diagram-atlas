@@ -111,6 +111,13 @@ h2.sec-title {
 h2.sec-title em { color:var(--accent); font-style:italic; font-family:var(--serif); }
 p.sec-body { color:var(--muted); font-size:1.05rem; max-width:680px; line-height:1.85; }
 
+/* ── SHARED CARD GRIDS ── */
+.disruption-grid {
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:1.2rem; margin-top:1rem;
+}
+@media(max-width:900px){ .disruption-grid { grid-template-columns:repeat(2, 1fr); } }
+@media(max-width:600px){ .disruption-grid { grid-template-columns:1fr; } }
+
 /* ── SCROLL REVEAL ── */
 .reveal { opacity:0; transform:translateY(18px); transition:.65s var(--ease-out); }
 .reveal.in { opacity:1; transform:translateY(0); }

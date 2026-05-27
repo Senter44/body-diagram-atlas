@@ -10,6 +10,7 @@ import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
+import DisruptionCard from '../components/DisruptionCard.astro';
 
 const navAnchors = [
   { href: '#journey', label: 'Contraction' },
@@ -37,11 +38,17 @@ const organs = [
 ];
 
 const contractionSegments = [
-  { id:'signal', label:'1. Nerve signal arrives', description:'Motor neuron fires; AP reaches axon terminal at NMJ.', duration:'~0 ms', color:'#6d3f6b' },
-  { id:'ach', label:'2. ACh release', description:'Vesicles fuse with membrane; acetylcholine floods the synaptic cleft.', duration:'~0.5 ms', color:'#c49a3a' },
-  { id:'ca', label:'3. Ca²⁺ released', description:'Muscle AP propagates; sarcoplasmic reticulum dumps Ca²⁺ into cytoplasm.', duration:'~2 ms', color:'#3b4d8a' },
-  { id:'bridge', label:'4. Cross-bridges form', description:'Myosin grabs actin; powered stroke pulls thin filaments inward.', duration:'~5 ms', color:'#c8681a' },
-  { id:'contract', label:'5. Sarcomere shortens', description:'Z-discs pulled together; muscle fibre + whole muscle shorten.', duration:'~50 ms', color:'#b25c3d' },
+  { id:'signal', label:'1. Nerve signal arrives', description:'A motor neuron fires; the action potential reaches the axon terminal at the neuromuscular junction (NMJ).', duration:'~0 ms', color:'#6d3f6b' },
+  { id:'ach', label:'2. ACh crosses the cleft', description:'Acetylcholine (ACh) floods the synaptic cleft and binds nicotinic receptors on the muscle fibre, triggering its own action potential.', duration:'~0.5 ms', color:'#c49a3a' },
+  { id:'ca', label:'3. Ca²⁺ released', description:'The muscle AP travels down the T-tubules and triggers RyR receptors on the sarcoplasmic reticulum to release a flood of Ca²⁺ into the cytoplasm.', duration:'~2 ms', color:'#3b4d8a' },
+  { id:'bridge', label:'4. Cross-bridges form', description:'Ca²⁺ binds Troponin C, shifting Tropomyosin off actin\'s binding sites. Myosin heads (powered by ATP → ADP + Pi) attach to actin.', duration:'~5 ms', color:'#c8681a' },
+  { id:'contract', label:'5. Power stroke → shorten', description:'Myosin heads pivot — the power stroke — dragging thin filaments inward and pulling the Z-discs together. The sarcomere (and whole muscle) shortens.', duration:'~50 ms', color:'#b25c3d' },
+];
+
+const muscularDisruptions = [
+  { name:'Myasthenia Gravis', type:'Autoimmune', icon:'🪫', body:'The immune system destroys <strong>ACh receptors</strong> at the neuromuscular junction. Fewer receptors means the signal often fails to trigger contraction — causing progressive, fluctuating muscle <strong>fatigue</strong> (often drooping eyelids first).' },
+  { name:'Rigor Mortis', type:'Post-mortem', icon:'⏱️', body:'After death, <strong>ATP runs out</strong>. Myosin heads need ATP to <em>release</em> from actin — without it they stay locked on, freezing the muscles in a rigid bind for ~1–3 days until enzymes break the tissue down.' },
+  { name:'Muscular Dystrophy', type:'Genetic', icon:'🧬', body:'Mutations (e.g. in the dystrophin gene) weaken the structural proteins that anchor muscle fibres. Fibres tear and waste away progressively, replaced by fat and scar tissue.' },
 ];
 
 const tips = [
@@ -291,7 +298,7 @@ const tips = [
   <!-- AP × CONTRACTION SYNCED -->
   <section>
     <div class="wrap">
-      <SectionHeader chapter="06" tagline="Coupled Events" title="Action Potential × Contraction" highlight="Coupled"
+      <SectionHeader tagline="★ How It Works" title="Action Potential × Contraction" highlight="Action Potential"
         body="The electrical signal arrives first; the mechanical contraction follows ~5 ms later. Press Play to walk through the cascade." />
       <SyncedDiagram
         title="Excitation–contraction coupling"
@@ -390,6 +397,16 @@ const tips = [
         <FactCard label="Twitch speed" value="~20 ms" description="Fast-twitch fibre — a single contraction. Slow-twitch is ~100 ms." tone="accent2" />
         <FactCard label="Sarcomere length" value="2.5 µm" description="Relaxed length. Contracts to ~1.5 µm — a 40% shortening per unit." tone="gold" />
         <FactCard label="Energy at rest" value="~20 %" description="Of basal metabolic rate goes to muscle, even at rest." tone="accent2" />
+      </div>
+    </div>
+  </section>
+
+  <section id="disruptions">
+    <div class="wrap">
+      <SectionHeader tagline="⚠ When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
+        body="When the signal-to-contraction chain breaks — at the nerve junction, the energy supply, or the structural proteins — movement fails in characteristic ways." />
+      <div class="disruption-grid">
+        {muscularDisruptions.map(d => <DisruptionCard {...d} />)}
       </div>
     </div>
   </section>

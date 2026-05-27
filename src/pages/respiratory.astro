@@ -10,6 +10,7 @@ import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import BarChart from '../components/BarChart.astro';
+import DisruptionCard from '../components/DisruptionCard.astro';
 
 const navAnchors = [
   { href: '#journey', label: 'Air Path' },
@@ -37,11 +38,17 @@ const organs = [
 ];
 
 const breathSegments = [
-  { id:'inhale-start', label:'1. Inhale begins', description:'Diaphragm contracts and flattens; rib muscles lift ribs upward and outward.', duration:'0 → 0.5 s', color:'#3b4d8a' },
-  { id:'inhale-peak', label:'2. Inhale peak', description:'Lung volume expands to ~3 L; intrapleural pressure drops; air rushes in.', duration:'~1 s', color:'#5b6db0' },
-  { id:'pause', label:'3. Brief pause', description:'Brief moment at full inhale before exhale begins.', duration:'~0.2 s', color:'#a89880' },
-  { id:'exhale', label:'4. Passive exhale', description:'Diaphragm relaxes back to dome; ribs drop; elastic recoil pushes air out.', duration:'~1.5 s', color:'#c8681a' },
-  { id:'rest', label:'5. Rest', description:'Brief pause before next breath. ~12–18 cycles per minute at rest.', duration:'~0.5 s', color:'#7a6a5e' },
+  { id:'inhale-start', label:'1. Inhale begins', description:'The diaphragm contracts and flattens, descending ~1–2 cm; external intercostals lift the ribs up and out. Thoracic volume increases.', duration:'0 → 0.5 s', color:'#3b4d8a' },
+  { id:'inhale-peak', label:'2. Inhale peak', description:'Intrapleural pressure drops to about −7.5 cm H₂O relative to the atmosphere. The pressure gradient draws in a ~500 mL tidal volume of air.', duration:'~1 s', color:'#5b6db0' },
+  { id:'pause', label:'3. Brief pause', description:'A momentary hold at full inhale — alveolar and atmospheric pressure briefly equalise before exhale begins.', duration:'~0.2 s', color:'#a89880' },
+  { id:'exhale', label:'4. Passive exhale', description:'No muscle work needed: the elastic recoil of lung parenchyma reverses the gradient. The diaphragm domes upward and air flows out.', duration:'~1.5 s', color:'#c8681a' },
+  { id:'rest', label:'5. Rest', description:'A brief pause before the next breath. The cycle repeats ~12–18 times per minute at rest.', duration:'~0.5 s', color:'#7a6a5e' },
+];
+
+const respiratoryDisruptions = [
+  { name:'Obstructive — Asthma & COPD', type:'Obstructive', icon:'🌬️', body:'Increased airway resistance, worst during <strong>expiration</strong>. Air gets trapped behind narrowed bronchioles, raising the <strong>Residual Volume (RV)</strong>. Asthma is reversible bronchospasm; COPD is largely permanent.' },
+  { name:'Restrictive — Pulmonary Fibrosis', type:'Restrictive', icon:'🫁', body:'Scarring stiffens the lungs and the alveolar membrane, reducing <strong>lung compliance</strong>. This severely limits how much the lungs can expand — a falling <strong>Total Lung Capacity (TLC)</strong>.' },
+  { name:'Pulmonary Embolism', type:'Vascular', icon:'🩸', body:'A clot lodges in a pulmonary artery, blocking blood flow to part of the lung. Gas exchange fails in that region despite normal ventilation — a ventilation/perfusion mismatch.' },
 ];
 
 const tips = [
@@ -224,15 +231,16 @@ const tips = [
         highlight="Single Alveolus"
         body="At 0.2 mm across, each alveolus is wrapped in pulmonary capillaries. The total gas-exchange membrane is only 1 µm thin — thinner than a sheet of paper." />
       <CrossSection
-        title="Gas exchange across the alveolar membrane"
-        caption="O₂ flows IN to the blood; CO₂ flows OUT to the air. Both via simple diffusion down concentration gradients."
+        title="The blood–air barrier"
+        caption="Gas crosses a membrane just 0.5 µm thick — three fused layers. Diffusion follows Fick's Law: rate ∝ (surface area × pressure difference) ÷ membrane thickness. Huge area (70 m²) and a wafer-thin barrier make exchange near-instant."
         callouts={[
           { side:'left', top:'10%', label:'Alveolar air', description:'After inhale: high O₂, low CO₂', color:'#3b4d8a' },
-          { side:'left', top:'45%', label:'Alveolar epithelium', description:'Single layer of Type I + Type II cells (Type II makes surfactant)', color:'#c49a3a' },
-          { side:'left', top:'78%', label:'Capillary', description:'Pulmonary capillary — only 1 cell wide', color:'#c24e4e' },
-          { side:'right', top:'15%', label:'O₂ diffusion', description:'Oxygen moves from air → plasma → red blood cell → haemoglobin', color:'#1a6b5a' },
-          { side:'right', top:'48%', label:'Surfactant', description:'Thin lipid layer reduces surface tension — without it alveoli collapse', color:'#6d3f6b' },
-          { side:'right', top:'80%', label:'CO₂ diffusion', description:'Carbon dioxide moves from blood → air, ready to be exhaled', color:'#c8681a' },
+          { side:'left', top:'42%', label:'1 · Type I epithelium', description:'Flat alveolar cells — the air-side layer. (Type II cells nearby make surfactant.)', color:'#c49a3a' },
+          { side:'left', top:'62%', label:'2 · Fused basement membrane', description:'Shared basement membrane of epithelium + endothelium — the middle layer', color:'#6d3f6b' },
+          { side:'left', top:'82%', label:'3 · Capillary endothelium', description:'Single-cell blood-side layer — total barrier ≈ 0.5 µm', color:'#c24e4e' },
+          { side:'right', top:'18%', label:'O₂ diffusion', description:'O₂ moves air → plasma → red cell → haemoglobin (75% → 98% saturated)', color:'#1a6b5a' },
+          { side:'right', top:'50%', label:'Surfactant', description:'Thin lipid film lowers surface tension — without it alveoli collapse', color:'#c87a5d' },
+          { side:'right', top:'82%', label:'CO₂ diffusion', description:'CO₂ moves blood → air, ready to be exhaled', color:'#c8681a' },
         ]}
       >
         <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
@@ -293,10 +301,10 @@ const tips = [
   <!-- BREATH CYCLE SYNCED -->
   <section id="cycle">
     <div class="wrap">
-      <SectionHeader chapter="05" tagline="The Rhythm"
-        title="Breath Cycle × Lung Volume"
+      <SectionHeader tagline="★ How It Works"
+        title="The Breath Cycle & Lung Volumes"
         highlight="Breath Cycle"
-        body="Hover any phase to see the diaphragm + ribs at that moment. Press Play to watch a full breath." />
+        body="Breathing is driven by pressure gradients, not suction. Hover any phase to see the diaphragm + ribs at that moment — or press Play to watch one full breath and the pressures behind it." />
       <SyncedDiagram
         title="One breath cycle (~3.2 seconds at rest)"
         caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min."
@@ -473,6 +481,17 @@ const tips = [
         <FactCard label="O₂ in air" value="21%" description="The other 78% is mostly nitrogen. Exhaled air is ~16% O₂, ~4% CO₂." />
         <FactCard label="Diffusion time" value="<0.3 s" description="O₂ crosses the alveolar membrane in less than a third of a second." tone="accent2" />
         <FactCard label="Max ventilation" value="~150 L/min" description="During elite exercise — 15× the resting rate." tone="amber" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM DISRUPTIONS -->
+  <section id="disruptions">
+    <div class="wrap">
+      <SectionHeader tagline="⚠ When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
+        body="Respiratory disease usually falls into two camps — obstructive (trouble getting air OUT) and restrictive (trouble getting air IN)." />
+      <div class="disruption-grid">
+        {respiratoryDisruptions.map(d => <DisruptionCard {...d} />)}
       </div>
     </div>
   </section>
