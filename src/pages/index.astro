@@ -42,105 +42,235 @@ const layers = ['skeletal','muscular','circulatory','nervous','respiratory','dig
   >
     <div class="hub-svg-stack">
       <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:360px;max-width:100%;height:auto;">
-        <!-- Head -->
-        <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-        <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-        <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-        <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-        <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-        <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-        <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-        <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- ════ BODY (anatomical line-art base) ════ -->
+        <g stroke="#c4b298" stroke-width="1.4" fill="#f4eee3" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Head + jaw -->
+          <path d="M180,8 C204,8 220,28 220,50 C220,70 212,84 198,90 C194,96 188,99 180,99 C172,99 166,96 162,90 C148,84 140,70 140,50 C140,28 156,8 180,8 Z"/>
+          <!-- Ears -->
+          <path d="M140,52 C134,50 133,60 139,63"/>
+          <path d="M220,52 C226,50 227,60 221,63"/>
+          <!-- Neck + trapezius slope -->
+          <path d="M168,96 C167,108 166,116 162,124 M192,96 C193,108 194,116 198,124"/>
+          <!-- Torso: shoulders → ribcage → waist → pelvis -->
+          <path d="M130,128 C112,138 106,172 110,212 C112,250 118,278 136,292 C124,302 118,320 122,342 C125,364 137,378 158,384 C170,387 190,387 202,384 C223,378 235,364 238,342 C242,320 236,302 224,292 C242,278 248,250 250,212 C254,172 248,138 230,128 C208,121 152,121 130,128 Z"/>
+          <!-- Arms (outlined) -->
+          <path d="M120,132 C92,146 80,196 78,248 C77,288 80,318 86,344 C92,348 100,348 105,343 C100,316 99,286 102,250 C104,206 112,168 128,142 Z"/>
+          <path d="M240,132 C268,146 280,196 282,248 C283,288 280,318 274,344 C268,348 260,348 255,343 C260,316 261,286 258,250 C256,206 248,168 232,142 Z"/>
+          <!-- Hands -->
+          <ellipse cx="95" cy="356" rx="10" ry="14"/>
+          <ellipse cx="265" cy="356" rx="10" ry="14"/>
+          <!-- Legs (outlined) -->
+          <path d="M150,384 C144,440 140,500 140,548 C140,562 142,570 146,574 C152,574 158,572 160,564 C162,512 166,452 172,392 Z"/>
+          <path d="M210,384 C216,440 220,500 220,548 C220,562 218,570 214,574 C208,574 202,572 200,564 C198,512 194,452 188,392 Z"/>
+          <!-- Feet -->
+          <path d="M138,576 C132,580 130,590 138,592 C148,593 158,590 158,582 C158,577 152,574 146,574 Z"/>
+          <path d="M222,576 C228,580 230,590 222,592 C212,593 202,590 202,582 C202,577 208,574 214,574 Z"/>
+        </g>
+        <!-- Faint contour lines for realism -->
+        <g stroke="#d8cbb4" stroke-width="1" fill="none" opacity=".8">
+          <path d="M138,138 C158,150 202,150 222,138"/>  <!-- clavicle line -->
+          <path d="M180,150 L180,288"/>                   <!-- midline / linea alba -->
+          <path d="M150,392 C160,400 200,400 210,392"/>   <!-- pelvic crease -->
+          <path d="M140,478 C150,484 158,484 162,480 M198,480 C202,484 210,484 220,478"/> <!-- knees -->
+        </g>
+
+        <!-- ════ SYSTEM LAYERS (deep → surface, multiply for depth) ════ -->
 
         <!-- SKELETAL -->
-        <g class="body-layer" data-layer="skeletal">
-          <line x1="180" y1="135" x2="180" y2="380" stroke="#a89880" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-          <path d="M130,180 Q180,170 230,180 M125,215 Q180,205 235,215 M122,250 Q180,240 238,250" stroke="#a89880" stroke-width="2.5" fill="none" opacity=".7"/>
-          <circle cx="180" cy="60" r="44" fill="none" stroke="#a89880" stroke-width="2.5" opacity=".7"/>
-          <ellipse cx="180" cy="390" rx="40" ry="14" fill="none" stroke="#a89880" stroke-width="2.5" opacity=".7"/>
+        <g class="body-layer" data-layer="skeletal" style="mix-blend-mode:multiply">
+          <g stroke="#9c8a70" stroke-width="1.6" fill="none" opacity=".9" stroke-linecap="round">
+            <!-- Skull -->
+            <path d="M180,16 C200,16 213,32 213,52 C213,68 206,80 196,86 L196,94 L164,94 L164,86 C154,80 147,68 147,52 C147,32 160,16 180,16 Z" fill="#ece2cf"/>
+            <path d="M164,60 C168,57 174,57 177,60 M183,60 C186,57 192,57 196,60"/>
+            <!-- Cervical + spine vertebrae -->
+            <g fill="#d8c8ad" stroke="#9c8a70" stroke-width="1">
+              <rect x="174" y="98" width="12" height="7" rx="2"/>
+              <rect x="174" y="108" width="12" height="7" rx="2"/>
+              <rect x="173" y="120" width="14" height="9" rx="2"/>
+              <rect x="173" y="134" width="14" height="9" rx="2"/>
+              <rect x="172" y="150" width="16" height="10" rx="2"/>
+              <rect x="172" y="168" width="16" height="10" rx="2"/>
+              <rect x="171" y="188" width="18" height="11" rx="2"/>
+              <rect x="171" y="208" width="18" height="11" rx="2"/>
+              <rect x="170" y="232" width="20" height="12" rx="2"/>
+              <rect x="170" y="256" width="20" height="12" rx="2"/>
+              <rect x="170" y="280" width="20" height="12" rx="2"/>
+            </g>
+            <!-- Sternum -->
+            <path d="M180,132 L180,210" stroke-width="4" stroke="#d8c8ad"/>
+            <!-- Ribs (curved pairs) -->
+            <path d="M180,140 C150,144 128,158 124,182 M180,140 C210,144 232,158 236,182"/>
+            <path d="M180,158 C146,162 122,178 118,206 M180,158 C214,162 238,178 242,206"/>
+            <path d="M180,178 C144,182 120,200 118,230 M180,178 C216,182 240,200 242,230"/>
+            <path d="M180,198 C146,204 124,222 124,250 M180,198 C214,204 236,222 236,250"/>
+            <!-- Pelvis -->
+            <path d="M150,300 C132,308 126,332 134,352 C146,360 160,356 166,344 C164,326 160,310 150,300 Z" fill="#d8c8ad"/>
+            <path d="M210,300 C228,308 234,332 226,352 C214,360 200,356 194,344 C196,326 200,310 210,300 Z" fill="#d8c8ad"/>
+            <path d="M166,346 C174,352 186,352 194,346"/>
+            <!-- Limb long bones -->
+            <line x1="104" y1="150" x2="92" y2="250"/>
+            <line x1="92" y1="256" x2="88" y2="338"/>
+            <line x1="256" y1="150" x2="268" y2="250"/>
+            <line x1="268" y1="256" x2="272" y2="338"/>
+            <line x1="156" y1="356" x2="150" y2="470"/>
+            <line x1="150" y1="478" x2="146" y2="566"/>
+            <line x1="204" y1="356" x2="210" y2="470"/>
+            <line x1="210" y1="478" x2="214" y2="566"/>
+          </g>
         </g>
+
         <!-- MUSCULAR -->
-        <g class="body-layer" data-layer="muscular">
-          <path d="M118,165 Q108,210 110,260 Q112,300 124,340" stroke="#b25c3d" stroke-width="14" fill="none" opacity=".5" stroke-linecap="round"/>
-          <path d="M242,165 Q252,210 250,260 Q248,300 236,340" stroke="#b25c3d" stroke-width="14" fill="none" opacity=".5" stroke-linecap="round"/>
-          <ellipse cx="180" cy="225" rx="55" ry="35" fill="#b25c3d" opacity=".25"/>
-          <path d="M148,400 Q142,460 145,520" stroke="#b25c3d" stroke-width="18" fill="none" opacity=".5" stroke-linecap="round"/>
-          <path d="M212,400 Q218,460 215,520" stroke="#b25c3d" stroke-width="18" fill="none" opacity=".5" stroke-linecap="round"/>
+        <g class="body-layer" data-layer="muscular" style="mix-blend-mode:multiply">
+          <g fill="#c06a4a" opacity=".5" stroke="#a8553a" stroke-width=".8">
+            <!-- Pectorals -->
+            <path d="M178,148 C160,150 142,158 138,178 C150,194 168,196 178,188 Z"/>
+            <path d="M182,148 C200,150 218,158 222,178 C210,194 192,196 182,188 Z"/>
+            <!-- Deltoids -->
+            <path d="M132,140 C116,146 108,162 110,180 C124,180 134,168 138,152 Z"/>
+            <path d="M228,140 C244,146 252,162 250,180 C236,180 226,168 222,152 Z"/>
+            <!-- Biceps -->
+            <ellipse cx="98" cy="200" rx="11" ry="34"/>
+            <ellipse cx="262" cy="200" rx="11" ry="34"/>
+            <!-- Rectus abdominis (6-pack) -->
+            <g stroke="#a8553a" stroke-width="1" fill="#c06a4a">
+              <rect x="166" y="200" width="13" height="20" rx="3"/>
+              <rect x="181" y="200" width="13" height="20" rx="3"/>
+              <rect x="166" y="224" width="13" height="20" rx="3"/>
+              <rect x="181" y="224" width="13" height="20" rx="3"/>
+              <rect x="166" y="248" width="13" height="22" rx="3"/>
+              <rect x="181" y="248" width="13" height="22" rx="3"/>
+            </g>
+            <!-- Quadriceps -->
+            <ellipse cx="156" cy="430" rx="16" ry="48"/>
+            <ellipse cx="204" cy="430" rx="16" ry="48"/>
+            <!-- Calves -->
+            <ellipse cx="150" cy="512" rx="11" ry="28"/>
+            <ellipse cx="210" cy="512" rx="11" ry="28"/>
+          </g>
         </g>
-        <!-- CIRCULATORY -->
-        <g class="body-layer" data-layer="circulatory">
-          <path d="M165,200 Q150,188 145,200 Q140,215 160,232 Q170,240 178,232 Q200,215 195,200 Q188,188 178,200 Q172,205 165,200Z" fill="#c24e4e" opacity=".85"/>
-          <path d="M172,232 Q160,280 145,330 Q138,400 142,500" stroke="#c24e4e" stroke-width="2.5" fill="none" opacity=".7"/>
-          <path d="M186,232 Q200,280 215,330 Q222,400 218,500" stroke="#c24e4e" stroke-width="2.5" fill="none" opacity=".7"/>
-          <path d="M175,210 Q170,150 178,90" stroke="#c24e4e" stroke-width="2" fill="none" opacity=".7"/>
-          <path d="M152,212 Q120,210 90,220" stroke="#c24e4e" stroke-width="1.8" fill="none" opacity=".7"/>
-          <path d="M198,212 Q230,210 260,220" stroke="#c24e4e" stroke-width="1.8" fill="none" opacity=".7"/>
-          <path d="M165,230 Q150,295 148,400" stroke="#3b4d8a" stroke-width="2" fill="none" opacity=".6"/>
-          <path d="M195,230 Q210,295 212,400" stroke="#3b4d8a" stroke-width="2" fill="none" opacity=".6"/>
-        </g>
-        <!-- NERVOUS -->
-        <g class="body-layer" data-layer="nervous">
-          <path d="M150,40 Q140,55 145,75 Q160,95 180,95 Q200,95 215,75 Q220,55 210,40 Q195,30 180,32 Q165,30 150,40Z" fill="#6d3f6b" opacity=".55"/>
-          <path d="M180,80 Q175,130 175,200 Q175,300 178,400" stroke="#6d3f6b" stroke-width="3" fill="none" opacity=".7"/>
-          <path d="M178,220 Q150,230 110,260 M178,220 Q210,230 250,260" stroke="#6d3f6b" stroke-width="1.5" fill="none" opacity=".55" stroke-dasharray="3,2"/>
-          <path d="M178,380 Q150,420 148,520 M178,380 Q210,420 212,520" stroke="#6d3f6b" stroke-width="1.5" fill="none" opacity=".55" stroke-dasharray="3,2"/>
-        </g>
+
         <!-- RESPIRATORY -->
-        <g class="body-layer" data-layer="respiratory">
-          <path d="M178,118 Q176,150 175,180" stroke="#3b4d8a" stroke-width="4" fill="none" opacity=".7"/>
-          <path d="M140,180 Q120,190 118,240 Q120,275 145,278 Q160,275 158,250 Q156,210 150,185 Z" fill="#3b4d8a" opacity=".45"/>
-          <path d="M218,180 Q238,190 240,240 Q238,275 213,278 Q198,275 200,250 Q202,210 208,185 Z" fill="#3b4d8a" opacity=".45"/>
+        <g class="body-layer" data-layer="respiratory" style="mix-blend-mode:multiply">
+          <!-- Trachea + bronchi -->
+          <path d="M180,120 L180,176 M180,176 C168,182 158,190 150,202 M180,176 C192,182 202,190 210,202" stroke="#3b4d8a" stroke-width="3" fill="none"/>
+          <!-- Right lung (3 lobes) -->
+          <path d="M150,182 C126,190 118,232 122,272 C126,300 144,304 158,296 C166,272 166,224 162,196 C160,186 156,182 150,182 Z" fill="#5b6db0" opacity=".4" stroke="#3b4d8a" stroke-width="1.2"/>
+          <path d="M124,214 C138,210 152,212 160,218 M126,250 C140,246 152,250 158,256" stroke="#3b4d8a" stroke-width=".8" fill="none" opacity=".7"/>
+          <!-- Left lung (2 lobes) -->
+          <path d="M210,182 C234,190 242,232 238,272 C234,300 216,304 202,296 C194,272 194,224 198,196 C200,186 204,182 210,182 Z" fill="#5b6db0" opacity=".4" stroke="#3b4d8a" stroke-width="1.2"/>
+          <path d="M236,232 C222,228 208,232 202,238" stroke="#3b4d8a" stroke-width=".8" fill="none" opacity=".7"/>
+          <!-- Bronchial tree hints -->
+          <path d="M150,202 C146,222 142,244 140,264 M210,202 C214,222 218,244 220,264" stroke="#3b4d8a" stroke-width="1" fill="none" opacity=".6"/>
         </g>
+
         <!-- DIGESTIVE -->
-        <g class="body-layer" data-layer="digestive">
-          <path d="M175,118 Q173,145 173,180" stroke="#e07a25" stroke-width="3" fill="none" opacity=".75"/>
-          <path d="M165,182 Q145,185 140,202 Q135,222 148,238 Q165,252 185,248 Q200,242 205,225 Q210,205 198,188 Q185,180 175,182Z" fill="#c24e4e" opacity=".6"/>
-          <path d="M138,265 Q120,272 118,290 Q116,310 132,316 Q150,322 162,312 Q172,302 168,286 Q164,272 152,268 Q140,266 132,275 Q123,288 125,302" fill="none" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>
-          <path d="M188,266 Q210,266 218,280 Q224,304 220,330 Q216,350 205,358" fill="none" stroke="#2a8a72" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+        <g class="body-layer" data-layer="digestive" style="mix-blend-mode:multiply">
+          <!-- Esophagus -->
+          <path d="M180,120 L178,196" stroke="#e07a25" stroke-width="3" fill="none" opacity=".8"/>
+          <!-- Liver -->
+          <path d="M134,202 C120,206 116,228 124,242 C146,248 172,244 178,228 C178,212 170,202 156,200 C148,199 140,200 134,202 Z" fill="#9e6b3f" opacity=".55" stroke="#7a4f2c" stroke-width="1"/>
+          <!-- Stomach (J-shape) -->
+          <path d="M178,200 C196,202 210,212 212,230 C214,250 202,266 182,268 C168,268 160,258 160,244 C162,236 172,234 176,240 C178,228 176,212 178,200 Z" fill="#c24e4e" opacity=".5" stroke="#a83838" stroke-width="1"/>
+          <!-- Small intestine (coils) -->
+          <path d="M150,276 C132,282 130,302 144,312 C162,320 180,314 184,298 C186,284 174,276 162,280 C146,286 146,308 162,316 C180,322 196,314 198,296" fill="none" stroke="#3eac8f" stroke-width="4.5" stroke-linecap="round" opacity=".8"/>
+          <!-- Large intestine (frame) -->
+          <path d="M204,282 C224,282 230,262 228,238 C226,218 214,210 204,210" fill="none" stroke="#2a8a72" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+          <path d="M204,210 C184,204 162,206 150,210" fill="none" stroke="#2a8a72" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+          <path d="M132,284 C124,304 124,330 130,352" fill="none" stroke="#2a8a72" stroke-width="7" stroke-linecap="round" opacity=".7"/>
         </g>
-        <!-- ENDOCRINE -->
-        <g class="body-layer" data-layer="endocrine">
-          <circle cx="180" cy="62" r="4" fill="#c49a3a"/>
-          <ellipse cx="180" cy="122" rx="14" ry="6" fill="#c49a3a" opacity=".75"/>
-          <ellipse cx="155" cy="240" rx="6" ry="4" fill="#c49a3a"/>
-          <ellipse cx="205" cy="240" rx="6" ry="4" fill="#c49a3a"/>
-          <path d="M155,260 Q175,256 200,260 Q210,265 200,272 Q180,275 158,272 Z" fill="#c49a3a" opacity=".7"/>
-          <ellipse cx="170" cy="375" rx="5" ry="6" fill="#c49a3a" opacity=".7"/>
-          <ellipse cx="190" cy="375" rx="5" ry="6" fill="#c49a3a" opacity=".7"/>
-        </g>
-        <!-- LYMPHATIC -->
-        <g class="body-layer" data-layer="lymphatic">
-          <circle cx="155" cy="135" r="4" fill="#2a8a72" opacity=".8"/>
-          <circle cx="205" cy="135" r="4" fill="#2a8a72" opacity=".8"/>
-          <circle cx="125" cy="175" r="4" fill="#2a8a72" opacity=".8"/>
-          <circle cx="235" cy="175" r="4" fill="#2a8a72" opacity=".8"/>
-          <circle cx="148" cy="350" r="4" fill="#2a8a72" opacity=".8"/>
-          <circle cx="212" cy="350" r="4" fill="#2a8a72" opacity=".8"/>
-          <ellipse cx="218" cy="220" rx="10" ry="14" fill="#2a8a72" opacity=".6"/>
-          <ellipse cx="180" cy="160" rx="8" ry="10" fill="#2a8a72" opacity=".6"/>
-        </g>
+
         <!-- URINARY -->
-        <g class="body-layer" data-layer="urinary">
-          <path d="M148,228 Q138,232 138,260 Q138,285 152,288 Q165,285 162,260 Q160,235 152,228 Z" fill="#c8681a" opacity=".7"/>
-          <path d="M212,228 Q222,232 222,260 Q222,285 208,288 Q195,285 198,260 Q200,235 208,228 Z" fill="#c8681a" opacity=".7"/>
-          <path d="M152,288 Q165,330 175,355" stroke="#c8681a" stroke-width="2" fill="none" opacity=".7"/>
-          <path d="M208,288 Q195,330 185,355" stroke="#c8681a" stroke-width="2" fill="none" opacity=".7"/>
-          <ellipse cx="180" cy="370" rx="22" ry="14" fill="#c8681a" opacity=".55"/>
+        <g class="body-layer" data-layer="urinary" style="mix-blend-mode:multiply">
+          <path d="M150,236 C140,240 139,266 150,290 C160,296 170,290 168,268 C166,248 160,236 150,236 Z" fill="#c8681a" opacity=".6" stroke="#a4520f" stroke-width="1"/>
+          <path d="M210,236 C220,240 221,266 210,290 C200,296 190,290 192,268 C194,248 200,236 210,236 Z" fill="#c8681a" opacity=".6" stroke="#a4520f" stroke-width="1"/>
+          <path d="M156,288 C166,322 174,346 180,360" stroke="#c8681a" stroke-width="2" fill="none" opacity=".7"/>
+          <path d="M204,288 C194,322 186,346 180,360" stroke="#c8681a" stroke-width="2" fill="none" opacity=".7"/>
+          <ellipse cx="180" cy="366" rx="20" ry="13" fill="#c8681a" opacity=".45" stroke="#a4520f" stroke-width="1"/>
         </g>
+
         <!-- REPRODUCTIVE -->
-        <g class="body-layer" data-layer="reproductive">
-          <ellipse cx="180" cy="370" rx="32" ry="18" fill="#d9605f" opacity=".4"/>
-          <ellipse cx="160" cy="378" rx="6" ry="8" fill="#d9605f" opacity=".75"/>
-          <ellipse cx="200" cy="378" rx="6" ry="8" fill="#d9605f" opacity=".75"/>
+        <g class="body-layer" data-layer="reproductive" style="mix-blend-mode:multiply">
+          <path d="M158,360 C150,366 150,378 160,382 C172,386 190,386 200,382 C210,378 210,366 202,360 C188,356 172,356 158,360 Z" fill="#d9605f" opacity=".35" stroke="#b84a49" stroke-width="1"/>
+          <ellipse cx="162" cy="372" rx="6" ry="8" fill="#d9605f" opacity=".7"/>
+          <ellipse cx="198" cy="372" rx="6" ry="8" fill="#d9605f" opacity=".7"/>
+          <path d="M168,366 C178,360 182,360 192,366" stroke="#b84a49" stroke-width="1.5" fill="none"/>
         </g>
-        <!-- INTEGUMENTARY -->
-        <g class="body-layer" data-layer="integumentary">
-          <path d="M130,138 Q118,162 116,222 Q114,294 120,365 Q140,385 180,388 Q220,385 240,365 Q246,294 244,222 Q242,162 230,138" fill="none" stroke="#5b7a3a" stroke-width="3" opacity=".7" stroke-dasharray="6,3"/>
-          <ellipse cx="180" cy="60" rx="50" ry="54" fill="none" stroke="#5b7a3a" stroke-width="2.5" opacity=".7" stroke-dasharray="6,3"/>
-          <text x="180" y="270" fill="#5b7a3a" font-size="9" font-family="monospace" text-anchor="middle" opacity=".8">≈ 2m² skin</text>
+
+        <!-- CIRCULATORY -->
+        <g class="body-layer" data-layer="circulatory" style="mix-blend-mode:multiply">
+          <!-- Heart (4-chamber hint) -->
+          <path d="M170,196 C158,186 146,192 146,206 C146,224 166,240 178,250 C180,251 182,251 184,250 C198,240 214,224 214,206 C214,192 202,186 192,196 C186,202 176,202 170,196 Z" fill="#c24e4e" opacity=".75" stroke="#a83838" stroke-width="1.2"/>
+          <path d="M180,200 L180,246" stroke="#a83838" stroke-width="1" opacity=".7"/>
+          <!-- Aortic arch + carotids -->
+          <path d="M182,200 C186,180 180,150 180,100" stroke="#c24e4e" stroke-width="2.2" fill="none" opacity=".75"/>
+          <path d="M174,120 L172,96 M186,120 L188,96" stroke="#c24e4e" stroke-width="1.6" fill="none" opacity=".7"/>
+          <!-- Subclavian to arms -->
+          <path d="M158,206 C130,206 104,214 92,236 C90,270 92,310 95,340" stroke="#c24e4e" stroke-width="1.8" fill="none" opacity=".7"/>
+          <path d="M202,206 C230,206 256,214 268,236 C270,270 268,310 265,340" stroke="#c24e4e" stroke-width="1.8" fill="none" opacity=".7"/>
+          <!-- Descending aorta → iliac → legs -->
+          <path d="M180,250 C176,300 162,340 156,390 C150,452 148,510 148,560" stroke="#c24e4e" stroke-width="2.4" fill="none" opacity=".75"/>
+          <path d="M180,250 C184,300 198,340 204,390 C210,452 212,510 212,560" stroke="#c24e4e" stroke-width="2.4" fill="none" opacity=".75"/>
+          <!-- Veins (blue) -->
+          <path d="M172,250 C160,310 152,400 152,540" stroke="#3b4d8a" stroke-width="1.8" fill="none" opacity=".55"/>
+          <path d="M188,250 C200,310 208,400 208,540" stroke="#3b4d8a" stroke-width="1.8" fill="none" opacity=".55"/>
+          <path d="M168,212 C140,214 112,222 100,242" stroke="#3b4d8a" stroke-width="1.4" fill="none" opacity=".5"/>
+          <path d="M192,212 C220,214 248,222 260,242" stroke="#3b4d8a" stroke-width="1.4" fill="none" opacity=".5"/>
+        </g>
+
+        <!-- ENDOCRINE -->
+        <g class="body-layer" data-layer="endocrine" style="mix-blend-mode:multiply">
+          <circle cx="180" cy="58" r="4" fill="#c49a3a"/>            <!-- pituitary -->
+          <circle cx="188" cy="50" r="3" fill="#b98e2e"/>            <!-- pineal -->
+          <path d="M168,120 C174,116 186,116 192,120 C190,128 170,128 168,120 Z" fill="#c49a3a" opacity=".8"/> <!-- thyroid -->
+          <ellipse cx="180" cy="156" rx="9" ry="11" fill="#c49a3a" opacity=".55"/> <!-- thymus -->
+          <ellipse cx="152" cy="232" rx="7" ry="5" fill="#c49a3a"/>  <!-- adrenal -->
+          <ellipse cx="208" cy="232" rx="7" ry="5" fill="#c49a3a"/>  <!-- adrenal -->
+          <path d="M158,262 C176,258 198,262 206,268 C198,276 176,274 160,270 Z" fill="#c49a3a" opacity=".75"/> <!-- pancreas -->
+          <ellipse cx="162" cy="372" rx="5" ry="6" fill="#c49a3a" opacity=".7"/> <!-- gonads -->
+          <ellipse cx="198" cy="372" rx="5" ry="6" fill="#c49a3a" opacity=".7"/>
+        </g>
+
+        <!-- LYMPHATIC -->
+        <g class="body-layer" data-layer="lymphatic" style="mix-blend-mode:multiply">
+          <!-- Vessels -->
+          <path d="M180,128 C168,200 164,280 168,344 M180,128 C192,200 196,280 192,344" stroke="#2a8a72" stroke-width="1" fill="none" opacity=".45" stroke-dasharray="2,3"/>
+          <!-- Spleen -->
+          <ellipse cx="214" cy="226" rx="10" ry="14" fill="#2a8a72" opacity=".5" stroke="#1f6b58" stroke-width="1"/>
+          <!-- Thymus -->
+          <ellipse cx="180" cy="156" rx="8" ry="10" fill="#2a8a72" opacity=".4"/>
+          <!-- Node clusters -->
+          <g fill="#2a8a72">
+            <circle cx="160" cy="124" r="3.5"/><circle cx="200" cy="124" r="3.5"/>
+            <circle cx="126" cy="168" r="3.5"/><circle cx="234" cy="168" r="3.5"/>
+            <circle cx="150" cy="352" r="3.5"/><circle cx="210" cy="352" r="3.5"/>
+            <circle cx="150" cy="146" r="3"/><circle cx="210" cy="146" r="3"/>
+          </g>
+        </g>
+
+        <!-- NERVOUS -->
+        <g class="body-layer" data-layer="nervous" style="mix-blend-mode:multiply">
+          <!-- Brain with gyri -->
+          <path d="M156,36 C146,42 144,56 150,68 C156,78 168,82 180,82 C192,82 204,78 210,68 C216,56 214,42 204,36 C194,30 166,30 156,36 Z" fill="#6d3f6b" opacity=".5" stroke="#4f2c4e" stroke-width="1"/>
+          <path d="M180,38 C176,48 178,60 180,80 M166,40 C162,52 166,64 170,74 M194,40 C198,52 194,64 190,74" stroke="#4f2c4e" stroke-width=".8" fill="none" opacity=".7"/>
+          <!-- Spinal cord -->
+          <path d="M180,82 C178,140 178,220 180,300" stroke="#6d3f6b" stroke-width="3" fill="none" opacity=".7"/>
+          <!-- Peripheral nerves -->
+          <path d="M180,150 C152,158 120,178 98,210 M180,150 C208,158 240,178 262,210" stroke="#6d3f6b" stroke-width="1.2" fill="none" opacity=".5" stroke-dasharray="3,2"/>
+          <path d="M180,200 C150,214 116,244 96,290 M180,200 C210,214 244,244 264,290" stroke="#6d3f6b" stroke-width="1.2" fill="none" opacity=".45" stroke-dasharray="3,2"/>
+          <path d="M180,300 C158,360 150,460 148,558 M180,300 C202,360 210,460 212,558" stroke="#6d3f6b" stroke-width="1.4" fill="none" opacity=".5" stroke-dasharray="3,2"/>
+        </g>
+
+        <!-- INTEGUMENTARY (surface contour) -->
+        <g class="body-layer" data-layer="integumentary" style="mix-blend-mode:multiply">
+          <g fill="none" stroke="#5b7a3a" stroke-width="2" opacity=".65">
+            <path d="M134,130 C116,140 110,174 114,214 C116,252 122,280 138,294 C126,304 120,322 124,344 C127,366 139,380 158,386 C170,389 190,389 202,386 C221,380 233,366 236,344 C240,322 234,304 222,294 C238,280 244,252 246,214 C250,174 244,140 226,130"/>
+            <path d="M180,12 C202,12 216,30 216,50 C216,72 204,90 180,95 C156,90 144,72 144,50 C144,30 158,12 180,12 Z"/>
+          </g>
+          <!-- subtle pore/hair texture dots -->
+          <g fill="#5b7a3a" opacity=".3">
+            <circle cx="150" cy="200" r="1"/><circle cx="210" cy="210" r="1"/><circle cx="170" cy="250" r="1"/>
+            <circle cx="195" cy="300" r="1"/><circle cx="160" cy="330" r="1"/><circle cx="205" cy="270" r="1"/>
+          </g>
         </g>
       </svg>
       <div class="hub-layer-btns">
