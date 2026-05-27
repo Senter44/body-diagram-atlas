@@ -11,6 +11,15 @@ import DonutChart from '../components/DonutChart.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import CrossSection from '../components/CrossSection.astro';
+import SyncedDiagram from '../components/SyncedDiagram.astro';
+
+const digestSegments = [
+  { id:'d-mouth', label:'Mouth — mechanical + amylase', description:'Teeth grind food into a pulp; salivary amylase starts breaking starch into sugars.', duration:'30–60 s', color:'#c8681a' },
+  { id:'d-stomach', label:'Stomach — acid + pepsin', description:'Churning muscle + acid (pH 1.5) + the enzyme pepsin break proteins apart. Food becomes liquid chyme.', duration:'2–4 h', color:'#c24e4e' },
+  { id:'d-small', label:'Small intestine — bile + enzymes', description:'Bile emulsifies fat; pancreatic enzymes finish carbs, protein, fat. Nutrients absorbed through villi into blood.', duration:'3–5 h', color:'#1a6b5a' },
+  { id:'d-large', label:'Large intestine — water + microbes', description:'Water + electrolytes reclaimed; gut bacteria ferment fibre. Waste solidifies into stool.', duration:'12–48 h', color:'#2a8a72' },
+  { id:'d-rectum', label:'Rectum — store + expel', description:'Stool stored until elimination through the anus. The journey ends.', duration:'minutes', color:'#a89880' },
+];
 
 const navAnchors = [
   { href: '#journey', label: 'Journey' },
@@ -132,6 +141,83 @@ const tips = [
           <JourneyStep {...step} isLast={i === journey.length - 1} />
         ))}
       </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- ★ HOW IT WORKS — mechanism -->
+  <section id="how">
+    <div class="wrap">
+      <SectionHeader
+        tagline="★ How It Works"
+        title="Watch a Meal Get Broken Down"
+        highlight="Broken Down"
+        body="Digestion is mechanical (grinding, churning) and chemical (enzymes, acid, bile) happening together. Hover a stage — or press Play — to follow a meal through the tract and see what breaks it down where."
+      />
+      <SyncedDiagram
+        title="From bite to waste"
+        caption="The same food is transformed step by step. Each station adds a different tool — teeth, acid, enzymes, bile, bacteria."
+        segments={digestSegments}
+        cycleMs={6000}
+        traceLabel="STAGE OF DIGESTION"
+        anatomyLabel="WHERE IT HAPPENS"
+        playLabel="Play digestion"
+        hint="Hover a stage below (mouth → stomach → intestines) or press Play digestion. This panel explains what breaks the food down, and the tract lights up where it happens."
+      >
+        <svg slot="trace" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="120" x2="580" y2="120" stroke="#7a6a5e" stroke-width="1.5"/>
+          <polygon points="580,115 590,120 580,125" fill="#7a6a5e"/>
+          <text x="300" y="150" font-size="11" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time → (about a day end to end)</text>
+          {[
+            { id:'d-mouth', x:30, w:90, color:'#c8681a', label:'Mouth' },
+            { id:'d-stomach', x:125, w:110, color:'#c24e4e', label:'Stomach' },
+            { id:'d-small', x:240, w:130, color:'#1a6b5a', label:'Small int.' },
+            { id:'d-large', x:375, w:120, color:'#2a8a72', label:'Large int.' },
+            { id:'d-rectum', x:500, w:80, color:'#a89880', label:'Rectum' },
+          ].map((s, i) => (
+            <g data-segment={s.id}>
+              <rect x={s.x} y={45} width={s.w} height={60} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
+              <text x={s.x + s.w / 2} y={70} font-size="13" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
+              <text x={s.x + s.w / 2} y={90} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
+            </g>
+          ))}
+        </svg>
+
+        <svg slot="anatomy" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Simplified GI tract -->
+          <!-- Mouth -->
+          <g data-segment="d-mouth">
+            <ellipse cx="110" cy="25" rx="26" ry="16" fill="#c8681a" opacity=".5" stroke="#a45614" stroke-width="1.5"/>
+            <text x="110" y="29" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a3d10">mouth</text>
+          </g>
+          <!-- Esophagus -->
+          <line x1="110" y1="42" x2="110" y2="80" stroke="#e07a25" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+          <!-- Stomach -->
+          <g data-segment="d-stomach">
+            <path d="M95,85 Q70,90 66,115 Q62,140 82,155 Q105,168 125,160 Q142,152 145,132 Q148,110 130,92 Q115,84 102,86 Z" fill="#c24e4e" opacity=".55" stroke="#a83838" stroke-width="1.5"/>
+            <text x="100" y="125" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a1f1f">stomach</text>
+          </g>
+          <!-- Small intestine -->
+          <g data-segment="d-small">
+            <path d="M95,165 Q70,172 70,195 Q70,218 95,224 Q120,230 132,216 Q142,202 136,184 Q150,182 150,205 Q150,228 128,236" fill="none" stroke="#1a6b5a" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+            <text x="105" y="200" font-size="8" font-family="monospace" text-anchor="middle" fill="#0f4a3d">small intestine</text>
+          </g>
+          <!-- Large intestine (frame) -->
+          <g data-segment="d-large">
+            <path d="M150,170 Q172,170 174,150 Q176,128 160,120" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+            <path d="M62,170 Q52,200 54,240 Q56,262 70,270" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+            <path d="M70,270 Q95,280 120,276 Q135,272 138,262" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+            <text x="150" y="250" font-size="8" font-family="monospace" text-anchor="middle" fill="#155c4a">colon</text>
+          </g>
+          <!-- Rectum -->
+          <g data-segment="d-rectum">
+            <line x1="130" y1="270" x2="132" y2="300" stroke="#a89880" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="132" cy="303" r="6" fill="#a89880"/>
+            <text x="160" y="295" font-size="8" font-family="monospace" fill="#7a6a5e">rectum</text>
+          </g>
+        </svg>
+      </SyncedDiagram>
     </div>
   </section>
 

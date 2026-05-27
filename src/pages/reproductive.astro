@@ -11,6 +11,14 @@ import CycleDiagram from '../components/CycleDiagram.astro';
 import Timeline from '../components/Timeline.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import BarChart from '../components/BarChart.astro';
+import SyncedDiagram from '../components/SyncedDiagram.astro';
+
+const cycleSegments = [
+  { id:'c-menses', label:'Menstruation (days 1–5)', description:'With no pregnancy, progesterone falls and the thickened uterine lining sheds as the period. A new follicle begins to grow in the ovary.', duration:'Days 1–5', color:'#c24e4e' },
+  { id:'c-follicular', label:'Follicular phase (days 6–13)', description:'FSH matures a follicle; rising oestrogen rebuilds and thickens the uterine lining, preparing a nest.', duration:'Days 6–13', color:'#c49a3a' },
+  { id:'c-ovulation', label:'Ovulation (day ~14)', description:'A surge of LH bursts the follicle and releases the egg into the fallopian tube. The ~24-hour fertile window.', duration:'~Day 14', color:'#e07a25' },
+  { id:'c-luteal', label:'Luteal phase (days 15–28)', description:'The emptied follicle becomes the corpus luteum, pumping out progesterone to maintain the lining in case of pregnancy.', duration:'Days 15–28', color:'#1a6b5a' },
+];
 
 const navAnchors = [
   { href: '#anatomy', label: 'Anatomy' },
@@ -214,11 +222,92 @@ const tips = [
     </div>
   </section>
 
+  <!-- ★ HOW IT WORKS — menstrual cycle synced -->
+  <section id="how">
+    <div class="wrap">
+      <SectionHeader
+        tagline="★ How It Works"
+        title="The Ovary & Uterus, in Sync"
+        highlight="in Sync"
+        body="The menstrual cycle is two coordinated cycles: a follicle ripening and bursting in the ovary, and the uterine lining thickening then shedding. Hover a phase — or press Play — to see both change together."
+      />
+      <SyncedDiagram
+        title="One menstrual cycle (~28 days)"
+        caption="Watch the follicle grow → ovulate → become the corpus luteum on the left, while the uterine lining builds then sheds on the right."
+        segments={cycleSegments}
+        cycleMs={6000}
+        traceLabel="OVARY — FOLLICLE STAGE"
+        anatomyLabel="UTERUS — LINING THICKNESS"
+        playLabel="Play cycle"
+        hint="Hover a phase (menstruation → follicular → ovulation → luteal) or press Play cycle. The ovary and the uterine lining both respond at each stage."
+      >
+        <!-- Trace: ovary with follicle stages -->
+        <svg slot="trace" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="200" cy="110" rx="120" ry="80" fill="rgba(217,96,95,.1)" stroke="#c44d4d" stroke-width="1.5"/>
+          <text x="200" y="200" font-size="10" font-family="monospace" text-anchor="middle" fill="#a83838">ovary</text>
+          <!-- Menstruation: small new follicle -->
+          <g data-segment="c-menses">
+            <circle cx="110" cy="100" r="8" fill="#c24e4e" opacity=".6"/>
+            <text x="110" y="80" font-size="8" font-family="monospace" text-anchor="middle" fill="#a83838">new follicle</text>
+          </g>
+          <!-- Follicular: growing follicle -->
+          <g data-segment="c-follicular">
+            <circle cx="175" cy="105" r="20" fill="#c49a3a" opacity=".55" stroke="#a47e1e" stroke-width="1.5"/>
+            <circle cx="175" cy="105" r="7" fill="#fff" opacity=".8"/>
+            <text x="175" y="75" font-size="8" font-family="monospace" text-anchor="middle" fill="#a47e1e">maturing</text>
+          </g>
+          <!-- Ovulation: bursting + egg released -->
+          <g data-segment="c-ovulation">
+            <circle cx="240" cy="100" r="22" fill="none" stroke="#e07a25" stroke-width="2.5" stroke-dasharray="4,3"/>
+            <circle cx="285" cy="90" r="9" fill="#e07a25" opacity=".8"/>
+            <path d="M262,98 L278,92" stroke="#e07a25" stroke-width="2" marker-end="url(#ov-arr)"/>
+            <text x="270" y="70" font-size="8" font-family="monospace" text-anchor="middle" fill="#c8681a">egg released!</text>
+          </g>
+          <!-- Luteal: corpus luteum -->
+          <g data-segment="c-luteal">
+            <circle cx="180" cy="115" r="20" fill="#1a6b5a" opacity=".5" stroke="#0f4a3d" stroke-width="1.5"/>
+            <text x="180" y="150" font-size="8" font-family="monospace" text-anchor="middle" fill="#0f4a3d">corpus luteum</text>
+          </g>
+          <defs>
+            <marker id="ov-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e07a25"/></marker>
+          </defs>
+        </svg>
+
+        <!-- Anatomy: uterus with lining thickness -->
+        <svg slot="anatomy" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Uterus outline -->
+          <path d="M150,30 Q105,45 100,110 Q103,160 115,185 Q150,205 185,185 Q197,160 200,110 Q195,45 150,30 Z" fill="rgba(217,96,95,.12)" stroke="#c44d4d" stroke-width="1.5"/>
+          <text x="150" y="210" font-size="10" font-family="monospace" text-anchor="middle" fill="#a83838">uterus (cross-section)</text>
+
+          <!-- Lining (endometrium) — thickness varies by segment -->
+          <g data-segment="c-menses">
+            <path d="M150,45 Q120,58 116,110 Q119,150 128,172 Q150,186 172,172 Q181,150 184,110 Q180,58 150,45 Z" fill="#c24e4e" opacity=".4"/>
+            <!-- shedding bits -->
+            <g fill="#c24e4e"><circle cx="140" cy="178" r="2"/><circle cx="158" cy="182" r="2"/></g>
+            <text x="245" y="110" font-size="8" font-family="monospace" fill="#a83838">shedding</text>
+          </g>
+          <g data-segment="c-follicular">
+            <path d="M150,48 Q124,60 120,110 Q123,148 131,168 Q150,182 169,168 Q177,148 180,110 Q176,60 150,48 Z" fill="#c49a3a" opacity=".4"/>
+            <text x="245" y="110" font-size="8" font-family="monospace" fill="#a47e1e">rebuilding</text>
+          </g>
+          <g data-segment="c-ovulation">
+            <path d="M150,46 Q120,58 116,110 Q119,150 128,172 Q150,186 172,172 Q181,150 184,110 Q180,58 150,46 Z" fill="#e07a25" opacity=".4"/>
+            <text x="245" y="110" font-size="8" font-family="monospace" fill="#c8681a">thick</text>
+          </g>
+          <g data-segment="c-luteal">
+            <path d="M150,44 Q116,57 112,110 Q115,152 125,174 Q150,188 175,174 Q185,152 188,110 Q184,57 150,44 Z" fill="#1a6b5a" opacity=".4"/>
+            <text x="245" y="110" font-size="8" font-family="monospace" fill="#0f4a3d">thickest (ready)</text>
+          </g>
+        </svg>
+      </SyncedDiagram>
+    </div>
+  </section>
+
   <!-- MENSTRUAL CYCLE -->
   <section id="cycle">
     <div class="wrap">
-      <SectionHeader chapter="04" tagline="A 28-Day Symphony" title="The Menstrual Cycle" highlight="Menstrual Cycle"
-        body="Four phases, four hormones, two parallel cycles (ovarian + uterine). Variation in cycle length is normal." />
+      <SectionHeader chapter="04" tagline="A 28-Day Symphony" title="The Menstrual Cycle — Hormones" highlight="Hormones"
+        body="The same cycle, viewed through its four hormones. The chart above shows the anatomy; this shows the chemistry driving it." />
       <Timeline
         title="The 28-day cycle (typical)"
         caption="Hormones rise and fall in coordinated waves. Ovulation around day 14 — but normal cycles range 21–35 days."

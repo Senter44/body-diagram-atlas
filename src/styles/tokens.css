@@ -69,13 +69,14 @@
 
 /* ── RESET ── */
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; font-size:112.5%; } /* 18px base — bumps every rem 12.5% */
+@media(max-width:600px){ html { font-size:106.25%; } } /* 17px on small screens */
 body {
   font-family:var(--sans);
   background:var(--cream);
   color:var(--text);
   overflow-x:hidden;
-  line-height:1.6;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
 }
 
@@ -108,7 +109,7 @@ h2.sec-title {
   line-height:1.05; margin-bottom:1.2rem; letter-spacing:-.02em;
 }
 h2.sec-title em { color:var(--accent); font-style:italic; font-family:var(--serif); }
-p.sec-body { color:var(--muted); font-size:.98rem; max-width:660px; line-height:1.85; }
+p.sec-body { color:var(--muted); font-size:1.05rem; max-width:680px; line-height:1.85; }
 
 /* ── SCROLL REVEAL ── */
 .reveal { opacity:0; transform:translateY(18px); transition:.65s var(--ease-out); }

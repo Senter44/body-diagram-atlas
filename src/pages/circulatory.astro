@@ -159,11 +159,13 @@ const tips = [
       />
       <SyncedDiagram
         title="The cardiac cycle, decoded"
-        caption="P · PR · QRS · ST · T · TP — each part of the trace tells you which region of the heart is electrically active."
+        caption="The ECG is a recording of the heart's electrical activity. Each bump and dip on the line is one specific electrical event in one specific part of the heart — shown below as you hover or play."
         segments={ecgSegments}
-        cycleMs={5000}
-        traceLabel="ECG TRACE"
-        anatomyLabel="HEART CONDUCTION SYSTEM"
+        cycleMs={6000}
+        traceLabel="THE ECG SIGNAL (one heartbeat)"
+        anatomyLabel="WHAT THE HEART IS DOING"
+        playLabel="Play heartbeat"
+        hint="Hover a wave (P, QRS, T…) or press Play heartbeat. The panel here will explain what that part of the signal means and the heart will light up where it's firing."
       >
         <!-- TRACE SVG -->
         <svg slot="trace" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">

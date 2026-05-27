@@ -123,8 +123,9 @@ const positioned = steps.map((s, i) => {
     .cd-stage { grid-template-columns:1fr; }
   }
   .cd-svg { width:100%; max-width:380px; height:auto; }
-  .cd-node-g { cursor:default; transition:.25s var(--ease-out); }
-  .cd-node-g:hover { transform:translate(var(--x),var(--y)) scale(1.06); }
+  .cd-node-g { cursor:default; }
+  .cd-node-g circle { transition:stroke-width .2s var(--ease-out); }
+  .cd-node-g:hover circle { stroke-width:5; }
 
   .cd-legend {
     list-style:none;
