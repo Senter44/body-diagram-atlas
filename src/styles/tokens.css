@@ -118,6 +118,30 @@ p.sec-body { color:var(--muted); font-size:1.05rem; max-width:680px; line-height
 @media(max-width:900px){ .disruption-grid { grid-template-columns:repeat(2, 1fr); } }
 @media(max-width:600px){ .disruption-grid { grid-template-columns:1fr; } }
 
+/* ── ORGAN HOVER TOOLTIP (shared) ── */
+.organ-tip {
+  position:fixed; z-index:500; pointer-events:none;
+  left:0; top:0;
+  background:var(--accent); color:#fff;
+  border-radius:12px; padding:.5rem .95rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+  opacity:0; transform:translateY(6px) scale(.96);
+  transition:opacity .15s var(--ease-out), transform .15s var(--ease-out);
+  max-width:260px;
+}
+.organ-tip.show { opacity:1; transform:translateY(0) scale(1); }
+.organ-tip .ot-name {
+  display:block; font-family:var(--serif); font-weight:700;
+  font-size:1.25rem; line-height:1.1;
+}
+.organ-tip .ot-desc {
+  display:block; font-family:var(--sans); font-size:.8rem;
+  opacity:.9; margin-top:.2rem; line-height:1.4;
+}
+/* Organs are interactive */
+[data-organ] { cursor:pointer; transition:filter .2s var(--ease-out); }
+[data-organ]:hover, [data-organ]:focus { filter:brightness(1.08) drop-shadow(0 0 5px rgba(0,0,0,.18)); outline:none; }
+
 /* ── SCROLL REVEAL ── */
 .reveal { opacity:0; transform:translateY(18px); transition:.65s var(--ease-out); }
 .reveal.in { opacity:1; transform:translateY(0); }

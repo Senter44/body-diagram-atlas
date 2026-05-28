@@ -41,6 +41,9 @@ const {
   </main>
   <Footer />
 
+  <!-- Floating organ-name tooltip (shared by every anatomy figure) -->
+  <div id="organ-tip" class="organ-tip" role="status" aria-live="polite"></div>
+
   <script is:inline>
     // Scroll reveal
     const io = new IntersectionObserver(
@@ -48,6 +51,41 @@ const {
       { threshold: 0.08 }
     );
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Organ hover tooltip — any element with [data-organ] shows its name in big text
+    (() => {
+      const tip = document.getElementById('organ-tip');
+      if (!tip) return;
+      const show = (el) => {
+        const name = el.getAttribute('data-organ');
+        const desc = el.getAttribute('data-desc');
+        tip.innerHTML = desc
+          ? '<span class="ot-name">' + name + '</span><span class="ot-desc">' + desc + '</span>'
+          : '<span class="ot-name">' + name + '</span>';
+        tip.classList.add('show');
+      };
+      const move = (e) => {
+        const x = (e.touches ? e.touches[0].clientX : e.clientX);
+        const y = (e.touches ? e.touches[0].clientY : e.clientY);
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let left = x + 16, top = y - h - 12;
+        if (left + w > window.innerWidth - 8) left = x - w - 16;
+        if (top < 8) top = y + 18;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      };
+      const hide = () => tip.classList.remove('show');
+      document.querySelectorAll('[data-organ]').forEach(el => {
+        el.addEventListener('mouseenter', show.bind(null, el));
+        el.addEventListener('mousemove', move);
+        el.addEventListener('mouseleave', hide);
+        el.addEventListener('focus', () => { show(el); });
+        el.addEventListener('blur', hide);
+        // touch: tap to reveal
+        el.addEventListener('touchstart', (e) => { show(el); move(e); }, { passive: true });
+      });
+      document.addEventListener('scroll', hide, { passive: true });
+    })();
   </script>
 </body>
 </html>

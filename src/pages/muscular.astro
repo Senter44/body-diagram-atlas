@@ -6,6 +6,7 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
+import AnatomyImage from '../components/AnatomyImage.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
@@ -75,52 +76,15 @@ const tips = [
       { value: '3', label: 'Muscle Types' },
     ]}
   >
-    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
-      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-
-      <!-- Pectorals -->
-      <path d="M125,150 Q150,148 175,150 L175,195 Q150,200 130,195 Z" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
-      <path d="M185,150 Q210,148 235,150 L235,195 Q210,200 185,195 Z" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
-      <!-- Abs -->
-      <g fill="rgba(178,92,61,.45)" stroke="#b25c3d" stroke-width="1">
-        <rect x="165" y="205" width="14" height="20" rx="3"/>
-        <rect x="181" y="205" width="14" height="20" rx="3"/>
-        <rect x="165" y="230" width="14" height="20" rx="3"/>
-        <rect x="181" y="230" width="14" height="20" rx="3"/>
-        <rect x="165" y="255" width="14" height="20" rx="3"/>
-        <rect x="181" y="255" width="14" height="20" rx="3"/>
-      </g>
-      <!-- Biceps -->
-      <ellipse cx="100" cy="180" rx="14" ry="28" fill="rgba(178,92,61,.55)" stroke="#b25c3d" stroke-width="1.5"/>
-      <ellipse cx="260" cy="180" rx="14" ry="28" fill="rgba(178,92,61,.55)" stroke="#b25c3d" stroke-width="1.5"/>
-      <!-- Forearms -->
-      <ellipse cx="80" cy="240" rx="11" ry="22" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
-      <ellipse cx="280" cy="240" rx="11" ry="22" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
-      <!-- Quads -->
-      <ellipse cx="148" cy="430" rx="22" ry="50" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
-      <ellipse cx="212" cy="430" rx="22" ry="50" fill="rgba(178,92,61,.5)" stroke="#b25c3d" stroke-width="1.5"/>
-      <!-- Calves -->
-      <ellipse cx="140" cy="510" rx="15" ry="30" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
-      <ellipse cx="220" cy="510" rx="15" ry="30" fill="rgba(200,122,93,.45)" stroke="#b25c3d" stroke-width="1"/>
-
-      <!-- Labels -->
-      <line x1="155" y1="170" x2="60" y2="170" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="22" y="172" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Pectoral</text>
-      <line x1="100" y1="180" x2="48" y2="200" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="10" y="202" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Biceps</text>
-      <line x1="195" y1="230" x2="260" y2="240" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="263" y="242" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Rectus abd.</text>
-      <line x1="170" y1="430" x2="80" y2="450" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="22" y="452" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Quadriceps</text>
-      <line x1="220" y1="510" x2="280" y2="510" stroke="rgba(178,92,61,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="283" y="512" fill="rgba(178,92,61,.9)" font-size="9" font-family="monospace">Calves</text>
-    </svg>
+    <AnatomyImage src="/anatomy/muscular.png" alt="Anatomical illustration of the human muscular system" maxWidth="280px"
+      credit='After Gray&apos;s Anatomy (1918) · public domain · Wikimedia Commons · hover/tap a dot'
+      hotspots={[
+        { x:'50%', y:'24%', label:'Pectorals', desc:'Chest — push movements' },
+        { x:'30%', y:'33%', label:'Biceps', desc:'Elbow flexion' },
+        { x:'50%', y:'40%', label:'Rectus Abdominis', desc:'Trunk flexion — the six-pack' },
+        { x:'45%', y:'66%', label:'Quadriceps', desc:'Knee extension — 4 heads' },
+      ]}
+    />
   </Hero>
 
   <div class="hr"></div>
