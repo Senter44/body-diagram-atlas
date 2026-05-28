@@ -6,6 +6,7 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
+import AnatomyImage from '../components/AnatomyImage.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import DonutChart from '../components/DonutChart.astro';
@@ -69,44 +70,15 @@ const tips = [
       { value: '~100k', label: 'Beats / Day' },
     ]}
   >
-    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
-      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-
-      <!-- Heart -->
-      <path d="M158,200 Q140,180 135,202 Q130,225 155,245 Q170,255 180,248 Q190,255 205,245 Q230,225 225,202 Q220,180 202,200 Q190,210 180,210 Q170,210 158,200Z" fill="#c24e4e" opacity=".88" stroke="#a83838" stroke-width="1.5">
-        <animate attributeName="opacity" values=".88;1;.88" dur="1s" repeatCount="indefinite"/>
-      </path>
-      <!-- Arteries (red) — to head, arms, body, legs -->
-      <path d="M175,210 Q170,150 178,90" stroke="#c24e4e" stroke-width="2.5" fill="none" opacity=".75"/>
-      <path d="M152,212 Q120,210 90,220" stroke="#c24e4e" stroke-width="2" fill="none" opacity=".75"/>
-      <path d="M208,212 Q240,210 270,220" stroke="#c24e4e" stroke-width="2" fill="none" opacity=".75"/>
-      <path d="M165,245 Q150,300 144,400 Q140,480 144,560" stroke="#c24e4e" stroke-width="2.5" fill="none" opacity=".75"/>
-      <path d="M195,245 Q210,300 216,400 Q220,480 216,560" stroke="#c24e4e" stroke-width="2.5" fill="none" opacity=".75"/>
-      <!-- Veins (blue) -->
-      <path d="M168,248 Q150,310 148,420 Q146,500 148,558" stroke="#3b4d8a" stroke-width="2" fill="none" opacity=".7"/>
-      <path d="M192,248 Q210,310 212,420 Q214,500 212,558" stroke="#3b4d8a" stroke-width="2" fill="none" opacity=".7"/>
-      <path d="M155,215 Q126,218 100,228" stroke="#3b4d8a" stroke-width="1.6" fill="none" opacity=".7"/>
-      <path d="M205,215 Q234,218 260,228" stroke="#3b4d8a" stroke-width="1.6" fill="none" opacity=".7"/>
-      <path d="M180,215 Q175,160 182,100" stroke="#3b4d8a" stroke-width="1.8" fill="none" opacity=".65"/>
-
-      <!-- Labels -->
-      <line x1="225" y1="220" x2="265" y2="216" stroke="rgba(194,78,78,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="268" y="218" fill="rgba(194,78,78,.9)" font-size="9" font-family="monospace">Heart</text>
-      <line x1="148" y1="380" x2="80" y2="384" stroke="rgba(194,78,78,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="20" y="386" fill="rgba(194,78,78,.9)" font-size="9" font-family="monospace">Arteries</text>
-      <line x1="212" y1="420" x2="265" y2="424" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="268" y="426" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Veins</text>
-    </svg>
+    <AnatomyImage src="/anatomy/circulatory.svg" alt="Anatomical illustration of the human circulatory system" maxWidth="300px"
+      credit='Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons · hover/tap a dot'
+      hotspots={[
+        { x:'47%', y:'30%', label:'Heart', desc:'Pumps 5 L/min through 100,000 km of vessels' },
+        { x:'52%', y:'17%', label:'Carotid Arteries', desc:'Carry blood up to the brain' },
+        { x:'62%', y:'50%', label:'Arteries', desc:'Oxygen-rich blood away from the heart' },
+        { x:'38%', y:'50%', label:'Veins', desc:'Return blood to the heart' },
+      ]}
+    />
   </Hero>
 
   <div class="hr"></div>

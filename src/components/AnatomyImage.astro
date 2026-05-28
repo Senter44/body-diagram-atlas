@@ -1,0 +1,79 @@
+---
+/**
+ * AnatomyImage — frames a real anatomy illustration and overlays interactive
+ * hotspot dots. Each dot uses the global [data-organ] tooltip (big-text name
+ * on hover/tap). Includes a licence/attribution caption.
+ */
+export interface Hotspot {
+  /** % position over the image */
+  x: string;
+  y: string;
+  label: string;
+  desc?: string;
+}
+export interface Props {
+  src: string;
+  alt: string;
+  /** Attribution / source line (HTML allowed) */
+  credit?: string;
+  hotspots?: Hotspot[];
+  maxWidth?: string;
+}
+const { src, alt, credit, hotspots = [], maxWidth = '320px' } = Astro.props;
+---
+
+<figure class="anatomy-image">
+  <div class="ai-frame" style={`max-width:${maxWidth}`}>
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    {hotspots.map(h => (
+      <button
+        class="ai-dot"
+        data-organ={h.label}
+        data-desc={h.desc}
+        style={`left:${h.x};top:${h.y}`}
+        aria-label={h.label}
+      ><span class="ai-pulse"></span></button>
+    ))}
+  </div>
+  {credit && <figcaption set:html={credit}></figcaption>}
+</figure>
+
+<style>
+  .anatomy-image { display:flex; flex-direction:column; align-items:center; }
+  .ai-frame {
+    position:relative; width:100%;
+    background:var(--cream);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:1rem;
+    box-shadow:0 12px 36px rgba(0,0,0,.06);
+  }
+  .ai-frame img { width:100%; height:auto; display:block; }
+
+  .ai-dot {
+    position:absolute;
+    width:18px; height:18px; padding:0;
+    border-radius:50%;
+    background:var(--accent);
+    border:2px solid var(--cream);
+    box-shadow:0 0 0 2px var(--accent), 0 2px 6px rgba(0,0,0,.25);
+    cursor:pointer;
+    transform:translate(-50%,-50%);
+    transition:transform .18s var(--ease-out);
+  }
+  .ai-dot:hover, .ai-dot:focus { transform:translate(-50%,-50%) scale(1.35); outline:none; }
+  .ai-pulse {
+    position:absolute; inset:-3px; border-radius:50%;
+    background:var(--accent); opacity:.4;
+    animation:aiPulse 2s var(--ease-out) infinite;
+  }
+  @keyframes aiPulse { 0%{transform:scale(1);opacity:.45} 100%{transform:scale(2.4);opacity:0} }
+  @media (prefers-reduced-motion: reduce) { .ai-pulse { animation:none; } }
+
+  figcaption {
+    font-family:var(--mono); font-size:.66rem;
+    color:var(--muted2); margin-top:.8rem; text-align:center;
+    max-width:320px; line-height:1.5;
+  }
+  figcaption :global(a) { color:var(--muted); }
+</style>

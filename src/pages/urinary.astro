@@ -6,6 +6,7 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
+import AnatomyImage from '../components/AnatomyImage.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import BarChart from '../components/BarChart.astro';
@@ -68,44 +69,14 @@ const tips = [
       { value: '~1 M', label: 'Nephrons / Kidney' },
     ]}
   >
-    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
-      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-
-      <!-- Kidneys -->
-      <path d="M148,228 Q138,232 138,260 Q138,285 152,288 Q165,285 162,260 Q160,235 152,228 Z" fill="rgba(200,104,26,.7)" stroke="#a45614" stroke-width="1.5"/>
-      <path d="M212,228 Q222,232 222,260 Q222,285 208,288 Q195,285 198,260 Q200,235 208,228 Z" fill="rgba(200,104,26,.7)" stroke="#a45614" stroke-width="1.5"/>
-      <!-- Indent of kidney bean -->
-      <path d="M152,256 Q156,260 158,256" stroke="#a45614" stroke-width="1.5" fill="none"/>
-      <path d="M208,256 Q204,260 202,256" stroke="#a45614" stroke-width="1.5" fill="none"/>
-
-      <!-- Ureters -->
-      <path d="M152,288 Q165,330 175,360" stroke="#c8681a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M208,288 Q195,330 185,360" stroke="#c8681a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- Bladder -->
-      <ellipse cx="180" cy="375" rx="24" ry="16" fill="rgba(200,104,26,.55)" stroke="#a45614" stroke-width="1.5"/>
-      <!-- Urethra -->
-      <line x1="180" y1="391" x2="180" y2="410" stroke="#a45614" stroke-width="3" stroke-linecap="round"/>
-
-      <!-- Renal artery (incoming, red) -->
-      <path d="M180,235 L160,245" stroke="#c24e4e" stroke-width="2.5"/>
-      <path d="M180,235 L200,245" stroke="#c24e4e" stroke-width="2.5"/>
-
-      <!-- Labels -->
-      <line x1="138" y1="260" x2="60" y2="260" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="20" y="262" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Kidneys</text>
-      <line x1="222" y1="260" x2="280" y2="260" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="283" y="262" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">(both)</text>
-      <line x1="180" y1="330" x2="260" y2="330" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="263" y="332" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Ureters</text>
-      <line x1="200" y1="375" x2="260" y2="375" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="263" y="377" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Bladder</text>
-      <line x1="178" y1="408" x2="120" y2="420" stroke="rgba(164,86,20,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="80" y="422" fill="rgba(164,86,20,.9)" font-size="9" font-family="monospace">Urethra</text>
-    </svg>
+    <AnatomyImage src="/anatomy/urinary.png" alt="Illustration of the human urinary system" maxWidth="280px"
+      credit='US National Cancer Institute (SEER) · public domain · hover/tap a dot'
+      hotspots={[
+        { x:'38%', y:'30%', label:'Kidneys', desc:'Filter 180 L of blood per day' },
+        { x:'50%', y:'52%', label:'Ureters', desc:'Carry urine to the bladder' },
+        { x:'50%', y:'76%', label:'Bladder', desc:'Stores 400–600 mL of urine' },
+      ]}
+    />
   </Hero>
 
   <div class="hr"></div>

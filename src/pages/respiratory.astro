@@ -6,6 +6,7 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
+import AnatomyImage from '../components/AnatomyImage.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
@@ -75,50 +76,9 @@ const tips = [
       { value: '~20k', label: 'Breaths / Day' },
     ]}
   >
-    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
-      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#f0e8d8" stroke-width="30" stroke-linecap="round"/>
-      <path d="M110,142 Q78,162 70,224 Q68,246 76,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M250,142 Q282,162 290,224 Q292,246 284,260" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#d4c4a8" stroke-width="1.5" stroke-linecap="round"/>
-
-      <!-- Nose marker -->
-      <ellipse cx="180" cy="68" rx="6" ry="3" fill="rgba(59,77,138,.5)"/>
-      <!-- Trachea -->
-      <path d="M178,118 Q176,150 175,180" stroke="#3b4d8a" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <!-- Larynx -->
-      <ellipse cx="178" cy="125" rx="8" ry="6" fill="rgba(59,77,138,.6)" stroke="#2d3d7a" stroke-width="1"/>
-      <!-- Bronchi split -->
-      <path d="M175,180 Q160,190 145,205 M180,180 Q200,190 218,205" stroke="#3b4d8a" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- Lungs -->
-      <path d="M140,200 Q115,210 110,260 Q108,300 116,330 Q132,348 148,346 Q166,340 164,310 Q162,265 156,225 Q150,205 145,200 Z" fill="rgba(59,77,138,.5)" stroke="#3b4d8a" stroke-width="1.5"/>
-      <path d="M220,200 Q245,210 250,260 Q252,300 244,330 Q228,348 212,346 Q194,340 196,310 Q198,265 204,225 Q210,205 215,200 Z" fill="rgba(59,77,138,.5)" stroke="#3b4d8a" stroke-width="1.5"/>
-
-      <!-- Bronchial branches inside lungs -->
-      <g stroke="#2d3d7a" stroke-width="1.5" fill="none" opacity=".6">
-        <path d="M145,205 Q135,225 125,245 M145,205 Q150,230 145,260 M145,205 Q130,255 122,290"/>
-        <path d="M218,205 Q228,225 238,245 M218,205 Q213,230 218,260 M218,205 Q233,255 240,290"/>
-      </g>
-
-      <!-- Diaphragm -->
-      <path d="M118,355 Q180,372 244,355" stroke="#c8681a" stroke-width="3" fill="none"/>
-
-      <!-- Labels -->
-      <line x1="178" y1="125" x2="240" y2="115" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="243" y="117" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Larynx</text>
-      <line x1="178" y1="155" x2="240" y2="155" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="243" y="157" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Trachea</text>
-      <line x1="120" y1="280" x2="60" y2="280" stroke="rgba(59,77,138,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="20" y="282" fill="rgba(59,77,138,.9)" font-size="9" font-family="monospace">Lungs</text>
-      <line x1="180" y1="362" x2="240" y2="370" stroke="rgba(200,104,26,.5)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="243" y="372" fill="rgba(200,104,26,.9)" font-size="9" font-family="monospace">Diaphragm</text>
-    </svg>
+    <AnatomyImage src="/anatomy/respiratory.svg" alt="Anatomical illustration of the human respiratory system" maxWidth="320px"
+      credit='Illustration: Mariana Ruiz (LadyofHats) &amp; Jmarchn · public domain · Wikimedia Commons'
+    />
   </Hero>
 
   <div class="hr"></div>

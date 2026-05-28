@@ -6,6 +6,7 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
+import AnatomyImage from '../components/AnatomyImage.astro';
 import CrossSection from '../components/CrossSection.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import Timeline from '../components/Timeline.astro';
@@ -75,32 +76,9 @@ const tips = [
       { value: '~74', label: 'Days per sperm' },
     ]}
   >
-    <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" style="width:340px;max-width:100%;height:auto;">
-      <ellipse cx="180" cy="60" rx="50" ry="54" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <rect x="165" y="110" width="30" height="28" rx="5" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1"/>
-      <path d="M110,138 Q98,162 96,222 Q94,294 100,365 Q120,385 180,388 Q240,385 260,365 Q266,294 264,222 Q262,162 250,138 Q220,132 180,132 Q140,132 110,138Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-      <path d="M148,384 Q142,430 138,485 Q136,530 140,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-      <path d="M212,384 Q218,430 222,485 Q224,530 220,565" fill="none" stroke="#f0e8d8" stroke-width="34" stroke-linecap="round"/>
-
-      <!-- Pelvic region symbol -->
-      <ellipse cx="180" cy="370" rx="32" ry="18" fill="rgba(217,96,95,.35)" stroke="#c44d4d" stroke-width="1.5"/>
-      <!-- Ovary / testis pair -->
-      <ellipse cx="160" cy="378" rx="6" ry="8" fill="#d9605f" opacity=".8"/>
-      <ellipse cx="200" cy="378" rx="6" ry="8" fill="#d9605f" opacity=".8"/>
-      <!-- Internal tube symbols (fallopian / vas deferens) -->
-      <path d="M165,372 Q180,360 195,372" stroke="#d9605f" stroke-width="2" fill="none"/>
-      <!-- Uterus / prostate -->
-      <ellipse cx="180" cy="368" rx="10" ry="8" fill="rgba(217,96,95,.45)" stroke="#c44d4d" stroke-width="1"/>
-
-      <!-- Labels -->
-      <line x1="212" y1="370" x2="260" y2="370" stroke="rgba(217,96,95,.6)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="263" y="372" fill="rgba(217,96,95,.9)" font-size="9" font-family="monospace">Gonads + accessory</text>
-      <line x1="148" y1="378" x2="60" y2="378" stroke="rgba(217,96,95,.6)" stroke-width=".8" stroke-dasharray="3,2"/>
-      <text x="20" y="380" fill="rgba(217,96,95,.9)" font-size="9" font-family="monospace">organs</text>
-
-      <!-- Decorative cycle ring around body -->
-      <circle cx="180" cy="300" r="200" fill="none" stroke="rgba(217,96,95,.15)" stroke-width="1" stroke-dasharray="4,4"/>
-    </svg>
+    <AnatomyImage src="/anatomy/reproductive.jpg" alt="Illustration of the female reproductive system" maxWidth="300px"
+      credit='US National Cancer Institute · public domain · Wikimedia Commons'
+    />
   </Hero>
 
   <div class="hr"></div>
