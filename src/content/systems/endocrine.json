@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "id": "endocrine",
+    "order": 7,
+    "systemClass": "system-endocrine",
+    "navLabel": "Endocrine System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Hormone Path" },
+    { "href": "#map", "label": "Glands" },
+    { "href": "#loop", "label": "Feedback Loop" },
+    { "href": "#rhythm", "label": "Daily Rhythm" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 07 · Endocrine",
+    "titleMain": "The Human",
+    "titleEm": "Endocrine",
+    "titleSuffix": "System",
+    "subtitle": "A quiet network of glands releasing hormones into the bloodstream — slower than nerves, but reaching every cell. Governing growth, metabolism, mood, sleep, and reproduction.",
+    "stats": [
+      { "value": "~9", "label": "Major Glands" },
+      { "value": "50+", "label": "Hormones" },
+      { "value": "ppt", "label": "Sensitivity" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/endocrine.png",
+      "alt": "Illustration of the human endocrine glands",
+      "maxWidth": "300px",
+      "credit": "US National Cancer Institute (SEER) · public domain · hover/tap a dot",
+      "hotspots": [
+        { "x": "50%", "y": "10%", "label": "Pituitary", "desc": "Master gland — directs the others" },
+        { "x": "50%", "y": "22%", "label": "Thyroid", "desc": "Sets metabolic rate (T3, T4)" },
+        { "x": "45%", "y": "48%", "label": "Adrenals", "desc": "Cortisol + adrenaline" },
+        { "x": "53%", "y": "53%", "label": "Pancreas", "desc": "Insulin + glucagon" },
+        { "x": "50%", "y": "70%", "label": "Gonads", "desc": "Sex hormones" }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "hypothalamus",
+          "num": "01",
+          "emoji": "🧠",
+          "title": "Hypothalamus — The Brain's Switchboard",
+          "body": "A small region at the base of the brain that monitors body state (temperature, salt, hunger) and sends releasing hormones to the pituitary.",
+          "tags": ["Master regulator", "Releasing hormones"],
+          "info": [
+            { "label": "Size", "value": "~4 g" },
+            { "label": "Hormones", "value": "~10" }
+          ]
+        },
+        {
+          "id": "pituitary",
+          "num": "02",
+          "emoji": "🧪",
+          "title": "Pituitary — The Conductor",
+          "body": "A pea-sized gland that the hypothalamus instructs. Anterior pituitary releases 6 hormones (GH, TSH, ACTH, FSH, LH, prolactin); posterior releases ADH and oxytocin.",
+          "tags": ["Pea-sized", "8 hormones", "Master gland"],
+          "info": [
+            { "label": "Weight", "value": "~500 mg" },
+            { "label": "Hormones", "value": "8" }
+          ]
+        },
+        {
+          "id": "target-gland",
+          "num": "03",
+          "emoji": "🎯",
+          "title": "Target Gland Receives",
+          "body": "Pituitary hormones travel through the blood to specific target glands (thyroid, adrenals, gonads), which then make their own hormones.",
+          "tags": ["Blood transport", "Specific receptors"],
+          "info": [
+            { "label": "Travel time", "value": "<1 minute" }
+          ]
+        },
+        {
+          "id": "hormone-released",
+          "num": "04",
+          "emoji": "⚗️",
+          "title": "Hormone Released to Tissues",
+          "body": "The target gland releases its hormone (thyroxine, cortisol, oestrogen, testosterone) into the bloodstream, where it reaches every cell with the right receptor.",
+          "tags": ["Lipid/peptide messengers", "Cell-specific"],
+          "info": [
+            { "label": "Concentration", "value": "part-per-trillion" }
+          ]
+        },
+        {
+          "id": "negative-feedback",
+          "num": "05",
+          "emoji": "🔁",
+          "title": "Negative Feedback",
+          "body": "High hormone levels signal back to hypothalamus + pituitary to stop releasing more. This <strong>negative feedback loop</strong> keeps everything in balance.",
+          "tags": ["Self-regulating", "Homeostasis"],
+          "info": [
+            { "label": "Stability", "value": "Tightly held" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "hypothalamus",
+      "icon": "🧠",
+      "name": "Hypothalamus",
+      "latin": "hypothalamus",
+      "description": "The integrator — connects nervous and endocrine systems. Controls thirst, hunger, body temp, circadian rhythm.",
+      "stats": [
+        { "label": "Hormones", "value": "~10" },
+        { "label": "Location", "value": "Base of brain" }
+      ]
+    },
+    {
+      "id": "pituitary",
+      "icon": "🌰",
+      "name": "Pituitary",
+      "latin": "glandula pituitaria",
+      "description": "The master gland. Two lobes (anterior + posterior) releasing 8 hormones that direct most other endocrine glands.",
+      "stats": [
+        { "label": "Weight", "value": "~500 mg" },
+        { "label": "Hormones", "value": "8" }
+      ]
+    },
+    {
+      "id": "thyroid",
+      "icon": "🦋",
+      "name": "Thyroid",
+      "latin": "glandula thyreoidea",
+      "description": "Butterfly-shaped, in the neck. Produces T3, T4 (metabolism) and calcitonin (calcium).",
+      "stats": [
+        { "label": "T4/day", "value": "80–100 µg" },
+        { "label": "Iodine-dependent", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "adrenals",
+      "icon": "⛰️",
+      "name": "Adrenals",
+      "latin": "glandulae adrenales",
+      "description": "Caps on kidneys. Cortex makes cortisol + aldosterone; medulla makes adrenaline + noradrenaline.",
+      "stats": [
+        { "label": "Pair", "value": "Yes" },
+        { "label": "Cortisol peak", "value": "~8 am" }
+      ]
+    },
+    {
+      "id": "pancreas-islets",
+      "icon": "⚗️",
+      "name": "Pancreas (islets)",
+      "latin": "pancreas endocrinum",
+      "description": "Within the pancreas, islets of Langerhans secrete insulin (β cells) and glucagon (α cells) — blood sugar control.",
+      "stats": [
+        { "label": "Islets", "value": "~1 M" },
+        { "label": "Insulin", "value": "β cells" }
+      ]
+    },
+    {
+      "id": "pineal",
+      "icon": "🌙",
+      "name": "Pineal",
+      "latin": "glandula pinealis",
+      "description": "Pinecone-shaped gland deep in the brain. Makes melatonin — the sleep hormone, peaks in darkness.",
+      "stats": [
+        { "label": "Size", "value": "~5 mm" },
+        { "label": "Melatonin peak", "value": "~2–4 am" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Major glands", "value": "~9", "description": "Count is definition-dependent — NIH/NCI lists 8 (the hypothalamus is often classed as CNS). Here: hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenals, pancreas islets, gonads.", "source": "NCI SEER — Endocrine glands", "sourceUrl": "https://www.training.seer.cancer.gov/anatomy/endocrine/glands" },
+    { "label": "Hormones", "value": "50+", "description": "NIH counts \"more than 50\"; broader tallies of signalling molecules run to 200+. The number keeps growing as new ones are identified.", "tone": "gold", "source": "NIH NIGMS — What is a hormone?", "sourceUrl": "https://nigms.nih.gov/biobeat/2024/07/what-is-a-hormone" },
+    { "label": "Sensitivity", "value": "ppt", "description": "Some hormones act at parts-per-trillion (picomolar) concentrations — like one drop in 20 Olympic pools.", "tone": "amber", "source": "Estradiol assay LOQ ~0.6 pmol/L, J Endocr Soc 2020", "sourceUrl": "https://academic.oup.com/jes/article/4/6/bvaa047/5823274" },
+    { "label": "Cortisol peak", "value": "~8 am", "description": "Peaks ~30–45 min after waking (the cortisol awakening response; ~08:30 in studies); lowest around midnight.", "tone": "rose", "source": "Debono et al., J Clin Endocrinol Metab", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3475279/" },
+    { "label": "Melatonin peak", "value": "~2–4 am", "description": "Suppressed by light, especially blue. Begins rising ~2 h before sleep." },
+    { "label": "Insulin half-life", "value": "~6 min", "description": "Fast clearance — necessary for tight glucose control.", "tone": "accent2" },
+    { "label": "Adrenaline burst", "value": "~30 s", "description": "Fight-or-flight surge from adrenal medulla — quick, brief.", "tone": "amber" },
+    { "label": "Cells affected", "value": "All", "description": "No cell in the body is hormone-independent. Every tissue is a target.", "tone": "gold" }
+  ],
+  "tips": [
+    { "emoji": "😴", "title": "Protect Sleep", "body": "Most hormones (cortisol, melatonin, GH, leptin) follow a daily rhythm tied to sleep. 7–9 hours nightly, consistent timing." },
+    { "emoji": "☀️", "title": "Morning Light", "body": "Bright light within 1 hour of waking sets your circadian clock and anchors hormonal rhythms. Outdoor is best." },
+    { "emoji": "🧘", "title": "Manage Stress", "body": "Chronic stress = chronically high cortisol = belly fat, immune suppression, blood sugar issues. Meditation, breathwork, time outdoors." },
+    { "emoji": "🥗", "title": "Stable Blood Sugar", "body": "Spikes drive insulin spikes. Prefer fibre, protein, healthy fats over refined carbs. Helps thyroid, adrenals, reproductive hormones." },
+    { "emoji": "📱", "title": "Limit Evening Screens", "body": "Blue light after sunset suppresses melatonin. Dim screens, use night mode, avoid screens 1 hour before bed." },
+    { "emoji": "🏃", "title": "Exercise", "body": "Improves insulin sensitivity, raises growth hormone + testosterone, normalises cortisol rhythm. Mix cardio + resistance." }
+  ]
+}

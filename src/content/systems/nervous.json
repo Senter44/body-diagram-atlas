@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "id": "nervous",
+    "order": 2,
+    "systemClass": "system-nervous",
+    "navLabel": "Nervous System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Signal Path" },
+    { "href": "#brain", "label": "Brain" },
+    { "href": "#neuron", "label": "Neuron" },
+    { "href": "#reflex", "label": "Reflex Arc" },
+    { "href": "#deepdive", "label": "Brain × AI" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 02 · Nervous",
+    "titleMain": "The Human",
+    "titleEm": "Nervous",
+    "titleSuffix": "System",
+    "subtitle": "86 billion neurons firing at up to 120 m/s — your brain, spinal cord, and a galaxy of peripheral nerves coordinating every thought, sensation, and movement of a lifetime.",
+    "stats": [
+      { "value": "86 B", "label": "Neurons" },
+      { "value": "120 m/s", "label": "Top Signal Speed" },
+      { "value": "100 T", "label": "Synapses" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/nervous.jpg",
+      "alt": "Anatomical illustration of the human nervous system",
+      "maxWidth": "300px",
+      "credit": "Illustration: Another-anon-artist-234 · CC0 · Wikimedia Commons · hover/tap a dot",
+      "hotspots": [
+        { "x": "50%", "y": "7%", "label": "Brain", "desc": "86 billion neurons — thought, sensation, control" },
+        { "x": "57%", "y": "13%", "label": "Cerebellum", "desc": "Balance + fine motor coordination" },
+        { "x": "50%", "y": "34%", "label": "Spinal Cord", "desc": "~45 cm information highway" },
+        { "x": "30%", "y": "55%", "label": "Peripheral Nerves", "desc": "43 nerve pairs to the whole body" }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "stimulus",
+          "num": "01",
+          "emoji": "👂",
+          "title": "Stimulus — A Signal in the World",
+          "body": "Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors.",
+          "tags": ["5 receptor classes", "Specialised cells", "Threshold-based"],
+          "info": [
+            { "label": "Detection time", "value": "1–100 ms" },
+            { "label": "Receptor types", "value": "5 main classes" },
+            { "label": "Encoding", "value": "Frequency + recruitment" }
+          ]
+        },
+        {
+          "id": "sensory-neuron",
+          "num": "02",
+          "emoji": "⚡",
+          "title": "Sensory Neuron — Encoding to Voltage",
+          "body": "The receptor depolarises, triggering an <strong>action potential</strong> — a self-propagating voltage spike that races toward the spinal cord at up to <strong>120 m/s</strong> in myelinated fibres.",
+          "tags": ["Action potential", "Saltatory conduction", "All-or-nothing"],
+          "info": [
+            { "label": "Signal speed", "value": "1–120 m/s" },
+            { "label": "Amplitude", "value": "+30 mV peak" },
+            { "label": "Duration", "value": "~1 ms" }
+          ]
+        },
+        {
+          "id": "spinal-cord",
+          "num": "03",
+          "emoji": "🧬",
+          "title": "Spinal Cord — The Junction Box",
+          "body": "Signals enter the spinal cord through the <em>dorsal root</em>. Some trigger an immediate <strong>reflex</strong> via interneurons + motor neurons (no brain required). Most ascend toward the brain via the spinothalamic or dorsal column tracts.",
+          "tags": ["Dorsal root entry", "Reflex arc", "Ascending tracts"],
+          "info": [
+            { "label": "Length", "value": "~45 cm" },
+            { "label": "Diameter", "value": "1–1.5 cm" },
+            { "label": "Vertebrae passed", "value": "24" }
+          ]
+        },
+        {
+          "id": "brain",
+          "num": "04",
+          "emoji": "🧠",
+          "title": "Brain — Perception & Decision",
+          "body": "Signals reach the thalamus (the brain's switchboard), are routed to the relevant cortex (somatosensory, visual, auditory), become conscious perception, and integrate with memory and emotion before triggering a motor response.",
+          "tags": ["Thalamus relay", "Cortical processing", "Conscious experience"],
+          "info": [
+            { "label": "Brain weight", "value": "~1.4 kg" },
+            { "label": "Energy use", "value": "20% of body's" },
+            { "label": "Processing", "value": "Massively parallel" }
+          ]
+        },
+        {
+          "id": "motor-output",
+          "num": "05",
+          "emoji": "🏃",
+          "title": "Motor Output — Move",
+          "body": "The motor cortex sends a command back down through the corticospinal tract. The signal exits the spinal cord via the <em>ventral root</em>, reaches the <strong>neuromuscular junction</strong>, and triggers muscle contraction.",
+          "tags": ["Motor cortex", "Corticospinal tract", "NMJ"],
+          "info": [
+            { "label": "Reaction time", "value": "150–250 ms" },
+            { "label": "NMJ delay", "value": "~0.5 ms" },
+            { "label": "Muscle fibres / motor neuron", "value": "10–1000" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "cerebrum",
+      "icon": "🧠",
+      "name": "Cerebrum",
+      "latin": "cerebrum",
+      "description": "The largest part of the brain — 4 lobes (frontal, parietal, temporal, occipital) handling thought, language, sensation, vision, and voluntary movement.",
+      "stats": [
+        { "label": "Lobes", "value": "4 (×2 hemispheres)" },
+        { "label": "Neurons", "value": "~16 B" }
+      ]
+    },
+    {
+      "id": "cerebellum",
+      "icon": "🌐",
+      "name": "Cerebellum",
+      "latin": "cerebellum",
+      "description": "The \"little brain\" at the back. Coordinates balance, posture, and fine motor control. Contains ~80% of all brain neurons (~69 billion) despite being only ~10% of the volume.",
+      "stats": [
+        { "label": "% of neurons", "value": "~80%" },
+        { "label": "Role", "value": "Motor coordination" }
+      ]
+    },
+    {
+      "id": "brainstem",
+      "icon": "🌀",
+      "name": "Brainstem",
+      "latin": "truncus encephali",
+      "description": "The base of the brain — midbrain, pons, medulla. Controls breathing, heartbeat, blood pressure, swallowing, sleep-wake. Damage here is rapidly fatal.",
+      "stats": [
+        { "label": "Parts", "value": "3 (M+P+M)" },
+        { "label": "Controls", "value": "Vital autonomic" }
+      ]
+    },
+    {
+      "id": "spinal-cord",
+      "icon": "📡",
+      "name": "Spinal Cord",
+      "latin": "medulla spinalis",
+      "description": "The body's information highway — 45 cm of bundled axons from brain to lower back, branching into 31 pairs of spinal nerves.",
+      "stats": [
+        { "label": "Length", "value": "~45 cm" },
+        { "label": "Nerve pairs", "value": "31" }
+      ]
+    },
+    {
+      "id": "peripheral-nerves",
+      "icon": "⚡",
+      "name": "Peripheral Nerves",
+      "latin": "nervi peripherici",
+      "description": "The galaxy outside the CNS — 43 nerve pairs (12 cranial + 31 spinal) carrying signals between brain/spine and the rest of the body.",
+      "stats": [
+        { "label": "Cranial pairs", "value": "12" },
+        { "label": "Spinal pairs", "value": "31" }
+      ]
+    },
+    {
+      "id": "sense-organs",
+      "icon": "👁️",
+      "name": "Sense Organs",
+      "latin": "organa sensuum",
+      "description": "The interface with reality — eyes, ears, nose, tongue, skin. Each converts a different physical phenomenon into electrical signals.",
+      "stats": [
+        { "label": "Senses", "value": "5 (+ proprio, vestibular)" },
+        { "label": "Receptors", "value": "Hundreds of millions" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Neurons", "value": "86 B", "description": "Roughly 86 billion in the average adult brain — the modern measured value (the round \"100 billion\" was never actually measured).", "source": "Azevedo & Herculano-Houzel, J Comp Neurol 2009", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/19226510/" },
+    { "label": "Synapses", "value": "100 T", "description": "Each neuron connects to thousands of others. Whole-brain estimates span ~100 trillion to ~1 quadrillion — known only to an order of magnitude.", "tone": "accent2", "source": "Tang et al., Synapse 2001", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11418939/" },
+    { "label": "Top signal speed", "value": "120 m/s", "description": "In thick myelinated fibres. Unmyelinated fibres are 100× slower (1–2 m/s).", "tone": "gold" },
+    { "label": "Brain weight", "value": "~1.4 kg", "description": "2% of body weight but uses ~20% of total energy and oxygen." },
+    { "label": "Spinal cord length", "value": "~45 cm", "description": "Ends around the L1–L2 vertebra in adults — below that is the cauda equina.", "tone": "amber" },
+    { "label": "Cranial nerves", "value": "12 pairs", "description": "From olfactory (smell) to hypoglossal (tongue) — each with a specific role.", "tone": "rose" },
+    { "label": "Spinal nerves", "value": "31 pairs", "description": "Each pair innervates a specific dermatome (skin region) and myotome (muscle group)." },
+    { "label": "Reaction time", "value": "150–250 ms", "description": "From stimulus to voluntary response. Reflexes are much faster (~20 ms).", "tone": "accent2" }
+  ],
+  "tips": [
+    { "emoji": "😴", "title": "Protect Sleep", "body": "During deep sleep, the glymphatic system flushes metabolic waste (including amyloid-β) from your brain. Chronic sleep loss accelerates neurodegeneration." },
+    { "emoji": "📚", "title": "Keep Learning", "body": "Novelty and challenge build new synapses at any age (neuroplasticity). Languages, instruments, dance — anything that stretches you mentally." },
+    { "emoji": "🏃", "title": "Move Often", "body": "Aerobic exercise boosts BDNF (brain-derived neurotrophic factor) — essentially fertilizer for neurons. Even 20 min/day shows measurable cognitive gains." },
+    { "emoji": "👥", "title": "Stay Social", "body": "Social connection is one of the strongest predictors of cognitive health in aging. Loneliness raises dementia risk as much as smoking." },
+    { "emoji": "🧘", "title": "Mindfulness", "body": "Regular meditation thickens prefrontal cortex and reduces amygdala reactivity — measurable in MRI within 8 weeks." },
+    { "emoji": "🐟", "title": "Omega-3s & Antioxidants", "body": "Brain is 60% fat by weight, much of it DHA. Oily fish, walnuts, flax. Berries and dark leafy greens for antioxidants." }
+  ]
+}

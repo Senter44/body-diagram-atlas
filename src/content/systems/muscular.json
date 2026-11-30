@@ -1,0 +1,179 @@
+{
+  "meta": {
+    "id": "muscular",
+    "order": 6,
+    "systemClass": "system-muscular",
+    "navLabel": "Muscular System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Contraction" },
+    { "href": "#map", "label": "Muscle Map" },
+    { "href": "#types", "label": "3 Types" },
+    { "href": "#sarcomere", "label": "Sarcomere" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 06 · Muscular",
+    "titleMain": "The Human",
+    "titleEm": "Muscular",
+    "titleSuffix": "System",
+    "subtitle": "More than 600 muscles — skeletal, smooth, and cardiac — converting the chemistry of food into every motion you make, every breath you take, every beat of your heart.",
+    "stats": [
+      { "value": "600+", "label": "Muscles" },
+      { "value": "30–40%", "label": "Body Weight" },
+      { "value": "3", "label": "Muscle Types" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/muscular.png",
+      "alt": "Anatomical illustration of the human muscular system",
+      "maxWidth": "280px",
+      "credit": "After Gray's Anatomy (1918) · public domain · Wikimedia Commons · hover/tap a dot",
+      "hotspots": [
+        { "x": "50%", "y": "24%", "label": "Pectorals", "desc": "Chest — push movements" },
+        { "x": "30%", "y": "33%", "label": "Biceps", "desc": "Elbow flexion" },
+        { "x": "50%", "y": "40%", "label": "Rectus Abdominis", "desc": "Trunk flexion — the six-pack" },
+        { "x": "45%", "y": "66%", "label": "Quadriceps", "desc": "Knee extension — 4 heads" }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "motor-neuron-signal",
+          "num": "01",
+          "emoji": "🧠",
+          "title": "Motor Neuron Signal",
+          "body": "A motor neuron fires from the brain or spinal cord. The action potential races down its axon to the neuromuscular junction — the meeting point between nerve and muscle.",
+          "tags": ["Action potential", "NMJ"],
+          "info": [{ "label": "Signal speed", "value": "~100 m/s" }]
+        },
+        {
+          "id": "acetylcholine-released",
+          "num": "02",
+          "emoji": "⚡",
+          "title": "Acetylcholine Released",
+          "body": "At the NMJ, the neuron releases <strong>acetylcholine</strong> into the synaptic cleft. ACh binds to receptors on the muscle fibre, triggering its own action potential.",
+          "tags": ["Acetylcholine", "Receptor binding"],
+          "info": [
+            { "label": "Delay", "value": "~0.5 ms" },
+            { "label": "Vesicles released", "value": "~200" }
+          ]
+        },
+        {
+          "id": "calcium-released",
+          "num": "03",
+          "emoji": "💧",
+          "title": "Calcium Released",
+          "body": "The muscle's action potential races along the sarcolemma into T-tubules, triggering the sarcoplasmic reticulum to dump <strong>calcium ions (Ca²⁺)</strong> into the cytoplasm.",
+          "tags": ["T-tubules", "Sarcoplasmic reticulum"],
+          "info": [{ "label": "Ca²⁺ rise", "value": "100×" }]
+        },
+        {
+          "id": "cross-bridges-form",
+          "num": "04",
+          "emoji": "🔗",
+          "title": "Cross-Bridges Form",
+          "body": "Ca²⁺ binds troponin, moving tropomyosin off actin binding sites. Myosin heads (powered by ATP) attach to actin and pull — the <em>sliding filament</em> mechanism.",
+          "tags": ["Sliding filaments", "ATP-powered"],
+          "info": [{ "label": "Force/fibre", "value": "~30 µN" }]
+        },
+        {
+          "id": "contraction",
+          "num": "05",
+          "emoji": "💪",
+          "title": "Contraction",
+          "body": "Millions of sarcomeres shorten in parallel. The muscle pulls on its tendon, which pulls on bone. Motion happens. To relax, calcium is pumped back into storage — also ATP-powered.",
+          "tags": ["Sarcomere shortens", "Motion"],
+          "info": [{ "label": "Contraction time", "value": "~50 ms" }]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "biceps-brachii",
+      "icon": "💪",
+      "name": "Biceps Brachii",
+      "latin": "biceps brachii",
+      "description": "Flexes elbow, supinates forearm. Famous for the \"make a muscle\" pose.",
+      "stats": [
+        { "label": "Type", "value": "Skeletal" },
+        { "label": "Origin", "value": "Scapula" }
+      ]
+    },
+    {
+      "id": "quadriceps",
+      "icon": "🦵",
+      "name": "Quadriceps",
+      "latin": "quadriceps femoris",
+      "description": "Largest muscle group — 4 heads. Extends the knee; key for walking and standing.",
+      "stats": [
+        { "label": "Heads", "value": "4" },
+        { "label": "Role", "value": "Knee extension" }
+      ]
+    },
+    {
+      "id": "gluteus-maximus",
+      "icon": "🍑",
+      "name": "Gluteus Maximus",
+      "latin": "gluteus maximus",
+      "description": "The largest single muscle by mass. Hip extension, posture, climbing stairs.",
+      "stats": [
+        { "label": "Size", "value": "Largest single" },
+        { "label": "Role", "value": "Hip extension" }
+      ]
+    },
+    {
+      "id": "cardiac-muscle",
+      "icon": "❤️",
+      "name": "Cardiac Muscle",
+      "latin": "myocardium",
+      "description": "A unique striated, involuntary muscle found only in the heart. Never tires, beats ~100,000×/day.",
+      "stats": [
+        { "label": "Type", "value": "Cardiac (own)" },
+        { "label": "Beats/day", "value": "~100k" }
+      ]
+    },
+    {
+      "id": "diaphragm",
+      "icon": "🫁",
+      "name": "Diaphragm",
+      "latin": "diaphragma",
+      "description": "Domed skeletal muscle below the lungs. Contracts to inhale. You can override it voluntarily, but the brainstem drives it automatically day and night — including in sleep.",
+      "stats": [
+        { "label": "Type", "value": "Skeletal" },
+        { "label": "Cycles/day", "value": "~20k" }
+      ]
+    },
+    {
+      "id": "gi-smooth-muscle",
+      "icon": "🌀",
+      "name": "GI Smooth Muscle",
+      "latin": "tunica muscularis",
+      "description": "Smooth, involuntary muscle in the walls of digestive tract, vessels, uterus, bladder. Sustained, rhythmic contractions.",
+      "stats": [
+        { "label": "Type", "value": "Smooth" },
+        { "label": "Control", "value": "Involuntary" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Total muscles", "value": "600+", "description": "~640 (≈320 pairs) is the usual figure; the exact count depends on how you split compound muscles — estimates run ~600–840." },
+    { "label": "% body mass", "value": "30–40%", "description": "≈38% in men, ≈31% in women (whole-body MRI). Still the largest single tissue type — \"~40%\" is an upper bound for men.", "tone": "amber", "source": "Janssen et al. 2000, J Appl Physiol (MRI, n=468)", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/10904038/" },
+    { "label": "Strongest muscle", "value": "Masseter", "description": "Strongest by force per area — the jaw closer reaches up to ~90 kg (200 lb) on the molars. \"Strongest\" is definition-dependent: the soleus pulls with the greatest absolute force.", "tone": "rose", "source": "Library of Congress — Everyday Mysteries", "sourceUrl": "https://www.loc.gov/everyday-mysteries/categories/biology-and-human-anatomy/item/what-is-the-strongest-muscle-in-the-human-body/" },
+    { "label": "Largest muscle", "value": "Gluteus maximus", "description": "Single biggest by mass. Smallest? The stapedius — ~5 mm long in the middle ear (the \"1 mm\" often quoted is a myth).", "source": "Stapedius morphometry review (cadaveric)", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942563/" },
+    { "label": "Cardiac beats", "value": "~3 B", "description": "Total heartbeats in an average lifetime — cardiac muscle never tires.", "tone": "rose" },
+    { "label": "Twitch speed", "value": "~20 ms", "description": "Fast-twitch fibre — a single contraction. Slow-twitch is ~100 ms.", "tone": "accent2" },
+    { "label": "Sarcomere length", "value": "2.5 µm", "description": "Relaxed length. Contracts to ~1.5 µm — a 40% shortening per unit.", "tone": "gold" },
+    { "label": "Energy at rest", "value": "~20 %", "description": "Of basal metabolic rate goes to muscle, even at rest.", "tone": "accent2" }
+  ],
+  "tips": [
+    { "emoji": "🥩", "title": "Adequate Protein", "body": "~1.2–2 g/kg body weight daily for active adults. Distribute across meals. Critical for muscle repair and growth." },
+    { "emoji": "🏋️", "title": "Strength Train", "body": "Resistance 2–3×/week preserves muscle mass into old age. From mid-life, muscle mass falls ~3–8% per decade, accelerating after 60 (sarcopenia)." },
+    { "emoji": "😴", "title": "Recover", "body": "Most muscle repair happens during sleep. 48 hours between training the same muscle group. Overtraining stalls progress." },
+    { "emoji": "💧", "title": "Hydrate", "body": "Muscle is ~75% water. Dehydration saps endurance more than maximal strength (~10% vs ~2%). The old \"dehydration causes cramps\" idea is now considered a myth — exercise cramps are mainly neuromuscular." },
+    { "emoji": "🧘", "title": "Stretch & Mobilise", "body": "Daily mobility work preserves range of motion. Tight muscles → poor posture → joint stress." },
+    { "emoji": "☀️", "title": "Vitamin D", "body": "Low vit D is strongly linked to muscle weakness and falls in older adults. 15 min of sun daily, or supplement if deficient." }
+  ]
+}

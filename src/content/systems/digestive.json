@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "id": "digestive",
+    "order": 1,
+    "systemClass": "system-digestive",
+    "navLabel": "Digestive System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Journey" },
+    { "href": "#organs", "label": "Organs" },
+    { "href": "#nutrients", "label": "Nutrients" },
+    { "href": "#enzymes", "label": "Enzymes" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 01 · Digestive",
+    "titleMain": "The Human",
+    "titleEm": "Digestive",
+    "titleSuffix": "System",
+    "subtitle": "From the first bite to final absorption — a visual journey through 9 metres of the body's most sophisticated chemical factory.",
+    "stats": [
+      { "value": "9 m", "label": "Total Length" },
+      { "value": "24 h", "label": "Full Transit" },
+      { "value": "38 T", "label": "Gut Bacteria" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/digestive.svg",
+      "alt": "Anatomical illustration of the human digestive system",
+      "maxWidth": "300px",
+      "credit": "Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons · hover/tap a dot for the organ",
+      "hotspots": [
+        { "x": "52%", "y": "5%",  "label": "Mouth", "desc": "Chewing + salivary amylase begin digestion" },
+        { "x": "37%", "y": "9%",  "label": "Salivary Glands", "desc": "Three pairs — up to 1.5 L saliva/day" },
+        { "x": "46%", "y": "26%", "label": "Esophagus", "desc": "25 cm tube — peristalsis pushes food down" },
+        { "x": "33%", "y": "43%", "label": "Liver", "desc": "Makes bile, filters blood — 500+ functions" },
+        { "x": "60%", "y": "44%", "label": "Stomach", "desc": "Acid (pH 1.5) + pepsin; holds 1–1.5 L" },
+        { "x": "36%", "y": "50%", "label": "Gallbladder", "desc": "Stores & concentrates bile" },
+        { "x": "56%", "y": "53%", "label": "Pancreas", "desc": "Digestive enzymes + insulin & glucagon" },
+        { "x": "30%", "y": "62%", "label": "Large Intestine", "desc": "Reabsorbs water; home to ~38 T microbes" },
+        { "x": "52%", "y": "73%", "label": "Small Intestine", "desc": "6–7 m long — absorbs ~90% of nutrients" },
+        { "x": "50%", "y": "90%", "label": "Rectum", "desc": "Final 15 cm — stores & expels waste" }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "mouth",
+          "num": "01",
+          "emoji": "👄",
+          "title": "Mouth — Where Digestion Begins",
+          "body": "Digestion starts the moment food enters your mouth. Your <strong>32 teeth</strong> mechanically break food into smaller pieces — a process called mastication. Three pairs of salivary glands release up to <strong>1.5 litres of saliva per day</strong>, containing <em>salivary amylase</em>, which immediately begins breaking down starch into simpler sugars.",
+          "tags": ["Mechanical digestion", "Salivary amylase", "pH ~6.8"],
+          "info": [
+            { "label": "Time spent", "value": "30–60 seconds" },
+            { "label": "Saliva/day", "value": "0.75–1.5 L" },
+            { "label": "Chewing force", "value": "up to 70 kg/cm²" },
+            { "label": "Enzyme", "value": "Salivary amylase" }
+          ]
+        },
+        {
+          "id": "esophagus",
+          "num": "02",
+          "emoji": "🔽",
+          "title": "Esophagus — The Food Highway",
+          "body": "Once swallowed, food (a <em>bolus</em>) travels down the 25 cm esophagus. <strong>Peristalsis</strong> — waves of muscular contractions — actively pushes food downward, which is why you can swallow upside down. The lower esophageal sphincter (LES) acts as a one-way valve to prevent acid reflux.",
+          "tags": ["Peristalsis", "25 cm long", "LES valve"],
+          "info": [
+            { "label": "Transit time", "value": "4–8 seconds" },
+            { "label": "Length", "value": "~25 cm" },
+            { "label": "Peristalsis", "value": "2–4 cm/sec" }
+          ]
+        },
+        {
+          "id": "stomach",
+          "num": "03",
+          "emoji": "🥣",
+          "title": "Stomach — The Acid Vat",
+          "body": "The stomach holds 1–1.5 L and produces <strong>hydrochloric acid</strong> (pH 1.5) that can dissolve zinc. <em>Pepsin</em> begins breaking down proteins. The stomach lining replaces itself every 3–5 days to avoid being digested by its own acid. Food becomes a creamy paste called <em>chyme</em>.",
+          "tags": ["HCl pH 1.5", "Pepsin", "Chyme"],
+          "info": [
+            { "label": "Time spent", "value": "2–4 hours" },
+            { "label": "Capacity", "value": "1–1.5 L" },
+            { "label": "pH", "value": "1.5–3.5" },
+            { "label": "Lining renewal", "value": "3–5 days" }
+          ]
+        },
+        {
+          "id": "small-intestine",
+          "num": "04",
+          "emoji": "🌀",
+          "title": "Small Intestine — The Absorption Factory",
+          "body": "At 6–7 metres long, this is where <strong>90% of nutrient absorption</strong> happens. The walls are covered in <em>villi</em> and <em>microvilli</em>, giving a surface area of <strong>~30 m²</strong> — about half a badminton court (the popular 'tennis court' figure is a myth). Bile (from the liver) and enzymes (from the pancreas) finish breaking down fats, carbs, and proteins.",
+          "tags": ["Villi + microvilli", "Bile + pancreatic enzymes", "pH 7.5"],
+          "info": [
+            { "label": "Time spent", "value": "3–5 hours" },
+            { "label": "Length", "value": "6–7 m" },
+            { "label": "Surface area", "value": "~30 m²" },
+            { "label": "% absorption", "value": "~90%" }
+          ]
+        },
+        {
+          "id": "large-intestine",
+          "num": "05",
+          "emoji": "💧",
+          "title": "Large Intestine — Water Reclamation",
+          "body": "The 1.5 m colon reabsorbs water and electrolytes, turning liquid chyme into solid stool. It also houses <strong>~38 trillion bacteria</strong> — the microbiome — which ferment fibre into short-chain fatty acids and produce vitamins K and B12.",
+          "tags": ["Water reabsorption", "Microbiome", "SCFA production"],
+          "info": [
+            { "label": "Time spent", "value": "12–48 hours" },
+            { "label": "Length", "value": "~1.5 m" },
+            { "label": "Bacteria", "value": "~38 trillion" },
+            { "label": "Water reabsorbed", "value": "~1.5 L/day" }
+          ]
+        },
+        {
+          "id": "rectum",
+          "num": "06",
+          "emoji": "🚪",
+          "title": "Rectum & Anus — The Final Exit",
+          "body": "The last 15 cm of the digestive tract stores faecal material until elimination. Two sphincters (one involuntary, one voluntary) give you conscious control over defecation.",
+          "tags": ["~15 cm", "Two sphincters", "Voluntary control"],
+          "info": [
+            { "label": "Final transit", "value": "minutes" },
+            { "label": "Length", "value": "~15 cm" },
+            { "label": "Sphincters", "value": "2 (1 voluntary)" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "salivary-glands",
+      "icon": "👅",
+      "name": "Salivary Glands",
+      "latin": "glandulae salivariae",
+      "description": "Three pairs (parotid, submandibular, sublingual) produce up to 1.5 L of saliva daily, kick-starting carb digestion.",
+      "stats": [
+        { "label": "Number", "value": "3 pairs" },
+        { "label": "Output", "value": "1.5 L/day" }
+      ]
+    },
+    {
+      "id": "liver",
+      "icon": "🫘",
+      "name": "Liver",
+      "latin": "hepar",
+      "description": "The body's largest internal organ (1.5 kg) produces bile, filters blood, stores glycogen, and detoxifies hundreds of compounds.",
+      "stats": [
+        { "label": "Weight", "value": "~1.5 kg" },
+        { "label": "Functions", "value": "500+" }
+      ]
+    },
+    {
+      "id": "gallbladder",
+      "icon": "🧪",
+      "name": "Gallbladder",
+      "latin": "vesica biliaris",
+      "description": "A small pear-shaped sac that stores and concentrates bile from the liver, releasing it when fats arrive in the small intestine.",
+      "stats": [
+        { "label": "Capacity", "value": "~50 mL" },
+        { "label": "Bile stored", "value": "10× concentrated" }
+      ]
+    },
+    {
+      "id": "pancreas",
+      "icon": "⚗️",
+      "name": "Pancreas",
+      "latin": "pancreas",
+      "description": "A dual-role gland: it secretes digestive enzymes into the small intestine AND insulin/glucagon into the bloodstream.",
+      "stats": [
+        { "label": "Length", "value": "~15 cm" },
+        { "label": "Enzyme output", "value": "1.5 L/day" }
+      ]
+    },
+    {
+      "id": "stomach-lining",
+      "icon": "🌐",
+      "name": "Stomach Lining",
+      "latin": "mucosa gastrica",
+      "description": "A self-renewing mucous-coated wall that produces HCl and pepsin while replacing its own cells every 3–5 days.",
+      "stats": [
+        { "label": "Renewal", "value": "3–5 days" },
+        { "label": "pH", "value": "1.5–3.5" }
+      ]
+    },
+    {
+      "id": "appendix",
+      "icon": "🔬",
+      "name": "Appendix",
+      "latin": "appendix vermiformis",
+      "description": "Once thought vestigial, now believed to be a reserve for beneficial gut bacteria — a microbial safe house.",
+      "stats": [
+        { "label": "Length", "value": "~9 cm" },
+        { "label": "Role", "value": "Bacterial reserve" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Total length", "value": "9 m", "description": "From mouth to anus — coiled tightly into your torso." },
+    { "label": "Transit time", "value": "24 h", "description": "Average end-to-end transit for a typical meal.", "tone": "amber" },
+    { "label": "Saliva / day", "value": "1.5 L", "description": "Produced by three pairs of salivary glands.", "tone": "accent2" },
+    { "label": "Stomach acid pH", "value": "1.5", "description": "Strong enough to dissolve zinc — the lining renews every 3–5 days.", "tone": "rose" },
+    { "label": "Absorption area", "value": "30 m²", "description": "The small intestine's villi + microvilli surface — about half a badminton court (the 'tennis court' figure is a myth).", "source": "Helander & Fändriks, Scand J Gastroenterol 2014", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/24694282/" },
+    { "label": "Gut bacteria", "value": "38 T", "description": "About 38 trillion microbes — roughly on par with your ~30 trillion human cells (the old 10:1 ratio is a myth).", "tone": "gold", "source": "Sender, Fuchs & Milo, PLoS Biology 2016", "sourceUrl": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002533" },
+    { "label": "Bile / day", "value": "1 L", "description": "The liver makes ~1 L of bile daily; the gallbladder concentrates it 10×.", "tone": "amber" },
+    { "label": "Serotonin in gut", "value": "90%", "description": "Most of your body's serotonin is produced in the gut — the gut-brain axis.", "tone": "rose" }
+  ],
+  "tips": [
+    { "emoji": "💧", "title": "Stay Hydrated", "body": "Water is essential for saliva, gastric juices, and lubricating waste. Aim for 2–2.5 L of fluids daily — more if active or in heat." },
+    { "emoji": "🌾", "title": "Eat the Rainbow & Fibre", "body": "30+ different plant foods per week feeds a diverse microbiome. Soluble + insoluble fibre regulates transit and feeds beneficial bacteria." },
+    { "emoji": "🍽️", "title": "Chew Thoroughly", "body": "Aim for 20–30 chews per bite. Chewing is the only digestive step under your conscious control — it slows eating and aids absorption." },
+    { "emoji": "🏃", "title": "Move Your Body", "body": "Exercise speeds gut transit, reduces constipation risk, and increases microbiome diversity. Athletes have notably more diverse gut bacteria." },
+    { "emoji": "😴", "title": "Prioritise Sleep", "body": "Your gut has its own circadian rhythm. 7–9 hours supports microbiome diversity and gut barrier function." },
+    { "emoji": "⏰", "title": "Try Time-Restricted Eating", "body": "A 10–12 hour eating window lets the gut's Migrating Motor Complex (the cleaning wave) do its work overnight." }
+  ]
+}

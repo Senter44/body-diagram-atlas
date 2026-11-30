@@ -12,31 +12,12 @@ import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import BarChart from '../components/BarChart.astro';
 import DisruptionCard from '../components/DisruptionCard.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
 
-const navAnchors = [
-  { href: '#journey', label: 'Air Path' },
-  { href: '#tree', label: 'Bronchial Tree' },
-  { href: '#alveolus', label: 'Alveolus' },
-  { href: '#cycle', label: 'Breath Cycle' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'👃', title:'Nose & Sinuses — Filter, Warm, Humidify', body:'Air enters through nostrils lined with hair and mucus that filter dust and microbes. Sinuses warm the air to body temperature and humidify it. Olfactory receptors here also give you smell.', tags:['Filter','Warm','Humidify'], info:[{label:'Sinus cavities',value:'4 pairs'},{label:'Olfactory receptors',value:'~12 M'},{label:'Mucus production',value:'~1 L/day'}] },
-  { num:'02', emoji:'🗣️', title:'Pharynx & Larynx — Shared Path, Then Split', body:'The pharynx is a shared chamber for both food and air. The larynx contains your vocal cords AND the epiglottis — a flap that closes off the airway when you swallow.', tags:['Vocal cords','Epiglottis','Voice production'], info:[{label:'Vocal cord length',value:'1.5–2.5 cm'},{label:'Pitch range',value:'2 octaves typical'}] },
-  { num:'03', emoji:'🪈', title:'Trachea — The Windpipe', body:'A 12 cm tube lined with cartilage rings (which keep it from collapsing) and cilia that sweep mucus upward. The trachea splits into the left and right primary bronchi.', tags:['Cartilage rings','Mucociliary escalator','Splits at carina'], info:[{label:'Length',value:'~12 cm'},{label:'Diameter',value:'~2 cm'},{label:'Cartilage rings',value:'16–20 C-shaped'}] },
-  { num:'04', emoji:'🌳', title:'Bronchi & Bronchioles — Branching Tree', body:'Each main bronchus splits into smaller bronchi, then bronchioles — over <strong>23 generations of branching</strong>. The smallest bronchioles are under 1 mm wide and lined with smooth muscle that can constrict (asthma) or dilate.', tags:['23 branches','Smooth muscle','Bronchodilation'], info:[{label:'Branching levels',value:'~23'},{label:'Smallest diameter',value:'<1 mm'},{label:'Total air passages',value:'>250 M'}] },
-  { num:'05', emoji:'🫧', title:'Alveoli — Where Air Meets Blood', body:'<strong>480 million alveoli</strong> — tiny grape-cluster sacs only one cell thick — provide the final gas exchange surface. O₂ diffuses into capillaries; CO₂ diffuses out. Total surface area: <strong>70 m²</strong>, the size of a tennis court.', tags:['480 M sacs','70 m² total surface','Single-cell wall'], info:[{label:'Diameter',value:'~0.2 mm each'},{label:'Surface area',value:'~70 m²'},{label:'Diffusion time',value:'<0.3 sec'}] },
-];
-
-const organs = [
-  { icon:'🫁', name:'Lungs', latin:'pulmones', description:'Two spongy organs — the right has 3 lobes, the left has 2 (to make room for the heart). Together they hold ~6 L of air.', stats:[{label:'Lobes',value:'5 (3R + 2L)'},{label:'Capacity',value:'~6 L'}] },
-  { icon:'🎯', name:'Diaphragm', latin:'diaphragma', description:'The dome-shaped muscle below your lungs. Contracts (flattens) to pull air in — accounts for 75% of breathing work.', stats:[{label:'Type',value:'Skeletal muscle'},{label:'% of breath work',value:'~75%'}] },
-  { icon:'🪈', name:'Trachea', latin:'trachea', description:'Cartilage-ringed windpipe with mucociliary escalator that sweeps debris up to the throat for swallowing.', stats:[{label:'Length',value:'~12 cm'},{label:'Cilia sweep',value:'~1 cm/min'}] },
-  { icon:'🗣️', name:'Larynx', latin:'larynx', description:'The "voice box" — houses the vocal cords and the epiglottis. Sits between pharynx and trachea.', stats:[{label:'Cords',value:'2'},{label:'Frequency range',value:'80–1100 Hz'}] },
-  { icon:'🌳', name:'Bronchi', latin:'bronchi', description:'Left and right primary bronchi branch into smaller bronchi, then bronchioles — a fractal tree 23 generations deep.', stats:[{label:'Generations',value:'23'},{label:'Smallest',value:'<1 mm'}] },
-  { icon:'🫧', name:'Alveoli', latin:'alveoli pulmonis', description:'480 million tiny sacs where actual gas exchange happens. Surrounded by pulmonary capillaries 1 cell thick.', stats:[{label:'Count',value:'~480 M'},{label:'Total area',value:'~70 m²'}] },
-];
+const entry = await getEntry('systems', 'respiratory');
+if (!entry) throw new Error('Missing content: systems/respiratory');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const breathSegments = [
   { id:'inhale-start', label:'1. Inhale begins', description:'The diaphragm contracts and flattens, descending ~1–2 cm; external intercostals lift the ribs up and out. Thoracic volume increases.', duration:'0 → 0.5 s', color:'#3b4d8a' },
@@ -51,34 +32,19 @@ const respiratoryDisruptions = [
   { name:'Restrictive — Pulmonary Fibrosis', type:'Restrictive', icon:'🫁', body:'Scarring stiffens the lungs and the alveolar membrane, reducing <strong>lung compliance</strong>. This severely limits how much the lungs can expand — a falling <strong>Total Lung Capacity (TLC)</strong>.' },
   { name:'Pulmonary Embolism', type:'Vascular', icon:'🩸', body:'A clot lodges in a pulmonary artery, blocking blood flow to part of the lung. Gas exchange fails in that region despite normal ventilation — a ventilation/perfusion mismatch.' },
 ];
-
-const tips = [
-  { emoji:'🏃', title:'Cardio', body:'Aerobic exercise strengthens diaphragm and intercostals, increases lung capacity 5–15%, and improves O₂ extraction efficiency.' },
-  { emoji:'🚭', title:'Smoke-Free Life', body:'Smoking destroys cilia, scars alveoli (COPD), and is the leading preventable cause of lung cancer. Cessation begins repair within weeks.' },
-  { emoji:'🌬️', title:'Air Quality', body:'PM2.5 from traffic, wildfires, indoor cooking damages lung tissue. HEPA filters, masks, and good ventilation matter.' },
-  { emoji:'🧘', title:'Breathing Exercises', body:'Box breathing, diaphragmatic breathing, pursed-lip breathing — all reduce stress and improve O₂ efficiency. Try 4-4-4-4 (in-hold-out-hold) for calm.' },
-  { emoji:'🪑', title:'Sit Tall', body:'Slouching compresses the diaphragm and reduces tidal volume by up to 30%. Posture matters for breath.' },
-  { emoji:'💉', title:'Vaccinate', body:'Flu, pneumococcal, COVID-19 — vaccines prevent some of the leading respiratory infections, especially important if you have asthma or COPD.' },
-];
 ---
 
-<BaseLayout title="The Human Respiratory System — A Visual Guide" systemClass="system-respiratory" navLabel="Respiratory System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Respiratory System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 04 · Respiratory"
-    titleMain="The Human"
-    titleEm="Respiratory"
-    titleSuffix="System"
-    subtitle="Two lungs containing 480 million alveoli — a gas-exchange surface the size of a tennis court, folded into your chest. 20,000 breaths a day, your whole life."
-    stats={[
-      { value: '6 L', label: 'Lung Capacity' },
-      { value: '480 M', label: 'Alveoli' },
-      { value: '~20k', label: 'Breaths / Day' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/respiratory.svg" alt="Anatomical illustration of the human respiratory system" maxWidth="320px"
-      credit='Illustration: Mariana Ruiz (LadyofHats) &amp; Jmarchn · public domain · Wikimedia Commons'
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -89,9 +55,16 @@ const tips = [
         title="From Nostril to Alveolus"
         highlight="Nostril to Alveolus"
         body="A single inhale takes ~1 second to reach 480 million tiny sacs at the depths of your lungs. Here's the path." />
-      <div class="journey-list">
-        {journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}
-      </div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -433,14 +406,7 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="08" tagline="By the Numbers" title="Respiratory System, Measured" highlight="Measured" />
       <div class="facts-row">
-        <FactCard label="Breaths / day" value="~20k" description="Around 20,000 breaths daily — about 7.5 million per year." />
-        <FactCard label="Air moved / day" value="10,000 L" description="Roughly 10,000 litres pass through your lungs daily — far more during exercise." tone="accent2" />
-        <FactCard label="Resting rate" value="12–18" description="Breaths per minute in a healthy adult at rest." tone="amber" />
-        <FactCard label="Lung surface area" value="~70 m²" description="Total alveolar surface — about the size of a tennis court." tone="gold" />
-        <FactCard label="Alveolar count" value="~480 M" description="Each alveolus is just 0.2 mm across." tone="rose" />
-        <FactCard label="O₂ in air" value="21%" description="The other 78% is mostly nitrogen. Exhaled air is ~16% O₂, ~4% CO₂." />
-        <FactCard label="Diffusion time" value="<0.3 s" description="O₂ crosses the alveolar membrane in less than a third of a second." tone="accent2" />
-        <FactCard label="Max ventilation" value="~150 L/min" description="During elite exercise — 15× the resting rate." tone="amber" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -462,6 +428,27 @@ const tips = [
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Lungs" highlight="Your Lungs"
         body="The lungs heal slowly. Prevention dominates treatment for nearly every respiratory disease." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

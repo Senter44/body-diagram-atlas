@@ -11,6 +11,12 @@ import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import Timeline from '../components/Timeline.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('systems', 'lymphatic-immune');
+if (!entry) throw new Error('Missing content: systems/lymphatic-immune');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const lymphSegments = [
   { id:'l-leak', label:'Fluid leaks from blood', description:'Blood capillaries leak ~3 L of plasma into the tissues every day. This excess fluid must be returned — that is the lymphatic system\'s core job.', duration:'Continuous', color:'#c24e4e' },
@@ -19,59 +25,19 @@ const lymphSegments = [
   { id:'l-vessel', label:'Pumped up larger vessels', description:'No central pump — lymph is squeezed upward by muscle movement and breathing, with one-way valves preventing backflow.', duration:'—', color:'#1a6b5a' },
   { id:'l-return', label:'Returns to the bloodstream', description:'Lymph empties back into veins near the heart (subclavian veins), completing the loop. Fluid balance restored.', duration:'—', color:'#3b4d8a' },
 ];
-
-const navAnchors = [
-  { href: '#journey', label: 'Defense Stages' },
-  { href: '#nodes', label: 'Lymph Map' },
-  { href: '#cells', label: 'White Cells' },
-  { href: '#timeline', label: 'Response Timeline' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'🛡️', title:'Physical Barriers', body:'Skin (your largest organ), mucus, stomach acid, tears, saliva — most pathogens never get past these. Skin alone blocks 99% of would-be invaders.', tags:['Skin','Mucus','Acid','Tears'], info:[{label:'Skin barrier',value:'~2 m²'},{label:'Stomach pH',value:'1.5'}] },
-  { num:'02', emoji:'🚨', title:'Innate Response — Within Minutes', body:'If a pathogen breaches the barrier, innate immune cells (neutrophils, macrophages) recognise generic "pathogen patterns" and attack within minutes. Inflammation, fever, swelling.', tags:['Neutrophils','Macrophages','Inflammation','Non-specific'], info:[{label:'Response time',value:'minutes'},{label:'Memory',value:'None'}] },
-  { num:'03', emoji:'🎯', title:'Antigen Presentation', body:'Dendritic cells gulp the pathogen and carry pieces (antigens) to lymph nodes, where they display them to T cells.', tags:['Dendritic cells','Antigen display','Lymph nodes'], info:[{label:'Travel time',value:'hours'},{label:'Antigens',value:'unique to pathogen'}] },
-  { num:'04', emoji:'🧬', title:'Adaptive Response — Specific Strike', body:'T cells that match the antigen multiply and coordinate the attack. B cells produce <strong>antibodies</strong> targeting the specific pathogen. Takes ~1 week first time.', tags:['T cells','B cells','Antibodies','Specific'], info:[{label:'First exposure',value:'~7–14 days'},{label:'Antibody types',value:'5'}] },
-  { num:'05', emoji:'🧠', title:'Memory Cells', body:'After the threat clears, some T and B cells become <em>memory cells</em>. Next exposure to the same pathogen — response is faster (hours) and stronger. This is how vaccines work.', tags:['Memory cells','Lifelong protection','Vaccination'], info:[{label:'Second response',value:'hours'},{label:'Duration',value:'years–life'}] },
-];
-
-const organs = [
-  { icon:'🫘', name:'Spleen', latin:'lien', description:'Largest lymphatic organ. Filters blood, recycles old red cells, stages immune responses to blood-borne pathogens.', stats:[{label:'Size',value:'~12 cm'},{label:'Location',value:'Upper-left abdomen'}] },
-  { icon:'🌿', name:'Thymus', latin:'thymus', description:'Where T cells mature and learn to distinguish self from non-self. Largest in childhood; shrinks with age.', stats:[{label:'Peak size',value:'Puberty'},{label:'After 50',value:'Mostly fat'}] },
-  { icon:'⭕', name:'Lymph Nodes', latin:'nodi lymphoidei', description:'~600 bean-shaped filter stations along lymph vessels. Where dendritic cells present antigens to T cells.', stats:[{label:'Count',value:'~600'},{label:'Size',value:'1–25 mm'}] },
-  { icon:'🦴', name:'Bone Marrow', latin:'medulla ossium', description:'Where all immune cells are born. Stem cells differentiate into white cells, red cells, and platelets.', stats:[{label:'Cells/sec',value:'~M new immune cells'},{label:'Cell types',value:'All blood lineages'}] },
-  { icon:'🦠', name:'Tonsils', latin:'tonsillae', description:'Lymphoid tissue at the throat — first line against airborne and ingested pathogens. Largest in childhood.', stats:[{label:'Number',value:'3 pairs'},{label:'Role',value:'Throat sentinel'}] },
-  { icon:'📡', name:'Lymph Vessels', latin:'vasa lymphatica', description:'Thin-walled vessels that carry lymph (filtered tissue fluid) from tissues back to bloodstream. No central pump — relies on muscle movement.', stats:[{label:'Length',value:'~total: ~hundreds of km'},{label:'Direction',value:'One-way (toward heart)'}] },
-];
-
-const tips = [
-  { emoji:'😴', title:'Sleep', body:'Immune cells are heavily produced and re-equipped during sleep. <7h doubles cold susceptibility. Consistent 7–9h is one of the strongest immune supports.' },
-  { emoji:'💉', title:'Vaccinate', body:'Vaccines train memory cells without the disease. Annual flu, scheduled boosters, travel-specific, COVID — discuss with your doctor.' },
-  { emoji:'🧼', title:'Hygiene', body:'Handwashing remains the single most effective intervention against respiratory + GI infections. 20 seconds with soap.' },
-  { emoji:'🌾', title:'Fibre + Diversity', body:'A diverse gut microbiome trains and modulates immunity. 30+ plant foods per week. Fermented foods (kimchi, yoghurt, kefir) help.' },
-  { emoji:'🏃', title:'Moderate Exercise', body:'Daily movement boosts immune surveillance. But avoid overtraining — extreme endurance temporarily suppresses immunity.' },
-  { emoji:'☀️', title:'Vitamin D', body:'Low vit D is linked to higher infection rates. Sun, oily fish, fortified foods, or supplement (if levels are low).' },
-];
 ---
 
-<BaseLayout title="The Human Lymphatic & Immune System — A Visual Guide" systemClass="system-lymphatic" navLabel="Lymphatic / Immune" navAnchors={navAnchors}>
+<BaseLayout title="The Human Lymphatic & Immune System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 08 · Lymphatic / Immune"
-    titleMain="The Human"
-    titleEm="Immune"
-    titleSuffix="System"
-    subtitle="A standing army of 100 billion cells, 600 lymph nodes, and a memory that lasts a lifetime — recognising self from non-self, remembering every past invader."
-    stats={[
-      { value: '~600', label: 'Lymph Nodes' },
-      { value: '100 B', label: 'Immune Cells' },
-      { value: '5', label: 'White Cell Types' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/lymphatic.jpg" alt="Illustration of the human lymphatic system" maxWidth="300px"
-      credit='US National Cancer Institute (SEER) · public domain · Wikimedia Commons'
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -80,7 +46,16 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="01" tagline="Defense in Depth" title="The Five-Stage Defense" highlight="Five-Stage Defense"
         body="Your immune system doesn't have one strategy — it has five overlapping layers, from passive barriers to lifelong memory." />
-      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -402,14 +377,7 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="08" tagline="By the Numbers" title="Immune System, Measured" highlight="Measured" />
       <div class="facts-row">
-        <FactCard label="Lymph nodes" value="~600" description="Scattered along lymph vessels — clusters in neck, armpit, groin, abdomen." />
-        <FactCard label="Immune cells" value="~100 B" description="Roughly 1 immune cell for every 4 other body cells." tone="accent2" />
-        <FactCard label="Antibody types" value="5" description="IgM, IgG, IgA, IgE, IgD — each with a different role." tone="gold" />
-        <FactCard label="Antibody specificities" value="10¹⁰" description="The theoretical antibody repertoire — enough to recognise any antigen ever made." tone="amber" />
-        <FactCard label="WBC count" value="4–11 k" description="White blood cells per µL of blood in a healthy adult." />
-        <FactCard label="Pus" value="Dead neutrophils" description="The yellow-white of pus is mostly used-up neutrophils after a successful battle." tone="rose" />
-        <FactCard label="Vaccine response" value="~14 days" description="Time for measurable antibody response after vaccination." tone="accent2" />
-        <FactCard label="Memory" value="Years" description="Childhood vaccines can confer immunity for decades — measles is essentially lifelong." tone="amber" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} />)}
       </div>
     </div>
   </section>
@@ -419,6 +387,27 @@ const tips = [
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Supporting Your Immunity" highlight="Your Immunity"
         body="There's no immune-system 'booster' supplement worth its label. What works: sleep, food, movement, hygiene, vaccines." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

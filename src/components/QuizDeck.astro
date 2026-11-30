@@ -1,0 +1,393 @@
+---
+/**
+ * QuizDeck — a self-contained active-recall island generated from a system's
+ * collection data. Two modes:
+ *   • Flashcards  — flip + self-rate (Again/Good/Easy); spaced-repetition
+ *                   schedule (SM-2-lite) persisted in localStorage.
+ *   • Multiple choice — auto-graded, options shuffled client-side per attempt.
+ * No framework: one scoped vanilla-JS island. Respects prefers-reduced-motion.
+ */
+export interface QuizOrgan { id: string; icon: string; name: string; latin?: string; description: string }
+export interface QuizFact { label: string; value: string; description: string }
+export interface QuizJourneyGroup { track?: string; steps: { id: string; num: string; title: string; body: string }[] }
+
+export interface Props {
+  systemName: string;
+  storageKey: string;            // stable per-system key (meta.id) for SR persistence
+  organs?: QuizOrgan[];
+  facts?: QuizFact[];
+  journeys?: QuizJourneyGroup[];
+}
+const { systemName, storageKey, organs = [], facts = [], journeys = [] } = Astro.props;
+
+const stripHtml = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const deckId = `quiz-${Math.random().toString(36).slice(2, 8)}`;
+
+// Flashcards — front prompt / back answer (back may carry light HTML, our own content)
+const cards = [
+  ...organs.map(o => ({
+    id: `organ-${o.id}`,
+    tag: 'Organ',
+    front: `${o.icon} ${o.name}`,
+    back: `${o.latin ? `<em>${o.latin}</em><br/>` : ''}${o.description}`,
+  })),
+  ...facts.map((f, i) => ({
+    id: `fact-${i}`,
+    tag: 'Number',
+    front: f.label,
+    back: `<strong>${f.value}</strong><br/>${f.description}`,
+  })),
+  ...journeys.flatMap(g => g.steps.map(s => ({
+    id: `step-${s.id}`,
+    tag: g.track ? `Journey · ${stripHtml(g.track)}` : 'Journey',
+    front: stripHtml(s.title),
+    back: stripHtml(s.body),
+  }))),
+];
+
+// Multiple choice — answer + a pool of plausible distractors (shuffled at runtime)
+const organNames = [...new Set(organs.map(o => o.name))];
+const factValues = [...new Set(facts.map(f => f.value))];
+const mcq = [
+  ...organs.map(o => ({
+    id: `mcq-organ-${o.id}`,
+    q: `Which organ fits this description?`,
+    sub: o.description,
+    answer: o.name,
+    pool: organNames,
+  })),
+  ...facts.map((f, i) => ({
+    id: `mcq-fact-${i}`,
+    q: `${f.label}?`,
+    sub: '',
+    answer: f.value,
+    pool: factValues,
+  })),
+];
+---
+
+<section class="quiz-deck reveal" id={deckId} aria-label={`Self-test for the ${systemName}`}>
+  <div class="qz-head">
+    <div class="qz-modes" role="tablist" aria-label="Quiz mode">
+      <button class="qz-mode is-on" data-mode="flash" role="tab" aria-selected="true">🃏 Flashcards</button>
+      <button class="qz-mode" data-mode="mcq" role="tab" aria-selected="false">✓ Multiple choice</button>
+    </div>
+    <div class="qz-status" aria-live="polite"></div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="qz-panel" data-panel="flash">
+    <div class="flashcard" tabindex="0" role="button" aria-label="Reveal answer">
+      <div class="fc-inner">
+        <div class="fc-face fc-front">
+          <span class="fc-tag"></span>
+          <div class="fc-text"></div>
+          <span class="fc-hint">tap / Space to flip</span>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-text"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-rate" hidden>
+      <span class="fc-rate-label">How well did you know it?</span>
+      <div class="fc-rate-btns">
+        <button data-rate="again" class="rate rate-again">Again</button>
+        <button data-rate="good" class="rate rate-good">Good</button>
+        <button data-rate="easy" class="rate rate-easy">Easy</button>
+      </div>
+    </div>
+    <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+    <div class="fc-done" hidden>
+      <div class="done-emoji">🎉</div>
+      <p class="done-msg"></p>
+      <button class="qz-restart" data-restart="flash">Study again</button>
+    </div>
+  </div>
+
+  <!-- MULTIPLE CHOICE -->
+  <div class="qz-panel" data-panel="mcq" hidden>
+    <div class="mcq-card">
+      <div class="mcq-q"></div>
+      <div class="mcq-sub"></div>
+      <div class="mcq-choices"></div>
+    </div>
+    <div class="mcq-foot">
+      <span class="mcq-score"></span>
+      <button class="mcq-next" hidden>Next →</button>
+    </div>
+    <div class="mcq-done" hidden>
+      <div class="done-emoji"></div>
+      <p class="done-msg"></p>
+      <button class="qz-restart" data-restart="mcq">Try again</button>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ deckId, cards, mcq, storageKey }}>
+  (function () {
+    const root = document.getElementById(deckId);
+    if (!root) return;
+    const $ = (sel) => root.querySelector(sel);
+    const $$ = (sel) => Array.from(root.querySelectorAll(sel));
+    const DAY = 86400000;
+    const SR_KEY = 'bda-quiz-' + storageKey;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const shuffle = (a) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+    /* ---- spaced repetition (SM-2-lite) ---- */
+    const loadSR = () => { try { return JSON.parse(localStorage.getItem(SR_KEY) || '{}'); } catch { return {}; } };
+    const saveSR = (s) => { try { localStorage.setItem(SR_KEY, JSON.stringify(s)); } catch {} };
+    const isDue = (id, sr) => { const st = sr[id]; return !st || !st.due || st.due <= Date.now(); };
+    const rate = (id, r) => {
+      const sr = loadSR();
+      const st = sr[id] || { ivl: 0, ease: 2.5 };
+      if (r === 'again') { st.ivl = 0; st.ease = Math.max(1.3, (st.ease || 2.5) - 0.2); st.due = Date.now(); }
+      else if (r === 'good') { st.ivl = st.ivl ? Math.round(st.ivl * st.ease) : 1; st.due = Date.now() + st.ivl * DAY; }
+      else { st.ease = (st.ease || 2.5) + 0.1; st.ivl = Math.round((st.ivl || 1) * st.ease * 1.3); st.due = Date.now() + st.ivl * DAY; }
+      sr[id] = st; saveSR(sr);
+    };
+
+    /* ---- mode switching ---- */
+    const modes = $$('.qz-mode');
+    const panels = { flash: $('[data-panel="flash"]'), mcq: $('[data-panel="mcq"]') };
+    modes.forEach(b => b.addEventListener('click', () => {
+      modes.forEach(m => { const on = m === b; m.classList.toggle('is-on', on); m.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== b.dataset.mode; });
+      if (b.dataset.mode === 'mcq') startMcq(); else startFlash();
+    }));
+
+    /* ---- flashcards ---- */
+    const card = $('.flashcard');
+    const fcTag = $('.fc-tag'), fcFront = $('.fc-front .fc-text'), fcBack = $('.fc-back .fc-text');
+    const rateBox = $('.fc-rate'), barFill = $('.fc-bar-fill');
+    const fcDone = $('.fc-done'), doneMsg = $('.fc-done .done-msg');
+    let queue = [], idx = 0, flipped = false, reviewed = 0, total = 0;
+
+    function startFlash() {
+      const sr = loadSR();
+      let due = cards.filter(c => isDue(c.id, sr));
+      if (due.length === 0) due = cards.slice(); // nothing scheduled → study all
+      queue = shuffle(due); idx = 0; reviewed = 0; total = queue.length;
+      fcDone.hidden = true; card.style.display = ''; $('.fc-bar').style.display = '';
+      showCard();
+    }
+    function showCard() {
+      if (idx >= queue.length) return finishFlash();
+      const c = queue[idx];
+      flipped = false; card.classList.remove('flipped');
+      fcTag.textContent = c.tag;
+      fcFront.innerHTML = c.front; fcBack.innerHTML = c.back;
+      rateBox.hidden = true;
+      barFill.style.width = total ? Math.round((reviewed / total) * 100) + '%' : '0%';
+      updateStatus();
+    }
+    function flip() {
+      flipped = !flipped;
+      card.classList.toggle('flipped', flipped);
+      rateBox.hidden = !flipped;
+    }
+    function finishFlash() {
+      card.style.display = 'none'; rateBox.hidden = true; $('.fc-bar').style.display = 'none';
+      barFill.style.width = '100%';
+      doneMsg.textContent = `Reviewed ${reviewed} card${reviewed === 1 ? '' : 's'}. Progress is saved — come back tomorrow for the next review.`;
+      fcDone.hidden = false; updateStatus();
+    }
+    card.addEventListener('click', flip);
+    card.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+    $$('.fc-rate .rate').forEach(b => b.addEventListener('click', () => {
+      const c = queue[idx]; if (!c) return;
+      rate(c.id, b.dataset.rate);
+      if (b.dataset.rate === 'again') { queue.push(c); } else { reviewed++; }
+      idx++; showCard();
+    }));
+
+    /* ---- multiple choice ---- */
+    const mcqQ = $('.mcq-q'), mcqSub = $('.mcq-sub'), mcqChoices = $('.mcq-choices');
+    const mcqScoreEl = $('.mcq-score'), mcqNext = $('.mcq-next');
+    const mcqDone = $('.mcq-done'), mcqDoneEmoji = $('.mcq-done .done-emoji'), mcqDoneMsg = $('.mcq-done .done-msg');
+    let mq = [], mi = 0, score = 0, answered = false;
+
+    function startMcq() {
+      mq = shuffle(mcq); mi = 0; score = 0;
+      mcqDone.hidden = true; $('.mcq-card').style.display = ''; $('.mcq-foot').style.display = '';
+      showMcq();
+    }
+    function showMcq() {
+      if (mi >= mq.length) return finishMcq();
+      const item = mq[mi]; answered = false;
+      mcqQ.textContent = item.q;
+      mcqSub.textContent = item.sub || ''; mcqSub.style.display = item.sub ? '' : 'none';
+      const distractors = shuffle(item.pool.filter(v => v !== item.answer)).slice(0, 3);
+      const opts = shuffle([item.answer, ...distractors]);
+      mcqChoices.innerHTML = '';
+      opts.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'mcq-opt'; b.textContent = opt;
+        b.addEventListener('click', () => choose(b, opt, item.answer));
+        mcqChoices.appendChild(b);
+      });
+      mcqNext.hidden = true;
+      mcqScoreEl.textContent = `Question ${mi + 1} of ${mq.length} · Score ${score}`;
+      updateStatus();
+    }
+    function choose(btn, opt, answer) {
+      if (answered) return; answered = true;
+      const correct = opt === answer;
+      if (correct) score++;
+      $$('.mcq-opt').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === answer) b.classList.add('is-correct');
+        else if (b === btn) b.classList.add('is-wrong');
+      });
+      mcqScoreEl.textContent = `Question ${mi + 1} of ${mq.length} · Score ${score}`;
+      mcqNext.hidden = false; mcqNext.focus();
+    }
+    mcqNext.addEventListener('click', () => { mi++; showMcq(); });
+    function finishMcq() {
+      $('.mcq-card').style.display = 'none'; $('.mcq-foot').style.display = 'none';
+      const pct = mq.length ? Math.round((score / mq.length) * 100) : 0;
+      mcqDoneEmoji.textContent = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '📚';
+      mcqDoneMsg.textContent = `You scored ${score} / ${mq.length} (${pct}%).`;
+      mcqDone.hidden = false; updateStatus();
+    }
+
+    $$('.qz-restart').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.restart === 'flash') startFlash(); else startMcq();
+    }));
+
+    function updateStatus() {
+      const sr = loadSR();
+      const due = cards.filter(c => isDue(c.id, sr)).length;
+      $('.qz-status').textContent = `${cards.length} cards · ${due} due`;
+    }
+
+    // init
+    if (reduce) root.classList.add('qz-reduce');
+    startFlash();
+  })();
+</script>
+
+<style>
+  .quiz-deck {
+    background: var(--cream2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    margin-top: 1rem;
+  }
+  .qz-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .qz-modes { display: flex; gap: .5rem; }
+  .qz-mode {
+    font-family: var(--mono); font-size: .72rem;
+    letter-spacing: .04em;
+    padding: .5rem .9rem; border-radius: 30px;
+    border: 1px solid var(--accent-border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: .2s var(--ease-out);
+  }
+  .qz-mode:hover { color: var(--accent); }
+  .qz-mode.is-on { background: var(--accent); color: var(--cream); border-color: var(--accent); }
+  .qz-status { font-family: var(--mono); font-size: .68rem; color: var(--muted2); letter-spacing: .05em; }
+
+  /* flashcard */
+  .flashcard {
+    perspective: 1200px; cursor: pointer; outline: none;
+    margin: 0 auto; max-width: 540px;
+  }
+  .fc-inner {
+    position: relative; width: 100%; min-height: 220px;
+    transform-style: preserve-3d;
+    transition: transform .5s var(--ease-out);
+  }
+  .flashcard.flipped .fc-inner { transform: rotateY(180deg); }
+  .qz-reduce .fc-inner { transition: none; }
+  .flashcard:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); border-radius: 16px; }
+  .fc-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem 1.75rem;
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  }
+  .fc-front { border-top: 3px solid var(--accent); }
+  .fc-back { transform: rotateY(180deg); border-top: 3px solid var(--accent2); }
+  .fc-tag {
+    font-family: var(--mono); font-size: .62rem; text-transform: uppercase;
+    letter-spacing: .12em; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    padding: .2rem .6rem; border-radius: 20px; margin-bottom: 1rem;
+  }
+  .fc-front .fc-text { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
+  .fc-back .fc-text { font-size: 1rem; line-height: 1.7; color: var(--text); }
+  .fc-back .fc-text :global(strong) { font-family: var(--serif); font-size: 1.5rem; color: var(--accent2); display: inline-block; margin-bottom: .3rem; }
+  .fc-back .fc-text :global(em) { color: var(--muted); font-size: .8rem; }
+  .fc-hint { position: absolute; bottom: .8rem; font-family: var(--mono); font-size: .6rem; color: var(--muted2); letter-spacing: .08em; }
+
+  .fc-rate { margin-top: 1.5rem; text-align: center; }
+  .fc-rate-label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
+  .fc-rate-btns { display: flex; gap: .6rem; justify-content: center; }
+  .rate {
+    font-family: var(--mono); font-size: .74rem;
+    padding: .55rem 1.4rem; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--cream); color: var(--text);
+    transition: .2s var(--ease-out);
+  }
+  .rate:hover { transform: translateY(-2px); }
+  .rate-again { border-color: #c24e4e; color: #c24e4e; }
+  .rate-good { border-color: var(--accent); color: var(--accent); }
+  .rate-easy { border-color: #2a8a72; color: #2a8a72; }
+
+  .fc-bar { height: 4px; background: var(--cream3); border-radius: 4px; margin-top: 1.5rem; overflow: hidden; }
+  .fc-bar-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease-out); }
+
+  .fc-done, .mcq-done { text-align: center; padding: 2rem 1rem; }
+  .done-emoji { font-size: 2.5rem; }
+  .done-msg { color: var(--muted); margin: .8rem 0 1.4rem; line-height: 1.6; }
+  .qz-restart {
+    font-family: var(--mono); font-size: .74rem;
+    padding: .6rem 1.5rem; border-radius: 10px; cursor: pointer;
+    background: var(--accent); color: var(--cream); border: none;
+    transition: .2s var(--ease-out);
+  }
+  .qz-restart:hover { transform: translateY(-2px); }
+
+  /* multiple choice */
+  .mcq-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: 16px;
+    padding: 1.75rem; box-shadow: 0 10px 30px rgba(0,0,0,.06);
+  }
+  .mcq-q { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+  .mcq-sub { font-size: .92rem; color: var(--muted); line-height: 1.6; margin-top: .6rem; }
+  .mcq-choices { display: grid; gap: .6rem; margin-top: 1.3rem; }
+  .mcq-opt {
+    text-align: left; font-size: .95rem;
+    padding: .8rem 1rem; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--cream2); color: var(--text);
+    transition: .15s var(--ease-out);
+  }
+  .mcq-opt:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+  .mcq-opt:disabled { cursor: default; }
+  .mcq-opt.is-correct { background: rgba(42,138,114,.15); border-color: #2a8a72; color: #1a6b5a; font-weight: 600; }
+  .mcq-opt.is-wrong { background: rgba(194,78,78,.12); border-color: #c24e4e; color: #c24e4e; }
+  .mcq-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; }
+  .mcq-score { font-family: var(--mono); font-size: .72rem; color: var(--muted2); letter-spacing: .05em; }
+  .mcq-next {
+    font-family: var(--mono); font-size: .74rem;
+    padding: .55rem 1.3rem; border-radius: 10px; cursor: pointer;
+    background: var(--accent); color: var(--cream); border: none;
+    transition: .2s var(--ease-out);
+  }
+  .mcq-next:hover { transform: translateY(-2px); }
+
+  @media (max-width: 600px) {
+    .fc-front .fc-text { font-size: 1.3rem; }
+    .fc-rate-btns { flex-wrap: wrap; }
+  }
+</style>

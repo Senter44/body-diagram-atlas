@@ -11,31 +11,12 @@ import SyncedDiagram from '../components/SyncedDiagram.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
 
-const navAnchors = [
-  { href: '#journey', label: 'Hormone Path' },
-  { href: '#map', label: 'Glands' },
-  { href: '#loop', label: 'Feedback Loop' },
-  { href: '#rhythm', label: 'Daily Rhythm' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'🧠', title:'Hypothalamus — The Brain\'s Switchboard', body:'A small region at the base of the brain that monitors body state (temperature, salt, hunger) and sends releasing hormones to the pituitary.', tags:['Master regulator','Releasing hormones'], info:[{label:'Size',value:'~4 g'},{label:'Hormones',value:'~10'}] },
-  { num:'02', emoji:'🧪', title:'Pituitary — The Conductor', body:'A pea-sized gland that the hypothalamus instructs. Anterior pituitary releases 6 hormones (GH, TSH, ACTH, FSH, LH, prolactin); posterior releases ADH and oxytocin.', tags:['Pea-sized','8 hormones','Master gland'], info:[{label:'Weight',value:'~500 mg'},{label:'Hormones',value:'8'}] },
-  { num:'03', emoji:'🎯', title:'Target Gland Receives', body:'Pituitary hormones travel through the blood to specific target glands (thyroid, adrenals, gonads), which then make their own hormones.', tags:['Blood transport','Specific receptors'], info:[{label:'Travel time',value:'<1 minute'}] },
-  { num:'04', emoji:'⚗️', title:'Hormone Released to Tissues', body:'The target gland releases its hormone (thyroxine, cortisol, oestrogen, testosterone) into the bloodstream, where it reaches every cell with the right receptor.', tags:['Lipid/peptide messengers','Cell-specific'], info:[{label:'Concentration',value:'part-per-trillion'}] },
-  { num:'05', emoji:'🔁', title:'Negative Feedback', body:'High hormone levels signal back to hypothalamus + pituitary to stop releasing more. This <strong>negative feedback loop</strong> keeps everything in balance.', tags:['Self-regulating','Homeostasis'], info:[{label:'Stability',value:'within ~10%'}] },
-];
-
-const organs = [
-  { icon:'🧠', name:'Hypothalamus', latin:'hypothalamus', description:'The integrator — connects nervous and endocrine systems. Controls thirst, hunger, body temp, circadian rhythm.', stats:[{label:'Hormones',value:'~10'},{label:'Location',value:'Base of brain'}] },
-  { icon:'🌰', name:'Pituitary', latin:'glandula pituitaria', description:'The master gland. Two lobes (anterior + posterior) releasing 8 hormones that direct most other endocrine glands.', stats:[{label:'Weight',value:'~500 mg'},{label:'Hormones',value:'8'}] },
-  { icon:'🦋', name:'Thyroid', latin:'glandula thyreoidea', description:'Butterfly-shaped, in the neck. Produces T3, T4 (metabolism) and calcitonin (calcium).', stats:[{label:'T4/day',value:'~80 µg'},{label:'Iodine-dependent',value:'Yes'}] },
-  { icon:'⛰️', name:'Adrenals', latin:'glandulae adrenales', description:'Caps on kidneys. Cortex makes cortisol + aldosterone; medulla makes adrenaline + noradrenaline.', stats:[{label:'Pair',value:'Yes'},{label:'Cortisol peak',value:'~6–8 am'}] },
-  { icon:'⚗️', name:'Pancreas (islets)', latin:'pancreas endocrinum', description:'Within the pancreas, islets of Langerhans secrete insulin (β cells) and glucagon (α cells) — blood sugar control.', stats:[{label:'Islets',value:'~1 M'},{label:'Insulin',value:'β cells'}] },
-  { icon:'🌙', name:'Pineal', latin:'glandula pinealis', description:'Pinecone-shaped gland deep in the brain. Makes melatonin — the sleep hormone, peaks in darkness.', stats:[{label:'Size',value:'~5 mm'},{label:'Melatonin peak',value:'~2–4 am'}] },
-];
+const entry = await getEntry('systems', 'endocrine');
+if (!entry) throw new Error('Missing content: systems/endocrine');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const feedbackSegments = [
   { id:'hypo', label:'1. Hypothalamus sends releasing hormone', description:'e.g., TRH (thyrotropin-releasing hormone).', color:'#6d3f6b' },
@@ -44,41 +25,19 @@ const feedbackSegments = [
   { id:'effect', label:'4. Tissue effect', description:'T3/T4 boost cellular metabolism throughout the body.', color:'#1a6b5a' },
   { id:'feedback', label:'5. Negative feedback', description:'High T3/T4 signals back: shut down hypothalamus + pituitary. Loop closes.', color:'#c24e4e' },
 ];
-
-const tips = [
-  { emoji:'😴', title:'Protect Sleep', body:'Most hormones (cortisol, melatonin, GH, leptin) follow a daily rhythm tied to sleep. 7–9 hours nightly, consistent timing.' },
-  { emoji:'☀️', title:'Morning Light', body:'Bright light within 1 hour of waking sets your circadian clock and anchors hormonal rhythms. Outdoor is best.' },
-  { emoji:'🧘', title:'Manage Stress', body:'Chronic stress = chronically high cortisol = belly fat, immune suppression, blood sugar issues. Meditation, breathwork, time outdoors.' },
-  { emoji:'🥗', title:'Stable Blood Sugar', body:'Spikes drive insulin spikes. Prefer fibre, protein, healthy fats over refined carbs. Helps thyroid, adrenals, reproductive hormones.' },
-  { emoji:'📱', title:'Limit Evening Screens', body:'Blue light after sunset suppresses melatonin. Dim screens, use night mode, avoid screens 1 hour before bed.' },
-  { emoji:'🏃', title:'Exercise', body:'Improves insulin sensitivity, raises growth hormone + testosterone, normalises cortisol rhythm. Mix cardio + resistance.' },
-];
 ---
 
-<BaseLayout title="The Human Endocrine System — A Visual Guide" systemClass="system-endocrine" navLabel="Endocrine System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Endocrine System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 07 · Endocrine"
-    titleMain="The Human"
-    titleEm="Endocrine"
-    titleSuffix="System"
-    subtitle="A quiet network of glands releasing hormones into the bloodstream — slower than nerves, but reaching every cell. Governing growth, metabolism, mood, sleep, and reproduction."
-    stats={[
-      { value: '~9', label: 'Major Glands' },
-      { value: '50+', label: 'Hormones' },
-      { value: 'ppt', label: 'Sensitivity' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/endocrine.png" alt="Illustration of the human endocrine glands" maxWidth="300px"
-      credit='US National Cancer Institute (SEER) · public domain · hover/tap a dot'
-      hotspots={[
-        { x:'50%', y:'10%', label:'Pituitary', desc:'Master gland — directs the others' },
-        { x:'50%', y:'22%', label:'Thyroid', desc:'Sets metabolic rate (T3, T4)' },
-        { x:'45%', y:'48%', label:'Adrenals', desc:'Cortisol + adrenaline' },
-        { x:'53%', y:'53%', label:'Pancreas', desc:'Insulin + glucagon' },
-        { x:'50%', y:'70%', label:'Gonads', desc:'Sex hormones' },
-      ]}
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -87,7 +46,16 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="01" tagline="How Hormones Work" title="From Brain to Body" highlight="Brain to Body"
         body="The endocrine system runs on cascades. The brain instructs glands; glands instruct tissues; tissues report back. Here's a typical loop." />
-      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -324,14 +292,7 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="08" tagline="By the Numbers" title="Endocrine System, Measured" highlight="Measured" />
       <div class="facts-row">
-        <FactCard label="Major glands" value="~9" description="Hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenals, pancreas islets, gonads." />
-        <FactCard label="Hormones" value="50+" description="Discovered count keeps growing as new signaling molecules are identified." tone="gold" />
-        <FactCard label="Sensitivity" value="ppt" description="Some hormones act at parts-per-trillion concentrations — like one drop in 20 olympic pools." tone="amber" />
-        <FactCard label="Cortisol peak" value="~6–8 am" description="Highest right after waking; lowest around midnight." tone="rose" />
-        <FactCard label="Melatonin peak" value="~2–4 am" description="Suppressed by light, especially blue. Begins rising ~2 h before sleep." />
-        <FactCard label="Insulin half-life" value="~6 min" description="Fast clearance — necessary for tight glucose control." tone="accent2" />
-        <FactCard label="Adrenaline burst" value="~30 s" description="Fight-or-flight surge from adrenal medulla — quick, brief." tone="amber" />
-        <FactCard label="Cells affected" value="All" description="No cell in the body is hormone-independent. Every tissue is a target." tone="gold" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -341,6 +302,27 @@ const tips = [
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Hormones" highlight="Your Hormones"
         body="Hormonal health responds dramatically to a few daily habits — sleep, light, food, stress. Most disruptions trace back to these." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 
