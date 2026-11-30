@@ -1,0 +1,61 @@
+---
+import BodyMapArt from './BodyMapArt.astro';
+import { bodySystems, type BodyMapMode, type SystemId } from '../data/body-map';
+
+interface Props {
+  mode: BodyMapMode;
+  system?: SystemId;
+  width?: number;
+}
+const { mode, system, width = 360 } = Astro.props;
+const label = system ? `${bodySystems[system].label} system in the body` : 'Explore the systems of the human body';
+---
+
+<svg
+  class="body-map"
+  data-mode={mode}
+  data-system={system}
+  viewBox="0 0 360 600"
+  xmlns="http://www.w3.org/2000/svg"
+  style={`width:${width}px`}
+  role={mode === 'locator' ? undefined : mode === 'explore' ? 'group' : 'img'}
+  aria-label={mode === 'locator' ? undefined : label}
+  aria-hidden={mode === 'locator' ? 'true' : undefined}
+  focusable="false"
+>
+  <g stroke="#c4b298" stroke-width="1.4" fill="#f4eee3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M180,8 C204,8 220,28 220,50 C220,70 212,84 198,90 C194,96 188,99 180,99 C172,99 166,96 162,90 C148,84 140,70 140,50 C140,28 156,8 180,8 Z" />
+    <path d="M140,52 C134,50 133,60 139,63" />
+    <path d="M220,52 C226,50 227,60 221,63" />
+    <path d="M168,96 C167,108 166,116 162,124 M192,96 C193,108 194,116 198,124" />
+    <path d="M130,128 C112,138 106,172 110,212 C112,250 118,278 136,292 C124,302 118,320 122,342 C125,364 137,378 158,384 C170,387 190,387 202,384 C223,378 235,364 238,342 C242,320 236,302 224,292 C242,278 248,250 250,212 C254,172 248,138 230,128 C208,121 152,121 130,128 Z" />
+    <path d="M120,132 C92,146 80,196 78,248 C77,288 80,318 86,344 C92,348 100,348 105,343 C100,316 99,286 102,250 C104,206 112,168 128,142 Z" />
+    <path d="M240,132 C268,146 280,196 282,248 C283,288 280,318 274,344 C268,348 260,348 255,343 C260,316 261,286 258,250 C256,206 248,168 232,142 Z" />
+    <ellipse cx="95" cy="356" rx="10" ry="14" />
+    <ellipse cx="265" cy="356" rx="10" ry="14" />
+    <path d="M150,384 C144,440 140,500 140,548 C140,562 142,570 146,574 C152,574 158,572 160,564 C162,512 166,452 172,392 Z" />
+    <path d="M210,384 C216,440 220,500 220,548 C220,562 218,570 214,574 C208,574 202,572 200,564 C198,512 194,452 188,392 Z" />
+    <path d="M138,576 C132,580 130,590 138,592 C148,593 158,590 158,582 C158,577 152,574 146,574 Z" />
+    <path d="M222,576 C228,580 230,590 222,592 C212,593 202,590 202,582 C202,577 208,574 214,574 Z" />
+  </g>
+  <g stroke="#d8cbb4" stroke-width="1" fill="none" opacity=".8">
+    <path d="M138,138 C158,150 202,150 222,138" />
+    <path d="M180,150 L180,288" />
+    <path d="M150,392 C160,400 200,400 210,392" />
+    <path d="M140,478 C150,484 158,484 162,480 M198,480 C202,484 210,484 220,478" />
+  </g>
+  <BodyMapArt mode={mode} system={system} />
+</svg>
+
+<style>
+  .body-map { display:block; max-width:100%; height:auto; }
+  .body-map[data-mode="explore"] :global(.body-layer) { display:none; }
+  .body-map[data-mode="explore"] :global(.body-layer.visible) { display:block; }
+  .body-map[data-mode="locator"] { pointer-events:none; }
+  .body-map :global(.body-map-organ) { transition:opacity .2s var(--ease-out); }
+  .body-map :global(.body-map-organ:hover),
+  .body-map :global(.body-map-organ:focus) { filter:none; }
+  @media (prefers-reduced-motion: reduce) {
+    .body-map :global(.body-map-organ) { transition:none; }
+  }
+</style>

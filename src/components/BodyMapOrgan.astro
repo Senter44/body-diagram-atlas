@@ -1,0 +1,19 @@
+---
+import { bodyOrgansById, bodySystems, type BodyMapMode } from '../data/body-map';
+interface Props { id: string; mode: BodyMapMode; }
+const { id, mode } = Astro.props;
+const organ = bodyOrgansById[id];
+if (!organ) throw new Error(`Unknown body-map organ: ${id}`);
+---
+
+<g
+  class="body-map-organ"
+  data-organ-id={organ.id}
+  data-system={organ.system}
+  data-depth={organ.depth}
+  data-organ={mode === 'locator' ? undefined : organ.label}
+  data-desc={mode === 'locator' ? undefined : organ.desc}
+  style={`--organ-accent:${bodySystems[organ.system].accent}`}
+>
+  <slot />
+</g>
