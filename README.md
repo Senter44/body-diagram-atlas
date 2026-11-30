@@ -76,6 +76,26 @@ z-Body-diagram/
 └── dist/                         build output (gitignored)
 ```
 
+## See-through body map
+
+The hub, all eleven system heroes, and the navigation locator use the same illustrated body.
+On the hub, combine a system pill with the five-stop depth slider, then select an organ on
+the drawing or use the labelled structure picker. Enter/Space opens details; Escape or
+Close returns focus to the selection. On phones, details appear in a bottom sheet.
+Depth is a simplified presentation guide, not a literal anatomical cross-section.
+
+- `src/data/body-map.ts` holds typed structure metadata, system labels and depth order.
+- `BodyMap.astro` owns the shared SVG; `BodyMapArt.astro` and `BodyMapOrgan.astro` keep
+  the preserved artwork and metadata wrappers small.
+- `BodyExplorer.astro` owns hub filtering and accessible selection.
+- `Hero.astro` highlights the current system and keeps its original anatomy image,
+  hotspots and credit in “The real anatomy” directly below.
+- `SyncedDiagram.astro` supports hover, tap, focus and keyboard activation; manual
+  selection persists, and reduced motion disables playback.
+
+Browser regression checks and setup are documented in [tests/README.md](tests/README.md).
+The app has no additional dependencies.
+
 ## Per-system accent colors
 
 Each system page sets a body class (`system-circulatory`, `system-respiratory`, etc.) that swaps the `--accent` CSS variable. The visual language stays consistent; only the accent shifts.
