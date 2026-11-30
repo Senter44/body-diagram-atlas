@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import BodyMap from '../components/BodyMap.astro';
+import BodyExplorer from '../components/BodyExplorer.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FactCard from '../components/FactCard.astro';
 
@@ -25,7 +25,6 @@ const systems = [
   { slug: '/integumentary', num: '11', icon: '✋', name: 'Integumentary', latin: 'systema integumentale', desc: 'Two square metres of skin — a waterproof barrier, a sense organ, and a vitamin D factory.', meta: '~2 m²', metaLabel: 'Area', cls: 'sys-integumentary' },
 ];
 
-const layers = ['skeletal','muscular','circulatory','nervous','respiratory','digestive','endocrine','lymphatic','urinary','reproductive','integumentary'];
 ---
 
 <BaseLayout title="Atlas of the Human Body — Eleven Systems, One Body" navAnchors={navAnchors}>
@@ -41,13 +40,7 @@ const layers = ['skeletal','muscular','circulatory','nervous','respiratory','dig
       { value: '~100k', label: 'Heartbeats / day' },
     ]}
   >
-    <div class="hub-svg-stack">
-      <BodyMap mode="explore" />
-      <div class="hub-layer-btns">
-        <button class="hub-layer-btn active" data-layer="all">All</button>
-        {layers.map(l => <button class="hub-layer-btn" data-layer={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</button>)}
-      </div>
-    </div>
+    <BodyExplorer />
   </Hero>
 
   <div class="hr"></div>
@@ -121,22 +114,6 @@ const layers = ['skeletal','muscular','circulatory','nervous','respiratory','dig
 </BaseLayout>
 
 <style>
-  /* Layered body diagram */
-  .hub-svg-stack { display:flex; flex-direction:column; align-items:center; }
-  .hub-layer-btns {
-    display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center;
-    margin-top:1.2rem; max-width:380px;
-  }
-  .hub-layer-btn {
-    font-family:var(--mono); font-size:.62rem;
-    padding:.3rem .7rem; border-radius:30px;
-    background:var(--cream2); border:1px solid var(--border);
-    color:var(--muted); cursor:pointer; transition:.2s;
-    text-transform:uppercase; letter-spacing:.08em;
-  }
-  .hub-layer-btn:hover { color:var(--accent); border-color:var(--accent); }
-  .hub-layer-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-
   /* Systems grid */
   .systems-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
@@ -200,20 +177,3 @@ const layers = ['skeletal','muscular','circulatory','nervous','respiratory','dig
   @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
 </style>
 
-<script>
-  const layerBtns = document.querySelectorAll('.hub-layer-btn');
-  const bodyLayers = document.querySelectorAll('.body-layer');
-  function showLayer(name) {
-    if (name === 'all') {
-      bodyLayers.forEach(l => l.classList.add('visible'));
-    } else {
-      bodyLayers.forEach(l => l.classList.toggle('visible', l.dataset.layer === name));
-    }
-  }
-  layerBtns.forEach(b => b.addEventListener('click', () => {
-    layerBtns.forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    showLayer(b.dataset.layer);
-  }));
-  showLayer('all');
-</script>

@@ -1,0 +1,233 @@
+---
+import BodyMap from './BodyMap.astro';
+import { bodyOrgans, bodySystems, depths } from '../data/body-map';
+---
+
+<div class="body-explorer">
+  <div class="explorer-controls">
+    <div class="depth-heading">
+      <label for="body-depth">Peel back the body</label>
+      <output for="body-depth" class="depth-value">Skin</output>
+    </div>
+    <input id="body-depth" type="range" min="0" max="4" step="1" value="0"
+      aria-valuetext="Skin" aria-describedby="depth-help" />
+    <div class="depth-stops" aria-hidden="true">
+      {depths.map(depth => <span>{depth[0].toUpperCase() + depth.slice(1)}</span>)}
+    </div>
+    <p id="depth-help" class="explorer-help">Move inward to hide outer layers. This is a simplified layer guide; structures overlap in the body.</p>
+    <div class="hub-layer-btns" role="group" aria-label="Body systems">
+      <button type="button" class="hub-layer-btn active" data-layer="all" aria-pressed="true">All</button>
+      {Object.entries(bodySystems).map(([id, system]) => (
+        <button type="button" class="hub-layer-btn" data-layer={system.layer} data-system={id} aria-pressed="false">{system.label}</button>
+      ))}
+    </div>
+    <form class="organ-picker">
+      <label for="body-organ-choice">Find an organ or structure</label>
+      <div class="picker-row">
+        <select id="body-organ-choice" name="organ" required>
+          <option value="">Choose a structure…</option>
+          {bodyOrgans.map(organ => <option value={organ.id} data-system={organ.system} data-depth={organ.depth}>{organ.label} — {bodySystems[organ.system].label}</option>)}
+        </select>
+        <button type="submit" class="explorer-button">Show</button>
+      </div>
+    </form>
+    <p class="filter-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="explorer-stage">
+    <BodyMap mode="explore" />
+    <aside class="organ-card" aria-labelledby="selected-organ-name" hidden>
+      <button type="button" class="close-organ explorer-button" aria-label="Close organ details">Close ×</button>
+      <p class="organ-system"></p>
+      <h2 id="selected-organ-name" tabindex="-1"></h2>
+      <p class="organ-depth"></p>
+      <p class="organ-description"></p>
+      <a class="organ-link" href="/">Explore this system →</a>
+    </aside>
+  </div>
+  <p class="explorer-help">Select a structure on the body or use the picker. Press Escape to close its details.</p>
+</div>
+
+<script>
+  import { bodyOrgansById, bodySystems, depths, type Depth, type SystemId } from '../data/body-map';
+
+  document.querySelectorAll<HTMLElement>('.body-explorer').forEach(root => {
+    const slider = root.querySelector<HTMLInputElement>('#body-depth')!;
+    const output = root.querySelector<HTMLOutputElement>('.depth-value')!;
+    const pills = root.querySelectorAll<HTMLButtonElement>('.hub-layer-btn');
+    const organs = root.querySelectorAll<SVGGElement>('[data-organ-id]');
+    root.querySelectorAll('.body-layer').forEach(layer => layer.classList.add('visible'));
+    const picker = root.querySelector<HTMLSelectElement>('#body-organ-choice')!;
+    const form = root.querySelector<HTMLFormElement>('.organ-picker')!;
+    const card = root.querySelector<HTMLElement>('.organ-card')!;
+    const stage = root.querySelector<HTMLElement>('.explorer-stage')!;
+    const heading = card.querySelector<HTMLHeadingElement>('h2')!;
+    const link = card.querySelector<HTMLAnchorElement>('.organ-link')!;
+    const status = root.querySelector<HTMLElement>('.filter-status')!;
+    const mobile = matchMedia('(max-width: 719px)');
+    let selected: string | null = null;
+    let system: SystemId | null = null;
+    let returnFocus: HTMLElement | SVGElement | null = null;
+
+    const hideTooltip = () => document.getElementById('organ-tip')?.classList.remove('show');
+    const focusInView = (element: HTMLElement | SVGElement) => {
+      element.focus({ preventScroll: true });
+      const rect = element.getBoundingClientRect();
+      if (rect.top < 70 || rect.bottom > innerHeight) element.scrollIntoView({ block: 'center', behavior: 'instant' });
+    };
+    const closeCard = (restore = true) => {
+      card.hidden = true;
+      selected = null;
+      organs.forEach(organ => {
+        organ.classList.remove('is-selected');
+        organ.setAttribute('aria-pressed', 'false');
+      });
+      stage.classList.remove('has-selection');
+      if (restore && returnFocus) focusInView(returnFocus);
+      hideTooltip();
+    };
+    // The hero is animated: put the mobile sheet outside its transformed ancestors.
+    const placeCard = () => {
+      const focus = card.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
+      (mobile.matches ? document.body : stage).append(card);
+      focus?.focus({ preventScroll: true });
+    };
+    placeCard();
+    mobile.addEventListener('change', placeCard);
+
+    const showOrgan = (id: string, trigger: HTMLElement | SVGElement) => {
+      const organ = bodyOrgansById[id];
+      if (!organ) return;
+      const currentDepth = depths[Number(slider.value)];
+      if ((system && organ.system !== system) || depths.indexOf(organ.depth) < depths.indexOf(currentDepth)) return;
+      selected = id;
+      returnFocus = trigger;
+      const info = bodySystems[organ.system];
+      card.style.setProperty('--organ-accent', info.accent);
+      heading.textContent = organ.label;
+      card.querySelector<HTMLElement>('.organ-system')!.textContent = `${info.label} system`;
+      card.querySelector<HTMLElement>('.organ-depth')!.textContent = `Layer: ${organ.depth}`;
+      card.querySelector<HTMLElement>('.organ-description')!.textContent = organ.desc;
+      link.href = `/${organ.system}/`;
+      link.textContent = `Explore the ${info.label.toLowerCase()} system →`;
+      organs.forEach(node => {
+        const active = node.dataset.organId === id;
+        node.classList.toggle('is-selected', active);
+        node.setAttribute('aria-pressed', String(active));
+      });
+      card.hidden = false;
+      stage.classList.add('has-selection');
+      focusInView(heading);
+      hideTooltip();
+    };
+
+    const applyFilters = () => {
+      const depthIndex = Number(slider.value);
+      const depth = depths[depthIndex];
+      const label = depth[0].toUpperCase() + depth.slice(1);
+      output.textContent = label;
+      slider.setAttribute('aria-valuetext', label);
+      let count = 0;
+      organs.forEach(organ => {
+        const visible = (!system || organ.dataset.system === system)
+          && depths.indexOf(organ.dataset.depth as Depth) >= depthIndex;
+        organ.classList.toggle('is-filtered', !visible);
+        organ.setAttribute('tabindex', visible ? '0' : '-1');
+        organ.setAttribute('aria-hidden', String(!visible));
+        if (visible) count++;
+        else if (selected === organ.dataset.organId) closeCard(false);
+      });
+      Array.from(picker.options).forEach(option => {
+        if (!option.value) return;
+        const visible = (!system || option.dataset.system === system)
+          && depths.indexOf(option.dataset.depth as Depth) >= depthIndex;
+        option.hidden = !visible;
+        option.disabled = !visible;
+      });
+      if (picker.selectedOptions[0]?.disabled) picker.value = '';
+      form.querySelector<HTMLButtonElement>('button')!.disabled = count === 0;
+      status.textContent = count ? `${count} structures available. Deeper layers stay visible.` : 'No structures at this depth. Move outward or choose another system.';
+      hideTooltip();
+    };
+    organs.forEach(organ => {
+      organ.setAttribute('role', 'button');
+      organ.setAttribute('aria-label', `${organ.dataset.organ}, ${bodySystems[organ.dataset.system as SystemId].label}`);
+      organ.setAttribute('aria-pressed', 'false');
+      organ.setAttribute('aria-controls', 'selected-organ-name');
+      organ.addEventListener('click', () => showOrgan(organ.dataset.organId!, organ));
+      organ.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          showOrgan(organ.dataset.organId!, organ);
+        }
+      });
+    });
+    pills.forEach(pill => pill.addEventListener('click', () => {
+      system = (pill.dataset.system as SystemId) || null;
+      pills.forEach(button => {
+        button.classList.toggle('active', button === pill);
+        button.setAttribute('aria-pressed', String(button === pill));
+      });
+      applyFilters();
+    }));
+    slider.addEventListener('input', applyFilters);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (picker.value) showOrgan(picker.value, picker);
+    });
+    card.querySelector<HTMLButtonElement>('.close-organ')!.addEventListener('click', () => closeCard());
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !card.hidden) {
+        event.preventDefault();
+        closeCard();
+      }
+    });
+    // A nonmodal sheet must not obscure controls as the reader tabs away.
+    document.addEventListener('focusin', event => {
+      if (mobile.matches && !card.hidden && !card.contains(event.target as Node)) closeCard(false);
+    });
+    applyFilters();
+  });
+</script>
+
+<style>
+  .body-explorer { width:100%; min-width:0; }
+  .explorer-controls { width:100%; }
+  .depth-heading { display:flex; justify-content:space-between; gap:1rem; font-weight:600; }
+  .depth-value { font-family:var(--mono); color:var(--accent); }
+  input[type="range"] { width:100%; min-height:44px; accent-color:var(--accent); cursor:pointer; }
+  .depth-stops { display:flex; justify-content:space-between; gap:.3rem; font-family:var(--mono); font-size:.58rem; }
+  .explorer-help, .filter-status { font-size:.75rem; color:var(--muted); line-height:1.5; margin:.7rem 0; }
+  .filter-status { min-height:2.3em; }
+  .hub-layer-btns { display:flex; flex-wrap:wrap; gap:.35rem; margin:1rem 0; }
+  .hub-layer-btn, .explorer-button { font:inherit; font-size:.7rem; min-height:44px; padding:.45rem .65rem; border:1px solid var(--border); border-radius:22px; background:var(--cream2); color:var(--text); cursor:pointer; }
+  .hub-layer-btn.active { background:var(--accent); color:var(--cream); }
+  .hub-layer-btn:hover, .explorer-button:hover { border-color:var(--accent); }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+  .organ-picker label { display:block; font-size:.8rem; margin-bottom:.35rem; }
+  .picker-row { display:flex; gap:.5rem; }
+  select { min-width:0; width:100%; min-height:44px; font:inherit; font-size:.75rem; border:1px solid var(--border); border-radius:8px; padding:.4rem; background:var(--cream); color:var(--text); }
+  button:disabled { opacity:.5; cursor:default; }
+  .explorer-stage { display:grid; grid-template-columns:minmax(0, 1fr); justify-items:center; align-items:start; gap:1rem; }
+  .explorer-stage.has-selection { grid-template-columns:minmax(0, 1fr) minmax(145px, .85fr); }
+  .organ-card { min-width:0; width:100%; background:var(--cream2); border:1px solid var(--border); border-top:4px solid var(--organ-accent, var(--accent)); border-radius:14px; padding:1rem; overflow-wrap:anywhere; }
+  .organ-card[hidden] { display:none; }
+  .close-organ { display:block; margin-left:auto; margin-bottom:.65rem; }
+  .organ-system { color:var(--organ-accent, var(--accent)); font:600 .68rem var(--mono); }
+  .organ-card h2 { font:700 1.4rem/1.15 var(--serif); margin:.6rem 0; }
+  .organ-card h2:focus { outline:2px solid var(--text); outline-offset:4px; }
+  .organ-depth { font:.65rem var(--mono); color:var(--muted); text-transform:capitalize; margin-bottom:.7rem; }
+  .organ-description, .organ-link { font-size:.82rem; line-height:1.6; }
+  .organ-link { display:block; color:var(--text); margin-top:.8rem; text-underline-offset:3px; }
+  .body-explorer :global(.body-map-organ) { transition:opacity .2s var(--ease-out); cursor:pointer; }
+  .body-explorer :global(.body-map-organ:hover), .body-explorer :global(.body-map-organ:focus) { filter:none; }
+  .body-explorer :global(.body-map-organ:focus-visible) { outline:2px solid var(--text); outline-offset:3px; }
+  .body-explorer :global(.body-map-organ.is-selected) { outline:2px solid var(--organ-accent, var(--accent)); outline-offset:3px; }
+  .body-explorer :global(.body-map-organ.is-filtered) { opacity:0; pointer-events:none; }
+  @media(max-width:719px) {
+    .explorer-stage.has-selection { grid-template-columns:minmax(0,1fr); }
+    .organ-card { position:fixed; z-index:400; left:0; right:0; bottom:0; max-height:50dvh; overflow-y:auto; border-radius:18px 18px 0 0; padding:1rem 1.2rem max(1rem, env(safe-area-inset-bottom)); }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .body-explorer :global(.body-map-organ) { transition:none; }
+  }
+</style>
