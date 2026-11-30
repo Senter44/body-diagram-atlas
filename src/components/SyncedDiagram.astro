@@ -1,17 +1,5 @@
 ---
-/**
- * SyncedDiagram — generic reusable synced visualization shell
- *
- * Usage:
- * <SyncedDiagram segments={...} title="ECG × Heart anatomy" cycleMs={4000}>
- *   <svg slot="trace" ...>  ← elements with data-segment="<id>" highlight on sync
- *   <svg slot="anatomy" ...>  ← elements with data-segment="<id>" highlight on sync
- * </SyncedDiagram>
- *
- * Static by default, hover any segment label / trace region / anatomy region to
- * sync-highlight the matching elements. Press the ▶ Play button to auto-cycle.
- */
-
+/** Shared trace/anatomy diagram with hover, touch, keyboard and optional playback. */
 export interface Segment {
   id: string;
   label: string;
@@ -28,44 +16,36 @@ export interface Props {
   traceLabel?: string;
   anatomyLabel?: string;
   playLabel?: string;
-  /** Plain-language hint shown in the readout before any interaction */
   hint?: string;
 }
 
 const {
-  segments,
-  title,
-  caption,
-  cycleMs = 4000,
-  traceLabel = 'Trace',
-  anatomyLabel = 'Anatomy',
-  playLabel = 'Play animation',
-  hint = 'Hover a coloured band below — or press Play — to see what happens at each step.',
+  segments, title, caption, cycleMs = 4000,
+  traceLabel = 'Trace', anatomyLabel = 'Anatomy', playLabel = 'Play animation',
+  hint = 'Hover, tap or focus a coloured segment below — or press Play — to explore each step.',
 } = Astro.props;
-
 const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<div class={`synced-diagram reveal`} id={id} data-cycle-ms={cycleMs}>
+<div class="synced-diagram reveal" id={id} data-cycle-ms={cycleMs}>
   {title && <h3 class="sd-title">{title}</h3>}
   {caption && <p class="sd-caption">{caption}</p>}
-
   <div class="sd-controls">
-    <button class="sd-play" data-action="play" aria-label={playLabel}>
-      <span class="play-icon">▶</span>
+    <button type="button" class="sd-play" data-action="play" aria-label={playLabel} aria-pressed="false">
+      <span class="play-icon" aria-hidden="true">▶</span>
       <span class="play-label">{playLabel}</span>
     </button>
-    <button class="sd-reset" data-action="reset" aria-label="Reset highlight">↺ Reset</button>
+    <button type="button" class="sd-reset" data-action="reset" aria-label="Reset highlight">↺ Reset</button>
   </div>
 
-  <!-- Live readout — updates on hover and during playback -->
   <div class="sd-readout" data-default-hint={hint}>
-    <div class="sd-readout-badge">?</div>
+    <div class="sd-readout-badge" aria-hidden="true">?</div>
     <div class="sd-readout-text">
       <div class="sd-readout-label">What's happening</div>
       <div class="sd-readout-desc">{hint}</div>
     </div>
   </div>
+  <p class="sd-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
   <div class="sd-canvas">
     <div class="sd-panel sd-trace">
@@ -80,284 +60,228 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
 
   <ol class="sd-legend" role="list">
     {segments.map((seg, i) => (
-      <li
-        class="sd-seg"
-        data-segment={seg.id}
-        style={seg.color ? `--seg-color:${seg.color}` : ''}
-      >
-        <div class="sd-seg-marker">{i + 1}</div>
-        <div class="sd-seg-text">
-          <span class="sd-seg-label">{seg.label}</span>
-          {seg.duration && <span class="sd-seg-dur">{seg.duration}</span>}
-          <p class="sd-seg-desc">{seg.description}</p>
-        </div>
+      <li>
+        <button
+          type="button" class="sd-seg" data-segment={seg.id} aria-pressed="false"
+          aria-label={`${i + 1}. ${seg.label}${seg.duration ? ` · ${seg.duration}` : ''}`}
+          aria-describedby={`${id}-segment-${i}`}
+          style={seg.color ? `--seg-color:${seg.color}` : ''}
+        >
+          <span class="sd-seg-marker" aria-hidden="true">{i + 1}</span>
+          <span class="sd-seg-text">
+            <span class="sd-seg-label">{seg.label}</span>
+            {seg.duration && <span class="sd-seg-dur">{seg.duration}</span>}
+            <span class="sd-seg-desc" id={`${id}-segment-${i}`}>{seg.description}</span>
+          </span>
+        </button>
       </li>
     ))}
   </ol>
 </div>
 
-<script define:vars={{ id, segments, cycleMs }}>
+<script is:inline define:vars={{ id, segments, cycleMs, playLabel }}>
   (() => {
     const root = document.getElementById(id);
     if (!root) return;
-
-    const segs = segments.map(s => s.id);
+    const elements = [...root.querySelectorAll('[data-segment]')];
+    const byId = new Map(segments.map((segment, index) => [segment.id, { ...segment, index }]));
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const readout = root.querySelector('.sd-readout');
+    const badge = root.querySelector('.sd-readout-badge');
+    const label = root.querySelector('.sd-readout-label');
+    const description = root.querySelector('.sd-readout-desc');
+    const status = root.querySelector('.sd-status');
+    const playButton = root.querySelector('[data-action="play"]');
+    const playText = playButton.querySelector('.play-label');
+    const playIcon = playButton.querySelector('.play-icon');
+    let selectedId = null;
     let playTimer = null;
     let playIndex = 0;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Readout elements
-    const readout = root.querySelector('.sd-readout');
-    const readoutBadge = root.querySelector('.sd-readout-badge');
-    const readoutLabel = root.querySelector('.sd-readout-label');
-    const readoutDesc = root.querySelector('.sd-readout-desc');
-    const defaultHint = readout ? readout.dataset.defaultHint : '';
-    const byId = Object.fromEntries(segments.map((s, i) => [s.id, { ...s, n: i + 1 }]));
-
-    const updateReadout = (segId) => {
-      const s = byId[segId];
-      if (!s || !readout) return;
-      readout.classList.add('is-filled');
-      readout.style.setProperty('--seg-color', s.color || 'var(--accent)');
-      readoutBadge.textContent = s.n;
-      readoutLabel.textContent = s.duration ? `${s.label} · ${s.duration}` : s.label;
-      readoutDesc.textContent = s.description;
+    const render = (segmentId) => {
+      const segment = byId.get(segmentId);
+      root.classList.toggle('has-active', Boolean(segment));
+      elements.forEach(element => {
+        element.classList.toggle('is-active', element.dataset.segment === segmentId);
+        element.setAttribute('aria-pressed', String(element.dataset.segment === selectedId));
+      });
+      readout.classList.toggle('is-filled', Boolean(segment));
+      if (segment) {
+        readout.style.setProperty('--seg-color', segment.color || 'var(--accent)');
+        badge.textContent = String(segment.index + 1);
+        label.textContent = segment.duration ? `${segment.label} · ${segment.duration}` : segment.label;
+        description.textContent = segment.description;
+      } else {
+        readout.style.removeProperty('--seg-color');
+        badge.textContent = '?';
+        label.textContent = "What's happening";
+        description.textContent = readout.dataset.defaultHint;
+      }
     };
 
-    const resetReadout = () => {
-      if (!readout) return;
-      readout.classList.remove('is-filled');
-      readout.style.removeProperty('--seg-color');
-      readoutBadge.textContent = '?';
-      readoutLabel.textContent = "What's happening";
-      readoutDesc.textContent = defaultHint;
-    };
-
-    const setActive = (segId) => {
-      root.querySelectorAll('[data-segment]').forEach(el => {
-        const match = el.dataset.segment === segId;
-        el.classList.toggle('is-active', match);
-      });
-      updateReadout(segId);
-    };
-
-    const clearActive = () => {
-      root.querySelectorAll('[data-segment].is-active').forEach(el => el.classList.remove('is-active'));
-      resetReadout();
-    };
-
-    // Hover sync (every data-segment element across legend, trace SVG, anatomy SVG)
-    root.querySelectorAll('[data-segment]').forEach(el => {
-      const segId = el.dataset.segment;
-      el.addEventListener('mouseenter', () => {
-        if (!playTimer) setActive(segId);
-      });
-      el.addEventListener('mouseleave', () => {
-        if (!playTimer) clearActive();
-      });
-      el.addEventListener('focus', () => {
-        if (!playTimer) setActive(segId);
-      });
-      el.addEventListener('blur', () => {
-        if (!playTimer) clearActive();
-      });
-    });
-
-    // Play / Stop
-    const playBtn = root.querySelector('[data-action="play"]');
-    const playLabel = playBtn.querySelector('.play-label');
-    const playIcon = playBtn.querySelector('.play-icon');
-    const resetBtn = root.querySelector('[data-action="reset"]');
-
-    const stopPlay = () => {
-      clearInterval(playTimer);
+    const stopPlayback = () => {
+      window.clearInterval(playTimer);
       playTimer = null;
       playIcon.textContent = '▶';
-      playLabel.textContent = playLabel.dataset.playText || playLabel.textContent;
-      playBtn.classList.remove('is-playing');
-      clearActive();
+      playText.textContent = playLabel;
+      playButton.setAttribute('aria-label', playLabel);
+      playButton.setAttribute('aria-pressed', 'false');
+      playButton.classList.remove('is-playing');
     };
 
-    const startPlay = () => {
-      if (reduceMotion) {
-        // For reduced motion: jump to first segment and stop
-        setActive(segs[0]);
+    const select = (segmentId, announce = false) => {
+      if (!byId.has(segmentId)) return;
+      stopPlayback();
+      selectedId = segmentId;
+      render(selectedId);
+      if (announce) {
+        const segment = byId.get(segmentId);
+        status.textContent = `${segment.label}. ${segment.description}`;
+      }
+    };
+
+    root.querySelectorAll('.sd-svg-host svg').forEach(svg => {
+      svg.setAttribute('role', 'group');
+      if (!svg.hasAttribute('aria-label') && !svg.hasAttribute('aria-labelledby')) {
+        svg.setAttribute('aria-label', `${svg.closest('.sd-panel').querySelector('.sd-panel-label').textContent} segments`);
+      }
+    });
+
+    elements.forEach(element => {
+      const segmentId = element.dataset.segment;
+      const segment = byId.get(segmentId);
+      if (!segment) return;
+      if (element.tagName.toLowerCase() !== 'button') {
+        element.setAttribute('tabindex', '0');
+        element.setAttribute('role', 'button');
+        element.setAttribute('aria-pressed', 'false');
+        element.setAttribute('aria-label', `${segment.index + 1}. ${segment.label}${segment.duration ? ` · ${segment.duration}` : ''}`);
+        element.setAttribute('aria-describedby', `${id}-segment-${segment.index}`);
+        element.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            select(segmentId, true);
+          }
+        });
+      }
+      if (segment.color) element.style.setProperty('--seg-color', segment.color);
+      element.addEventListener('mouseenter', () => { if (playTimer === null) render(segmentId); });
+      element.addEventListener('mouseleave', () => { if (playTimer === null) render(selectedId); });
+      // Click covers touch, mouse and native button keyboard activation without acting on pointer-down.
+      element.addEventListener('click', () => select(segmentId, true));
+      element.addEventListener('focus', () => select(segmentId));
+    });
+
+    playButton.disabled = segments.length === 0;
+    playButton.addEventListener('click', () => {
+      if (playTimer !== null) {
+        stopPlayback();
+        render(selectedId);
         return;
       }
-      playLabel.dataset.playText = playLabel.textContent;
-      playIcon.textContent = '■';
-      playLabel.textContent = 'Stop';
-      playBtn.classList.add('is-playing');
+      if (!segments.length) return;
+      if (motion.matches) {
+        select(segments[0].id, true);
+        return;
+      }
       playIndex = 0;
-      setActive(segs[0]);
-      const step = cycleMs / segs.length;
-      playTimer = setInterval(() => {
-        playIndex = (playIndex + 1) % segs.length;
-        setActive(segs[playIndex]);
-      }, step);
-    };
-
-    playBtn.addEventListener('click', () => {
-      if (playTimer) stopPlay();
-      else startPlay();
+      selectedId = null;
+      status.textContent = '';
+      playIcon.textContent = '■';
+      playText.textContent = 'Stop';
+      playButton.setAttribute('aria-label', 'Stop animation');
+      playButton.setAttribute('aria-pressed', 'true');
+      playButton.classList.add('is-playing');
+      render(segments[playIndex].id);
+      playTimer = window.setInterval(() => {
+        playIndex = (playIndex + 1) % segments.length;
+        render(segments[playIndex].id);
+      }, cycleMs / segments.length);
     });
 
-    resetBtn.addEventListener('click', () => {
-      stopPlay();
-      clearActive();
+    root.querySelector('[data-action="reset"]').addEventListener('click', () => {
+      stopPlayback();
+      selectedId = null;
+      render(null);
+      status.textContent = 'Highlight reset.';
     });
+    motion.addEventListener('change', () => {
+      if (motion.matches && playTimer !== null) {
+        const currentId = segments[playIndex].id;
+        select(currentId);
+        status.textContent = 'Animation stopped because reduced motion is enabled.';
+      }
+    });
+    window.addEventListener('pagehide', stopPlayback);
   })();
 </script>
 
 <style>
   .synced-diagram {
-    background:var(--cream2);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:1.8rem;
-    margin-top:2rem;
+    background:var(--cream2); border:1px solid var(--border); border-radius:20px;
+    padding:1.8rem; margin-top:2rem; min-width:0;
   }
-  .sd-title {
-    font-family:var(--serif);
-    font-size:1.4rem;
-    margin-bottom:.4rem;
-  }
-  .sd-caption {
-    font-size:.85rem; color:var(--muted);
-    margin-bottom:1.2rem;
-    max-width:60ch;
-  }
-
-  /* Controls */
-  .sd-controls {
-    display:flex; gap:.6rem; margin-bottom:1.2rem; flex-wrap:wrap;
-  }
+  .sd-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
+  .sd-caption { font-size:.92rem; color:var(--muted); margin-bottom:1.2rem; max-width:60ch; }
+  .sd-controls { display:flex; gap:.6rem; margin-bottom:1.2rem; flex-wrap:wrap; }
   .sd-play, .sd-reset {
-    font-family:var(--mono); font-size:.72rem;
-    text-transform:uppercase; letter-spacing:.12em;
-    padding:.45rem .9rem; border-radius:30px;
-    border:1px solid var(--accent-border);
-    background:var(--cream);
-    color:var(--accent);
-    cursor:pointer;
-    transition:.2s var(--ease-out);
+    font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.12em;
+    padding:.45rem .9rem; min-height:44px; border-radius:30px; border:1px solid var(--accent-border);
+    background:var(--cream); color:var(--accent); cursor:pointer;
     display:inline-flex; align-items:center; gap:.4rem;
   }
-  .sd-play:hover, .sd-reset:hover {
-    background:var(--accent);
-    color:var(--cream);
-  }
-  .sd-play.is-playing {
-    background:var(--accent);
-    color:var(--cream);
-  }
+  .sd-play:hover, .sd-reset:hover, .sd-play.is-playing { background:var(--accent); color:var(--cream); }
   .play-icon { font-size:.65rem; }
-
-  /* Canvas */
-  .sd-canvas {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:1.2rem;
-    margin-bottom:1.5rem;
-  }
-  @media(max-width:740px) {
-    .sd-canvas { grid-template-columns:1fr; }
-  }
-  .sd-panel {
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:1.2rem;
-    position:relative;
-  }
-  .sd-panel-label {
-    font-family:var(--mono); font-size:.62rem;
-    color:var(--muted2);
-    text-transform:uppercase; letter-spacing:.15em;
-    margin-bottom:.8rem;
-  }
+  .sd-canvas { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.2rem; margin-bottom:1.5rem; }
+  .sd-panel { background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:1.2rem; min-width:0; }
+  .sd-panel-label { font-family:var(--mono); font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.15em; margin-bottom:.8rem; }
   .sd-svg-host { display:flex; justify-content:center; }
-  .sd-svg-host :global(svg) { max-width:100%; height:auto; display:block; }
-
-  /* Cross-SVG segment styling — host pages add per-segment <style> for fills */
-  :global([data-segment]) { transition:.3s var(--ease-out); }
-  :global([data-segment]:not(.is-active)) { opacity:.55; }
-  :global([data-segment].is-active) { opacity:1; filter:drop-shadow(0 0 6px var(--seg-color, var(--accent))); }
-  /* Stroke-based segments brighten */
-  :global([data-segment].is-active) text { font-weight:700; }
-
-  /* Legend */
-  .sd-legend {
-    list-style:none;
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
-    gap:.6rem;
+  .sd-svg-host :global(svg) { max-width:100%; height:auto; display:block; overflow:visible; }
+  .synced-diagram :global([data-segment]) { cursor:pointer; scroll-margin-block:80px; transition:opacity .3s var(--ease-out), transform .2s var(--ease-out); }
+  .has-active .sd-svg-host :global([data-segment]:not(.is-active)) { opacity:.55; }
+  .synced-diagram :global([data-segment].is-active) { opacity:1; }
+  .synced-diagram :global([data-segment].is-active text) { font-weight:700; }
+  .synced-diagram :global([data-segment]:focus-visible), .sd-play:focus-visible, .sd-reset:focus-visible {
+    outline:3px solid var(--text); outline-offset:4px;
   }
+  .sd-legend { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:.6rem; }
+  .sd-legend li { min-width:0; }
   .sd-seg {
-    display:grid; grid-template-columns:26px 1fr; gap:.7rem;
-    padding:.7rem .9rem;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:10px;
-    cursor:pointer;
-    transition:.2s var(--ease-out);
+    display:grid; grid-template-columns:26px minmax(0,1fr); gap:.7rem; width:100%; height:100%;
+    padding:.7rem .9rem; background:var(--cream); border:1px solid var(--border); border-radius:10px;
+    color:var(--text); font:inherit; text-align:left;
   }
-  .sd-seg:hover, .sd-seg.is-active {
-    background:var(--cream2);
-    border-color:var(--seg-color, var(--accent));
-    transform:translateY(-1px);
-  }
+  .sd-seg:hover, .sd-seg.is-active { background:var(--cream2); border-color:var(--seg-color,var(--accent)); transform:translateY(-1px); }
+  .sd-seg[aria-pressed="true"] { border-width:2px; padding:calc(.7rem - 1px) calc(.9rem - 1px); }
   .sd-seg-marker {
-    width:24px; height:24px; border-radius:50%;
-    background:var(--seg-color, var(--accent));
-    color:#fff; font-family:var(--mono); font-size:.75rem; font-weight:700;
-    display:flex; align-items:center; justify-content:center;
-    margin-top:1px;
+    width:24px; height:24px; border-radius:50%; background:var(--seg-color,var(--accent));
+    color:var(--cream); font-family:var(--mono); font-size:.75rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
   }
-  .sd-seg-label {
-    font-family:var(--serif);
-    font-size:1rem; font-weight:700;
-    display:inline-block;
-    margin-right:.5rem;
-  }
-  .sd-seg-dur {
-    font-family:var(--mono); font-size:.68rem;
-    color:var(--muted2);
-  }
-  .sd-seg-desc {
-    font-size:.86rem; color:var(--muted);
-    line-height:1.55; margin-top:.25rem;
-  }
-
-  /* Live readout panel */
+  .sd-seg-label { font-family:var(--serif); font-size:1rem; font-weight:700; display:inline-block; margin-right:.5rem; }
+  .sd-seg-dur { font-family:var(--mono); font-size:.68rem; color:var(--muted); }
+  .sd-seg-desc { display:block; font-size:.86rem; color:var(--muted); line-height:1.55; margin-top:.25rem; }
   .sd-readout {
-    display:flex; align-items:center; gap:1rem;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-left:4px solid var(--seg-color, var(--muted2));
-    border-radius:14px;
-    padding:1rem 1.2rem;
-    margin-bottom:1.2rem;
-    transition:.25s var(--ease-out);
-    min-height:78px;
+    display:flex; align-items:center; gap:1rem; background:var(--cream); border:1px solid var(--border);
+    border-left:4px solid var(--seg-color,var(--muted2)); border-radius:14px; padding:1rem 1.2rem;
+    margin-bottom:1.2rem; min-height:78px;
   }
-  .sd-readout.is-filled { border-left-color:var(--seg-color, var(--accent)); }
+  .sd-readout-text { min-width:0; }
   .sd-readout-badge {
-    flex-shrink:0;
-    width:40px; height:40px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-size:1.1rem; font-weight:700;
-    background:var(--seg-color, var(--muted2));
-    color:#fff;
-    transition:.25s var(--ease-out);
+    flex-shrink:0; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:1.1rem; font-weight:700; background:var(--seg-color,var(--muted2)); color:var(--cream);
   }
-  .sd-readout-label {
-    font-family:var(--serif); font-size:1.05rem; font-weight:700;
-    color:var(--text); margin-bottom:.15rem;
+  .sd-readout-label { font-family:var(--serif); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:.15rem; }
+  .sd-readout-desc { font-size:.92rem; color:var(--muted); line-height:1.5; }
+  .sd-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media(max-width:740px) { .sd-canvas { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:480px) {
+    .synced-diagram { padding:1rem; }
+    .sd-panel { padding:.8rem; }
+    .sd-readout { padding:.8rem; gap:.6rem; }
   }
-  .sd-readout.is-filled .sd-readout-label { color:var(--seg-color, var(--accent)); }
-  .sd-readout-desc {
-    font-size:.92rem; color:var(--muted); line-height:1.5;
+  @media(prefers-reduced-motion:reduce) {
+    .synced-diagram, .synced-diagram :global(*) { transition:none !important; animation:none !important; }
+    .sd-seg:hover, .sd-seg.is-active { transform:none; }
   }
-  .sd-caption { font-size:.92rem; }
 </style>
