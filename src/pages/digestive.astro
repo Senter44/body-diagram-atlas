@@ -13,7 +13,14 @@ import HotspotImage from '../components/HotspotImage.astro';
 import CrossSection from '../components/CrossSection.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import AnatomyImage from '../components/AnatomyImage.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
 
+const entry = await getEntry('systems', 'digestive');
+if (!entry) throw new Error('Missing content: systems/digestive');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
+
+// Coupled to the SyncedDiagram trace/anatomy SVGs (data-segment ids) — stays inline.
 const digestSegments = [
   { id:'d-mouth', label:'Mouth — mechanical + amylase', description:'Teeth grind food into a pulp; salivary amylase starts breaking starch into sugars.', duration:'30–60 s', color:'#c8681a' },
   { id:'d-stomach', label:'Stomach — acid + pepsin', description:'Churning muscle + acid (pH 1.5) + the enzyme pepsin break proteins apart. Food becomes liquid chyme.', duration:'2–4 h', color:'#c24e4e' },
@@ -22,74 +29,19 @@ const digestSegments = [
   { id:'d-rectum', label:'Rectum — store + expel', description:'Stool stored until elimination through the anus. The journey ends.', duration:'minutes', color:'#a89880' },
 ];
 
-const navAnchors = [
-  { href: '#journey', label: 'Journey' },
-  { href: '#organs', label: 'Organs' },
-  { href: '#nutrients', label: 'Nutrients' },
-  { href: '#enzymes', label: 'Enzymes' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num: '01', emoji: '👄', title: 'Mouth — Where Digestion Begins', body: 'Digestion starts the moment food enters your mouth. Your <strong>32 teeth</strong> mechanically break food into smaller pieces — a process called mastication. Three pairs of salivary glands release up to <strong>1.5 litres of saliva per day</strong>, containing <em>salivary amylase</em>, which immediately begins breaking down starch into simpler sugars.', tags:['Mechanical digestion','Salivary amylase','pH ~6.8'], info:[{label:'Time spent',value:'30–60 seconds'},{label:'Saliva/day',value:'0.75–1.5 L'},{label:'Chewing force',value:'up to 70 kg/cm²'},{label:'Enzyme',value:'Salivary amylase'}] },
-  { num: '02', emoji: '🔽', title: 'Esophagus — The Food Highway', body: 'Once swallowed, food (a <em>bolus</em>) travels down the 25 cm esophagus. <strong>Peristalsis</strong> — waves of muscular contractions — actively pushes food downward, which is why you can swallow upside down. The lower esophageal sphincter (LES) acts as a one-way valve to prevent acid reflux.', tags:['Peristalsis','25 cm long','LES valve'], info:[{label:'Transit time',value:'4–8 seconds'},{label:'Length',value:'~25 cm'},{label:'Peristalsis',value:'2–4 cm/sec'}] },
-  { num: '03', emoji: '🥣', title: 'Stomach — The Acid Vat', body: 'The stomach holds 1–1.5 L and produces <strong>hydrochloric acid</strong> (pH 1.5) that can dissolve zinc. <em>Pepsin</em> begins breaking down proteins. The stomach lining replaces itself every 3–5 days to avoid being digested by its own acid. Food becomes a creamy paste called <em>chyme</em>.', tags:['HCl pH 1.5','Pepsin','Chyme'], info:[{label:'Time spent',value:'2–4 hours'},{label:'Capacity',value:'1–1.5 L'},{label:'pH',value:'1.5–3.5'},{label:'Lining renewal',value:'3–5 days'}] },
-  { num: '04', emoji: '🌀', title: 'Small Intestine — The Absorption Factory', body: 'At 6–7 metres long, this is where <strong>90% of nutrient absorption</strong> happens. The walls are covered in <em>villi</em> and <em>microvilli</em>, giving a surface area of <strong>~250 m²</strong> — larger than a tennis court. Bile (from the liver) and enzymes (from the pancreas) finish breaking down fats, carbs, and proteins.', tags:['Villi + microvilli','Bile + pancreatic enzymes','pH 7.5'], info:[{label:'Time spent',value:'3–5 hours'},{label:'Length',value:'6–7 m'},{label:'Surface area',value:'~250 m²'},{label:'% absorption',value:'~90%'}] },
-  { num: '05', emoji: '💧', title: 'Large Intestine — Water Reclamation', body: 'The 1.5 m colon reabsorbs water and electrolytes, turning liquid chyme into solid stool. It also houses <strong>30 trillion bacteria</strong> — the microbiome — which ferment fibre into short-chain fatty acids and produce vitamins K and B12.', tags:['Water reabsorption','Microbiome','SCFA production'], info:[{label:'Time spent',value:'12–48 hours'},{label:'Length',value:'~1.5 m'},{label:'Bacteria',value:'~30 trillion'},{label:'Water reabsorbed',value:'~1.5 L/day'}] },
-  { num: '06', emoji: '🚪', title: 'Rectum & Anus — The Final Exit', body: 'The last 15 cm of the digestive tract stores faecal material until elimination. Two sphincters (one involuntary, one voluntary) give you conscious control over defecation.', tags:['~15 cm','Two sphincters','Voluntary control'], info:[{label:'Final transit',value:'minutes'},{label:'Length',value:'~15 cm'},{label:'Sphincters',value:'2 (1 voluntary)'}] },
-];
-
-const organs = [
-  { icon:'👅', name:'Salivary Glands', latin:'glandulae salivariae', description:'Three pairs (parotid, submandibular, sublingual) produce up to 1.5 L of saliva daily, kick-starting carb digestion.', stats:[{label:'Number',value:'3 pairs'},{label:'Output',value:'1.5 L/day'}] },
-  { icon:'🫘', name:'Liver', latin:'hepar', description:'The body\'s largest internal organ (1.5 kg) produces bile, filters blood, stores glycogen, and detoxifies hundreds of compounds.', stats:[{label:'Weight',value:'~1.5 kg'},{label:'Functions',value:'500+'}] },
-  { icon:'🧪', name:'Gallbladder', latin:'vesica biliaris', description:'A small pear-shaped sac that stores and concentrates bile from the liver, releasing it when fats arrive in the small intestine.', stats:[{label:'Capacity',value:'~50 mL'},{label:'Bile stored',value:'10× concentrated'}] },
-  { icon:'⚗️', name:'Pancreas', latin:'pancreas', description:'A dual-role gland: it secretes digestive enzymes into the small intestine AND insulin/glucagon into the bloodstream.', stats:[{label:'Length',value:'~15 cm'},{label:'Enzyme output',value:'1.5 L/day'}] },
-  { icon:'🌐', name:'Stomach Lining', latin:'mucosa gastrica', description:'A self-renewing mucous-coated wall that produces HCl and pepsin while replacing its own cells every 3–5 days.', stats:[{label:'Renewal',value:'3–5 days'},{label:'pH',value:'1.5–3.5'}] },
-  { icon:'🔬', name:'Appendix', latin:'appendix vermiformis', description:'Once thought vestigial, now believed to be a reserve for beneficial gut bacteria — a microbial safe house.', stats:[{label:'Length',value:'~9 cm'},{label:'Role',value:'Bacterial reserve'}] },
-];
-
-const tips = [
-  { emoji:'💧', title:'Stay Hydrated', body:'Water is essential for saliva, gastric juices, and lubricating waste. Aim for 2–2.5 L of fluids daily — more if active or in heat.' },
-  { emoji:'🌾', title:'Eat the Rainbow & Fibre', body:'30+ different plant foods per week feeds a diverse microbiome. Soluble + insoluble fibre regulates transit and feeds beneficial bacteria.' },
-  { emoji:'🍽️', title:'Chew Thoroughly', body:'Aim for 20–30 chews per bite. Chewing is the only digestive step under your conscious control — it slows eating and aids absorption.' },
-  { emoji:'🏃', title:'Move Your Body', body:'Exercise speeds gut transit, reduces constipation risk, and increases microbiome diversity. Athletes have notably more diverse gut bacteria.' },
-  { emoji:'😴', title:'Prioritise Sleep', body:'Your gut has its own circadian rhythm. 7–9 hours supports microbiome diversity and gut barrier function.' },
-  { emoji:'⏰', title:'Try Time-Restricted Eating', body:'A 10–12 hour eating window lets the gut\'s Migrating Motor Complex (the cleaning wave) do its work overnight.' },
-];
 ---
 
-<BaseLayout title="The Human Digestive System — A Visual Guide" systemClass="system-digestive" navLabel="Digestive System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Digestive System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 01 · Digestive"
-    titleMain="The Human"
-    titleEm="Digestive"
-    titleSuffix="System"
-    subtitle="From the first bite to final absorption — a visual journey through 9 metres of the body's most sophisticated chemical factory."
-    stats={[
-      { value: '9 m', label: 'Total Length' },
-      { value: '24 h', label: 'Full Transit' },
-      { value: '30 T', label: 'Gut Bacteria' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage
-      src="/anatomy/digestive.svg"
-      alt="Anatomical illustration of the human digestive system"
-      maxWidth="300px"
-      credit='Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons · hover/tap a dot for the organ'
-      hotspots={[
-        { x:'52%', y:'5%',  label:'Mouth', desc:'Chewing + salivary amylase begin digestion' },
-        { x:'37%', y:'9%',  label:'Salivary Glands', desc:'Three pairs — up to 1.5 L saliva/day' },
-        { x:'46%', y:'26%', label:'Esophagus', desc:'25 cm tube — peristalsis pushes food down' },
-        { x:'33%', y:'43%', label:'Liver', desc:'Makes bile, filters blood — 500+ functions' },
-        { x:'60%', y:'44%', label:'Stomach', desc:'Acid (pH 1.5) + pepsin; holds 1–1.5 L' },
-        { x:'36%', y:'50%', label:'Gallbladder', desc:'Stores & concentrates bile' },
-        { x:'56%', y:'53%', label:'Pancreas', desc:'Digestive enzymes + insulin & glucagon' },
-        { x:'30%', y:'62%', label:'Large Intestine', desc:'Reabsorbs water; home to ~30 T microbes' },
-        { x:'52%', y:'73%', label:'Small Intestine', desc:'6–7 m long — absorbs ~90% of nutrients' },
-        { x:'50%', y:'90%', label:'Rectum', desc:'Final 15 cm — stores & expels waste' },
-      ]}
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -104,11 +56,16 @@ const tips = [
         highlight="Epic Journey"
         body="Every meal travels through 9 metres of digestive tract. Here's the complete story — organ by organ, transit time by transit time."
       />
-      <div class="journey-list">
-        {journey.map((step, i) => (
-          <JourneyStep {...step} isLast={i === journey.length - 1} />
-        ))}
-      </div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -315,7 +272,7 @@ const tips = [
         tagline="The Absorption Surface"
         title="Villi & Microvilli"
         highlight="Villi"
-        body="The small intestine wall is folded, then folded again, then again at microscopic scale. The result: 250 m² of absorption surface in a 6-metre tube."
+        body="The small intestine wall is folded, then folded again, then again at microscopic scale. The result: about 30 m² of absorption surface in a 6-metre tube — not the 'tennis court' often quoted."
       />
       <CrossSection
         title="From organ to nanometre"
@@ -401,12 +358,12 @@ const tips = [
         tagline="Your Inner Garden"
         title="The Microbiome"
         highlight="Microbiome"
-        body="30 trillion bacteria of 1000+ species live in your gut — collectively weighing 1–2 kg. They train your immune system, make vitamins, and even talk to your brain."
+        body="Around 38 trillion bacteria of 1000+ species live in your gut — collectively weighing 1–2 kg. They train your immune system, make vitamins, and even talk to your brain."
       />
       <DonutChart
-        title="A healthy adult gut microbiome — by phylum"
-        caption="The 'big four' phyla dominate, but species-level diversity within them is what matters most for health."
-        centerValue="30 T"
+        title="One example gut microbiome — by phylum"
+        caption="Illustrative only — phylum proportions vary enormously between healthy people; there is no single fixed 'healthy' ratio (Bacteroidetes alone ranges ~0.4–99% across individuals)."
+        centerValue="38 T"
         centerLabel="Bacteria"
         slices={[
           { label:'Firmicutes', value:55, color:'#1a6b5a', sublabel:'Lactobacillus, Faecalibacterium — short-chain fatty acid producers' },
@@ -429,14 +386,7 @@ const tips = [
         highlight="Measured"
       />
       <div class="facts-row">
-        <FactCard label="Total length" value="9 m" description="From mouth to anus — coiled tightly into your torso." />
-        <FactCard label="Transit time" value="24 h" description="Average end-to-end transit for a typical meal." tone="amber" />
-        <FactCard label="Saliva / day" value="1.5 L" description="Produced by three pairs of salivary glands." tone="accent2" />
-        <FactCard label="Stomach acid pH" value="1.5" description="Strong enough to dissolve zinc — the lining renews every 3–5 days." tone="rose" />
-        <FactCard label="Absorption area" value="250 m²" description="The small intestine's villi + microvilli surface — bigger than a tennis court." />
-        <FactCard label="Gut bacteria" value="30 T" description="More bacterial cells in your gut than human cells in your body." tone="gold" />
-        <FactCard label="Bile / day" value="1 L" description="The liver makes ~1 L of bile daily; the gallbladder concentrates it 10×." tone="amber" />
-        <FactCard label="Serotonin in gut" value="90%" description="Most of your body's serotonin is produced in the gut — the gut-brain axis." tone="rose" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -454,6 +404,27 @@ const tips = [
       <div class="tips-grid">
         {tips.map(t => <TipCard {...t} />)}
       </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

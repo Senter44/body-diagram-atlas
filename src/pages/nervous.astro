@@ -11,31 +11,12 @@ import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
 
-const navAnchors = [
-  { href: '#journey', label: 'Signal Path' },
-  { href: '#brain', label: 'Brain' },
-  { href: '#neuron', label: 'Neuron' },
-  { href: '#reflex', label: 'Reflex Arc' },
-  { href: '#deepdive', label: 'Brain × AI' },
-];
-
-const journey = [
-  { num:'01', emoji:'👂', title:'Stimulus — A Signal in the World', body:'Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors.', tags:['5 receptor classes','Specialised cells','Threshold-based'], info:[{label:'Detection time',value:'1–100 ms'},{label:'Receptor types',value:'5 main classes'},{label:'Encoding',value:'Frequency + recruitment'}] },
-  { num:'02', emoji:'⚡', title:'Sensory Neuron — Encoding to Voltage', body:'The receptor depolarises, triggering an <strong>action potential</strong> — a self-propagating voltage spike that races toward the spinal cord at up to <strong>120 m/s</strong> in myelinated fibres.', tags:['Action potential','Saltatory conduction','All-or-nothing'], info:[{label:'Signal speed',value:'1–120 m/s'},{label:'Amplitude',value:'+30 mV peak'},{label:'Duration',value:'~1 ms'}] },
-  { num:'03', emoji:'🧬', title:'Spinal Cord — The Junction Box', body:'Signals enter the spinal cord through the <em>dorsal root</em>. Some trigger an immediate <strong>reflex</strong> via interneurons + motor neurons (no brain required). Most ascend toward the brain via the spinothalamic or dorsal column tracts.', tags:['Dorsal root entry','Reflex arc','Ascending tracts'], info:[{label:'Length',value:'~45 cm'},{label:'Diameter',value:'1–1.5 cm'},{label:'Vertebrae passed',value:'24'}] },
-  { num:'04', emoji:'🧠', title:'Brain — Perception & Decision', body:'Signals reach the thalamus (the brain\'s switchboard), are routed to the relevant cortex (somatosensory, visual, auditory), become conscious perception, and integrate with memory and emotion before triggering a motor response.', tags:['Thalamus relay','Cortical processing','Conscious experience'], info:[{label:'Brain weight',value:'~1.4 kg'},{label:'Energy use',value:'20% of body\'s'},{label:'Processing',value:'Massively parallel'}] },
-  { num:'05', emoji:'🏃', title:'Motor Output — Move', body:'The motor cortex sends a command back down through the corticospinal tract. The signal exits the spinal cord via the <em>ventral root</em>, reaches the <strong>neuromuscular junction</strong>, and triggers muscle contraction.', tags:['Motor cortex','Corticospinal tract','NMJ'], info:[{label:'Reaction time',value:'150–250 ms'},{label:'NMJ delay',value:'~0.5 ms'},{label:'Muscle fibres / motor neuron',value:'10–1000'}] },
-];
-
-const organs = [
-  { icon:'🧠', name:'Cerebrum', latin:'cerebrum', description:'The largest part of the brain — 4 lobes (frontal, parietal, temporal, occipital) handling thought, language, sensation, vision, and voluntary movement.', stats:[{label:'Lobes',value:'4 (×2 hemispheres)'},{label:'Neurons',value:'~16 B'}] },
-  { icon:'🌐', name:'Cerebellum', latin:'cerebellum', description:'The "little brain" at the back. Coordinates balance, posture, and fine motor control. Contains ~70% of all brain neurons despite being only ~10% of the volume.', stats:[{label:'% of neurons',value:'~70%'},{label:'Role',value:'Motor coordination'}] },
-  { icon:'🌀', name:'Brainstem', latin:'truncus encephali', description:'The base of the brain — midbrain, pons, medulla. Controls breathing, heartbeat, blood pressure, swallowing, sleep-wake. Damage here is rapidly fatal.', stats:[{label:'Parts',value:'3 (M+P+M)'},{label:'Controls',value:'Vital autonomic'}] },
-  { icon:'📡', name:'Spinal Cord', latin:'medulla spinalis', description:'The body\'s information highway — 45 cm of bundled axons from brain to lower back, branching into 31 pairs of spinal nerves.', stats:[{label:'Length',value:'~45 cm'},{label:'Nerve pairs',value:'31'}] },
-  { icon:'⚡', name:'Peripheral Nerves', latin:'nervi peripherici', description:'The galaxy outside the CNS — 43 nerve pairs (12 cranial + 31 spinal) carrying signals between brain/spine and the rest of the body.', stats:[{label:'Cranial pairs',value:'12'},{label:'Spinal pairs',value:'31'}] },
-  { icon:'👁️', name:'Sense Organs', latin:'organa sensuum', description:'The interface with reality — eyes, ears, nose, tongue, skin. Each converts a different physical phenomenon into electrical signals.', stats:[{label:'Senses',value:'5 (+ proprio, vestibular)'},{label:'Receptors',value:'Hundreds of millions'}] },
-];
+const entry = await getEntry('systems', 'nervous');
+if (!entry) throw new Error('Missing content: systems/nervous');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const reflexSegments = [
   { id:'stim', label:'1. Stimulus', description:'Skin contacts hot surface — nociceptors fire.', duration:'0 ms', color:'#c24e4e' },
@@ -44,40 +25,19 @@ const reflexSegments = [
   { id:'motor', label:'4. Motor neuron', description:'Command travels back down to flexor muscle.', duration:'~5 ms', color:'#1a6b5a' },
   { id:'muscle', label:'5. Muscle contracts', description:'Arm jerks away from heat — only ~20 ms after contact, faster than conscious thought.', duration:'~3 ms', color:'#c8681a' },
 ];
-
-const tips = [
-  { emoji:'😴', title:'Protect Sleep', body:'During deep sleep, the glymphatic system flushes metabolic waste (including amyloid-β) from your brain. Chronic sleep loss accelerates neurodegeneration.' },
-  { emoji:'📚', title:'Keep Learning', body:'Novelty and challenge build new synapses at any age (neuroplasticity). Languages, instruments, dance — anything that stretches you mentally.' },
-  { emoji:'🏃', title:'Move Often', body:'Aerobic exercise boosts BDNF (brain-derived neurotrophic factor) — essentially fertilizer for neurons. Even 20 min/day shows measurable cognitive gains.' },
-  { emoji:'👥', title:'Stay Social', body:'Social connection is one of the strongest predictors of cognitive health in aging. Loneliness raises dementia risk as much as smoking.' },
-  { emoji:'🧘', title:'Mindfulness', body:'Regular meditation thickens prefrontal cortex and reduces amygdala reactivity — measurable in MRI within 8 weeks.' },
-  { emoji:'🐟', title:'Omega-3s & Antioxidants', body:'Brain is 60% fat by weight, much of it DHA. Oily fish, walnuts, flax. Berries and dark leafy greens for antioxidants.' },
-];
 ---
 
-<BaseLayout title="The Human Nervous System — A Visual Guide" systemClass="system-nervous" navLabel="Nervous System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Nervous System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 02 · Nervous"
-    titleMain="The Human"
-    titleEm="Nervous"
-    titleSuffix="System"
-    subtitle="86 billion neurons firing at up to 120 m/s — your brain, spinal cord, and a galaxy of peripheral nerves coordinating every thought, sensation, and movement of a lifetime."
-    stats={[
-      { value: '86 B', label: 'Neurons' },
-      { value: '120 m/s', label: 'Top Signal Speed' },
-      { value: '100 T', label: 'Synapses' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/nervous.jpg" alt="Anatomical illustration of the human nervous system" maxWidth="300px"
-      credit='Illustration: Another-anon-artist-234 · CC0 · Wikimedia Commons · hover/tap a dot'
-      hotspots={[
-        { x:'50%', y:'7%', label:'Brain', desc:'86 billion neurons — thought, sensation, control' },
-        { x:'57%', y:'13%', label:'Cerebellum', desc:'Balance + fine motor coordination' },
-        { x:'50%', y:'34%', label:'Spinal Cord', desc:'~45 cm information highway' },
-        { x:'30%', y:'55%', label:'Peripheral Nerves', desc:'43 nerve pairs to the whole body' },
-      ]}
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -92,9 +52,16 @@ const tips = [
         highlight="Stimulus to Movement"
         body="A single sensory signal travels from skin to brain to muscle in under 200 ms. Here's the journey it takes."
       />
-      <div class="journey-list">
-        {journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}
-      </div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -134,7 +101,7 @@ const tips = [
           { id:'parietal', x:'55%', y:'25%', label:'Parietal Lobe', description:'Spatial awareness, touch and body sensation, integrating sensory information. Damage causes neglect and disorientation.', color:'#c8681a' },
           { id:'temporal', x:'30%', y:'62%', label:'Temporal Lobe', description:'Hearing, memory formation (hippocampus), language comprehension (Wernicke\'s area), face recognition.', color:'#1a6b5a' },
           { id:'occipital', x:'80%', y:'50%', label:'Occipital Lobe', description:'Visual processing — entirely. Damage here can cause cortical blindness even with healthy eyes.', color:'#3b4d8a' },
-          { id:'cerebellum', x:'75%', y:'78%', label:'Cerebellum', description:'Motor coordination, balance, fine timing of movement. Contains ~70% of all brain neurons.', color:'#c49a3a' },
+          { id:'cerebellum', x:'75%', y:'78%', label:'Cerebellum', description:'Motor coordination, balance, fine timing of movement. Contains ~80% of all brain neurons (~69 billion).', color:'#c49a3a' },
           { id:'brainstem', x:'52%', y:'82%', label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Damage here is rapidly fatal.', color:'#c24e4e' },
         ]}
       >
@@ -506,14 +473,7 @@ const tips = [
         highlight="Measured"
       />
       <div class="facts-row">
-        <FactCard label="Neurons" value="86 B" description="Roughly 86 billion in the average adult brain — same order of magnitude as galaxies in the observable universe." />
-        <FactCard label="Synapses" value="100 T" description="Each neuron connects to thousands of others. Total ~100 trillion connections." tone="accent2" />
-        <FactCard label="Top signal speed" value="120 m/s" description="In thick myelinated fibres. Unmyelinated fibres are 100× slower (1–2 m/s)." tone="gold" />
-        <FactCard label="Brain weight" value="~1.4 kg" description="2% of body weight but uses ~20% of total energy and oxygen." />
-        <FactCard label="Spinal cord length" value="~45 cm" description="Ends around the L1–L2 vertebra in adults — below that is the cauda equina." tone="amber" />
-        <FactCard label="Cranial nerves" value="12 pairs" description="From olfactory (smell) to hypoglossal (tongue) — each with a specific role." tone="rose" />
-        <FactCard label="Spinal nerves" value="31 pairs" description="Each pair innervates a specific dermatome (skin region) and myotome (muscle group)." />
-        <FactCard label="Reaction time" value="150–250 ms" description="From stimulus to voluntary response. Reflexes are much faster (~20 ms)." tone="accent2" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -531,6 +491,27 @@ const tips = [
       <div class="tips-grid">
         {tips.map(t => <TipCard {...t} />)}
       </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

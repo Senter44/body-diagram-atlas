@@ -12,6 +12,12 @@ import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('systems', 'skeletal');
+if (!entry) throw new Error('Missing content: systems/skeletal');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const healSegments = [
   { id:'h-clot', label:'Haematoma forms', description:'The break tears blood vessels. A clot (haematoma) fills the gap within hours, sealing it and signalling repair.', duration:'Hours', color:'#c24e4e' },
@@ -20,66 +26,19 @@ const healSegments = [
   { id:'h-hard', label:'Hard callus', description:'Osteoblasts replace the cartilage with spongy bone — a hard callus now holds the fracture firmly.', duration:'Weeks 3–12', color:'#2a8a72' },
   { id:'h-remodel', label:'Remodelling', description:'Over months, the callus is reshaped along stress lines back toward the original bone form.', duration:'Months–1 yr', color:'#6d3f6b' },
 ];
-
-const navAnchors = [
-  { href: '#journey', label: 'Tour' },
-  { href: '#map', label: 'Full Map' },
-  { href: '#bone', label: 'Inside a Bone' },
-  { href: '#joints', label: 'Joints' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'💀', title:'Skull — The Brain\'s Helmet', body:'22 fused bones (8 cranial + 14 facial). The cranium protects the brain; sutures fuse in infancy. The mandible is the only movable skull bone.', tags:['22 bones','Sutures','Mandible movable'], info:[{label:'Cranial bones',value:'8'},{label:'Facial bones',value:'14'},{label:'Weight',value:'~1 kg'}] },
-  { num:'02', emoji:'🦴', title:'Spine — 33 Stacked Vertebrae', body:'Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility.', tags:['33 vertebrae','5 regions','Disks absorb shock'], info:[{label:'Length',value:'~70 cm'},{label:'Curves',value:'4 natural'},{label:'Discs',value:'23'}] },
-  { num:'03', emoji:'🛡️', title:'Ribcage — Lung & Heart Shield', body:'12 pairs of ribs articulating with the thoracic spine. Top 7 connect directly to the sternum; next 3 share cartilage; last 2 are "floating".', tags:['12 pairs','Sternum','Floating ribs'], info:[{label:'True ribs',value:'7 pairs'},{label:'False ribs',value:'3 pairs'},{label:'Floating',value:'2 pairs'}] },
-  { num:'04', emoji:'🦵', title:'Pelvis — The Bowl', body:'Three fused bones each side (ilium, ischium, pubis) form the pelvic girdle. Transfers weight from spine to legs; differs significantly between sexes for childbirth.', tags:['3 fused bones','Weight transfer','Sex differences'], info:[{label:'Diameter',value:'~25–35 cm'},{label:'Articulates with',value:'Spine + femur'}] },
-  { num:'05', emoji:'🏃', title:'Limbs — Movers & Reachers', body:'Each leg = femur + patella + tibia/fibula + 26 foot bones. Each arm = humerus + radius/ulna + 27 hand bones. The femur is the body\'s longest and strongest bone.', tags:['Long bones','Humerus + femur','120+ small bones'], info:[{label:'Hand bones',value:'27 each'},{label:'Foot bones',value:'26 each'},{label:'Femur length',value:'~46 cm'}] },
-];
-
-const organs = [
-  { icon:'💀', name:'Skull', latin:'cranium', description:'22 bones protecting the brain. Adult sutures are immobile but newborn skulls have gaps (fontanelles) for birth and brain growth.', stats:[{label:'Bones',value:'22'},{label:'Sutures',value:'Major: 4'}] },
-  { icon:'🦴', name:'Vertebral Column', latin:'columna vertebralis', description:'33 stacked vertebrae with cartilage discs. Houses and protects the spinal cord.', stats:[{label:'Vertebrae',value:'33'},{label:'Length',value:'~70 cm'}] },
-  { icon:'🛡️', name:'Ribcage', latin:'thorax', description:'12 pairs of ribs + sternum. Protects heart and lungs, and expands during inhalation.', stats:[{label:'Ribs',value:'24 (12 pairs)'},{label:'Expandable',value:'Yes — for breathing'}] },
-  { icon:'🦵', name:'Femur', latin:'femur', description:'The body\'s longest, heaviest, and strongest bone. Can withstand ~30× body weight in compression.', stats:[{label:'Length',value:'~46 cm'},{label:'Strength',value:'30× body weight'}] },
-  { icon:'🩻', name:'Bone Marrow', latin:'medulla ossium', description:'Red marrow makes ~2 million red blood cells / second. Yellow marrow stores fat.', stats:[{label:'RBC made/sec',value:'~2 M'},{label:'Found in',value:'Pelvis, sternum, vertebrae, femur'}] },
-  { icon:'🔗', name:'Joints', latin:'articulationes', description:'~360 joints, from immovable cranial sutures to highly mobile ball-and-socket shoulders.', stats:[{label:'Total',value:'~360'},{label:'Types',value:'6 main'}] },
-];
-
-const tips = [
-  { emoji:'🥛', title:'Calcium + Vit D', body:'~1000 mg calcium / day from dairy, leafy greens, fortified foods. Vitamin D (sun + diet) helps absorption. Both peak in young adulthood, then maintenance is critical.' },
-  { emoji:'🏋️', title:'Weight-Bearing Exercise', body:'Bone strengthens under load. Walking, jogging, dancing, weights — all signal bone to remodel stronger. Swimming is great for joints but does less for bone.' },
-  { emoji:'🪑', title:'Posture', body:'Sustained poor posture compresses discs unevenly and stresses muscles attached to bone. Stand tall, ergonomic workstation, regular movement breaks.' },
-  { emoji:'⚠️', title:'Fall Prevention', body:'In older adults, hip fractures are devastating. Remove tripping hazards, good lighting, balance training (tai chi, yoga), strong quads.' },
-  { emoji:'😴', title:'Sleep', body:'Bone remodelling peaks during sleep. Chronic sleep deprivation lowers bone density independent of other factors.' },
-  { emoji:'🚭', title:'No Smoking', body:'Smoking accelerates bone loss by impairing blood supply, calcium absorption, and oestrogen production. Heavy alcohol also reduces bone density.' },
-];
 ---
 
-<BaseLayout title="The Human Skeletal System — A Visual Guide" systemClass="system-skeletal" navLabel="Skeletal System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Skeletal System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 05 · Skeletal"
-    titleMain="The Human"
-    titleEm="Skeletal"
-    titleSuffix="System"
-    subtitle="206 living bones — a scaffold that stores minerals, makes blood, and gives every other system the shape and support to function. Living tissue, not dead stone."
-    stats={[
-      { value: '206', label: 'Bones' },
-      { value: '14%', label: 'Body Weight' },
-      { value: '~360', label: 'Joints' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/skeletal.svg" alt="Anatomical illustration of the human skeleton" maxWidth="260px"
-      credit='Public-domain anatomical engraving · Wikimedia Commons · hover/tap a dot'
-      hotspots={[
-        { x:'50%', y:'6%', label:'Skull', desc:'22 bones protecting the brain' },
-        { x:'50%', y:'30%', label:'Ribcage', desc:'12 pairs shielding heart & lungs' },
-        { x:'50%', y:'34%', label:'Spine', desc:'33 stacked vertebrae' },
-        { x:'50%', y:'52%', label:'Pelvis', desc:'Transfers weight to the legs' },
-        { x:'44%', y:'68%', label:'Femur', desc:'Longest, strongest bone' },
-      ]}
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -88,7 +47,16 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="01" tagline="A Tour" title="A Tour of the Skeleton" highlight="Tour"
         body="From skull to toe — five major regions, each with its own structural job." />
-      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -348,14 +316,7 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="07" tagline="By the Numbers" title="Skeletal System, Measured" highlight="Measured" />
       <div class="facts-row">
-        <FactCard label="Bones (adult)" value="206" description="Babies are born with ~270 — many fuse during growth." />
-        <FactCard label="Bones (newborn)" value="~270" description="Excess flexibility for birth; bones fuse over the first 25 years." tone="amber" />
-        <FactCard label="Strongest bone" value="Femur" description="The femur can withstand ~30× body weight in compression." tone="accent2" />
-        <FactCard label="Smallest bone" value="Stapes" description="~3 mm long, inside the middle ear — part of hearing." tone="rose" />
-        <FactCard label="Bone weight" value="~14%" description="Of total body weight. Lower than you'd think — bone is partly hollow." />
-        <FactCard label="Renewal rate" value="~10 %/yr" description="Adult skeleton turns over ~10% per year via remodelling." tone="gold" />
-        <FactCard label="RBC made / sec" value="~2 M" description="In red bone marrow — pelvis, sternum, vertebrae, femur head." tone="rose" />
-        <FactCard label="Joints" value="~360" description="From fixed cranial sutures to free-rotating shoulders." tone="accent2" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -365,6 +326,27 @@ const tips = [
       <SectionHeader chapter="08" tagline="Care & Curiosities" title="Caring for Your Frame" highlight="Your Frame"
         body="Bone density peaks around age 30. Everything before that builds; everything after that maintains." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

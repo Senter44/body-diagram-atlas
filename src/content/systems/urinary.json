@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "id": "urinary",
+    "order": 9,
+    "systemClass": "system-urinary",
+    "navLabel": "Urinary System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Filtration Path" },
+    { "href": "#kidney", "label": "Kidney" },
+    { "href": "#nephron", "label": "Nephron" },
+    { "href": "#composition", "label": "Urine vs Blood" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 09 · Urinary",
+    "titleMain": "The Human",
+    "titleEm": "Urinary",
+    "titleSuffix": "System",
+    "subtitle": "Two kidneys filter 180 litres of blood every day, distilling waste into urine while keeping water, salt, and pH in delicate balance. The body's water-treatment plant.",
+    "stats": [
+      { "value": "180 L", "label": "Filtered / Day" },
+      { "value": "1.5 L", "label": "Urine / Day" },
+      { "value": "~1 M", "label": "Nephrons / Kidney" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/urinary.png",
+      "alt": "Illustration of the human urinary system",
+      "maxWidth": "280px",
+      "credit": "US National Cancer Institute (SEER) · public domain · hover/tap a dot",
+      "hotspots": [
+        { "x": "38%", "y": "30%", "label": "Kidneys", "desc": "Filter 180 L of blood per day" },
+        { "x": "50%", "y": "52%", "label": "Ureters", "desc": "Carry urine to the bladder" },
+        { "x": "50%", "y": "76%", "label": "Bladder", "desc": "Stores 400–600 mL of urine" }
+      ]
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "renal-artery",
+          "num": "01",
+          "emoji": "🩸",
+          "title": "Renal Artery — Blood Arrives",
+          "body": "Each kidney receives ~25% of cardiac output through the renal artery. That's ~1.2 L of blood per minute, just for filtering.",
+          "tags": ["25% of cardiac output", "Renal artery"],
+          "info": [
+            { "label": "Flow/min", "value": "~1.2 L" },
+            { "label": "Daily", "value": "~1700 L blood" }
+          ]
+        },
+        {
+          "id": "glomerulus",
+          "num": "02",
+          "emoji": "🔬",
+          "title": "Glomerulus — Coarse Filter",
+          "body": "In Bowman's capsule, the glomerulus (a knot of capillaries) leaks ~180 L of plasma per day under pressure — water, salts, glucose, urea, amino acids all pass through. Cells and proteins stay in blood.",
+          "tags": ["Pressure-driven", "180 L/day"],
+          "info": [
+            { "label": "GFR", "value": "~125 mL/min" },
+            { "label": "Pore size", "value": "~3 nm" }
+          ]
+        },
+        {
+          "id": "proximal-tubule",
+          "num": "03",
+          "emoji": "⬇️",
+          "title": "Proximal Tubule — Reabsorb the Good",
+          "body": "~65% of the filtrate is reclaimed here. Glucose, amino acids, most water, sodium — all actively transported back into blood. Without this, you'd urinate sugar.",
+          "tags": ["Active transport", "Glucose reabsorbed", "99% of useful stuff"],
+          "info": [
+            { "label": "% reabsorbed", "value": "~65%" },
+            { "label": "Glucose", "value": "100% (normally)" }
+          ]
+        },
+        {
+          "id": "loop-of-henle",
+          "num": "04",
+          "emoji": "🔁",
+          "title": "Loop of Henle — Concentrate",
+          "body": "A counter-current system that builds a salt gradient in the medulla. Water exits in the descending limb; sodium pumps out in the ascending. Lets the body produce concentrated urine when dehydrated.",
+          "tags": ["Counter-current", "Concentration gradient"],
+          "info": [
+            { "label": "Length", "value": "~10–14 mm" },
+            { "label": "Concentration", "value": "up to 4× plasma" }
+          ]
+        },
+        {
+          "id": "distal-tubule",
+          "num": "05",
+          "emoji": "🎛️",
+          "title": "Distal Tubule + Collecting Duct — Fine Tune",
+          "body": "Hormones (ADH for water, aldosterone for sodium, parathyroid for calcium) make final adjustments. The final concentration of urine depends on hydration state.",
+          "tags": ["Hormone-controlled", "ADH + aldosterone"],
+          "info": [
+            { "label": "Final volume", "value": "1–2 L/day" },
+            { "label": "Concentration", "value": "tunable" }
+          ]
+        },
+        {
+          "id": "ureter-bladder-urethra",
+          "num": "06",
+          "emoji": "💧",
+          "title": "Ureter → Bladder → Urethra",
+          "body": "Urine drains through 25 cm ureters (peristalsis pushes it) to the bladder (holds 400–600 mL), then out via the urethra during voluntary voiding.",
+          "tags": ["Ureters", "Bladder", "Urethra"],
+          "info": [
+            { "label": "Bladder capacity", "value": "400–600 mL" },
+            { "label": "Urge at", "value": "~150 mL" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "kidneys",
+      "icon": "🫘",
+      "name": "Kidneys",
+      "latin": "renes",
+      "description": "Two bean-shaped organs, ~12 cm each, on either side of the spine. Each contains ~1 million filtering units (nephrons).",
+      "stats": [
+        { "label": "Pair", "value": "Yes" },
+        { "label": "Nephrons each", "value": "~1 M" }
+      ]
+    },
+    {
+      "id": "nephron",
+      "icon": "🔬",
+      "name": "Nephron",
+      "latin": "nephron",
+      "description": "The functional unit of the kidney. ~1 million per kidney. Includes glomerulus, Bowman's capsule, tubules, collecting duct.",
+      "stats": [
+        { "label": "Length", "value": "~30 mm" },
+        { "label": "Function", "value": "Filter + reabsorb + secrete" }
+      ]
+    },
+    {
+      "id": "ureters",
+      "icon": "📡",
+      "name": "Ureters",
+      "latin": "ureteres",
+      "description": "25 cm muscular tubes carrying urine from kidneys to bladder. Peristaltic contractions push urine downward.",
+      "stats": [
+        { "label": "Length", "value": "~25 cm" },
+        { "label": "Diameter", "value": "3–4 mm" }
+      ]
+    },
+    {
+      "id": "bladder",
+      "icon": "🪣",
+      "name": "Bladder",
+      "latin": "vesica urinaria",
+      "description": "A muscular sac storing 400–600 mL of urine. Lined with stretchy transitional epithelium. Two sphincters control voiding.",
+      "stats": [
+        { "label": "Capacity", "value": "400–600 mL" },
+        { "label": "Sphincters", "value": "2" }
+      ]
+    },
+    {
+      "id": "urethra",
+      "icon": "➡️",
+      "name": "Urethra",
+      "latin": "urethra",
+      "description": "The exit tube. Shorter in females (4 cm) than males (~20 cm) — why UTIs are more common in females.",
+      "stats": [
+        { "label": "Female", "value": "~4 cm" },
+        { "label": "Male", "value": "~20 cm" }
+      ]
+    },
+    {
+      "id": "glomerulus",
+      "icon": "🧬",
+      "name": "Glomerulus",
+      "latin": "glomerulus",
+      "description": "A tuft of capillaries in each nephron where filtration happens. Holds blood pressure high to drive water + solutes across.",
+      "stats": [
+        { "label": "Per nephron", "value": "1" },
+        { "label": "Pressure", "value": "~50 mmHg" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Filtered / day", "value": "180 L", "description": "That's ~36× your blood volume passed through kidneys daily." },
+    { "label": "Urine / day", "value": "1–2 L", "description": "99% of filtrate is reabsorbed. Only ~1% exits as urine.", "tone": "amber" },
+    { "label": "Nephrons / kidney", "value": "~1 M", "description": "Each microscopic, working in parallel.", "tone": "gold" },
+    { "label": "Kidney blood flow", "value": "25 %", "description": "Of total cardiac output goes to the kidneys at rest.", "tone": "rose" },
+    { "label": "Bladder capacity", "value": "400–600 mL", "description": "Initial urge to void around 150 mL.", "tone": "accent2" },
+    { "label": "GFR (normal)", "value": "~125 mL/min", "description": "Glomerular filtration rate — the key kidney function metric." },
+    { "label": "Urine pH", "value": "4.5–8.0", "description": "Varies with diet. Vegetarian diet → more alkaline.", "tone": "accent2" },
+    { "label": "Yellow color from", "value": "Urobilin", "description": "A breakdown product of haemoglobin. Pale = hydrated; dark = concentrated.", "tone": "amber" }
+  ],
+  "tips": [
+    { "emoji": "💧", "title": "Hydrate", "body": "2–2.5 L of fluids per day baseline. Pale-yellow urine = well hydrated. Concentrated dark urine stresses the kidneys and raises stone risk." },
+    { "emoji": "🧂", "title": "Low Salt", "body": "High sodium raises blood pressure → strains kidneys long-term. <2,300 mg/day. Watch for hidden sodium in processed foods." },
+    { "emoji": "📊", "title": "BP & Blood Sugar", "body": "High BP and diabetes are the two leading causes of kidney failure. Annual screening, treat early." },
+    { "emoji": "💊", "title": "NSAID Caution", "body": "Long-term NSAIDs (ibuprofen, naproxen) can damage kidneys, especially when dehydrated. Use sparingly; ask about alternatives." },
+    { "emoji": "🚽", "title": "UTI Prevention", "body": "For females: wipe front to back, urinate after sex, stay hydrated, don't hold urine. Cranberry has weak evidence; hydration is strongest." },
+    { "emoji": "🏃", "title": "Move", "body": "Exercise improves blood pressure, blood sugar, weight — all kidney-protective. Avoid extreme dehydration during long endurance events." }
+  ]
+}

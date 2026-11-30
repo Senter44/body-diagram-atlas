@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "id": "integumentary",
+    "order": 11,
+    "systemClass": "system-integumentary",
+    "navLabel": "Integumentary System"
+  },
+  "navAnchors": [
+    { "href": "#journey", "label": "Skin Layers" },
+    { "href": "#crosssection", "label": "Cross-Section" },
+    { "href": "#thermo", "label": "Temperature" },
+    { "href": "#wound", "label": "Wound Healing" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 11 · Integumentary",
+    "titleMain": "The Human",
+    "titleEm": "Integumentary",
+    "titleSuffix": "System",
+    "subtitle": "Two square metres of skin — your largest organ. A waterproof barrier, a temperature regulator, a sense organ, a vitamin D factory. Renewed entirely every month.",
+    "stats": [
+      { "value": "~2 m²", "label": "Skin Area" },
+      { "value": "~28 d", "label": "Turnover" },
+      { "value": "1.5 kg", "label": "Shed / year" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/integumentary.jpg",
+      "alt": "Cross-section illustration of human skin",
+      "maxWidth": "340px",
+      "credit": "Don Bliss, US National Cancer Institute · public domain · Wikimedia Commons"
+    }
+  },
+  "journeys": [
+    {
+      "steps": [
+        {
+          "id": "epidermis",
+          "num": "01",
+          "emoji": "🛡️",
+          "title": "Epidermis — The Outer Wall",
+          "body": "The outermost layer, 0.05–1.5 mm thick. Five sub-layers in thick skin. Renews itself every ~28 days. Contains keratinocytes (95%), melanocytes (pigment), Langerhans cells (immune), and Merkel cells (touch).",
+          "tags": ["No blood vessels", "28-day turnover", "Keratinocytes"],
+          "info": [
+            { "label": "Thickness", "value": "0.05–1.5 mm" },
+            { "label": "Sub-layers", "value": "5" },
+            { "label": "Renewal", "value": "~28 days" }
+          ]
+        },
+        {
+          "id": "dermis",
+          "num": "02",
+          "emoji": "🏗️",
+          "title": "Dermis — The Engineered Layer",
+          "body": "The thick middle layer. Houses blood vessels, nerves, hair follicles, sweat glands, sebaceous glands, and collagen + elastin fibres that give skin strength and elasticity.",
+          "tags": ["Blood vessels", "Nerve endings", "Glands + follicles"],
+          "info": [
+            { "label": "Thickness", "value": "1.5–4 mm" },
+            { "label": "Contains", "value": "Vessels, nerves, glands" }
+          ]
+        },
+        {
+          "id": "hypodermis",
+          "num": "03",
+          "emoji": "🌡️",
+          "title": "Hypodermis — Insulation & Padding",
+          "body": "The subcutaneous fat layer beneath dermis. Insulates against cold, cushions against impact, stores energy. Thickness varies widely across the body.",
+          "tags": ["Subcutaneous fat", "Insulation", "Energy store"],
+          "info": [
+            { "label": "Function", "value": "Insulation + cushion" },
+            { "label": "Composition", "value": "Mostly adipose tissue" }
+          ]
+        },
+        {
+          "id": "sweat-glands",
+          "num": "04",
+          "emoji": "💧",
+          "title": "Sweat Glands — Cooling",
+          "body": "~3 million sweat glands. Eccrine glands (everywhere) release watery sweat for temperature regulation. Apocrine glands (armpits, groin) release thicker, odor-prone sweat.",
+          "tags": ["~3 M glands", "Eccrine + apocrine"],
+          "info": [
+            { "label": "Glands", "value": "~3 M" },
+            { "label": "Output", "value": "up to 10 L/day (extreme heat)" }
+          ]
+        },
+        {
+          "id": "sebaceous-glands",
+          "num": "05",
+          "emoji": "💆",
+          "title": "Sebaceous Glands — Lubrication",
+          "body": "Open into hair follicles. Secrete <em>sebum</em> — an oily mixture that waterproofs skin and hair. Most active during puberty (acne).",
+          "tags": ["Sebum", "Waterproofing", "Hair follicles"],
+          "info": [
+            { "label": "Most active", "value": "Puberty" },
+            { "label": "Location", "value": "Skin + scalp" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "epidermis",
+      "icon": "🛡️",
+      "name": "Epidermis",
+      "latin": "epidermis",
+      "description": "The waterproof, antimicrobial barrier. Five layers in thick skin; renews itself every 28 days.",
+      "stats": [
+        { "label": "Layers", "value": "5" },
+        { "label": "Turnover", "value": "~28 days" }
+      ]
+    },
+    {
+      "id": "dermis",
+      "icon": "🏗️",
+      "name": "Dermis",
+      "latin": "dermis",
+      "description": "The structural layer — collagen + elastin scaffolding holding vessels, nerves, glands, and follicles.",
+      "stats": [
+        { "label": "Strength", "value": "Collagen 70%" },
+        { "label": "Elasticity", "value": "Elastin" }
+      ]
+    },
+    {
+      "id": "melanocytes",
+      "icon": "🧬",
+      "name": "Melanocytes",
+      "latin": "melanocytes",
+      "description": "Pigment-producing cells in the deepest epidermis. Transfer melanin to keratinocytes for UV protection.",
+      "stats": [
+        { "label": "Density", "value": "~1500/mm²" },
+        { "label": "Same in all races", "value": "Yes — varies in output" }
+      ]
+    },
+    {
+      "id": "sweat-glands",
+      "icon": "💧",
+      "name": "Sweat Glands",
+      "latin": "glandulae sudoriferae",
+      "description": "~3 million glands. Eccrine for thermoregulation, apocrine in armpits/groin.",
+      "stats": [
+        { "label": "Count", "value": "~3 M" },
+        { "label": "Types", "value": "2" }
+      ]
+    },
+    {
+      "id": "sebaceous-glands",
+      "icon": "💆",
+      "name": "Sebaceous Glands",
+      "latin": "glandulae sebaceae",
+      "description": "Open into hair follicles. Make sebum — oily, waterproof, antibacterial.",
+      "stats": [
+        { "label": "Located", "value": "Most skin" },
+        { "label": "Most dense", "value": "Face, scalp" }
+      ]
+    },
+    {
+      "id": "hair-follicles",
+      "icon": "🦰",
+      "name": "Hair Follicles",
+      "latin": "folliculi pili",
+      "description": "~5 million on the body — only palms, soles, and lips lack them. Hair growth cycles: 2–7 years on the scalp.",
+      "stats": [
+        { "label": "Body total", "value": "~5 M" },
+        { "label": "Scalp", "value": "~100k" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Total area", "value": "~2 m²", "description": "Surface area of an adult's skin — the body's largest organ." },
+    { "label": "Weight", "value": "~4 kg", "description": "Skin accounts for about 16% of body weight.", "tone": "amber" },
+    { "label": "Renewal", "value": "~28 d", "description": "The epidermis completely replaces itself every 4 weeks.", "tone": "gold" },
+    { "label": "Sheds / year", "value": "~1.5 kg", "description": "Dead skin cells make up a major share of household dust.", "tone": "rose" },
+    { "label": "Sweat / day", "value": "0.5–1 L", "description": "Up to 10 L in extreme heat or heavy exercise.", "tone": "accent2" },
+    { "label": "Hair on head", "value": "~100k", "description": "Total body hair ~5 million. Only palms, soles, lips lack follicles." },
+    { "label": "Hair growth", "value": "~1 cm/mo", "description": "Scalp hair grows ~1 cm/month; nails grow ~3 mm/month.", "tone": "amber" },
+    { "label": "Cells/cm²", "value": "~1500", "description": "Approximate sensory receptor density on fingertips — among the highest in the body.", "tone": "accent2" }
+  ],
+  "tips": [
+    { "emoji": "☀️", "title": "SPF Daily", "body": "Daily broad-spectrum SPF 30+ even on cloudy days reduces skin cancer, photoaging, and pigmentation. Reapply every 2 hours in direct sun." },
+    { "emoji": "💧", "title": "Hydrate", "body": "Topical moisturisers + adequate water support skin barrier function. Look for ceramides, hyaluronic acid, glycerin." },
+    { "emoji": "😴", "title": "Sleep", "body": "Skin barrier repair peaks at night. Chronic sleep deprivation increases trans-epidermal water loss and visible aging." },
+    { "emoji": "🧼", "title": "Gentle Cleansing", "body": "Hot showers, harsh soaps, and aggressive scrubbing damage the skin barrier. Lukewarm water, pH-balanced cleanser, pat dry." },
+    { "emoji": "🌅", "title": "Avoid Peak Sun", "body": "UV is strongest 10am–4pm. Hats, shade, long sleeves are more reliable than sunscreen alone. Avoid tanning beds entirely." },
+    { "emoji": "🔍", "title": "Mole Checks", "body": "Annual full-skin self-exams. Watch for ABCDE: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolution. See a derm if anything changes." }
+  ]
+}

@@ -4,14 +4,19 @@ export interface Props {
   value: string;
   description: string;
   tone?: 'accent' | 'accent2' | 'gold' | 'rose' | 'teal' | 'amber';
+  source?: string;
+  sourceUrl?: string;
 }
-const { label, value, description, tone = 'accent' } = Astro.props;
+const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.props;
 ---
 
 <article class={`fact-card reveal tone-${tone}`}>
   <div class="fact-label">{label}</div>
   <div class="fact-val">{value}</div>
   <div class="fact-desc">{description}</div>
+  {source && (
+    <div class="fact-src">{sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{source}</a> : source}</div>
+  )}
 </article>
 
 <style>
@@ -40,6 +45,12 @@ const { label, value, description, tone = 'accent' } = Astro.props;
     font-size:.86rem; color:var(--muted);
     line-height:1.6;
   }
+  .fact-src {
+    margin-top:.6rem; font-family:var(--mono); font-size:.6rem;
+    color:var(--muted2); line-height:1.4;
+  }
+  .fact-src a { color:var(--muted2); text-decoration:underline; }
+  .fact-src a:hover { color:var(--accent); }
 
   .tone-accent2 .fact-val { color:var(--accent2); }
   .tone-gold .fact-val { color:var(--gold); }

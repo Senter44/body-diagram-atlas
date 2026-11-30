@@ -10,32 +10,12 @@ import AnatomyImage from '../components/AnatomyImage.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
 import CrossSection from '../components/CrossSection.astro';
 import DonutChart from '../components/DonutChart.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
 
-const navAnchors = [
-  { href: '#journey', label: 'Blood Flow' },
-  { href: '#organs', label: 'Anatomy' },
-  { href: '#ecg', label: 'ECG × Heart' },
-  { href: '#composition', label: 'Blood' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'🟦', title:'Right Atrium — Deoxygenated Return', body:'Blood returning from the body (low in O₂, high in CO₂) enters the right atrium via the superior and inferior vena cava. Pressure here is the lowest in the heart.', tags:['SA node lives here','Pacemaker','Low pressure'], info:[{label:'Source',value:'Vena cavae'},{label:'O₂ saturation',value:'~75%'},{label:'Pressure',value:'0–5 mmHg'}] },
-  { num:'02', emoji:'⬇️', title:'Right Ventricle — Pump to the Lungs', body:'Through the tricuspid valve, blood enters the right ventricle. A muscular contraction pushes it through the pulmonary valve toward the lungs.', tags:['Tricuspid valve','Pulmonary valve','Thin wall'], info:[{label:'Pumps to',value:'Pulmonary artery'},{label:'Output',value:'~70 mL/beat'},{label:'Pressure',value:'15–25 mmHg'}] },
-  { num:'03', emoji:'🫁', title:'Lungs — Gas Exchange', body:'In the pulmonary capillaries surrounding 480 million alveoli, blood drops CO₂ and picks up O₂. Now bright red and oxygenated, it returns via four pulmonary veins.', tags:['480 M alveoli','Pulmonary circulation','Gas exchange'], info:[{label:'Capillary length',value:'~1500 km'},{label:'Diffusion time',value:'<0.3 sec'},{label:'O₂ gain',value:'75% → 98%'}] },
-  { num:'04', emoji:'🟥', title:'Left Atrium — Oxygenated Return', body:'Bright red blood arrives back at the heart through four pulmonary veins, filling the left atrium.', tags:['4 pulmonary veins','Mitral valve','High O₂'], info:[{label:'Source',value:'Pulmonary veins'},{label:'O₂ saturation',value:'~98%'},{label:'Pressure',value:'8–12 mmHg'}] },
-  { num:'05', emoji:'❤️', title:'Left Ventricle — The Power Pump', body:'The thickest, strongest chamber. With ~3× the wall thickness of the right ventricle, it ejects blood through the aortic valve into the aorta, sending it to every corner of the body.', tags:['Strongest chamber','Aortic valve','High pressure'], info:[{label:'Pumps to',value:'Aorta'},{label:'Output',value:'5 L/min at rest'},{label:'Pressure',value:'120/80 mmHg'}] },
-  { num:'06', emoji:'🌐', title:'Systemic Circulation — Every Cell', body:'From the aorta, blood branches through arteries → arterioles → capillaries. Here it delivers O₂ and nutrients, collects CO₂ and waste, then returns through venules → veins → back to the right atrium.', tags:['100,000 km vessels','Capillaries 1 cell thick','Closes the loop'], info:[{label:'Total vessels',value:'100,000 km'},{label:'Capillary count',value:'~10 billion'},{label:'Loop time',value:'~60 sec at rest'}] },
-];
-
-const organs = [
-  { icon:'❤️', name:'Heart', latin:'cor', description:'A 300 g muscular pump roughly the size of your fist. Beats ~100,000 times a day, pumping 7,000 L of blood — 4 chambers, 4 valves.', stats:[{label:'Weight',value:'~300 g'},{label:'Output',value:'5 L/min'}] },
-  { icon:'🩸', name:'Arteries', latin:'arteriae', description:'Thick-walled vessels carrying high-pressure blood AWAY from the heart. Elastic walls expand and recoil with each pulse.', stats:[{label:'Largest',value:'Aorta (~2.5 cm)'},{label:'Pressure',value:'80–120 mmHg'}] },
-  { icon:'💜', name:'Veins', latin:'venae', description:'Thin-walled, low-pressure vessels carrying blood BACK to the heart. Contain one-way valves to prevent backflow against gravity.', stats:[{label:'Hold',value:'~65% of blood'},{label:'Pressure',value:'5–10 mmHg'}] },
-  { icon:'🕸️', name:'Capillaries', latin:'vasa capillaria', description:'Vessels just one cell thick — the only place where blood truly exchanges with tissues. Total surface area: ~600 m².', stats:[{label:'Diameter',value:'5–10 µm'},{label:'Count',value:'~10 billion'}] },
-  { icon:'🎯', name:'SA Node', latin:'nodus sinuatrialis', description:'The heart\'s natural pacemaker — a cluster of cells in the right atrium that fires 60–100 times/min, setting the rhythm.', stats:[{label:'Rate (rest)',value:'60–100 bpm'},{label:'Location',value:'Right atrium'}] },
-  { icon:'🔁', name:'AV Node', latin:'nodus atrioventricularis', description:'A delay station that holds the electrical signal ~100 ms — just long enough for atria to empty before ventricles fire.', stats:[{label:'Delay',value:'~100 ms'},{label:'Backup rate',value:'40–60 bpm'}] },
-];
+const entry = await getEntry('systems', 'circulatory');
+if (!entry) throw new Error('Missing content: systems/circulatory');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const ecgSegments = [
   { id:'p', label:'P wave', description:'Atrial depolarisation — both atria contract to push blood into ventricles.', duration:'~80 ms', color:'#c49a3a' },
@@ -45,40 +25,19 @@ const ecgSegments = [
   { id:'t', label:'T wave', description:'Ventricular repolarisation — ventricles relax and reset for next beat.', duration:'~160 ms', color:'#3b4d8a' },
   { id:'tp', label:'TP interval', description:'Diastole — whole heart at rest, chambers refilling with blood.', duration:'~400 ms', color:'#7a6a5e' },
 ];
-
-const tips = [
-  { emoji:'🏃', title:'Move Daily', body:'150 min/week of moderate cardio (brisk walk, swim, cycle) lowers resting heart rate, improves stroke volume, and drops cardiovascular mortality risk by 30%.' },
-  { emoji:'🧂', title:'Mind the Salt', body:'Excess sodium raises blood pressure. Aim for <2,300 mg/day. Reading food labels finds hidden sodium in bread, sauces, processed foods.' },
-  { emoji:'🚭', title:'Stay Smoke-Free', body:'Smoking damages vessel linings, raises BP, and is the single largest preventable cause of cardiovascular death. Quitting reverses much of the risk within 5 years.' },
-  { emoji:'📊', title:'Know Your Numbers', body:'BP, cholesterol (LDL, HDL, triglycerides), HbA1c, resting heart rate. Annual checkups catch silent risks early.' },
-  { emoji:'💧', title:'Hydrate', body:'Blood is 92% water. Mild dehydration thickens blood and strains the heart. 2–2.5 L/day baseline, more in heat or exercise.' },
-  { emoji:'🐟', title:'Omega-3s', body:'Oily fish 2× a week (or plant sources like flax/chia/walnuts) lowers triglycerides, reduces inflammation, and supports vessel health.' },
-];
 ---
 
-<BaseLayout title="The Human Circulatory System — A Visual Guide" systemClass="system-circulatory" navLabel="Circulatory System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Circulatory System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 03 · Circulatory"
-    titleMain="The Human"
-    titleEm="Circulatory"
-    titleSuffix="System"
-    subtitle="A muscular fist-sized pump moves 5 litres of blood every minute through 100,000 km of vessels — delivering oxygen, fuel, hormones, and immunity to every one of your 37 trillion cells."
-    stats={[
-      { value: '5 L', label: 'Blood Volume' },
-      { value: '100k km', label: 'Total Vessels' },
-      { value: '~100k', label: 'Beats / Day' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/circulatory.svg" alt="Anatomical illustration of the human circulatory system" maxWidth="300px"
-      credit='Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons · hover/tap a dot'
-      hotspots={[
-        { x:'47%', y:'30%', label:'Heart', desc:'Pumps 5 L/min through 100,000 km of vessels' },
-        { x:'52%', y:'17%', label:'Carotid Arteries', desc:'Carry blood up to the brain' },
-        { x:'62%', y:'50%', label:'Arteries', desc:'Oxygen-rich blood away from the heart' },
-        { x:'38%', y:'50%', label:'Veins', desc:'Return blood to the heart' },
-      ]}
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -93,9 +52,16 @@ const tips = [
         highlight="One-Minute Circuit"
         body="A drop of blood completes the full loop in about 60 seconds at rest. Here's the path it takes."
       />
-      <div class="journey-list">
-        {journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}
-      </div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -471,14 +437,7 @@ const tips = [
         highlight="Measured"
       />
       <div class="facts-row">
-        <FactCard label="Heart rate (rest)" value="60–100" description="Beats per minute in a healthy adult at rest. Athletes can reach 40s." tone="rose" />
-        <FactCard label="Stroke volume" value="~70 mL" description="Blood ejected per beat from the left ventricle." />
-        <FactCard label="Cardiac output" value="5 L/min" description="At rest. Can quadruple during intense exercise." tone="rose" />
-        <FactCard label="BP (normal)" value="120/80" description="Systolic / diastolic in mmHg. Anything sustained over 140/90 is hypertension." tone="amber" />
-        <FactCard label="Vessel length" value="100,000 km" description="Laid end to end, your vessels wrap the Earth more than twice." tone="accent2" />
-        <FactCard label="RBC lifespan" value="~120 days" description="Then they're recycled in the spleen. The body makes 2 million new ones every second." />
-        <FactCard label="Capillary count" value="~10 B" description="Each only 1 cell thick. Total surface area: ~600 m²." tone="gold" />
-        <FactCard label="Heart weight" value="~300 g" description="Roughly the size of your closed fist." tone="rose" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
       </div>
     </div>
   </section>
@@ -496,6 +455,27 @@ const tips = [
       <div class="tips-grid">
         {tips.map(t => <TipCard {...t} />)}
       </div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 

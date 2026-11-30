@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "id": "reproductive",
+    "order": 10,
+    "systemClass": "system-reproductive",
+    "navLabel": "Reproductive System"
+  },
+  "navAnchors": [
+    { "href": "#anatomy", "label": "Anatomy" },
+    { "href": "#cycle", "label": "Cycle" },
+    { "href": "#fertilization", "label": "Fertilisation" },
+    { "href": "#pregnancy", "label": "Pregnancy" },
+    { "href": "#tips", "label": "Tips" }
+  ],
+  "hero": {
+    "eyebrow": "⬡ System 10 · Reproductive",
+    "titleMain": "The Human",
+    "titleEm": "Reproductive",
+    "titleSuffix": "System",
+    "subtitle": "The only body system designed not for the individual, but for the next generation — gonads, gametes, and the hormonal architecture that shapes the body across a lifetime.",
+    "stats": [
+      { "value": "23", "label": "Chromosomes / gamete" },
+      { "value": "~28", "label": "Day cycle" },
+      { "value": "~74", "label": "Days per sperm" }
+    ],
+    "anatomy": {
+      "src": "/anatomy/reproductive.jpg",
+      "alt": "Illustration of the female reproductive system",
+      "maxWidth": "300px",
+      "credit": "US National Cancer Institute · public domain · Wikimedia Commons"
+    }
+  },
+  "journeys": [
+    {
+      "track": "Female · Egg's Path",
+      "steps": [
+        {
+          "id": "ovary",
+          "num": "F1",
+          "emoji": "🌸",
+          "title": "Ovary — Egg Released",
+          "body": "Each month an ovary releases one mature egg (oocyte) during <strong>ovulation</strong> — around day 14 of the cycle. The egg lives ~24 hours.",
+          "tags": ["Ovulation", "~24h egg lifespan"],
+          "info": [
+            { "label": "Total eggs at birth", "value": "~1 M" },
+            { "label": "Released per cycle", "value": "1" }
+          ]
+        },
+        {
+          "id": "fallopian-tube",
+          "num": "F2",
+          "emoji": "➰",
+          "title": "Fallopian Tube — Transport",
+          "body": "The fimbriae of the fallopian tube sweep the egg in. Cilia and muscular contractions move it slowly toward the uterus over ~5 days.",
+          "tags": ["Fimbriae", "Cilia", "5-day transit"],
+          "info": [
+            { "label": "Length", "value": "~10 cm" }
+          ]
+        },
+        {
+          "id": "uterus",
+          "num": "F3",
+          "emoji": "🏠",
+          "title": "Uterus — The Nest",
+          "body": "A muscular organ the size of a pear (non-pregnant), 7 cm long. Its inner lining (endometrium) thickens each month to receive a fertilised egg.",
+          "tags": ["Endometrium", "7 cm"],
+          "info": [
+            { "label": "Capacity (pregnant)", "value": "up to 5 L" }
+          ]
+        },
+        {
+          "id": "cervix-vagina",
+          "num": "F4",
+          "emoji": "⬇️",
+          "title": "Cervix → Vagina",
+          "body": "The cervix is the gateway. Its mucus changes through the cycle: thick most days, thin and stretchy around ovulation (more passable to sperm).",
+          "tags": ["Cervical mucus", "Cycle-dependent"],
+          "info": [
+            { "label": "Cervix length", "value": "~3 cm" },
+            { "label": "Vagina length", "value": "~10 cm" }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "Male · Sperm's Path",
+      "steps": [
+        {
+          "id": "testes",
+          "num": "M1",
+          "emoji": "🥚",
+          "title": "Testes — Sperm Production",
+          "body": "Two testes housed in the scrotum (outside body cavity, 2°C cooler). Produce ~1500 sperm per second through <em>spermatogenesis</em>, which takes ~74 days per sperm.",
+          "tags": ["1500/sec", "74 days/sperm"],
+          "info": [
+            { "label": "Daily output", "value": "~100 M" },
+            { "label": "Optimal temp", "value": "~34°C" }
+          ]
+        },
+        {
+          "id": "epididymis",
+          "num": "M2",
+          "emoji": "🌀",
+          "title": "Epididymis — Maturation",
+          "body": "A 6-metre coiled tube on the back of each testis where sperm mature for 2–3 weeks, gaining the ability to swim and fertilise.",
+          "tags": ["Maturation", "Storage"],
+          "info": [
+            { "label": "Length", "value": "~6 m coiled" },
+            { "label": "Sperm storage", "value": "days–weeks" }
+          ]
+        },
+        {
+          "id": "vas-deferens",
+          "num": "M3",
+          "emoji": "📏",
+          "title": "Vas Deferens — The Highway",
+          "body": "A 30 cm muscular tube that transports sperm from epididymis up to the urethra during ejaculation. Cut here for a vasectomy.",
+          "tags": ["Vasectomy site", "30 cm"],
+          "info": [
+            { "label": "Length", "value": "~30 cm" }
+          ]
+        },
+        {
+          "id": "glands-urethra",
+          "num": "M4",
+          "emoji": "💧",
+          "title": "Glands → Urethra",
+          "body": "Three glands (seminal vesicles, prostate, bulbourethral) add fluids that nourish and protect sperm — making <em>semen</em>. Final exit through the urethra.",
+          "tags": ["Seminal vesicles", "Prostate"],
+          "info": [
+            { "label": "Ejaculate vol.", "value": "2–5 mL" },
+            { "label": "Sperm count", "value": "~200 M" }
+          ]
+        }
+      ]
+    }
+  ],
+  "organs": [
+    {
+      "id": "ovaries",
+      "icon": "🌸",
+      "name": "Ovaries",
+      "latin": "ovaria",
+      "description": "Pair of almond-sized organs producing eggs and the female sex hormones oestrogen + progesterone.",
+      "stats": [
+        { "label": "Pair", "value": "Yes" },
+        { "label": "Eggs at birth", "value": "~1 M" }
+      ]
+    },
+    {
+      "id": "uterus",
+      "icon": "🏠",
+      "name": "Uterus",
+      "latin": "uterus",
+      "description": "Pear-shaped muscular organ where a fertilised egg implants and a fetus grows. Lining sheds monthly as menstruation.",
+      "stats": [
+        { "label": "Length", "value": "~7 cm" },
+        { "label": "Wall", "value": "Myometrium (muscle)" }
+      ]
+    },
+    {
+      "id": "fallopian-tubes",
+      "icon": "🌷",
+      "name": "Fallopian Tubes",
+      "latin": "tubae uterinae",
+      "description": "Connect ovaries to uterus. Fertilisation normally happens here. Cilia + peristalsis move the egg.",
+      "stats": [
+        { "label": "Length", "value": "~10 cm" },
+        { "label": "Site of fertilisation", "value": "Yes" }
+      ]
+    },
+    {
+      "id": "testes",
+      "icon": "🥚",
+      "name": "Testes",
+      "latin": "testes",
+      "description": "Pair of sperm- and testosterone-producing organs housed in the scrotum. Need to be 2°C cooler than body temperature.",
+      "stats": [
+        { "label": "Daily sperm", "value": "~100 M" },
+        { "label": "Temp", "value": "~34°C" }
+      ]
+    },
+    {
+      "id": "epididymis",
+      "icon": "🌀",
+      "name": "Epididymis",
+      "latin": "epididymis",
+      "description": "A coiled tube where sperm mature and are stored before being released during ejaculation.",
+      "stats": [
+        { "label": "Length", "value": "~6 m coiled" },
+        { "label": "Maturation", "value": "~2–3 weeks" }
+      ]
+    },
+    {
+      "id": "prostate",
+      "icon": "🧪",
+      "name": "Prostate",
+      "latin": "prostata",
+      "description": "A walnut-sized gland surrounding the urethra in males. Produces alkaline fluid that protects sperm.",
+      "stats": [
+        { "label": "Size", "value": "Walnut" },
+        { "label": "% of semen", "value": "~30%" }
+      ]
+    }
+  ],
+  "facts": [
+    { "label": "Sperm / day", "value": "~100 M", "description": "Continuously produced from puberty until death." },
+    { "label": "Eggs at birth", "value": "~1 M", "description": "Drops to ~400k by puberty. Only ~400 ovulate over a lifetime.", "tone": "rose" },
+    { "label": "Sperm lifespan", "value": "3–5 days", "description": "In the female reproductive tract — egg lifespan is just ~24 hours.", "tone": "amber" },
+    { "label": "Cycle length", "value": "21–35 d", "description": "Normal range. 28 is the textbook average, but variation is normal.", "tone": "rose" },
+    { "label": "Spermatogenesis", "value": "~74 days", "description": "Time from stem cell to mature sperm.", "tone": "accent2" },
+    { "label": "Pregnancy", "value": "~40 weeks", "description": "From start of last period. 38 weeks from conception.", "tone": "rose" },
+    { "label": "Chromosomes", "value": "23 + 23", "description": "Each gamete is haploid; fertilisation restores 46 (23 pairs).", "tone": "gold" },
+    { "label": "Monthly fertility", "value": "~20%", "description": "A young healthy couple's chance per cycle. Declines with age.", "tone": "accent2" }
+  ],
+  "tips": [
+    { "emoji": "🛡️", "title": "Safe Sex", "body": "Condoms remain the only contraception that also prevents STIs. Combine methods for higher efficacy. Discuss long-acting reversible options (IUD, implant) for reliability." },
+    { "emoji": "📅", "title": "Screenings", "body": "Pap test (cervical, every 3–5 years 21–65), STI testing if sexually active, prostate exam discussion 50+. Catch issues early." },
+    { "emoji": "🥦", "title": "Diet & Weight", "body": "Healthy weight supports balanced sex hormones. Both very low and very high body fat disrupt cycles + fertility." },
+    { "emoji": "😴", "title": "Sleep", "body": "Sleep is when growth hormone, testosterone, and most reproductive hormones are secreted. Chronic deprivation suppresses them all." },
+    { "emoji": "🚭", "title": "No Smoking", "body": "Smoking is linked to lower fertility, earlier menopause, erectile dysfunction, and pregnancy complications." },
+    { "emoji": "🧘", "title": "Stress & Pelvic Health", "body": "Chronic stress raises cortisol → suppresses sex hormones. Pelvic floor exercises (Kegels) support continence and sexual function for all genders." }
+  ]
+}

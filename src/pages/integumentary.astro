@@ -11,6 +11,12 @@ import CrossSection from '../components/CrossSection.astro';
 import LayerStack from '../components/LayerStack.astro';
 import Timeline from '../components/Timeline.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import QuizDeck from '../components/QuizDeck.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('systems', 'integumentary');
+if (!entry) throw new Error('Missing content: systems/integumentary');
+const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const thermoSegments = [
   { id:'t-hot-dilate', label:'Too hot — vasodilation', description:'Skin blood vessels widen, bringing warm blood close to the surface so heat radiates away. Skin flushes red.', duration:'Hot', color:'#c24e4e' },
@@ -19,59 +25,19 @@ const thermoSegments = [
   { id:'t-cold-constrict', label:'Too cold — vasoconstriction', description:'Skin vessels narrow, keeping warm blood deep in the core. Skin pales and cools to reduce heat loss.', duration:'Cold', color:'#3b4d8a' },
   { id:'t-cold-shiver', label:'Too cold — shiver + goosebumps', description:'Muscles shiver to generate heat (up to 5× resting metabolism). Tiny muscles raise hairs (goosebumps) — a leftover from furrier ancestors.', duration:'Cold', color:'#6d3f6b' },
 ];
-
-const navAnchors = [
-  { href: '#journey', label: 'Skin Layers' },
-  { href: '#crosssection', label: 'Cross-Section' },
-  { href: '#thermo', label: 'Temperature' },
-  { href: '#wound', label: 'Wound Healing' },
-  { href: '#tips', label: 'Tips' },
-];
-
-const journey = [
-  { num:'01', emoji:'🛡️', title:'Epidermis — The Outer Wall', body:'The outermost layer, 0.05–1.5 mm thick. Five sub-layers in thick skin. Renews itself every ~28 days. Contains keratinocytes (95%), melanocytes (pigment), Langerhans cells (immune), and Merkel cells (touch).', tags:['No blood vessels','28-day turnover','Keratinocytes'], info:[{label:'Thickness',value:'0.05–1.5 mm'},{label:'Sub-layers',value:'5'},{label:'Renewal',value:'~28 days'}] },
-  { num:'02', emoji:'🏗️', title:'Dermis — The Engineered Layer', body:'The thick middle layer. Houses blood vessels, nerves, hair follicles, sweat glands, sebaceous glands, and collagen + elastin fibres that give skin strength and elasticity.', tags:['Blood vessels','Nerve endings','Glands + follicles'], info:[{label:'Thickness',value:'1.5–4 mm'},{label:'Contains',value:'Vessels, nerves, glands'}] },
-  { num:'03', emoji:'🌡️', title:'Hypodermis — Insulation & Padding', body:'The subcutaneous fat layer beneath dermis. Insulates against cold, cushions against impact, stores energy. Thickness varies widely across the body.', tags:['Subcutaneous fat','Insulation','Energy store'], info:[{label:'Function',value:'Insulation + cushion'},{label:'Composition',value:'Mostly adipose tissue'}] },
-  { num:'04', emoji:'💧', title:'Sweat Glands — Cooling', body:'~3 million sweat glands. Eccrine glands (everywhere) release watery sweat for temperature regulation. Apocrine glands (armpits, groin) release thicker, odor-prone sweat.', tags:['~3 M glands','Eccrine + apocrine'], info:[{label:'Glands',value:'~3 M'},{label:'Output',value:'up to 10 L/day (extreme heat)'}] },
-  { num:'05', emoji:'💆', title:'Sebaceous Glands — Lubrication', body:'Open into hair follicles. Secrete <em>sebum</em> — an oily mixture that waterproofs skin and hair. Most active during puberty (acne).', tags:['Sebum','Waterproofing','Hair follicles'], info:[{label:'Most active',value:'Puberty'},{label:'Location',value:'Skin + scalp'}] },
-];
-
-const organs = [
-  { icon:'🛡️', name:'Epidermis', latin:'epidermis', description:'The waterproof, antimicrobial barrier. Five layers in thick skin; renews itself every 28 days.', stats:[{label:'Layers',value:'5'},{label:'Turnover',value:'~28 days'}] },
-  { icon:'🏗️', name:'Dermis', latin:'dermis', description:'The structural layer — collagen + elastin scaffolding holding vessels, nerves, glands, and follicles.', stats:[{label:'Strength',value:'Collagen 70%'},{label:'Elasticity',value:'Elastin'}] },
-  { icon:'🧬', name:'Melanocytes', latin:'melanocytes', description:'Pigment-producing cells in the deepest epidermis. Transfer melanin to keratinocytes for UV protection.', stats:[{label:'Density',value:'~1500/mm²'},{label:'Same in all races',value:'Yes — varies in output'}] },
-  { icon:'💧', name:'Sweat Glands', latin:'glandulae sudoriferae', description:'~3 million glands. Eccrine for thermoregulation, apocrine in armpits/groin.', stats:[{label:'Count',value:'~3 M'},{label:'Types',value:'2'}] },
-  { icon:'💆', name:'Sebaceous Glands', latin:'glandulae sebaceae', description:'Open into hair follicles. Make sebum — oily, waterproof, antibacterial.', stats:[{label:'Located',value:'Most skin'},{label:'Most dense',value:'Face, scalp'}] },
-  { icon:'🦰', name:'Hair Follicles', latin:'folliculi pili', description:'~5 million on the body — only palms, soles, and lips lack them. Hair growth cycles: 2–7 years on the scalp.', stats:[{label:'Body total',value:'~5 M'},{label:'Scalp',value:'~100k'}] },
-];
-
-const tips = [
-  { emoji:'☀️', title:'SPF Daily', body:'Daily broad-spectrum SPF 30+ even on cloudy days reduces skin cancer, photoaging, and pigmentation. Reapply every 2 hours in direct sun.' },
-  { emoji:'💧', title:'Hydrate', body:'Topical moisturisers + adequate water support skin barrier function. Look for ceramides, hyaluronic acid, glycerin.' },
-  { emoji:'😴', title:'Sleep', body:'Skin barrier repair peaks at night. Chronic sleep deprivation increases trans-epidermal water loss and visible aging.' },
-  { emoji:'🧼', title:'Gentle Cleansing', body:'Hot showers, harsh soaps, and aggressive scrubbing damage the skin barrier. Lukewarm water, pH-balanced cleanser, pat dry.' },
-  { emoji:'🌅', title:'Avoid Peak Sun', body:'UV is strongest 10am–4pm. Hats, shade, long sleeves are more reliable than sunscreen alone. Avoid tanning beds entirely.' },
-  { emoji:'🔍', title:'Mole Checks', body:'Annual full-skin self-exams. Watch for ABCDE: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolution. See a derm if anything changes.' },
-];
 ---
 
-<BaseLayout title="The Human Integumentary System — A Visual Guide" systemClass="system-integumentary" navLabel="Integumentary System" navAnchors={navAnchors}>
+<BaseLayout title="The Human Integumentary System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
-    eyebrow="⬡ System 11 · Integumentary"
-    titleMain="The Human"
-    titleEm="Integumentary"
-    titleSuffix="System"
-    subtitle="Two square metres of skin — your largest organ. A waterproof barrier, a temperature regulator, a sense organ, a vitamin D factory. Renewed entirely every month."
-    stats={[
-      { value: '~2 m²', label: 'Skin Area' },
-      { value: '~28 d', label: 'Turnover' },
-      { value: '1.5 kg', label: 'Shed / year' },
-    ]}
+    eyebrow={hero.eyebrow}
+    titleMain={hero.titleMain}
+    titleEm={hero.titleEm}
+    titleSuffix={hero.titleSuffix}
+    subtitle={hero.subtitle}
+    stats={hero.stats}
   >
-    <AnatomyImage src="/anatomy/integumentary.jpg" alt="Cross-section illustration of human skin" maxWidth="340px"
-      credit='Don Bliss, US National Cancer Institute · public domain · Wikimedia Commons'
-    />
+    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
   </Hero>
 
   <div class="hr"></div>
@@ -80,7 +46,16 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="01" tagline="Layer by Layer" title="The Skin's Five Functional Stations" highlight="Five Stations"
         body="Skin is not one thing — it's a layered city, each level doing different jobs." />
-      <div class="journey-list">{journey.map((s, i) => <JourneyStep {...s} isLast={i === journey.length - 1} />)}</div>
+      {journeys.map(g => (
+        <>
+          {g.track && <h3 class="path-title">{g.track}</h3>}
+          <div class="journey-list">
+            {g.steps.map((step, i) => (
+              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
+            ))}
+          </div>
+        </>
+      ))}
     </div>
   </section>
 
@@ -412,14 +387,7 @@ const tips = [
     <div class="wrap">
       <SectionHeader chapter="08" tagline="By the Numbers" title="Integumentary System, Measured" highlight="Measured" />
       <div class="facts-row">
-        <FactCard label="Total area" value="~2 m²" description="Surface area of an adult's skin — the body's largest organ." />
-        <FactCard label="Weight" value="~4 kg" description="Skin accounts for about 16% of body weight." tone="amber" />
-        <FactCard label="Renewal" value="~28 d" description="The epidermis completely replaces itself every 4 weeks." tone="gold" />
-        <FactCard label="Sheds / year" value="~1.5 kg" description="Dead skin cells make up a major share of household dust." tone="rose" />
-        <FactCard label="Sweat / day" value="0.5–1 L" description="Up to 10 L in extreme heat or heavy exercise." tone="accent2" />
-        <FactCard label="Hair on head" value="~100k" description="Total body hair ~5 million. Only palms, soles, lips lack follicles." />
-        <FactCard label="Hair growth" value="~1 cm/mo" description="Scalp hair grows ~1 cm/month; nails grow ~3 mm/month." tone="amber" />
-        <FactCard label="Cells/cm²" value="~1500" description="Approximate sensory receptor density on fingertips — among the highest in the body." tone="accent2" />
+        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} />)}
       </div>
     </div>
   </section>
@@ -429,6 +397,27 @@ const tips = [
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Skin" highlight="Your Skin"
         body="Skin reflects total-body health, and many skin conditions respond strongly to sleep, sun protection, hydration, and gentle care." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+    </div>
+  </section>
+
+  <div class="hr"></div>
+
+  <!-- TEST YOURSELF -->
+  <section id="test">
+    <div class="wrap">
+      <SectionHeader
+        tagline="Test Yourself"
+        title="Active Recall — Quiz & Flashcards"
+        highlight="Active Recall"
+        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+      />
+      <QuizDeck
+        systemName={meta.navLabel}
+        storageKey={meta.id}
+        organs={organs}
+        facts={facts}
+        journeys={journeys}
+      />
     </div>
   </section>
 
