@@ -1,4 +1,8 @@
 ---
+import BodyMap from './BodyMap.astro';
+import { bodySystems, type SystemId } from '../data/body-map';
+const routeId = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const currentSystem = Object.prototype.hasOwnProperty.call(bodySystems, routeId) ? routeId as SystemId : undefined;
 export interface Props {
   label: string;
   anchors?: { href: string; label: string }[];
@@ -28,15 +32,20 @@ const systems = [
       {anchors.map(a => <li><a href={a.href}>{a.label}</a></li>)}
     </ul>
   )}
+  <div class="nav-tools">
+    {currentSystem && <span class="nav-locator" aria-hidden="true"><BodyMap mode="locator" system={currentSystem} width={21.6} /></span>}
   <details class="systems-switcher">
     <summary>Systems ↓</summary>
     <ul>
       {systems.map(s => <li><a href={s.slug}>{s.label}</a></li>)}
     </ul>
   </details>
+  </div>
 </nav>
 
 <style>
+  .nav-tools { display:flex; align-items:center; gap:.6rem; flex-shrink:0; }
+  .nav-locator { display:block; width:21.6px; height:36px; pointer-events:none; }
   .site-nav {
     position:fixed; top:0; left:0; right:0; z-index:300;
     background:rgba(250,246,239,.92); backdrop-filter:blur(16px);
@@ -46,7 +55,7 @@ const systems = [
   }
   .nav-logo {
     font-family:var(--serif); font-size:1.05rem; color:var(--accent);
-    font-style:italic; white-space:nowrap;
+    font-style:italic; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis;
   }
   .nav-anchors {
     display:flex; gap:1.6rem; list-style:none;
@@ -54,7 +63,7 @@ const systems = [
   }
   .nav-anchors a {
     font-size:.78rem; color:var(--muted); text-decoration:none;
-    letter-spacing:.04em; transition:color .2s; font-weight:500;
+    letter-spacing:.04em; font-weight:500;
   }
   .nav-anchors a:hover { color:var(--accent); }
 
@@ -67,7 +76,6 @@ const systems = [
     text-transform:uppercase; letter-spacing:.12em;
     padding:.4rem .8rem; border:1px solid var(--border); border-radius:30px;
     background:var(--cream2);
-    transition:.2s;
   }
   .systems-switcher summary::-webkit-details-marker { display:none; }
   .systems-switcher summary:hover { color:var(--accent); border-color:var(--accent-border); }
@@ -82,12 +90,13 @@ const systems = [
   .systems-switcher li a {
     display:block; padding:.45rem .8rem; border-radius:8px;
     font-size:.82rem; color:var(--text); text-decoration:none;
-    transition:.15s;
   }
   .systems-switcher li a:hover { background:var(--accent-soft); color:var(--accent); }
 
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+
   @media (max-width:800px) {
-    .site-nav { padding:0 1.2rem; }
+    .site-nav { padding:0 1.2rem; gap:.6rem; }
     .nav-anchors { display:none; }
   }
 </style>
