@@ -1,0 +1,66 @@
+---
+/** One line weight and viewBox across the atlas. Decorative; adjacent text supplies the name. */
+export interface Props { name?: string; symbol?: string; size?: number; x?: number; y?: number }
+const { name = '', symbol = '', size = 32, x, y } = Astro.props;
+const shapes: Record<string,string> = {
+  heart:'M12 21C8 17 2 13 2 8A5 5 0 0 1 12 6A5 5 0 0 1 22 8C22 13 16 17 12 21Z',
+  lungs:'M12 2V11M12 7L8 11M12 7L16 11M8 5C4 6 2 13 2 18Q2 22 9 19V6ZM16 5C20 6 22 13 22 18Q22 22 15 19V6Z',
+  brain:'M12 4C8 0 5 3 5 6C1 6 1 12 4 13C0 18 6 23 10 20L12 18L14 20C18 23 24 18 20 13C23 12 23 6 19 6C19 3 16 0 12 4V18M6 9L9 11L7 15M18 9L15 11L17 15',
+  bone:'M7 4Q3 0 2 4Q0 8 5 9L15 19Q16 24 20 22Q24 21 20 17L10 7Q10 2 7 4Z',
+  muscle:'M4 17Q4 9 9 7L13 3L17 5L14 8L11 7L9 12Q15 9 19 12Q24 17 18 20Q8 24 4 17Z',
+  stomach:'M11 2V9Q8 8 6 10Q1 13 5 19Q9 24 15 20Q23 14 19 7Q17 4 14 8V2M7 17L6 22',
+  kidney:'M11 5Q5 0 3 7Q0 16 5 21Q10 25 12 18Q13 15 9 13Q6 11 10 9Q12 8 11 5ZM12 12Q18 10 18 15V23',
+  gland:'M12 2V8M12 8L5 12M12 8L19 12M12 8V17M5 12A3 3 0 1 0 5 18A3 3 0 1 0 5 12M19 12A3 3 0 1 0 19 18A3 3 0 1 0 19 12M12 17V23',
+  shield:'M12 2L21 6V12Q21 19 12 23Q3 19 3 12V6ZM7 12L11 16L17 9',
+  skin:'M2 6Q6 3 10 6T22 6V21H2ZM2 11H22M2 16H22M7 6V1M17 6V2',
+  uterus:'M9 10Q7 5 2 7Q0 11 4 11M15 10Q17 5 22 7Q24 11 20 11M9 9Q12 7 15 9L14 15L13 17V23H11V17L10 15Z',
+  drop:'M12 2Q2 12 3 16A9 9 0 0 0 21 16Q22 12 12 2ZM7 15Q6 19 10 20',
+  leaf:'M4 20Q0 7 21 3Q24 23 4 20ZM4 20L16 8M9 15V9M9 15H16',
+  moon:'M20 17A10 10 0 1 1 8 3A10 10 0 0 0 20 17Z',
+  sun:'M12 6A6 6 0 1 0 12 18A6 6 0 1 0 12 6M12 1V3M12 21V23M1 12H3M21 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',
+  snowflake:'M12 1V23M2 6L22 18M2 18L22 6M8 3L12 7L16 3M8 21L12 17L16 21M2 10L7 9L6 4M18 20L17 15L22 14M6 20L7 15L2 14M22 10L17 9L18 4',
+  clock:'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 6V12L17 15',
+  activity:'M1 12H6L9 4L14 20L17 12H23',
+  plate:'M12 5A7 7 0 1 0 12 19A7 7 0 1 0 12 5M1 3V10M4 3V10M1 7H4M3 10V22M22 3V22',
+  magnify:'M10 2A8 8 0 1 0 10 18A8 8 0 1 0 10 2M16 16L23 23',
+  cells:'M8 2A6 6 0 1 0 8 14A6 6 0 1 0 8 2M8 6A2 2 0 1 0 8 10A2 2 0 1 0 8 6M17 11A5 5 0 1 0 17 21A5 5 0 1 0 17 11',
+  book:'M12 5Q6 1 2 4V20Q6 17 12 21Q18 17 22 20V4Q18 1 12 5V21',
+  eye:'M1 12Q12 0 23 12Q12 24 1 12ZM12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8',
+  arrow:'M3 12H21M15 6L21 12L15 18',
+  lips:'M2 12Q7 5 12 8Q17 5 22 12Q12 22 2 12ZM2 12Q12 14 22 12',
+  intestine:'M4 3H18Q23 3 22 8V19Q22 23 17 22H6Q1 22 2 17V7Q2 3 4 3ZM7 7H16Q19 7 18 10L7 12Q4 14 8 16H17M7 19H17',
+  warning:'M12 2L23 22H1ZM12 8V14M12 18V19',
+  hinge:'M5 2V9Q12 16 19 9V2M12 14V22M8 11A4 4 0 1 0 16 11',
+  ball:'M12 2A5 5 0 1 0 12 12A5 5 0 1 0 12 2M12 12V23M3 7Q3 20 12 20Q21 20 21 7',
+  pivot:'M9 2H15V22H9ZM3 8Q12 3 21 8Q24 12 21 16M21 8L18 6M21 8L19 11',
+  saddle:'M2 7Q7 13 12 7Q17 1 22 7M2 17Q7 11 12 17Q17 23 22 17M7 6V18M17 6V18',
+  plane:'M3 7L16 3L22 7L9 11ZM3 15L16 11L22 15L9 19ZM6 23H18M15 21L18 23L15 25',
+  condyloid:'M12 3C1 3 1 13 12 13C23 13 23 3 12 3ZM2 11Q2 20 12 20Q22 20 22 11M12 20V23'
+};
+const joint = /ball/i.test(name) ? 'ball' : /hinge/i.test(name) ? 'hinge' : /pivot/i.test(name) ? 'pivot' : /saddle/i.test(name) ? 'saddle' : /plane \(/i.test(name) ? 'plane' : /condyloid/i.test(name) ? 'condyloid' : '';
+const byName: [RegExp,string][] = [
+  [/brain|nervous|neuron|cerebell|hypothalam|pituitary/i,'brain'], [/heart|cardiac|circulat/i,'heart'],
+  [/lung|respirat|bronch|alveol|trachea|diaphragm/i,'lungs'], [/kidney|urinary|nephron|ureter/i,'kidney'],
+  [/bone|skeletal|skull|spine|rib|femur|pelvis|joint/i,'bone'], [/muscl|bicep|tricep|quad|glute/i,'muscle'],
+  [/stomach|digestive/i,'stomach'], [/intestin|colon|rectum/i,'intestine'],
+  [/endocrine|gland|thyroid|adrenal|pancreas/i,'gland'], [/immune|lymph|barrier/i,'shield'],
+  [/reproduct|ovari|uterus|testes|gonad/i,'uterus'], [/skin|hair|nail|integument/i,'skin'],
+  [/sleep|rest|melatonin/i,'moon'], [/sun|light|vitamin d/i,'sun'], [/water|hydrat/i,'drop'],
+  [/exercise|move|strength|cardio|stretch|posture/i,'activity'], [/food|protein|meal|chew/i,'plate'],
+  [/fibre|fiber|vegetable|plant/i,'leaf'], [/screen|check|monitor/i,'magnify'],
+];
+const bySymbol: Record<string,string> = {
+  '❤️':'heart','💜':'heart','🫁':'lungs','🧠':'brain','🦴':'bone','💀':'bone','💪':'muscle','🦵':'muscle',
+  '💧':'drop','🩸':'drop','🌙':'moon','😴':'moon','☀️':'sun','🌅':'sun','⏰':'clock','📅':'clock',
+  '🛡️':'shield','💉':'shield','🚭':'shield','🧼':'shield','⚠️':'warning','🚨':'warning',
+  '🌾':'leaf','🥦':'leaf','🌿':'leaf','🌱':'leaf','🥗':'leaf','🥣':'plate','🍽️':'plate','🥩':'plate','🥛':'plate','🐟':'plate',
+  '👄':'lips','👅':'lips','🌀':'intestine','🧪':'gland','⚗️':'gland','🫘':'kidney',
+  '📚':'book','🔍':'magnify','🔬':'magnify','👁️':'eye','🏃':'activity','🏋️':'activity','⚡':'activity',
+  '⬇️':'arrow','🔽':'arrow','➡️':'arrow','🔁':'arrow'
+};
+const kind = (shapes[name] ? name : joint) || byName.find(([pattern]) => pattern.test(name))?.[1] || bySymbol[symbol] || 'cells';
+---
+<svg class="line-icon" viewBox="0 0 24 26" width={size} height={size} style={`width:${size}px;height:${size}px`} x={x} y={y} aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d={shapes[kind]} />
+</svg>
+<style>.line-icon { display:inline-block; flex:none; vertical-align:middle; color:var(--accent-text); }</style>

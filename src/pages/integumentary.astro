@@ -1,4 +1,6 @@
 ---
+import LineIcon from '../components/LineIcon.astro';
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -79,7 +81,7 @@ const thermoSegments = [
         highlight="37°C"
         body="Your skin is a living thermostat. Hover a state — or press Play — to see how blood vessels, sweat glands, and hair respond to keep your core temperature steady."
       />
-      <SyncedDiagram
+      <SyncedDiagram mode="states" stateTrace
         title="Thermoregulation in action"
         caption="Two opposing strategies: shed heat when hot (widen vessels, sweat) and conserve it when cold (narrow vessels, shiver)."
         segments={thermoSegments}
@@ -89,32 +91,32 @@ const thermoSegments = [
         playLabel="Play hot → cold"
         hint="Hover a state (hot → neutral → cold) or press Play. The skin cross-section shows vessels widening/narrowing, sweat appearing, and hairs standing up."
       >
-        <svg slot="trace" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="trace" width={400} height={220}><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
           <!-- Thermometer -->
           <rect x="180" y="20" width="20" height="150" rx="10" fill="#fff" stroke="#7a6a5e" stroke-width="2"/>
           <circle cx="190" cy="180" r="22" fill="#fff" stroke="#7a6a5e" stroke-width="2"/>
           <!-- Mercury level varies -->
-          <g data-segment="t-hot-dilate"><rect x="184" y="40" width="12" height="135" fill="#c24e4e"/><circle cx="190" cy="180" r="16" fill="#c24e4e"/><text x="240" y="60" font-size="11" font-family="monospace" fill="#c24e4e">HOT</text></g>
-          <g data-segment="t-hot-sweat"><rect x="184" y="50" width="12" height="125" fill="#c8681a"/><circle cx="190" cy="180" r="16" fill="#c8681a"/><text x="240" y="70" font-size="11" font-family="monospace" fill="#c8681a">HOT</text></g>
-          <g data-segment="t-neutral"><rect x="184" y="95" width="12" height="80" fill="#2a8a72"/><circle cx="190" cy="180" r="16" fill="#2a8a72"/><text x="230" y="110" font-size="11" font-family="monospace" fill="#2a8a72">37°C</text></g>
-          <g data-segment="t-cold-constrict"><rect x="184" y="130" width="12" height="45" fill="#3b4d8a"/><circle cx="190" cy="180" r="16" fill="#3b4d8a"/><text x="235" y="150" font-size="11" font-family="monospace" fill="#3b4d8a">COLD</text></g>
-          <g data-segment="t-cold-shiver"><rect x="184" y="140" width="12" height="35" fill="#6d3f6b"/><circle cx="190" cy="180" r="16" fill="#6d3f6b"/><text x="235" y="165" font-size="11" font-family="monospace" fill="#6d3f6b">COLD</text></g>
+          <g data-segment="t-hot-dilate"><rect x="184" y="40" width="12" height="135" fill="#c24e4e"/><circle cx="190" cy="180" r="16" fill="#c24e4e"/><text x="240" y="60" font-size="12" font-family="monospace" fill="var(--text)">HOT</text></g>
+          <g data-segment="t-hot-sweat"><rect x="184" y="50" width="12" height="125" fill="#c8681a"/><circle cx="190" cy="180" r="16" fill="#c8681a"/><text x="240" y="70" font-size="12" font-family="monospace" fill="var(--text)">HOT</text></g>
+          <g data-segment="t-neutral"><rect x="184" y="95" width="12" height="80" fill="#2a8a72"/><circle cx="190" cy="180" r="16" fill="#2a8a72"/><text x="230" y="110" font-size="12" font-family="monospace" fill="var(--text)">37°C</text></g>
+          <g data-segment="t-cold-constrict"><rect x="184" y="130" width="12" height="45" fill="#3b4d8a"/><circle cx="190" cy="180" r="16" fill="#3b4d8a"/><text x="235" y="150" font-size="12" font-family="monospace" fill="var(--text)">COLD</text></g>
+          <g data-segment="t-cold-shiver"><rect x="184" y="140" width="12" height="35" fill="#6d3f6b"/><circle cx="190" cy="180" r="16" fill="#6d3f6b"/><text x="235" y="165" font-size="12" font-family="monospace" fill="var(--text)">COLD</text></g>
           <!-- Scale ticks -->
           <g stroke="#7a6a5e" stroke-width="1"><line x1="200" y1="50" x2="208" y2="50"/><line x1="200" y1="95" x2="208" y2="95"/><line x1="200" y1="140" x2="208" y2="140"/></g>
-        </svg>
+        </svg></DiagramViewport>
 
-        <svg slot="anatomy" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={350} height={280} anatomy><svg viewBox="0 -30 350 280" xmlns="http://www.w3.org/2000/svg">
           <!-- Skin layers -->
           <rect x="20" y="20" width="260" height="30" fill="#d4c4a8"/>
-          <text x="25" y="40" font-size="8" font-family="monospace" fill="#7a6a5e">epidermis</text>
+          <text x="110" y="40" font-size="12" font-family="monospace" fill="var(--text)">epidermis</text>
           <rect x="20" y="50" width="260" height="150" fill="rgba(196,154,58,.15)" stroke="#a89880" stroke-width="1"/>
-          <text x="25" y="65" font-size="8" font-family="monospace" fill="#7a6a5e">dermis</text>
+          <text x="25" y="65" font-size="12" font-family="monospace" fill="var(--text)">dermis</text>
 
           <!-- Hair (flat normally, erect when cold) -->
           <g data-segment="t-cold-shiver">
             <line x1="70" y1="20" x2="70" y2="-8" stroke="#7a6a5e" stroke-width="2.5"/>
             <ellipse cx="70" cy="35" rx="6" ry="9" fill="rgba(122,106,94,.5)" stroke="#7a6a5e" stroke-width="1"/>
-            <text x="70" y="-12" font-size="8" font-family="monospace" text-anchor="middle" fill="#5a325c">hair up</text>
+            <text x="70" y="-12" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">hair up</text>
             <!-- goosebump -->
             <ellipse cx="70" cy="22" rx="10" ry="5" fill="#6d3f6b" opacity=".25"/>
           </g>
@@ -126,7 +128,7 @@ const thermoSegments = [
           <!-- Blood vessel — width varies -->
           <g data-segment="t-hot-dilate">
             <path d="M120,180 Q160,180 160,120 Q160,80 200,80" stroke="#c24e4e" stroke-width="12" fill="none" opacity=".7"/>
-            <text x="210" y="80" font-size="8" font-family="monospace" fill="#c24e4e">vessels wide</text>
+            <text x="210" y="80" font-size="12" font-family="monospace" fill="var(--text)">vessels wide</text>
             <!-- heat radiating -->
             <g stroke="#c24e4e" stroke-width="1.5" opacity=".6"><line x1="160" y1="60" x2="160" y2="48"/><line x1="175" y1="60" x2="178" y2="48"/></g>
           </g>
@@ -135,23 +137,23 @@ const thermoSegments = [
             <!-- sweat gland + droplets -->
             <path d="M240,200 Q230,150 240,110 Q245,90 240,70" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
             <g fill="#3b4d8a"><circle cx="240" cy="60" r="3"/><circle cx="248" cy="50" r="2.5"/><circle cx="232" cy="48" r="2"/></g>
-            <text x="200" y="55" font-size="8" font-family="monospace" fill="#3b4d8a">sweat!</text>
+            <text x="200" y="55" font-size="12" font-family="monospace" fill="var(--text)">sweat!</text>
           </g>
           <g data-segment="t-neutral">
             <path d="M120,180 Q160,180 160,120 Q160,90 200,90" stroke="#c24e4e" stroke-width="6" fill="none" opacity=".6"/>
-            <text x="210" y="95" font-size="8" font-family="monospace" fill="#2a8a72">baseline</text>
+            <text x="210" y="95" font-size="12" font-family="monospace" fill="var(--text)">baseline</text>
           </g>
           <g data-segment="t-cold-constrict">
             <path d="M120,180 Q160,180 160,120 Q160,100 200,100" stroke="#3b4d8a" stroke-width="3" fill="none" opacity=".7"/>
-            <text x="210" y="105" font-size="8" font-family="monospace" fill="#3b4d8a">vessels narrow</text>
+            <text x="210" y="105" font-size="12" font-family="monospace" fill="var(--text)">vessels narrow</text>
           </g>
           <g data-segment="t-cold-shiver">
             <path d="M120,180 Q160,180 160,120 Q160,100 200,100" stroke="#3b4d8a" stroke-width="3" fill="none" opacity=".7"/>
             <!-- shiver lines -->
             <g stroke="#6d3f6b" stroke-width="1.5"><path d="M100,150 l6,-6 l6,6 l6,-6" fill="none"/></g>
-            <text x="60" y="150" font-size="8" font-family="monospace" fill="#6d3f6b">shiver</text>
+            <text x="60" y="150" font-size="12" font-family="monospace" fill="var(--text)">shiver</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -188,14 +190,14 @@ const thermoSegments = [
         title="A patch of skin, top to bottom"
         caption="Multiple organs in one — epidermis (barrier), dermis (vessels + nerves + glands + follicles), hypodermis (insulation)."
         callouts={[
-          { side:'left', top:'8%', label:'Epidermis', description:'5-layer barrier, no blood vessels', color:'#5b7a3a' },
-          { side:'left', top:'30%', label:'Sebaceous gland', description:'Oils the hair shaft and surface', color:'#c8681a' },
-          { side:'left', top:'55%', label:'Sweat gland (eccrine)', description:'Coiled tube — secretes watery sweat for cooling', color:'#3b4d8a' },
-          { side:'left', top:'80%', label:'Hypodermis (fat)', description:'Insulation, padding, energy storage', color:'#c49a3a' },
-          { side:'right', top:'15%', label:'Hair shaft', description:'Dead keratin; growth from follicle below', color:'#7a6a5e' },
-          { side:'right', top:'40%', label:'Touch receptor', description:'Meissner, Pacinian, Merkel, Ruffini — different touch types', color:'#6d3f6b' },
-          { side:'right', top:'65%', label:'Blood capillaries', description:'Bring nutrients, take waste, regulate skin temperature', color:'#c24e4e' },
-          { side:'right', top:'88%', label:'Nerve fibres', description:'Free nerve endings sense temperature, pain, light touch', color:'#1a6b5a' },
+          { side:'left', x:65, y:44, label:'Epidermis', description:'5-layer barrier, no blood vessels', color:'#5b7a3a' },
+          { side:'left', x:180, y:110, markerX:150, markerY:100, label:'Sebaceous gland', description:'Oils the hair shaft and surface', color:'#c8681a' },
+          { side:'left', x:65, y:229, markerX:35, markerY:225, label:'Sweat gland (eccrine)', description:'Coiled tube — secretes watery sweat for cooling', color:'#3b4d8a' },
+          { side:'left', x:100, y:320, label:'Hypodermis (fat)', description:'Insulation, padding, energy storage', color:'#c49a3a' },
+          { side:'right', x:198, y:12, markerX:230, markerY:15, label:'Hair shaft', description:'Dead keratin; growth from follicle below', color:'#7a6a5e' },
+          { side:'right', x:120, y:180, label:'Touch receptor', description:'Meissner, Pacinian, Merkel, Ruffini — different touch types', color:'#6d3f6b' },
+          { side:'right', x:220, y:225, label:'Blood capillaries', description:'Bring nutrients, take waste, regulate skin temperature', color:'#c24e4e' },
+          { side:'right', x:247, y:155, markerX:270, markerY:145, label:'Nerve fibres', description:'Free nerve endings sense temperature, pain, light touch', color:'#1a6b5a' },
         ]}
       >
         <svg viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +208,7 @@ const thermoSegments = [
           <rect x="20" y="58" width="280" height="8" fill="#5b7a3a"/>
 
           <!-- Hair shaft above epidermis -->
-          <line x1="200" y1="22" x2="195" y2="-5" stroke="#7a6a5e" stroke-width="3"/>
+          <line x1="195" y1="100" x2="198" y2="5" stroke="#7a6a5e" stroke-width="3"/>
 
           <!-- Dermis -->
           <rect x="20" y="66" width="280" height="200" fill="rgba(196,154,58,.18)" stroke="#a89880" stroke-width="1"/>
@@ -218,14 +220,14 @@ const thermoSegments = [
           <ellipse cx="180" cy="110" rx="10" ry="14" fill="rgba(200,104,26,.55)" stroke="#c8681a" stroke-width="1.5"/>
 
           <!-- Sweat gland (coiled tube) -->
-          <path d="M60,180 Q50,200 60,220 Q70,240 50,260 Q40,280 55,300" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
-          <path d="M60,180 Q60,140 80,100 Q90,80 90,66" stroke="#3b4d8a" stroke-width="2" fill="none"/>
+          <path d="M65,210 C40,205 40,242 65,245 C90,248 90,216 65,218 C48,218 50,237 65,237 C78,237 78,225 65,228" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
+          <path d="M65,210 Q60,140 80,100 Q90,80 90,66 V20" stroke="#3b4d8a" stroke-width="2" fill="none"/>
 
           <!-- Touch receptor (Pacinian corpuscle - layered onion shape) -->
           <ellipse cx="120" cy="180" rx="14" ry="10" fill="none" stroke="#6d3f6b" stroke-width="1.5"/>
           <ellipse cx="120" cy="180" rx="9" ry="6" fill="none" stroke="#6d3f6b" stroke-width="1"/>
           <ellipse cx="120" cy="180" rx="4" ry="3" fill="#6d3f6b"/>
-          <text x="120" y="200" font-size="7" font-family="monospace" text-anchor="middle" fill="#6d3f6b">touch</text>
+
 
           <!-- Blood capillaries (squiggles) -->
           <g stroke="#c24e4e" stroke-width="1.5" fill="none">
@@ -264,7 +266,7 @@ const thermoSegments = [
         body="Skin keeps your core within 0.5°C of 37°C. Two main strategies: vasoreactions for heat, sweating for cooling, shivering for warming." />
       <div class="thermo-grid reveal">
         <div class="thermo-card thermo-hot">
-          <div class="thermo-emoji">🔥</div>
+          <div class="thermo-emoji"><LineIcon name="sun" /></div>
           <h4>Too Hot</h4>
           <ul>
             <li><strong>Vasodilation</strong> — blood vessels widen, more heat radiates from skin (red flush)</li>
@@ -273,7 +275,7 @@ const thermoSegments = [
           </ul>
         </div>
         <div class="thermo-card thermo-cold">
-          <div class="thermo-emoji">🥶</div>
+          <div class="thermo-emoji"><LineIcon name="snowflake" /></div>
           <h4>Too Cold</h4>
           <ul>
             <li><strong>Vasoconstriction</strong> — vessels narrow, keep blood (and heat) deep (pale, blue tinge)</li>
@@ -317,24 +319,24 @@ const thermoSegments = [
       <SectionHeader chapter="07" tagline="Sun Defence" title="UV → Melanin Response" highlight="Melanin Response"
         body="Melanocytes manufacture melanin and transfer it to keratinocytes, where it forms a cap over each cell's nucleus — physically shielding DNA from UV damage." />
       <div class="melanin-diagram reveal">
-        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport width={600} height={280}><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
           <!-- UV rays from sun -->
-          <text x="50" y="30" font-size="24">☀️</text>
+          <LineIcon name="sun" x={48} y={5} size={28} />
           <g stroke="#c49a3a" stroke-width="2" fill="none" opacity=".8">
             <line x1="55" y1="40" x2="120" y2="100"/>
             <line x1="65" y1="40" x2="160" y2="120"/>
             <line x1="75" y1="40" x2="200" y2="110"/>
             <line x1="85" y1="40" x2="240" y2="130"/>
           </g>
-          <text x="170" y="80" font-size="10" font-family="monospace" fill="#c49a3a">UV-A / UV-B</text>
+          <text x="170" y="80" font-size="12" font-family="monospace" fill="var(--text)">UV-A / UV-B</text>
 
           <!-- Skin -->
           <rect x="100" y="100" width="450" height="20" fill="#d4c4a8"/>
-          <text x="105" y="115" font-size="9" font-family="monospace" fill="#7a6a5e">stratum corneum</text>
+          <text x="105" y="115" font-size="12" font-family="monospace" fill="var(--text)">stratum corneum</text>
           <rect x="100" y="120" width="450" height="30" fill="#a89880"/>
-          <text x="105" y="140" font-size="9" font-family="monospace" fill="#7a6a5e">spinosum + granulosum</text>
+          <text x="105" y="140" font-size="12" font-family="monospace" fill="var(--text)">spinosum + granulosum</text>
           <rect x="100" y="150" width="450" height="20" fill="#5b7a3a" opacity=".5"/>
-          <text x="105" y="165" font-size="9" font-family="monospace" fill="white">stratum basale</text>
+          <text x="105" y="165" font-size="12" font-family="monospace" fill="var(--text)">stratum basale</text>
 
           <!-- Melanocyte (basale, branching) -->
           <g transform="translate(280,165)">
@@ -343,7 +345,7 @@ const thermoSegments = [
             <line x1="-3" y1="-8" x2="-15" y2="-30" stroke="#3a2820" stroke-width="2"/>
             <line x1="3" y1="-8" x2="15" y2="-25" stroke="#3a2820" stroke-width="2"/>
             <line x1="0" y1="-10" x2="0" y2="-40" stroke="#3a2820" stroke-width="2"/>
-            <text x="0" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#3a2820">melanocyte</text>
+            <text x="0" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">melanocyte</text>
           </g>
 
           <!-- Keratinocytes with melanin caps over nuclei -->
@@ -363,7 +365,7 @@ const thermoSegments = [
             <circle cx="0" cy="2" r="4" fill="#7a6a5e"/>
             <path d="M-5,-2 Q0,-8 5,-2" fill="#3a2820"/>
           </g>
-          <text x="430" y="175" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a6a5e">keratinocytes w/ melanin shields</text>
+          <text x="430" y="175" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">keratinocytes w/ melanin shields</text>
 
           <!-- Arrows from melanocyte to keratinocytes -->
           <g stroke="#3a2820" stroke-width="1" fill="none" stroke-dasharray="3,2">
@@ -373,11 +375,11 @@ const thermoSegments = [
           </g>
 
           <!-- Step labels -->
-          <text x="60" y="200" font-size="10" font-family="serif" fill="#c49a3a">1. UV hits skin →</text>
-          <text x="200" y="200" font-size="10" font-family="serif" fill="#3a2820">2. Melanocyte makes melanin →</text>
-          <text x="400" y="200" font-size="10" font-family="serif" fill="#3a2820">3. Caps over keratinocyte nucleus →</text>
-          <text x="220" y="245" font-size="11" font-family="serif" font-style="italic" fill="#5b7a3a">"Tanning" is your DNA being shielded from further UV damage.</text>
-        </svg>
+          <text x="60" y="200" font-size="12" font-family="serif" fill="var(--text)">1. UV hits skin →</text>
+          <text x="200" y="200" font-size="12" font-family="serif" fill="var(--text)">2. Melanocyte makes melanin →</text>
+          <text x="400" y="200" font-size="12" font-family="serif" fill="var(--text)">3. Caps over keratinocyte nucleus →</text>
+          <text x="220" y="245" font-size="12" font-family="serif" font-style="italic" fill="var(--text)">"Tanning" is your DNA being shielded from further UV damage.</text>
+        </svg></DiagramViewport>
       </div>
     </div>
   </section>
@@ -451,7 +453,7 @@ const thermoSegments = [
     font-size:.86rem; color:var(--muted); line-height:1.55;
   }
   .thermo-card ul li::before {
-    content:'→ '; color:var(--accent); font-family:var(--mono);
+    content:'→ '; color:var(--accent-text); font-family:var(--mono);
   }
   .thermo-hot li::before { color:#c24e4e; }
   .thermo-cold li::before { color:#3b4d8a; }

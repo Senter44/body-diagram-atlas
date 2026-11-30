@@ -68,7 +68,7 @@ const { title, caption, bars, scaleNote } = Astro.props;
     font-size:.84rem; margin-bottom:.35rem;
   }
   .bc-label { font-weight:600; }
-  .bc-value { font-family:var(--mono); font-size:.74rem; color:var(--muted2); }
+  .bc-value { font-family:var(--mono); font-size:.74rem; color:var(--muted); }
   .bc-track {
     height:12px;
     background:rgba(0,0,0,.05);
@@ -79,15 +79,15 @@ const { title, caption, bars, scaleNote } = Astro.props;
     animation:bcFill 1.4s var(--ease-out) both;
     transform-origin:left;
   }
-  @keyframes bcFill { from { width:0 !important; } }
+  @keyframes bcFill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
   .bc-where {
-    font-size:.7rem; color:var(--muted2);
+    font-size:max(12px,.7rem); color:var(--muted);
     margin-top:.3rem;
     font-family:var(--mono);
   }
   .bc-note {
-    font-family:var(--mono); font-size:.7rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.7rem);
+    color:var(--muted);
     margin-top:1rem;
   }
 </style>

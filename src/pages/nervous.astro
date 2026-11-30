@@ -1,4 +1,6 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
+import LineIcon from "../components/LineIcon.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -7,6 +9,7 @@ import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -96,12 +99,12 @@ const reflexSegments = [
       />
       <HotspotImage
         hotspots={[
-          { id:'frontal', x:'25%', y:'30%', label:'Frontal Lobe', description:'Decision-making, planning, personality, voluntary movement, speech production (Broca\'s area). The "you" you experience as yourself lives largely here.', color:'#6d3f6b' },
-          { id:'parietal', x:'55%', y:'25%', label:'Parietal Lobe', description:'Spatial awareness, touch and body sensation, integrating sensory information. Damage causes neglect and disorientation.', color:'#c8681a' },
-          { id:'temporal', x:'30%', y:'62%', label:'Temporal Lobe', description:'Hearing, memory formation (hippocampus), language comprehension (Wernicke\'s area), face recognition.', color:'#1a6b5a' },
-          { id:'occipital', x:'80%', y:'50%', label:'Occipital Lobe', description:'Visual processing — entirely. Damage here can cause cortical blindness even with healthy eyes.', color:'#3b4d8a' },
-          { id:'cerebellum', x:'75%', y:'78%', label:'Cerebellum', description:'Motor coordination, balance, fine timing of movement. Contains ~80% of all brain neurons (~69 billion).', color:'#c49a3a' },
-          { id:'brainstem', x:'52%', y:'82%', label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Damage here is rapidly fatal.', color:'#c24e4e' },
+          { id:'frontal', x:115, y:125, label:'Frontal Lobe', description:'Decision-making, planning, personality, voluntary movement, speech production (Broca\'s area). The "you" you experience as yourself lives largely here.', color:'#6d3f6b' },
+          { id:'parietal', x:215, y:100, label:'Parietal Lobe', description:'Spatial awareness, touch and body sensation, integrating sensory information. Damage causes neglect and disorientation.', color:'#c8681a' },
+          { id:'temporal', x:140, y:205, label:'Temporal Lobe', description:'Hearing, memory formation (hippocampus), language comprehension (Wernicke\'s area), face recognition.', color:'#1a6b5a' },
+          { id:'occipital', x:290, y:170, label:'Occipital Lobe', description:'Visual processing — entirely. Damage here can cause cortical blindness even with healthy eyes.', color:'#3b4d8a' },
+          { id:'cerebellum', x:275, y:245, label:'Cerebellum', description:'Motor coordination, balance, fine timing of movement. Contains ~80% of all brain neurons (~69 billion).', color:'#c49a3a' },
+          { id:'brainstem', x:178, y:290, label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Damage here is rapidly fatal.', color:'#c24e4e' },
         ]}
       >
         <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
@@ -125,10 +128,10 @@ const reflexSegments = [
           <path d="M180,265 Q175,285 178,305" stroke="#c24e4e" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
 
           <!-- Labels overlay (decorative — hotspots provide details) -->
-          <text x="115" y="105" font-size="8" font-family="monospace" fill="#6d3f6b" opacity=".7">FRONTAL</text>
-          <text x="200" y="85" font-size="8" font-family="monospace" fill="#c8681a" opacity=".7">PARIETAL</text>
-          <text x="120" y="200" font-size="8" font-family="monospace" fill="#1a6b5a" opacity=".7">TEMPORAL</text>
-          <text x="270" y="170" font-size="8" font-family="monospace" fill="#3b4d8a" opacity=".7">OCCIPITAL</text>
+
+
+
+
         </svg>
       </HotspotImage>
     </div>
@@ -148,22 +151,22 @@ const reflexSegments = [
         title="The neuron, labelled"
         caption="A typical motor neuron — myelinated, with thousands of dendrites and one branching axon."
         callouts={[
-          { side:'left', top:'18%', label:'Dendrites', description:'Tree-like extensions that receive signals from other neurons', color:'#6d3f6b' },
-          { side:'left', top:'42%', label:'Cell body (soma)', description:'Contains the nucleus and integrates incoming signals', color:'#c24e4e' },
-          { side:'left', top:'78%', label:'Axon terminals', description:'Release neurotransmitters into synapses with the next cell', color:'#1a6b5a' },
-          { side:'right', top:'18%', label:'Synapse', description:'Where neurons "talk" — chemical or electrical', color:'#c8681a' },
-          { side:'right', top:'48%', label:'Axon', description:'Long fibre that carries the action potential — can be over 1 m long', color:'#e07a25' },
-          { side:'right', top:'78%', label:'Myelin sheath', description:'Fatty insulation from Schwann cells — makes signals 100× faster', color:'#c49a3a' },
+          { side:'left', x:95, y:60, label:'Dendrites', description:'Tree-like extensions that receive signals from other neurons', color:'#6d3f6b' },
+          { side:'left', x:120, y:150, label:'Cell body (soma)', description:'Contains the nucleus and integrates incoming signals', color:'#c24e4e' },
+          { side:'left', x:100, y:420, label:'Axon terminals', description:'Release neurotransmitters into synapses with the next cell', color:'#1a6b5a' },
+          { side:'right', x:205, y:430, markerX:240, markerY:420, label:'Synapse', description:'Where neurons "talk" — chemical or electrical', color:'#c8681a' },
+          { side:'right', x:140, y:287, markerX:180, markerY:285, label:'Axon', description:'Long fibre that carries the action potential — can be over 1 m long', color:'#e07a25' },
+          { side:'right', x:151, y:220, markerX:180, markerY:220, label:'Myelin sheath', description:'Fatty insulation from Schwann cells — makes signals 100× faster', color:'#c49a3a' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
           <!-- Dendrites (top) -->
           <g stroke="#6d3f6b" stroke-width="2.5" fill="none">
-            <path d="M140,75 Q120,55 90,60 Q70,65 70,40"/>
-            <path d="M140,75 Q160,55 190,60 Q210,65 210,40"/>
-            <path d="M140,75 Q130,55 110,40 Q100,30 80,28"/>
-            <path d="M140,75 Q150,55 170,40 Q180,30 200,28"/>
-            <path d="M140,75 Q140,50 140,30"/>
+            <path d="M140,122 Q120,55 90,60 Q70,65 70,40"/>
+            <path d="M140,122 Q160,55 190,60 Q210,65 210,40"/>
+            <path d="M140,122 Q130,55 110,40 Q100,30 80,28"/>
+            <path d="M140,122 Q150,55 170,40 Q180,30 200,28"/>
+            <path d="M140,122 Q140,50 140,30"/>
           </g>
           <!-- Branching dendrites -->
           <g stroke="#6d3f6b" stroke-width="1.5" fill="none" opacity=".7">
@@ -173,17 +176,13 @@ const reflexSegments = [
             <path d="M170,40 Q185,30 192,22"/>
           </g>
 
-          <!-- Synapse from another neuron -->
-          <circle cx="55" cy="32" r="6" fill="#c8681a" opacity=".7"/>
-          <text x="55" y="20" font-size="8" font-family="monospace" text-anchor="middle" fill="#c8681a">syn</text>
-
           <!-- Cell body (soma) -->
           <ellipse cx="140" cy="155" rx="42" ry="38" fill="rgba(194,78,78,.4)" stroke="#c24e4e" stroke-width="2"/>
           <circle cx="140" cy="155" r="14" fill="rgba(194,78,78,.7)" stroke="#a83838" stroke-width="1.5"/>
-          <text x="140" y="158" font-size="8" font-family="monospace" text-anchor="middle" fill="white">N</text>
+
 
           <!-- Axon (down) -->
-          <path d="M140,195 L140,360" stroke="#e07a25" stroke-width="5"/>
+          <path d="M140,191 L140,380" stroke="#e07a25" stroke-width="5"/>
           <!-- Myelin sheaths -->
           <g fill="rgba(196,154,58,.5)" stroke="#c49a3a" stroke-width="1">
             <ellipse cx="140" cy="220" rx="14" ry="18"/>
@@ -213,10 +212,13 @@ const reflexSegments = [
             <circle cx="205" cy="415" r="5"/>
           </g>
 
+          <!-- A terminal bouton faces the next cell across a synaptic cleft. -->
+          <path d="M192,435 Q205,428 218,435 L218,449 Q205,442 192,449Z" fill="rgba(200,104,26,.2)" stroke="#c8681a" stroke-width="1.5"/>
+          <circle cx="201" cy="426" r="1.5" fill="#c8681a"/><circle cx="209" cy="427" r="1.5" fill="#c8681a"/>
           <!-- Signal direction arrow -->
           <path d="M225,150 L225,355" stroke="#7a6a5e" stroke-width="1" stroke-dasharray="3,3"/>
           <path d="M222,355 L225,365 L228,355" stroke="#7a6a5e" stroke-width="1" fill="none"/>
-          <text x="245" y="260" font-size="9" font-family="monospace" fill="#7a6a5e" transform="rotate(90 245 260)">signal direction</text>
+
         </svg>
       </CrossSection>
     </div>
@@ -233,54 +235,30 @@ const reflexSegments = [
         body="An action potential is the same shape in every neuron in your body. Read it from left to right — a single millisecond of cellular drama."
       />
       <div class="ap-chart reveal">
-        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
-          <!-- Grid background -->
-          <defs>
-            <pattern id="ap-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(120,90,60,.06)" stroke-width=".5"/>
-            </pattern>
-          </defs>
-          <rect width="600" height="300" fill="url(#ap-grid)"/>
-
-          <!-- Axes -->
-          <line x1="50" y1="40" x2="50" y2="270" stroke="#7a6a5e" stroke-width="1.5"/>
-          <line x1="50" y1="270" x2="570" y2="270" stroke="#7a6a5e" stroke-width="1.5"/>
-          <!-- Y labels -->
-          <text x="42" y="50" font-size="10" font-family="monospace" text-anchor="end" fill="#7a6a5e">+30 mV</text>
-          <text x="42" y="180" font-size="10" font-family="monospace" text-anchor="end" fill="#7a6a5e">−70 mV</text>
-          <text x="42" y="250" font-size="10" font-family="monospace" text-anchor="end" fill="#7a6a5e">−90 mV</text>
-          <text x="20" y="155" font-size="10" font-family="serif" font-style="italic" fill="#7a6a5e" transform="rotate(-90 20 155)">membrane voltage</text>
-          <text x="310" y="290" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#7a6a5e">time (ms)</text>
-
-          <!-- Reference lines -->
-          <line x1="50" y1="180" x2="570" y2="180" stroke="#a89880" stroke-width="1" stroke-dasharray="3,3"/>
-          <text x="540" y="175" font-size="9" font-family="monospace" fill="#a89880">resting (-70)</text>
-          <line x1="50" y1="125" x2="570" y2="125" stroke="rgba(178,92,61,.4)" stroke-width="1" stroke-dasharray="3,3"/>
-          <text x="540" y="120" font-size="9" font-family="monospace" fill="#b25c3d">threshold (-55)</text>
-
-          <!-- Action potential curve -->
-          <path d="M50,180 L130,180 Q160,178 180,170 Q200,160 215,125 Q230,55 260,50 Q280,55 300,140 Q320,235 350,250 Q380,245 410,200 Q440,185 470,180 L570,180"
-            stroke="#6d3f6b" stroke-width="3" fill="none"/>
-
-          <!-- Phase labels -->
-          <g font-family="monospace" font-size="10" fill="#6d3f6b">
-            <text x="95" y="200">resting</text>
-            <text x="180" y="105">depolarisation</text>
-            <text x="260" y="42">peak +30</text>
-            <text x="335" y="265">repolarisation</text>
-            <text x="395" y="265">hyper-</text>
-            <text x="395" y="278">polarisation</text>
-            <text x="500" y="200">return to rest</text>
-          </g>
-
-          <!-- Channel events markers -->
-          <circle cx="180" cy="170" r="4" fill="#c8681a"/>
-          <text x="160" y="155" font-size="8" font-family="monospace" fill="#c8681a">Na+ open</text>
-          <circle cx="260" cy="50" r="4" fill="#c24e4e"/>
-          <text x="245" y="35" font-size="8" font-family="monospace" fill="#c24e4e">peak</text>
-          <circle cx="320" cy="235" r="4" fill="#1a6b5a"/>
-          <text x="300" y="225" font-size="8" font-family="monospace" fill="#1a6b5a">K+ open</text>
-        </svg>
+<DiagramViewport width={660} height={340}><svg viewBox="0 0 660 340" xmlns="http://www.w3.org/2000/svg" aria-label="Action potential from resting potential through depolarisation, repolarisation, hyperpolarisation and return to rest">
+  <path d="M80,40V300H635" fill="none" stroke="#66574b" stroke-width="1.5"/>
+  <g font-size="12" font-family="var(--mono)" fill="var(--muted)" text-anchor="end">
+    <text x="70" y="74">+30</text><text x="70" y="194">−55</text><text x="70" y="234">−70</text><text x="70" y="284">−90</text>
+  </g>
+  <text x="80" y="22" font-size="12" fill="var(--text)">Membrane voltage (mV)</text>
+  <text x="625" y="327" text-anchor="end" font-size="12" fill="var(--text)">Time (ms) →</text>
+  <path d="M80,190H635M80,230H635" stroke="#a89880" stroke-dasharray="4,4" fill="none"/>
+  <text x="630" y="180" text-anchor="end" font-size="12" fill="var(--text)">Threshold (−55 mV)</text>
+  <text x="630" y="220" text-anchor="end" font-size="12" fill="var(--text)">Resting (−70 mV)</text>
+  <path d="M80,230H170Q203,230 225,210Q240,194 250,160Q270,65 295,65C315,65 325,180 350,230Q370,280 390,280Q430,280 460,238Q480,230 510,230H635" fill="none" stroke="#6d3f6b" stroke-width="3"/>
+  <g font-size="12" font-family="var(--mono)" fill="#6d3f6b">
+    <text x="107" y="257">Resting</text>
+    <text x="105" y="110">Depolarisation</text>
+    <text x="295" y="44" text-anchor="middle">Peak +30 mV</text>
+    <text x="385" y="105">Repolarisation</text>
+    <text x="389" y="325" text-anchor="middle">Hyperpolarisation</text>
+    <text x="540" y="257">Restored</text>
+  </g>
+  <g stroke="#6d3f6b" fill="none" stroke-width="1"><path d="M208,114L250,160"/><path d="M385,110L331,171"/><path d="M390,310V285"/></g>
+  <circle cx="225" cy="210" r="4" fill="#934609"/><text x="112" y="180" font-size="12" fill="var(--text)">Na⁺ opens</text><path d="M184,183L222,207" stroke="#934609"/>
+  <circle cx="295" cy="65" r="4" fill="#a33438"/>
+  <circle cx="350" cy="230" r="4" fill="#176551"/><text x="366" y="210" font-size="12" fill="var(--text)">K⁺ efflux</text><path d="M365,214L353,227" stroke="#176551"/>
+</svg></DiagramViewport>
         <div class="ap-legend">
           <span><span class="dot" style="background:#c8681a"></span> Na⁺ channels open → influx → depolarisation</span>
           <span><span class="dot" style="background:#c24e4e"></span> Peak at +30 mV — Na⁺ channels close</span>
@@ -301,68 +279,56 @@ const reflexSegments = [
         highlight="Reflex Arc"
         body="When you touch a hot pan, your arm jerks back before you consciously feel pain. The reflex arc bypasses the brain entirely — a 5-step shortcut handled by the spinal cord."
       />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="A withdrawal reflex, step by step"
         caption="Hover any step to see the matching location light up. Press Play to watch the full ~15 ms loop."
         segments={reflexSegments}
         cycleMs={3500}
-        traceLabel="TIMELINE (left to right)"
+        traceLabel="REFLEX TIMELINE"
         anatomyLabel="ANATOMY"
       >
-        <svg slot="trace" viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg">
-          <!-- Time arrow -->
-          <line x1="20" y1="130" x2="580" y2="130" stroke="#7a6a5e" stroke-width="1.5"/>
-          <polygon points="580,125 590,130 580,135" fill="#7a6a5e"/>
-          <text x="300" y="155" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time (~14 ms total)</text>
-
-          <!-- 5 step blocks -->
-          {[
-            { id:'stim', x:20, w:90, color:'#c24e4e', label:'Stimulus' },
-            { id:'sensory', x:115, w:130, color:'#e07a25', label:'Sensory neuron' },
-            { id:'spine', x:250, w:80, color:'#6d3f6b', label:'Spinal IN' },
-            { id:'motor', x:335, w:130, color:'#1a6b5a', label:'Motor neuron' },
-            { id:'muscle', x:470, w:100, color:'#c8681a', label:'Muscle contracts' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={40} width={s.w} height={70} rx="8" fill={s.color} opacity=".25" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={75} font-size="10" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={95} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace" note="time (~14 ms total)"
+          steps={[
+            { id:'stim', color:'#c24e4e', label:'Stimulus' },
+            { id:'sensory', color:'#e07a25', label:'Sensory neuron' },
+            { id:'spine', color:'#6d3f6b', label:'Spinal IN' },
+            { id:'motor', color:'#1a6b5a', label:'Motor neuron' },
+            { id:'muscle', color:'#c8681a', label:'Muscle contracts' },
+          ]}
+        />
 
         <!-- Anatomy SVG: hand + spinal cord + arm muscle -->
-        <svg slot="anatomy" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={360} height={320} anatomy><svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Spinal cord vertical column -->
           <rect x="220" y="40" width="40" height="240" rx="14" fill="rgba(109,63,107,.18)" stroke="#6d3f6b" stroke-width="1.5"/>
           <line x1="240" y1="50" x2="240" y2="270" stroke="#6d3f6b" stroke-width="3"/>
-          <text x="270" y="160" font-size="9" font-family="monospace" fill="#6d3f6b">spinal cord</text>
+          <text x="270" y="160" font-size="12" font-family="monospace" fill="var(--text)">spinal cord</text>
 
           <!-- Spinal interneuron (segment 'spine') -->
           <g data-segment="spine">
             <circle cx="240" cy="160" r="14" fill="#6d3f6b" opacity=".5"/>
             <circle cx="240" cy="160" r="7" fill="#6d3f6b"/>
-            <text x="240" y="190" font-size="8" font-family="monospace" text-anchor="middle" fill="#6d3f6b">interneuron</text>
+            <text x="267" y="195" font-size="12" font-family="monospace" fill="var(--text)">interneuron</text>
           </g>
 
           <!-- Hand (stimulus) — left -->
           <g data-segment="stim">
             <ellipse cx="50" cy="80" rx="22" ry="16" fill="rgba(194,78,78,.35)" stroke="#c24e4e" stroke-width="1.5"/>
-            <text x="50" y="84" font-size="8" font-family="monospace" text-anchor="middle" fill="#a83838">🔥</text>
-            <text x="50" y="115" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e">hot pan</text>
+            <LineIcon name="Heat stimulus" symbol="⚠️" x={38} y={66} size={24} />
+            <text x="50" y="115" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">hot pan</text>
           </g>
 
           <!-- Sensory neuron path: hand → spinal cord (dorsal root) -->
           <g data-segment="sensory">
             <path d="M72,80 Q140,80 220,150" stroke="#e07a25" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
-            <text x="120" y="100" font-size="8" font-family="monospace" fill="#e07a25">sensory →</text>
+            <text x="120" y="100" font-size="12" font-family="monospace" fill="var(--text)">sensory →</text>
             <circle cx="220" cy="150" r="5" fill="#e07a25"/>
           </g>
 
           <!-- Motor neuron path: spinal cord (ventral) → arm muscle -->
           <g data-segment="motor">
             <path d="M260,170 Q200,220 100,240" stroke="#1a6b5a" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
-            <text x="180" y="225" font-size="8" font-family="monospace" fill="#1a6b5a">← motor</text>
+            <text x="180" y="225" font-size="12" font-family="monospace" fill="var(--text)">← motor</text>
             <circle cx="260" cy="170" r="5" fill="#1a6b5a"/>
           </g>
 
@@ -370,13 +336,13 @@ const reflexSegments = [
           <g data-segment="muscle">
             <ellipse cx="75" cy="240" rx="30" ry="14" fill="rgba(200,104,26,.35)" stroke="#c8681a" stroke-width="1.5"/>
             <path d="M50,240 Q75,236 100,240 M50,245 Q75,241 100,245" stroke="#c8681a" stroke-width="1" fill="none" opacity=".7"/>
-            <text x="75" y="270" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a">arm muscle</text>
+            <text x="75" y="270" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">arm muscle</text>
           </g>
 
           <!-- Optional: signal to brain (not used in reflex) -->
           <path d="M240,60 Q260,30 280,30" stroke="#a89880" stroke-width="1.5" fill="none" stroke-dasharray="2,3" opacity=".5"/>
-          <text x="288" y="33" font-size="8" font-family="monospace" fill="#a89880">(brain: pain felt later)</text>
-        </svg>
+          <text x="180" y="18" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--text)">Pain reaches brain later</text>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -440,11 +406,11 @@ const reflexSegments = [
           <span class="dd-cta">Open dashboard →</span>
         </div>
         <div class="dd-right">
-          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+          <DiagramViewport width={180} height={180}><svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
             <circle cx="55" cy="60" r="28" fill="#6d3f6b" opacity=".5"/>
-            <text x="55" y="64" font-size="11" font-family="monospace" text-anchor="middle" fill="white">NEURO</text>
+            <text x="55" y="64" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">NEURO</text>
             <circle cx="125" cy="60" r="28" fill="#1a6b5a" opacity=".5"/>
-            <text x="125" y="64" font-size="11" font-family="monospace" text-anchor="middle" fill="white">ML</text>
+            <text x="125" y="64" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">ML</text>
             <line x1="83" y1="60" x2="97" y2="60" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="3,2"/>
             <!-- Network graphic below -->
             <g stroke="#a89880" stroke-width=".8" fill="none" opacity=".6">
@@ -456,7 +422,7 @@ const reflexSegments = [
               <line x1="55" y1="60" x2="90" y2="130"/>
               <line x1="125" y1="60" x2="90" y2="130"/>
             </g>
-          </svg>
+          </svg></DiagramViewport>
         </div>
       </a>
     </div>
@@ -552,7 +518,7 @@ const reflexSegments = [
     background:var(--cream2); border:1px solid var(--border);
     border-radius:20px; padding:1.8rem;
     margin-top:2rem; text-decoration:none; color:inherit;
-    transition:.3s var(--ease-out);
+    transition:opacity .3s, transform .3s;
     border-left:4px solid var(--accent);
   }
   .deepdive-card:hover {
@@ -563,8 +529,8 @@ const reflexSegments = [
     .deepdive-card { grid-template-columns:1fr; }
   }
   .dd-eyebrow {
-    font-family:var(--mono); font-size:.65rem;
-    color:var(--accent); text-transform:uppercase; letter-spacing:.15em;
+    font-family:var(--mono); font-size:max(12px,.65rem);
+    color:var(--accent-text); text-transform:uppercase; letter-spacing:.15em;
     margin-bottom:.5rem;
   }
   .deepdive-card h3 {
@@ -577,7 +543,7 @@ const reflexSegments = [
   .dd-cta {
     display:inline-block; margin-top:1rem;
     font-family:var(--mono); font-size:.78rem; font-weight:600;
-    color:var(--accent);
+    color:var(--accent-text);
     letter-spacing:.05em;
   }
   .dd-right svg { width:100%; height:auto; max-width:200px; }

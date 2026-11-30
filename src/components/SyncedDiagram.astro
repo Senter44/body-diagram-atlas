@@ -17,17 +17,25 @@ export interface Props {
   anatomyLabel?: string;
   playLabel?: string;
   hint?: string;
+  mode?: "states" | "regions";
+  stateTrace?: boolean;
 }
 
 const {
-  segments, title, caption, cycleMs = 4000,
+  segments: rawSegments, title, caption, cycleMs = 4000, mode = "regions", stateTrace = false,
   traceLabel = 'Trace', anatomyLabel = 'Anatomy', playLabel = 'Play animation',
   hint = 'Hover, tap or focus a coloured segment below — or press Play — to explore each step.',
 } = Astro.props;
 const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
+const normalizeDuration = (value: string) => value.toLowerCase().replace(/[~\s\u2010-\u2015-]/g, '');
+const segments = rawSegments.map(segment => {
+  const duration = segment.duration && !normalizeDuration(segment.label).includes(normalizeDuration(segment.duration))
+    ? segment.duration : undefined;
+  return { ...segment, duration, readoutLabel: `${segment.label}${duration ? ` · ${duration}` : ''}` };
+});
 ---
 
-<div class="synced-diagram reveal" id={id} data-cycle-ms={cycleMs}>
+<div class="synced-diagram reveal" id={id} data-cycle-ms={cycleMs} data-mode={mode} style={`--steps:${segments.length}`}>
   {title && <h3 class="sd-title">{title}</h3>}
   {caption && <p class="sd-caption">{caption}</p>}
   <div class="sd-controls">
@@ -63,7 +71,7 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
       <li>
         <button
           type="button" class="sd-seg" data-segment={seg.id} aria-pressed="false"
-          aria-label={`${i + 1}. ${seg.label}${seg.duration ? ` · ${seg.duration}` : ''}`}
+          aria-label={`${i + 1}. ${seg.readoutLabel}`}
           aria-describedby={`${id}-segment-${i}`}
           style={seg.color ? `--seg-color:${seg.color}` : ''}
         >
@@ -79,11 +87,14 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
   </ol>
 </div>
 
-<script is:inline define:vars={{ id, segments, cycleMs, playLabel }}>
+<script is:inline define:vars={{ id, segments, cycleMs, playLabel, mode, stateTrace }}>
   (() => {
     const root = document.getElementById(id);
     if (!root) return;
     const elements = [...root.querySelectorAll('[data-segment]')];
+    root.querySelectorAll('.sd-svg-host [data-segment] :is(path,rect,circle,ellipse,line,polyline,polygon)').forEach(shape => {
+      shape.style.setProperty('--base-opacity', getComputedStyle(shape).opacity);
+    });
     const byId = new Map(segments.map((segment, index) => [segment.id, { ...segment, index }]));
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const readout = root.querySelector('.sd-readout');
@@ -94,22 +105,30 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
     const playButton = root.querySelector('[data-action="play"]');
     const playText = playButton.querySelector('.play-label');
     const playIcon = playButton.querySelector('.play-icon');
-    let selectedId = null;
+    const initialId = mode === "states" ? segments[0]?.id : null;
+    let selectedId = initialId;
     let playTimer = null;
     let playIndex = 0;
 
     const render = (segmentId) => {
+      segmentId = segmentId || initialId;
       const segment = byId.get(segmentId);
       root.classList.toggle('has-active', Boolean(segment));
       elements.forEach(element => {
         element.classList.toggle('is-active', element.dataset.segment === segmentId);
         element.setAttribute('aria-pressed', String(element.dataset.segment === selectedId));
+        if (mode === 'states' && (element.closest('.sd-anatomy') || (stateTrace && element.closest('.sd-trace')))) {
+          const hidden = element.dataset.segment !== segmentId;
+          element.style.display = hidden ? 'none' : '';
+          element.setAttribute('aria-hidden', String(hidden));
+          element.setAttribute('tabindex', hidden ? '-1' : '0');
+        }
       });
       readout.classList.toggle('is-filled', Boolean(segment));
       if (segment) {
         readout.style.setProperty('--seg-color', segment.color || 'var(--accent)');
         badge.textContent = String(segment.index + 1);
-        label.textContent = segment.duration ? `${segment.label} · ${segment.duration}` : segment.label;
+        label.textContent = segment.readoutLabel;
         description.textContent = segment.description;
       } else {
         readout.style.removeProperty('--seg-color');
@@ -151,12 +170,12 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
       const segmentId = element.dataset.segment;
       const segment = byId.get(segmentId);
       if (!segment) return;
+      element.setAttribute('aria-label', `${segment.index + 1}. ${segment.readoutLabel}`);
+      element.setAttribute('aria-describedby', `${id}-segment-${segment.index}`);
       if (element.tagName.toLowerCase() !== 'button') {
         element.setAttribute('tabindex', '0');
         element.setAttribute('role', 'button');
         element.setAttribute('aria-pressed', 'false');
-        element.setAttribute('aria-label', `${segment.index + 1}. ${segment.label}${segment.duration ? ` · ${segment.duration}` : ''}`);
-        element.setAttribute('aria-describedby', `${id}-segment-${segment.index}`);
         element.addEventListener('keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
@@ -165,8 +184,9 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
         });
       }
       if (segment.color) element.style.setProperty('--seg-color', segment.color);
-      element.addEventListener('mouseenter', () => { if (playTimer === null) render(segmentId); });
-      element.addEventListener('mouseleave', () => { if (playTimer === null) render(selectedId); });
+      // Touch synthesizes mouse events before click; changing the readout then can move the tap target.
+      element.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && playTimer === null) render(segmentId); });
+      element.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && playTimer === null) render(selectedId); });
       // Click covers touch, mouse and native button keyboard activation without acting on pointer-down.
       element.addEventListener('click', () => select(segmentId, true));
       element.addEventListener('focus', () => select(segmentId));
@@ -201,8 +221,8 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
 
     root.querySelector('[data-action="reset"]').addEventListener('click', () => {
       stopPlayback();
-      selectedId = null;
-      render(null);
+      selectedId = initialId;
+      render(initialId);
       status.textContent = 'Highlight reset.';
     });
     motion.addEventListener('change', () => {
@@ -212,6 +232,7 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
         status.textContent = 'Animation stopped because reduced motion is enabled.';
       }
     });
+    render(initialId);
     window.addEventListener('pagehide', stopPlayback);
   })();
 </script>
@@ -227,39 +248,41 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
   .sd-play, .sd-reset {
     font-family:var(--mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.12em;
     padding:.45rem .9rem; min-height:44px; border-radius:30px; border:1px solid var(--accent-border);
-    background:var(--cream); color:var(--accent); cursor:pointer;
+    background:var(--cream); color:var(--accent-text); cursor:pointer;
     display:inline-flex; align-items:center; gap:.4rem;
   }
-  .sd-play:hover, .sd-reset:hover, .sd-play.is-playing { background:var(--accent); color:var(--cream); }
-  .play-icon { font-size:.65rem; }
-  .sd-canvas { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.2rem; margin-bottom:1.5rem; }
+  .sd-play:hover, .sd-reset:hover, .sd-play.is-playing { background:var(--accent-text); color:var(--cream); }
+  .play-icon { font-size:max(12px,.65rem); }
+  .sd-canvas { display:grid; grid-template-columns:minmax(0,1fr); gap:1.2rem; margin-bottom:1.5rem; }
   .sd-panel { background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:1.2rem; min-width:0; }
-  .sd-panel-label { font-family:var(--mono); font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.15em; margin-bottom:.8rem; }
-  .sd-svg-host { display:flex; justify-content:center; }
-  .sd-svg-host :global(svg) { max-width:100%; height:auto; display:block; overflow:visible; }
+  .sd-panel-label { font-family:var(--mono); font-size:max(12px,.62rem); color:var(--muted); text-transform:uppercase; letter-spacing:.15em; margin-bottom:.8rem; }
+  .sd-svg-host { display:flex; justify-content:center; min-width:0; }
+  .sd-svg-host :global(svg:not(.line-icon)) { width:100%; height:auto; display:block; }
+  .sd-trace .sd-svg-host { max-width:900px; margin:auto; }
+  .sd-anatomy .sd-svg-host :global(svg:not(.line-icon)) { height:auto; }
   .synced-diagram :global([data-segment]) { cursor:pointer; scroll-margin-block:80px; transition:opacity .3s var(--ease-out), transform .2s var(--ease-out); }
-  .has-active .sd-svg-host :global([data-segment]:not(.is-active)) { opacity:.55; }
+  .has-active .sd-svg-host :global([data-segment]:not(.is-active) :is(path,rect,circle,ellipse,line,polyline,polygon)) { opacity:calc(var(--base-opacity,1) * .5); }
   .synced-diagram :global([data-segment].is-active) { opacity:1; }
   .synced-diagram :global([data-segment].is-active text) { font-weight:700; }
   .synced-diagram :global([data-segment]:focus-visible), .sd-play:focus-visible, .sd-reset:focus-visible {
     outline:3px solid var(--text); outline-offset:4px;
   }
-  .sd-legend { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:.6rem; }
+  .sd-legend { list-style:none; display:grid; grid-template-columns:repeat(var(--steps),minmax(0,1fr)); gap:.6rem; }
   .sd-legend li { min-width:0; }
   .sd-seg {
-    display:grid; grid-template-columns:26px minmax(0,1fr); gap:.7rem; width:100%; height:100%;
+    display:grid; grid-template-columns:minmax(0,1fr); gap:.5rem; width:100%; height:100%;
     padding:.7rem .9rem; background:var(--cream); border:1px solid var(--border); border-radius:10px;
     color:var(--text); font:inherit; text-align:left;
   }
   .sd-seg:hover, .sd-seg.is-active { background:var(--cream2); border-color:var(--seg-color,var(--accent)); transform:translateY(-1px); }
   .sd-seg[aria-pressed="true"] { border-width:2px; padding:calc(.7rem - 1px) calc(.9rem - 1px); }
   .sd-seg-marker {
-    width:24px; height:24px; border-radius:50%; background:var(--seg-color,var(--accent));
-    color:var(--cream); font-family:var(--mono); font-size:.75rem; font-weight:700;
+    width:24px; height:24px; border-radius:50%; background:var(--cream3); border:2px solid var(--seg-color,var(--accent));
+    color:var(--text); font-family:var(--mono); font-size:.75rem; font-weight:700;
     display:flex; align-items:center; justify-content:center; margin-top:1px;
   }
   .sd-seg-label { font-family:var(--serif); font-size:1rem; font-weight:700; display:inline-block; margin-right:.5rem; }
-  .sd-seg-dur { font-family:var(--mono); font-size:.68rem; color:var(--muted); }
+  .sd-seg-dur { font-family:var(--mono); font-size:max(12px,.68rem); color:var(--muted); white-space:nowrap; display:block; }
   .sd-seg-desc { display:block; font-size:.86rem; color:var(--muted); line-height:1.55; margin-top:.25rem; }
   .sd-readout {
     display:flex; align-items:center; gap:1rem; background:var(--cream); border:1px solid var(--border);
@@ -269,12 +292,12 @@ const id = `synced-${Math.random().toString(36).slice(2, 8)}`;
   .sd-readout-text { min-width:0; }
   .sd-readout-badge {
     flex-shrink:0; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-family:var(--mono); font-size:1.1rem; font-weight:700; background:var(--seg-color,var(--muted2)); color:var(--cream);
+    font-family:var(--mono); font-size:1.1rem; font-weight:700; background:var(--cream3); color:var(--text);
   }
   .sd-readout-label { font-family:var(--serif); font-size:1.05rem; font-weight:700; color:var(--text); margin-bottom:.15rem; }
   .sd-readout-desc { font-size:.92rem; color:var(--muted); line-height:1.5; }
   .sd-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  @media(max-width:740px) { .sd-canvas { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:900px) { .sd-legend { grid-template-columns:minmax(0,1fr); } .sd-seg { grid-template-columns:26px minmax(0,1fr); } }
   @media(max-width:480px) {
     .synced-diagram { padding:1rem; }
     .sd-panel { padding:.8rem; }

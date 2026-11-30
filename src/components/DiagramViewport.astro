@@ -1,0 +1,35 @@
+---
+/** Preserve label size in wide figures; make overflow explicit and keyboard scrollable. */
+export interface Props { width: number; height: number; anatomy?: boolean }
+const { width, height, anatomy = false } = Astro.props;
+const max = (anatomy || height / width > .45) ? Math.max(width, Math.min(width * 1.3, width * 380 / height)) : 900;
+---
+<div class="diagram-viewport" style={`--figure-min:${width}px;--figure-max:${max}px`}>
+  <p class="diagram-scroll-hint" hidden>Scroll sideways to read the whole diagram ↔</p>
+  <div class="diagram-scroll" tabindex="0" role="region" aria-label="Scrollable diagram">
+    <div class="diagram-canvas"><slot /></div>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.diagram-viewport').forEach(root => {
+    const scroller = root.querySelector<HTMLElement>('.diagram-scroll')!;
+    const hint = root.querySelector<HTMLElement>('.diagram-scroll-hint')!;
+    const update = () => {
+      const overflowing = scroller.scrollWidth > scroller.clientWidth + 1;
+      hint.hidden = !overflowing;
+      scroller.tabIndex = overflowing ? 0 : -1;
+      scroller.setAttribute('aria-label', overflowing ? 'Diagram; scroll sideways for all labels' : 'Diagram');
+    };
+    new ResizeObserver(update).observe(scroller);
+    update();
+  });
+</script>
+<style>
+  .diagram-viewport { min-width:0; width:100%; max-width:100%; }
+  .diagram-scroll { max-width:100%; overflow-x:auto; padding:.4rem 0; scrollbar-width:thin; }
+  .diagram-scroll:focus-visible { outline:3px solid var(--accent-text); outline-offset:3px; }
+  .diagram-scroll-hint { font:500 12px/1.5 var(--sans); color:var(--muted); margin:0 0 .5rem; }
+  .diagram-scroll-hint[hidden] { display:none; }
+  .diagram-canvas { min-width:var(--figure-min); max-width:var(--figure-max); margin:auto; }
+  .diagram-canvas > :global(svg) { display:block; width:100%; height:auto; max-width:none; }
+</style>

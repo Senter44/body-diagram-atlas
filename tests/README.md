@@ -1,4 +1,21 @@
-# Body map browser checks
+# Browser checks
+
+## UI audit (Node and Microsoft Edge only)
+
+Build the site and run the preview below, then use:
+
+```powershell
+node tests/ui-audit/run.mjs
+node tests/ui-audit/interactions.mjs
+```
+
+Use `--base http://127.0.0.1:4323` on either command when the preview uses a different port. The audit writes `tests/ui-audit/out/report.json`, full-page PNGs, diagram PNGs and real-anatomy PNGs at 1440px and 390px. The interaction suite also captures every state of the four state diagrams and writes its results under `out/interactions/`. No npm packages are required.
+
+The SVG checks use rendered font size and both clipping axes. Horizontal overflow is accepted only inside a bounded, keyboard-reachable scroller with a visible hint. Page overflow still fails the check. Inspect the PNGs for correct anatomical targets; geometry checks cannot establish that a point names the right structure.
+
+In restricted local environments where Edge crashes before rendering, set `$env:ATLAS_EDGE_RESTRICTED='1'`. This opts into in-process GPU and no-sandbox flags for an isolated test browser; use it only with a loopback preview. Normal runs retain Edge sandboxing.
+
+## Existing Playwright checks
 
 These scripts test the built site using an **existing external Playwright installation** and Chromium. They do not install packages or add project dependencies.
 

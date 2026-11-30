@@ -3,14 +3,14 @@ import BodyMap from './BodyMap.astro';
 import { bodyOrgans, bodySystems, depths } from '../data/body-map';
 ---
 
-<div class="body-explorer">
+<div class="body-explorer" data-system-filter="all" data-depth="organs">
   <div class="explorer-controls">
     <div class="depth-heading">
       <label for="body-depth">Peel back the body</label>
-      <output for="body-depth" class="depth-value">Skin</output>
+      <output for="body-depth" class="depth-value">Organs</output>
     </div>
-    <input id="body-depth" type="range" min="0" max="4" step="1" value="0"
-      aria-valuetext="Skin" aria-describedby="depth-help" />
+    <input id="body-depth" type="range" min="0" max="4" step="1" value="2"
+      aria-valuetext="Organs" aria-describedby="depth-help" />
     <div class="depth-stops" aria-hidden="true">
       {depths.map(depth => <span>{depth[0].toUpperCase() + depth.slice(1)}</span>)}
     </div>
@@ -34,7 +34,7 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
     <p class="filter-status" role="status" aria-live="polite"></p>
   </div>
   <div class="explorer-stage">
-    <BodyMap mode="explore" />
+    <BodyMap mode="explore" width={460} />
     <aside class="organ-card" aria-labelledby="selected-organ-name" hidden>
       <button type="button" class="close-organ explorer-button" aria-label="Close organ details">Close ×</button>
       <p class="organ-system"></p>
@@ -63,7 +63,7 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
     const heading = card.querySelector<HTMLHeadingElement>('h2')!;
     const link = card.querySelector<HTMLAnchorElement>('.organ-link')!;
     const status = root.querySelector<HTMLElement>('.filter-status')!;
-    const mobile = matchMedia('(max-width: 719px)');
+    const mobile = matchMedia('(max-width: 999px)');
     let selected: string | null = null;
     let system: SystemId | null = null;
     let returnFocus: HTMLElement | SVGElement | null = null;
@@ -85,14 +85,27 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
       if (restore && returnFocus) focusInView(returnFocus);
       hideTooltip();
     };
+    const positionCard = () => {
+      card.style.marginTop = '';
+      if (mobile.matches || card.hidden || !selected) return;
+      const figure = stage.querySelector<HTMLElement>('.body-map')!;
+      const target = Array.from(organs).find(organ => organ.dataset.organId === selected);
+      if (!target) return;
+      const bodyRect = figure.getBoundingClientRect();
+      const organRect = target.getBoundingClientRect();
+      const offset = organRect.top + organRect.height / 2 - bodyRect.top - card.offsetHeight / 2;
+      card.style.marginTop = `${Math.max(0, Math.min(offset, bodyRect.height - card.offsetHeight))}px`;
+    };
     // The hero is animated: put the mobile sheet outside its transformed ancestors.
     const placeCard = () => {
       const focus = card.contains(document.activeElement) ? document.activeElement as HTMLElement : null;
       (mobile.matches ? document.body : stage).append(card);
-      focus?.focus({ preventScroll: true });
+      positionCard();
+      if (focus) focusInView(focus);
     };
     placeCard();
     mobile.addEventListener('change', placeCard);
+    new ResizeObserver(positionCard).observe(stage);
 
     const showOrgan = (id: string, trigger: HTMLElement | SVGElement) => {
       const organ = bodyOrgansById[id];
@@ -116,13 +129,16 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
       });
       card.hidden = false;
       stage.classList.add('has-selection');
+      positionCard();
       focusInView(heading);
       hideTooltip();
     };
 
     const applyFilters = () => {
+      root.dataset.systemFilter = system || 'all';
       const depthIndex = Number(slider.value);
       const depth = depths[depthIndex];
+      root.dataset.depth = depth;
       const label = depth[0].toUpperCase() + depth.slice(1);
       output.textContent = label;
       slider.setAttribute('aria-valuetext', label);
@@ -190,32 +206,37 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
 </script>
 
 <style>
-  .body-explorer { width:100%; min-width:0; }
+  .body-explorer { width:100%; min-width:0; display:grid; grid-template-columns:minmax(260px,.65fr) minmax(700px,1.35fr); gap:1rem 2rem; align-items:center; }
+  .body-explorer > .explorer-help { grid-column:1 / -1; text-align:center; }
+  .explorer-controls { align-self:center; }
+  .body-explorer :global(.body-map) { max-width:min(460px,100%); width:100%; }
   .explorer-controls { width:100%; }
   .depth-heading { display:flex; justify-content:space-between; gap:1rem; font-weight:600; }
-  .depth-value { font-family:var(--mono); color:var(--accent); }
+  .depth-value { font-family:var(--mono); color:var(--accent-text); }
   input[type="range"] { width:100%; min-height:44px; accent-color:var(--accent); cursor:pointer; }
-  .depth-stops { display:flex; justify-content:space-between; gap:.3rem; font-family:var(--mono); font-size:.58rem; }
+  .depth-stops { display:flex; justify-content:space-between; gap:.3rem; font-family:var(--mono); font-size:max(12px,.58rem); }
   .explorer-help, .filter-status { font-size:.75rem; color:var(--muted); line-height:1.5; margin:.7rem 0; }
   .filter-status { min-height:2.3em; }
   .hub-layer-btns { display:flex; flex-wrap:wrap; gap:.35rem; margin:1rem 0; }
-  .hub-layer-btn, .explorer-button { font:inherit; font-size:.7rem; min-height:44px; padding:.45rem .65rem; border:1px solid var(--border); border-radius:22px; background:var(--cream2); color:var(--text); cursor:pointer; }
-  .hub-layer-btn.active { background:var(--accent); color:var(--cream); }
+  .hub-layer-btn, .explorer-button { font:inherit; font-size:max(12px,.7rem); min-height:44px; padding:.45rem .65rem; border:1px solid var(--border); border-radius:22px; background:var(--cream2); color:var(--text); cursor:pointer; }
+  .hub-layer-btn.active { background:var(--accent-text); color:var(--cream); }
   .hub-layer-btn:hover, .explorer-button:hover { border-color:var(--accent); }
   button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
   .organ-picker label { display:block; font-size:.8rem; margin-bottom:.35rem; }
   .picker-row { display:flex; gap:.5rem; }
   select { min-width:0; width:100%; min-height:44px; font:inherit; font-size:.75rem; border:1px solid var(--border); border-radius:8px; padding:.4rem; background:var(--cream); color:var(--text); }
   button:disabled { opacity:.5; cursor:default; }
-  .explorer-stage { display:grid; grid-template-columns:minmax(0, 1fr); justify-items:center; align-items:start; gap:1rem; }
-  .explorer-stage.has-selection { grid-template-columns:minmax(0, 1fr) minmax(145px, .85fr); }
+  .explorer-stage { min-width:0; width:100%; display:grid; grid-template-columns:minmax(0, 1fr); justify-items:center; align-items:start; gap:1rem; }
+  .explorer-stage.has-selection { grid-template-columns:minmax(420px,1fr) minmax(240px,.65fr); }
+  .explorer-stage { position:relative; }
+  .organ-card { position:static; align-self:start; max-width:290px; z-index:2; box-shadow:0 8px 30px #2a1f1a20; }
   .organ-card { min-width:0; width:100%; background:var(--cream2); border:1px solid var(--border); border-top:4px solid var(--organ-accent, var(--accent)); border-radius:14px; padding:1rem; overflow-wrap:anywhere; }
   .organ-card[hidden] { display:none; }
   .close-organ { display:block; margin-left:auto; margin-bottom:.65rem; }
-  .organ-system { color:var(--organ-accent, var(--accent)); font:600 .68rem var(--mono); }
+  .organ-system { color:var(--text); font:600 max(12px,.68rem) var(--mono); }
   .organ-card h2 { font:700 1.4rem/1.15 var(--serif); margin:.6rem 0; }
   .organ-card h2:focus { outline:2px solid var(--text); outline-offset:4px; }
-  .organ-depth { font:.65rem var(--mono); color:var(--muted); text-transform:capitalize; margin-bottom:.7rem; }
+  .organ-depth { font:max(12px,.65rem) var(--mono); color:var(--muted); text-transform:capitalize; margin-bottom:.7rem; }
   .organ-description, .organ-link { font-size:.82rem; line-height:1.6; }
   .organ-link { display:block; color:var(--text); margin-top:.8rem; text-underline-offset:3px; }
   .body-explorer :global(.body-map-organ) { transition:opacity .2s var(--ease-out); cursor:pointer; }
@@ -223,9 +244,20 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
   .body-explorer :global(.body-map-organ:focus-visible) { outline:2px solid var(--text); outline-offset:3px; }
   .body-explorer :global(.body-map-organ.is-selected) { outline:2px solid var(--organ-accent, var(--accent)); outline-offset:3px; }
   .body-explorer :global(.body-map-organ.is-filtered) { opacity:0; pointer-events:none; }
-  @media(max-width:719px) {
+  /* Separate translucent organ fills from crisp contours; networks remain line drawings. */
+  .body-explorer[data-system-filter="all"] :global(.body-layer [opacity]) { opacity:1; }
+  .body-explorer[data-system-filter="all"] :global(.body-map-organ) { fill-opacity:.16; stroke:var(--organ-accent); stroke-width:1.2; stroke-opacity:.9; }
+  .body-explorer[data-system-filter="all"] :global(.body-map-organ[data-depth="skeleton"]) { fill-opacity:.2; stroke-opacity:.35; }
+  .body-explorer[data-system-filter="all"] :global(.body-map-organ[data-system="respiratory"]) { fill-opacity:.08; }
+  .body-explorer[data-system-filter="all"] :global(.body-map-organ[data-depth="networks"] path) { fill:none; stroke-width:1.5; }
+  .body-explorer[data-system-filter="all"] :global([data-organ-id="large-intestine"] path),
+  .body-explorer[data-system-filter="all"] :global([data-organ-id="small-intestine"] path) { stroke-width:3; }
+  .body-explorer[data-system-filter="all"] :global(.body-map-organ:is(:hover,:focus,.is-selected)) { fill-opacity:.55; stroke-opacity:1; }
+  .body-explorer[data-system-filter="all"][data-depth="skeleton"] :global(.body-map-organ[data-depth="skeleton"]) { fill-opacity:1; stroke-opacity:1; }
+  @media(max-width:1100px) { .body-explorer { grid-template-columns:minmax(0,1fr); gap:1rem; } }
+  @media(max-width:999px) {
     .explorer-stage.has-selection { grid-template-columns:minmax(0,1fr); }
-    .organ-card { position:fixed; z-index:400; left:0; right:0; bottom:0; max-height:50dvh; overflow-y:auto; border-radius:18px 18px 0 0; padding:1rem 1.2rem max(1rem, env(safe-area-inset-bottom)); }
+    .organ-card { position:fixed; z-index:400; left:0; right:0; bottom:0; top:auto; max-width:none; max-height:50dvh; overflow-y:auto; border-radius:18px 18px 0 0; padding:1rem 1.2rem max(1rem, env(safe-area-inset-bottom)); }
   }
   @media(prefers-reduced-motion:reduce) {
     .body-explorer :global(.body-map-organ) { transition:none; }

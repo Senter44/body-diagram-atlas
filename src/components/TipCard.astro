@@ -1,4 +1,5 @@
 ---
+import LineIcon from "./LineIcon.astro";
 export interface Props {
   emoji: string;
   title: string;
@@ -8,7 +9,7 @@ const { emoji, title, body } = Astro.props;
 ---
 
 <article class="tip-card reveal">
-  <div class="tip-emoji">{emoji}</div>
+  <div class="tip-emoji"><LineIcon name={title} symbol={emoji} /></div>
   <h4>{title}</h4>
   <p>{body}</p>
 </article>
@@ -19,7 +20,7 @@ const { emoji, title, body } = Astro.props;
     border:1px solid var(--border);
     border-radius:14px;
     padding:1.5rem;
-    transition:.3s var(--ease-out);
+    transition:opacity .3s, transform .3s;
   }
   .tip-card:hover {
     transform:translateY(-3px);

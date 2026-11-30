@@ -29,13 +29,14 @@ async function main() {
         await page.mouse.move(0, 0);
         assert.equal(await last.getAttribute('aria-pressed'), 'true', `${id} selection persists`);
         assert.equal(await diagram.locator('[data-segment].is-active').first().getAttribute('data-segment'), lastId);
-        const svgSegment = diagram.locator('.sd-svg-host [data-segment]').first();
+        const svgSegment = diagram.locator('.sd-svg-host [data-segment]:not([aria-hidden=true])').first();
         await svgSegment.focus();
         assert.equal(await svgSegment.getAttribute('role'), 'button');
         await page.keyboard.press('Space');
         assert.equal(await svgSegment.getAttribute('aria-pressed'), 'true');
         await diagram.locator('[data-action="reset"]').click();
-        assert.equal(await diagram.locator('[data-segment].is-active').count(), 0);
+        const resetIds = await diagram.locator('.sd-seg.is-active').evaluateAll(elements => elements.map(e => e.dataset.segment));
+        assert.deepEqual(resetIds, (await diagram.getAttribute('data-mode')) === 'states' ? [firstId] : []);
         await diagram.locator('[data-action="play"]').click();
         assert.equal(await diagram.locator('[data-action="play"]').getAttribute('aria-pressed'), 'false', 'reduced motion must not start animation');
         assert.equal(await diagram.locator('.sd-seg[aria-pressed="true"]').getAttribute('data-segment'), firstId);

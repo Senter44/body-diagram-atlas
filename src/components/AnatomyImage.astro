@@ -1,4 +1,6 @@
 ---
+import AnatomyImageFrame from './AnatomyImageFrame.astro';
+import { anatomyHotspots } from '../data/anatomy-hotspots';
 /**
  * AnatomyImage — frames a real anatomy illustration and overlays interactive
  * hotspot dots. Each dot uses the global [data-organ] tooltip (big-text name
@@ -19,13 +21,23 @@ export interface Props {
   hotspots?: Hotspot[];
   maxWidth?: string;
 }
-const { src, alt, credit, hotspots = [], maxWidth = '320px' } = Astro.props;
+const { src, alt, credit, hotspots = [] } = Astro.props;
+const labelSizes: Record<string, [number, number]> = {
+  '/anatomy/respiratory.svg':[760,810],
+  '/anatomy/reproductive.jpg':[600,350],
+  '/anatomy/integumentary.jpg':[520,520],
+};
+const labelSize = labelSizes[src];
+const positioned = hotspots.map(h => {
+  const point = anatomyHotspots[src]?.[h.label];
+  return { ...h, shown:point !== null, x:point ? point[0] + '%' : h.x, y:point ? point[1] + '%' : h.y };
+});
 ---
 
-<figure class="anatomy-image">
-  <div class="ai-frame" style={`max-width:${maxWidth}`}>
-    <img src={src} alt={alt} loading="lazy" decoding="async" />
-    {hotspots.map(h => (
+<figure class:list={["anatomy-image", {"has-labels":labelSize}]}>
+  <AnatomyImageFrame labelWidth={labelSize?.[0]} labelHeight={labelSize?.[1]}>
+    <div class="ai-art"><img src={src} alt={alt} loading="lazy" decoding="async" />
+    {positioned.filter(h => h.shown).map(h => (
       <button
         class="ai-dot"
         data-organ={h.label}
@@ -33,36 +45,38 @@ const { src, alt, credit, hotspots = [], maxWidth = '320px' } = Astro.props;
         style={`left:${h.x};top:${h.y}`}
         aria-label={h.label}
       ><span class="ai-pulse"></span></button>
-    ))}
-  </div>
+    ))}</div>
+  </AnatomyImageFrame>
+  {positioned.some(h => !h.shown) && <div class="ai-related">
+    {positioned.filter(h => !h.shown).map(h => <button class="ai-related-button" data-organ={h.label} data-desc={h.desc}>{h.label} <span>(not shown in this illustration)</span></button>)}
+  </div>}
   {credit && <figcaption set:html={credit}></figcaption>}
 </figure>
 
 <style>
   .anatomy-image { display:flex; flex-direction:column; align-items:center; }
-  .ai-frame {
-    position:relative; width:100%;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:16px;
-    padding:1rem;
-    box-shadow:0 12px 36px rgba(0,0,0,.06);
-  }
-  .ai-frame img { width:100%; height:auto; display:block; }
+  .ai-art { position:relative; width:fit-content; max-width:100%; }
+  .ai-art img { width:auto; height:auto; max-width:100%; max-height:600px; display:block; }
 
+  .has-labels .ai-art { width:100%; max-width:none; }
+  .has-labels .ai-art img { width:100%; max-height:none; }
+
+  .ai-related-button { font:inherit; font-size:.85rem; color:var(--accent-text); background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:.65rem 1rem; margin-top:1rem; cursor:pointer; }
+  .ai-related-button span { display:block; font-size:.75rem; color:var(--muted); }
+  .ai-related-button:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
   .ai-dot {
     position:absolute;
-    width:18px; height:18px; padding:0;
+    width:10px; height:10px; padding:0;
     border-radius:50%;
     background:var(--accent);
     border:2px solid var(--cream);
     box-shadow:0 0 0 2px var(--accent), 0 2px 6px rgba(0,0,0,.25);
     cursor:pointer;
     transform:translate(-50%,-50%);
-    transition:transform .18s var(--ease-out);
   }
-  .ai-dot:hover, .ai-dot:focus { transform:translate(-50%,-50%) scale(1.35); outline:none; }
-  .ai-pulse {
+  .ai-dot::after { content:""; position:absolute; inset:-17px; border-radius:50%; }
+  .ai-dot:focus-visible { outline:3px solid var(--text); outline-offset:5px; }
+  .ai-pulse { display:none;
     position:absolute; inset:-3px; border-radius:50%;
     background:var(--accent); opacity:.4;
     animation:aiPulse 2s var(--ease-out) infinite;
@@ -71,9 +85,9 @@ const { src, alt, credit, hotspots = [], maxWidth = '320px' } = Astro.props;
   @media (prefers-reduced-motion: reduce) { .ai-pulse { animation:none; } }
 
   figcaption {
-    font-family:var(--mono); font-size:.66rem;
-    color:var(--muted2); margin-top:.8rem; text-align:center;
-    max-width:320px; line-height:1.5;
+    font-family:var(--mono); font-size:max(12px,.66rem);
+    color:var(--muted); margin-top:.8rem; text-align:center;
+    max-width:520px; line-height:1.5;
   }
   figcaption :global(a) { color:var(--muted); }
 </style>

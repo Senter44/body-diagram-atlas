@@ -1,164 +1,118 @@
 ---
-/**
- * HotspotImage — background SVG with hoverable hotspots that reveal labels.
- * Provide the SVG as default slot. Define hotspots[] with positions & info.
- */
-
+/** Positions are SVG viewBox coordinates. Marker offsets keep close structures selectable. */
 export interface Hotspot {
   id: string;
-  /** Position as percentages on the visual */
-  x: string;
-  y: string;
+  x: number;
+  y: number;
+  markerX?: number;
+  markerY?: number;
   label: string;
   description?: string;
   color?: string;
 }
-
-export interface Props {
-  title?: string;
-  caption?: string;
-  hotspots: Hotspot[];
-}
-
+export interface Props { title?: string; caption?: string; hotspots: Hotspot[] }
 const { title, caption, hotspots } = Astro.props;
 const compId = `hs-${Math.random().toString(36).slice(2, 8)}`;
 ---
-
 <figure class="hotspot-image reveal" id={compId}>
   {title && <h3 class="hi-title">{title}</h3>}
   {caption && <p class="hi-caption">{caption}</p>}
-
   <div class="hi-stage">
     <div class="hi-visual">
-      <slot />
-      {hotspots.map(h => (
-        <button
-          class="hi-dot"
-          data-hotspot={h.id}
-          style={`left:${h.x};top:${h.y};--c:${h.color || 'var(--accent)'}`}
-          aria-label={h.label}
-        >
-          <span class="hi-pulse"></span>
-        </button>
-      ))}
+      <div class="hi-art">
+        <slot />
+        <svg class="hi-leaders" aria-hidden="true"></svg>
+        {hotspots.map((h,i) => (
+          <button type="button" class="hi-dot" data-hotspot={h.id} data-x={h.x} data-y={h.y}
+            data-marker-x={h.markerX ?? h.x} data-marker-y={h.markerY ?? h.y}
+            style={`--c:${h.color || 'var(--accent)'}`} aria-label={`${i+1}. ${h.label}`}
+            aria-describedby={`${compId}-desc-${i}`} aria-pressed="false">{i+1}</button>
+        ))}
+      </div>
     </div>
-
-    <ul class="hi-list">
-      {hotspots.map(h => (
-        <li class="hi-item" data-hotspot={h.id} style={`--c:${h.color || 'var(--accent)'}`}>
-          <div class="hi-item-marker"></div>
-          <div>
-            <div class="hi-item-label">{h.label}</div>
-            {h.description && <p class="hi-item-desc">{h.description}</p>}
-          </div>
+    <ol class="hi-list">
+      {hotspots.map((h,i) => (
+        <li>
+          <button type="button" class="hi-item" data-hotspot={h.id} style={`--c:${h.color || 'var(--accent)'}`}
+            aria-pressed="false" aria-describedby={`${compId}-desc-${i}`}>
+            <span class="hi-item-marker" aria-hidden="true">{i+1}</span>
+            <span><span class="hi-item-label">{h.label}</span>
+              {h.description && <span class="hi-item-desc" id={`${compId}-desc-${i}`}>{h.description}</span>}
+            </span>
+          </button>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </figure>
-
-<script define:vars={{ compId }}>
-  const root = document.getElementById(compId);
-  if (root) {
-    const sync = (id, on) => {
-      root.querySelectorAll(`[data-hotspot="${id}"]`).forEach(el => el.classList.toggle('is-active', on));
-    };
-    root.querySelectorAll('[data-hotspot]').forEach(el => {
-      const id = el.dataset.hotspot;
-      el.addEventListener('mouseenter', () => sync(id, true));
-      el.addEventListener('mouseleave', () => sync(id, false));
-      el.addEventListener('focus', () => sync(id, true));
-      el.addEventListener('blur', () => sync(id, false));
+<script>
+  document.querySelectorAll<HTMLElement>('.hotspot-image').forEach(root => {
+    const art = root.querySelector<SVGSVGElement>('.hi-art > svg:not(.hi-leaders)')!;
+    const host = root.querySelector<HTMLElement>('.hi-art')!;
+    const lines = root.querySelector<SVGSVGElement>('.hi-leaders')!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.hi-dot')];
+    const controls = [...root.querySelectorAll<HTMLButtonElement>('[data-hotspot]')];
+    let selected: string | undefined;
+    const render = (id = selected) => controls.forEach(el => {
+      el.classList.toggle('is-active', el.dataset.hotspot === id);
+      el.setAttribute('aria-pressed', String(el.dataset.hotspot === selected));
     });
-  }
+    controls.forEach(el => {
+      el.addEventListener('mouseenter', () => render(el.dataset.hotspot));
+      el.addEventListener('mouseleave', () => render());
+      el.addEventListener('focus', () => render(el.dataset.hotspot));
+      el.addEventListener('blur', () => render());
+      el.addEventListener('click', () => { selected = el.dataset.hotspot; render(); });
+    });
+    const place = () => {
+      const matrix = art.getScreenCTM();
+      if (!matrix) return;
+      const rect = host.getBoundingClientRect();
+      lines.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+      lines.replaceChildren();
+      const point = (x:number,y:number) => {
+        const p = new DOMPoint(x,y).matrixTransform(matrix);
+        return { x:p.x-rect.left, y:p.y-rect.top };
+      };
+      dots.forEach(dot => {
+        const p = point(Number(dot.dataset.x),Number(dot.dataset.y));
+        const m = point(Number(dot.dataset.markerX),Number(dot.dataset.markerY));
+        dot.style.left = `${m.x}px`; dot.style.top = `${m.y}px`;
+        if (p.x !== m.x || p.y !== m.y) {
+          const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+          line.setAttribute('d',`M${p.x},${p.y} L${m.x},${m.y}`);
+          line.setAttribute('stroke',getComputedStyle(dot).getPropertyValue('--c').trim());
+          line.setAttribute('stroke-width','1.5'); lines.append(line);
+          const anchor = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          anchor.setAttribute('cx',String(p.x)); anchor.setAttribute('cy',String(p.y));
+          anchor.setAttribute('r','3'); anchor.setAttribute('fill','var(--text)'); lines.append(anchor);
+        }
+      });
+    };
+    new ResizeObserver(place).observe(art);
+    document.fonts.ready.then(place);
+    place();
+  });
 </script>
-
 <style>
-  .hotspot-image {
-    background:var(--cream2);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:1.8rem;
-    margin-top:2rem;
-  }
-  .hi-title { font-family:var(--serif); font-size:1.4rem; margin-bottom:.4rem; }
-  .hi-caption {
-    font-size:.85rem; color:var(--muted);
-    margin-bottom:1.5rem; max-width:60ch;
-  }
-  .hi-stage {
-    display:grid; grid-template-columns:1fr 1fr; gap:2rem;
-    align-items:center;
-  }
-  @media(max-width:780px) {
-    .hi-stage { grid-template-columns:1fr; }
-  }
-  .hi-visual {
-    position:relative;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:1rem;
-    min-height:280px;
-    display:flex; justify-content:center; align-items:center;
-  }
-  .hi-visual :global(svg) { width:100%; height:auto; max-width:340px; }
-
-  .hi-dot {
-    position:absolute;
-    width:16px; height:16px;
-    border-radius:50%;
-    background:var(--c);
-    border:2px solid var(--cream);
-    box-shadow:0 0 0 2px var(--c);
-    cursor:pointer;
-    padding:0;
-    transition:.2s var(--ease-out);
-    transform:translate(-50%, -50%);
-  }
-  .hi-dot:hover, .hi-dot:focus, .hi-dot.is-active {
-    transform:translate(-50%, -50%) scale(1.4);
-    outline:none;
-  }
-  .hi-pulse {
-    position:absolute; inset:-4px;
-    border-radius:50%;
-    background:var(--c);
-    opacity:.35;
-    animation:hpulse 1.8s var(--ease-out) infinite;
-  }
-  @keyframes hpulse {
-    0% { transform:scale(1); opacity:.45; }
-    100% { transform:scale(2.2); opacity:0; }
-  }
-
-  .hi-list {
-    list-style:none;
-    display:flex; flex-direction:column; gap:.55rem;
-  }
-  .hi-item {
-    display:grid; grid-template-columns:10px 1fr; gap:.7rem;
-    padding:.6rem .9rem;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:10px;
-    cursor:default;
-    transition:.2s var(--ease-out);
-  }
-  .hi-item:hover, .hi-item.is-active {
-    border-color:var(--c);
-    background:var(--cream2);
-    transform:translateX(2px);
-  }
-  .hi-item-marker {
-    width:10px; height:10px; border-radius:3px;
-    background:var(--c); margin-top:5px;
-  }
-  .hi-item-label {
-    font-family:var(--serif); font-weight:700; font-size:.92rem;
-  }
-  .hi-item-desc {
-    font-size:.78rem; color:var(--muted);
-    line-height:1.5; margin-top:.2rem;
-  }
+  .hotspot-image { background:var(--cream2); border:1px solid var(--border); border-radius:20px; padding:1.8rem; margin-top:2rem; min-width:0; }
+  .hi-title { font:700 1.4rem/1.25 var(--serif); margin-bottom:.4rem; }
+  .hi-caption { font-size:.85rem; color:var(--muted); margin-bottom:1.5rem; max-width:60ch; }
+  .hi-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center; }
+  .hi-visual { background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:1rem; display:flex; justify-content:center; min-width:0; }
+  .hi-art { position:relative; width:100%; max-width:380px; }
+  .hi-art :global(svg) { display:block; width:100%; height:auto; }
+  .hi-leaders { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .hi-dot { position:absolute; width:24px; height:24px; border-radius:50%; background:var(--cream); color:var(--text); border:2px solid var(--c); cursor:pointer; padding:0; font:600 12px/20px var(--mono); transform:translate(-50%,-50%); transition:transform .2s,opacity .2s; }
+  .hi-dot::after { content:''; position:absolute; inset:-10px; border-radius:50%; }
+  .hi-dot.is-active { transform:translate(-50%,-50%) scale(1.15); background:var(--cream3); }
+  .hi-dot:focus-visible, .hi-item:focus-visible { outline:3px solid var(--text); outline-offset:4px; }
+  .hi-list { list-style:none; display:grid; gap:.55rem; }
+  .hi-item { display:grid; grid-template-columns:26px minmax(0,1fr); gap:.6rem; padding:.65rem .8rem; width:100%; text-align:left; font:inherit; color:var(--text); background:var(--cream); border:1px solid var(--border); border-radius:10px; cursor:pointer; transition:transform .2s; }
+  .hi-item.is-active { border-color:var(--c); background:var(--cream3); }
+  .hi-item-marker { width:24px; height:24px; border:1px solid var(--c); border-radius:50%; text-align:center; font:500 12px/22px var(--mono); }
+  .hi-item-label { font:700 .95rem/1.3 var(--serif); }
+  .hi-item-desc { display:block; font-size:.78rem; color:var(--muted); line-height:1.5; margin-top:.2rem; }
+  @media(max-width:780px) { .hi-stage { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:480px) { .hotspot-image { padding:1rem; } .hi-visual { padding:.5rem; } }
 </style>

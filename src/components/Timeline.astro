@@ -99,7 +99,7 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
   }
   .tl-phase {
     min-width:0; display:flex; flex-direction:column;
-    transition:.2s var(--ease-out);
+    transition:opacity .2s, transform .2s;
   }
   .tl-phase:hover .tl-phase-bar { filter:brightness(1.08); }
   .tl-phase-bar {
@@ -111,8 +111,8 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
     overflow:hidden;
   }
   .tl-phase-anchor {
-    font-family:var(--mono); font-size:.62rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.62rem);
+    color:var(--muted);
     text-transform:uppercase; letter-spacing:.1em;
   }
   .tl-phase-label {
@@ -126,8 +126,8 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
   }
   .tl-axis {
     display:flex; justify-content:space-between;
-    font-family:var(--mono); font-size:.7rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.7rem);
+    color:var(--muted);
     margin-top:1rem;
     padding:0 .5rem;
   }

@@ -1,4 +1,6 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
+import LineIcon from "../components/LineIcon.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -10,6 +12,7 @@ import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import Timeline from '../components/Timeline.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -69,7 +72,7 @@ const lymphSegments = [
         highlight="Circulates"
         body="The lymphatic system is a one-way drainage network with no central pump. Hover a stage — or press Play — to follow a drop of fluid from the tissues, through a filtering node, back to the blood."
       />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="The lymphatic loop"
         caption="Unlike blood, lymph flows in only one direction — from tissues back toward the heart — driven by your own muscle movement."
         segments={lymphSegments}
@@ -77,73 +80,48 @@ const lymphSegments = [
         traceLabel="THE FIVE STEPS"
         anatomyLabel="WHERE IT HAPPENS IN A LIMB"
         playLabel="Play lymph flow"
-        hint="Hover a step (leak → capillary → node → vessel → return) or press Play lymph flow. The limb on the right lights up where each step happens."
+        hint="Hover a step (leak → capillary → node → vessel → return) or press Play lymph flow. The limb below lights up where each step happens."
       >
-        <svg slot="trace" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30" y1="120" x2="580" y2="120" stroke="#7a6a5e" stroke-width="1.5"/>
-          <polygon points="580,115 590,120 580,125" fill="#7a6a5e"/>
-          <text x="300" y="150" font-size="11" font-family="monospace" text-anchor="middle" fill="#7a6a5e">tissue → node → bloodstream</text>
-          {[
-            { id:'l-leak', x:30, w:100, color:'#c24e4e', label:'Leak' },
-            { id:'l-capillary', x:135, w:100, color:'#3eac8f', label:'Capillary' },
-            { id:'l-node', x:240, w:100, color:'#2a8a72', label:'Node' },
-            { id:'l-vessel', x:345, w:110, color:'#1a6b5a', label:'Vessels' },
-            { id:'l-return', x:460, w:120, color:'#3b4d8a', label:'To blood' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={45} width={s.w} height={60} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={70} font-size="13" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={90} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace" note="tissue → node → bloodstream"
+          steps={[
+            { id:'l-leak', color:'#c24e4e', label:'Leak' },
+            { id:'l-capillary', color:'#3eac8f', label:'Capillary' },
+            { id:'l-node', color:'#2a8a72', label:'Node' },
+            { id:'l-vessel', color:'#1a6b5a', label:'Vessels' },
+            { id:'l-return', color:'#3b4d8a', label:'To blood' },
+          ]}
+        />
 
-        <svg slot="anatomy" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={300} height={320} anatomy><svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Leg/limb outline -->
           <path d="M80,20 Q70,100 75,180 Q78,250 95,300 L130,300 Q145,250 148,180 Q150,100 140,20 Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
 
-          <!-- Blood capillary (top, leaking) -->
+          <!-- Fluid enters low in this schematic limb, then travels toward the vein. -->
           <g data-segment="l-leak">
-            <path d="M95,50 Q110,45 125,50" stroke="#c24e4e" stroke-width="3" fill="none"/>
-            <g fill="#c24e4e">
-              <circle cx="100" cy="58" r="2"/><circle cx="110" cy="62" r="2"/><circle cx="120" cy="58" r="2"/>
-            </g>
-            <text x="155" y="55" font-size="8" font-family="monospace" fill="#a83838">plasma leaks</text>
+            <path d="M95,278 Q110,283 125,278" stroke="#c24e4e" stroke-width="3" fill="none"/>
+            <g fill="#c24e4e"><circle cx="100" cy="267" r="2"/><circle cx="110" cy="263" r="2"/><circle cx="120" cy="267" r="2"/></g>
+            <text x="155" y="282" font-size="12" font-family="monospace" fill="var(--text)">plasma leaks</text>
           </g>
-
-          <!-- Lymphatic capillary -->
           <g data-segment="l-capillary">
-            <path d="M110,68 L110,110" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>
-            <path d="M104,72 L110,68 L116,72" stroke="#3eac8f" stroke-width="1.5" fill="none"/>
-            <text x="150" y="95" font-size="8" font-family="monospace" fill="#268a6e">lymph capillary</text>
+            <path d="M110,255 V194" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>
+            <path d="M104,224 L110,218 L116,224" stroke="#1a6b5a" stroke-width="1.5" fill="none"/>
+            <text x="150" y="232" font-size="12" font-family="monospace" fill="var(--text)">lymph capillary</text>
           </g>
-
-          <!-- Lymph node -->
           <g data-segment="l-node">
-            <ellipse cx="110" cy="135" rx="18" ry="14" fill="#2a8a72" opacity=".55" stroke="#1f6b58" stroke-width="1.5"/>
-            <g stroke="#1f6b58" stroke-width=".8" opacity=".7" fill="none">
-              <path d="M98,135 Q110,128 122,135 M98,138 Q110,131 122,138"/>
-            </g>
-            <text x="150" y="135" font-size="8" font-family="monospace" fill="#1f6b58">lymph node</text>
+            <ellipse cx="110" cy="180" rx="18" ry="14" fill="#2a8a72" opacity=".55" stroke="#1f6b58" stroke-width="1.5"/>
+            <path d="M98,180 Q110,173 122,180 M98,183 Q110,176 122,183" stroke="#1f6b58" stroke-width=".8" fill="none"/>
+            <text x="150" y="184" font-size="12" font-family="monospace" fill="var(--text)">lymph node</text>
           </g>
-
-          <!-- Larger vessel up with valves -->
           <g data-segment="l-vessel">
-            <path d="M110,150 L110,250" stroke="#1a6b5a" stroke-width="5" stroke-linecap="round"/>
-            <!-- one-way valves (chevrons pointing up) -->
-            <g stroke="#0f4a3d" stroke-width="1.5" fill="none">
-              <path d="M104,200 L110,194 L116,200"/>
-              <path d="M104,225 L110,219 L116,225"/>
-            </g>
-            <text x="150" y="215" font-size="8" font-family="monospace" fill="#0f4a3d">valves (one-way)</text>
+            <path d="M110,166 V60" stroke="#1a6b5a" stroke-width="5" stroke-linecap="round"/>
+            <g stroke="#0f4a3d" stroke-width="1.5" fill="none"><path d="M104,130 L110,124 L116,130"/><path d="M104,100 L110,94 L116,100"/></g>
+            <text x="150" y="118" font-size="12" font-family="monospace" fill="var(--text)">valves (one-way)</text>
           </g>
-
-          <!-- Return to blood (subclavian) -->
           <g data-segment="l-return">
-            <ellipse cx="110" cy="270" rx="16" ry="10" fill="#3b4d8a" opacity=".5" stroke="#2d3d7a" stroke-width="1.5"/>
-            <text x="150" y="272" font-size="8" font-family="monospace" fill="#2d3d7a">to vein</text>
+            <ellipse cx="110" cy="50" rx="16" ry="10" fill="#3b4d8a" opacity=".5" stroke="#2d3d7a" stroke-width="1.5"/>
+            <text x="150" y="54" font-size="12" font-family="monospace" fill="var(--text)">to vein</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -167,12 +145,12 @@ const lymphSegments = [
         body="Your ~600 lymph nodes cluster in strategic regions — wherever lymph drains from key tissues. Many are palpable when swollen." />
       <HotspotImage
         hotspots={[
-          { id:'cervical', x:'50%', y:'14%', label:'Cervical (neck)', description:'~30 nodes drain head and neck. Swell with throat infections.', color:'#2a8a72' },
-          { id:'axillary', x:'25%', y:'30%', label:'Axillary (armpit)', description:'~30 nodes drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
-          { id:'mediastinal', x:'50%', y:'40%', label:'Mediastinal (chest)', description:'Around heart and great vessels. Drain lungs and chest organs.', color:'#1a6b5a' },
-          { id:'mesenteric', x:'50%', y:'58%', label:'Mesenteric (abdomen)', description:'Embedded in mesentery of small intestine. Filter gut-derived antigens.', color:'#2a8a72' },
-          { id:'inguinal', x:'40%', y:'72%', label:'Inguinal (groin)', description:'Drain legs, lower abdomen, external genitalia.', color:'#3eac8f' },
-          { id:'popliteal', x:'47%', y:'90%', label:'Popliteal (behind knee)', description:'Drain foot and lower leg.', color:'#1a6b5a' },
+          { id:'cervical', x:125, y:68, label:'Cervical (neck)', description:'~30 nodes drain head and neck. Swell with throat infections.', color:'#2a8a72' },
+          { id:'axillary', x:80, y:125, label:'Axillary (armpit)', description:'~30 nodes drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
+          { id:'mediastinal', x:140, y:190, label:'Mediastinal (chest)', description:'Around heart and great vessels. Drain lungs and chest organs.', color:'#1a6b5a' },
+          { id:'mesenteric', x:140, y:250, label:'Mesenteric (abdomen)', description:'Embedded in mesentery of small intestine. Filter gut-derived antigens.', color:'#2a8a72' },
+          { id:'inguinal', x:118, y:320, label:'Inguinal (groin)', description:'Drain legs, lower abdomen, external genitalia.', color:'#3eac8f' },
+          { id:'popliteal', x:115, y:410, label:'Popliteal (behind knee)', description:'Drain foot and lower leg.', color:'#1a6b5a' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
@@ -238,7 +216,7 @@ const lymphSegments = [
           { name:'Basophil', emoji:'🌶️', count:'<1%', life:'days', role:'Releases histamine in allergies and inflammation. Rarest white cell type.', color:'#c24e4e' },
         ].map(c => (
           <div class="cell-card" style={`--c:${c.color}`}>
-            <div class="cell-emoji">{c.emoji}</div>
+            <div class="cell-emoji"><LineIcon name={c.name} symbol={c.emoji} /></div>
             <h4>{c.name}</h4>
             <div class="cell-meta">
               <div><span class="m-lbl">% of WBCs</span><span class="m-val">{c.count}</span></div>
@@ -319,7 +297,7 @@ const lymphSegments = [
       <SectionHeader chapter="07" tagline="The Molecular Lock" title="Antibody × Antigen" highlight="Lock"
         body="An antibody is a Y-shaped protein. Its tips have a unique 3D shape that fits exactly one antigen — like a key in a lock. Each B cell makes only one antibody design." />
       <div class="antibody-diagram reveal">
-        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport width={600} height={280}><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
           <!-- Antibody Y -->
           <g transform="translate(180,30)">
             <!-- Heavy chain -->
@@ -333,40 +311,40 @@ const lymphSegments = [
             <circle cx="88" cy="-10" r="10" fill="#c49a3a" stroke="#a47e1e" stroke-width="2"/>
 
             <!-- Labels -->
-            <text x="-50" y="-15" font-size="9" font-family="monospace" fill="#c49a3a">variable</text>
-            <text x="-50" y="-3" font-size="9" font-family="monospace" fill="#c49a3a">region</text>
-            <text x="55" y="120" font-size="9" font-family="monospace" fill="#1a6b5a">heavy chain</text>
-            <text x="55" y="205" font-size="9" font-family="monospace" fill="#1a6b5a">constant region</text>
-            <text x="-50" y="10" font-size="9" font-family="monospace" fill="#3eac8f">light</text>
+            <text x="-105" y="-15" font-size="12" font-family="monospace" fill="var(--text)">variable</text>
+            <text x="-105" y="-3" font-size="12" font-family="monospace" fill="var(--text)">region</text>
+            <text x="55" y="120" font-size="12" font-family="monospace" fill="var(--text)">heavy chain</text>
+            <text x="55" y="205" font-size="12" font-family="monospace" fill="var(--text)">constant region</text>
+            <text x="-105" y="55" font-size="12" font-family="monospace" fill="var(--text)">light chain</text>
+            <path d="M-24,51 L2,5" fill="none" stroke="var(--muted)" stroke-width="1"/>
+            <path d="M-42,-10 H-20" fill="none" stroke="var(--muted)" stroke-width="1"/>
           </g>
 
           <!-- Antigen (pathogen surface) -->
           <g transform="translate(450,40)">
             <ellipse cx="40" cy="80" rx="50" ry="40" fill="rgba(194,78,78,.3)" stroke="#c24e4e" stroke-width="2"/>
-            <text x="40" y="84" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#c24e4e">virus</text>
-            <text x="40" y="100" font-size="8" font-family="monospace" text-anchor="middle" fill="#c24e4e" opacity=".7">/ bacterium</text>
+            <text x="40" y="84" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">virus</text>
+            <text x="40" y="100" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">/ bacterium</text>
             <!-- Surface antigens (spikes) -->
             <g fill="#c49a3a" stroke="#a47e1e" stroke-width="1.5">
               <path d="M5,50 l-8,-15 l16,0 z"/>
               <path d="M75,50 l-8,-15 l16,0 z" transform="scale(-1,1) translate(-150,0)"/>
               <path d="M40,30 l-8,-12 l16,0 z"/>
             </g>
-            <text x="40" y="170" font-size="9" font-family="monospace" text-anchor="middle" fill="#c49a3a">surface antigens</text>
+            <text x="40" y="170" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">surface antigens</text>
           </g>
 
           <!-- Lock-and-key arrow -->
           <path d="M310,40 L420,40" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#abarrow)"/>
-          <text x="365" y="32" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">binds</text>
+          <text x="365" y="32" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">binds</text>
 
-          <!-- Title -->
-          <text x="300" y="20" font-size="11" font-family="serif" text-anchor="middle" fill="#7a6a5e" font-style="italic">Lock-and-key recognition</text>
 
           <defs>
             <marker id="abarrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
               <path d="M0,0 L8,4 L0,8 Z" fill="#7a6a5e"/>
             </marker>
           </defs>
-        </svg>
+        </svg></DiagramViewport>
         <p class="ab-caption">Once bound, the antibody marks the pathogen for destruction — by phagocytosis (macrophages eat it), complement (membrane attack), or neutralisation (blocks the virus from entering cells).</p>
       </div>
     </div>
@@ -429,13 +407,13 @@ const lymphSegments = [
     background:var(--cream); border:1px solid var(--border);
     border-radius:14px; padding:1.4rem;
     border-top:4px solid var(--c);
-    transition:.3s var(--ease-out);
+    transition:opacity .3s, transform .3s;
   }
   .cell-card:hover { transform:translateY(-4px); }
   .cell-emoji { font-size:2.2rem; line-height:1; margin-bottom:.5rem; }
   .cell-card h4 {
     font-family:var(--serif); font-size:1.1rem; font-weight:700;
-    color:var(--c); margin-bottom:.6rem;
+    color:var(--text); margin-bottom:.6rem;
   }
   .cell-meta {
     display:flex; gap:.6rem; margin-bottom:.7rem; flex-wrap:wrap;
@@ -444,7 +422,7 @@ const lymphSegments = [
     background:var(--cream2); padding:.4rem .6rem; border-radius:6px;
     font-size:.72rem;
   }
-  .m-lbl { display:block; font-family:var(--mono); color:var(--muted2); font-size:.6rem; text-transform:uppercase; letter-spacing:.08em; }
+  .m-lbl { display:block; font-family:var(--mono); color:var(--muted); font-size:max(12px,.6rem); text-transform:uppercase; letter-spacing:.08em; }
   .m-val { font-weight:700; color:var(--text); }
   .cell-card p { font-size:.8rem; color:var(--muted); line-height:1.55; }
 

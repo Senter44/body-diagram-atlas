@@ -1,9 +1,13 @@
 ---
+import LineIcon from "../components/LineIcon.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import BodyExplorer from '../components/BodyExplorer.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FactCard from '../components/FactCard.astro';
+import { getEntry } from 'astro:content';
+const circulation = await getEntry('systems', 'circulatory');
+const vesselFact = circulation!.data.facts.find(f => f.label === 'Vessel length')!;
 
 const navAnchors = [
   { href: '#systems', label: 'The Eleven' },
@@ -14,8 +18,8 @@ const navAnchors = [
 const systems = [
   { slug: '/digestive', num: '01', icon: '🍎', name: 'Digestive', latin: 'systema digestorium', desc: 'A 9-metre chemical factory that breaks food into the molecules every other system needs.', meta: '~9 m', metaLabel: 'Length', cls: 'sys-digestive' },
   { slug: '/nervous', num: '02', icon: '🧠', name: 'Nervous', latin: 'systema nervosum', desc: '86 billion neurons firing at up to 120 m/s — the body\'s electrical command network.', meta: '~86 B', metaLabel: 'Neurons', cls: 'sys-nervous' },
-  { slug: '/circulatory', num: '03', icon: '❤️', name: 'Circulatory', latin: 'systema cardiovasculare', desc: 'A muscular pump and 100,000 km of vessels moving 5 litres of blood to every cell.', meta: '100,000 km', metaLabel: 'Vessels', cls: 'sys-circulatory' },
-  { slug: '/respiratory', num: '04', icon: '🫁', name: 'Respiratory', latin: 'systema respiratorium', desc: '480 million alveoli — a gas-exchange surface the size of a tennis court folded into your chest.', meta: '~480 M', metaLabel: 'Alveoli', cls: 'sys-respiratory' },
+  { slug: '/circulatory', num: '03', icon: '❤️', name: 'Circulatory', latin: 'systema cardiovasculare', desc: 'A muscular pump and branching vessels moving 5 litres of blood around the body.', meta: '5 L', metaLabel: 'Blood volume', cls: 'sys-circulatory' },
+  { slug: '/respiratory', num: '04', icon: '🫁', name: 'Respiratory', latin: 'systema respiratorium', desc: '480 million alveoli — a gas-exchange surface of roughly 70 m² — about a third of a tennis court folded into your chest.', meta: '~480 M', metaLabel: 'Alveoli', cls: 'sys-respiratory' },
   { slug: '/skeletal', num: '05', icon: '🦴', name: 'Skeletal', latin: 'systema skeletale', desc: '206 living bones storing minerals, manufacturing blood, and supporting every other system.', meta: '206', metaLabel: 'Bones', cls: 'sys-skeletal' },
   { slug: '/muscular', num: '06', icon: '💪', name: 'Muscular', latin: 'systema musculare', desc: 'More than 600 muscles converting chemistry into motion — skeletal, smooth, and cardiac.', meta: '600+', metaLabel: 'Muscles', cls: 'sys-muscular' },
   { slug: '/endocrine', num: '07', icon: '⚗️', name: 'Endocrine', latin: 'systema endocrinum', desc: 'A quiet network of glands releasing hormones that govern growth, mood, sleep, and reproduction.', meta: '~9', metaLabel: 'Major glands', cls: 'sys-endocrine' },
@@ -29,7 +33,7 @@ const systems = [
 
 <BaseLayout title="Atlas of the Human Body — Eleven Systems, One Body" navAnchors={navAnchors}>
 
-  <Hero
+  <Hero explorer
     eyebrow="⬡ Human Biology · Visual Atlas"
     titleMain="Atlas of the"
     titleEm="Human Body"
@@ -60,7 +64,7 @@ const systems = [
           <a href={s.slug} class={`sys-card reveal ${s.cls}`}>
             <span class="sys-arrow">→</span>
             <div class="sys-num">SYSTEM {s.num}</div>
-            <div class="sys-icon">{s.icon}</div>
+            <div class="sys-icon"><LineIcon name={s.name} symbol={s.icon} size={40} /></div>
             <div class="sys-name">{s.name}</div>
             <div class="sys-latin">{s.latin}</div>
             <div class="sys-desc">{s.desc}</div>
@@ -87,10 +91,10 @@ const systems = [
         <FactCard label="Heartbeats / day" value="~100k" description="Your heart contracts about 100,000 times a day — roughly 3 billion times across an average lifetime." tone="rose" />
         <FactCard label="Breaths / day" value="~20k" description="You take around 20,000 breaths daily, moving 10,000 litres of air across your alveoli." tone="accent2" />
         <FactCard label="DNA length" value="2 m" description="Unspooled, the DNA in a single cell stretches 2 metres. Total body DNA would reach the Sun and back many times." tone="gold" />
-        <FactCard label="Blood vessels" value="100k km" description="If laid end to end, your blood vessels would wrap the Earth more than twice." tone="rose" />
+        <FactCard {...vesselFact} />
         <FactCard label="Skin replaced" value="~28 d" description="Your outermost skin layer replaces itself every 4 weeks — about 1.5 kg of skin a year." />
         <FactCard label="Brain neurons" value="86 B" description="86 billion neurons, each connecting to thousands of others — roughly 100 trillion synapses in total." tone="amber" />
-        <FactCard label="Body water" value="60 %" description="About 60% of an adult human is water — more in infants, less with age. Blood is 92% water by weight." tone="accent2" />
+        <FactCard label="Body water" value="60 %" description="About 60% of an adult human is water — more in infants, less with age. Blood plasma is ~92% water; whole blood is ~80% water overall." tone="accent2" />
       </div>
     </div>
   </section>
@@ -124,7 +128,7 @@ const systems = [
 
   .sys-card {
     background:var(--card); border:1px solid var(--border); border-radius:18px;
-    padding:1.8rem; transition:.35s var(--ease-out);
+    padding:1.8rem; transition:opacity .35s, transform .35s;
     position:relative; overflow:hidden;
     text-decoration:none; color:inherit;
     display:flex; flex-direction:column;
@@ -134,27 +138,27 @@ const systems = [
     background:var(--card-accent);
   }
   .sys-card::after {
-    content:''; position:absolute; inset:0; opacity:0; transition:.35s;
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s, transform .35s;
     background:radial-gradient(circle at 80% 0%, var(--card-accent-soft) 0%, transparent 60%);
     pointer-events:none;
   }
   .sys-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.08); }
   .sys-card:hover::after { opacity:1; }
-  .sys-num { font-family:var(--mono); font-size:.65rem; color:var(--muted2); letter-spacing:.15em; margin-bottom:1rem; }
+  .sys-num { font-family:var(--mono); font-size:max(12px,.65rem); color:var(--muted); letter-spacing:.15em; margin-bottom:1rem; }
   .sys-icon { font-size:2.4rem; margin-bottom:.8rem; line-height:1; }
   .sys-name { font-family:var(--serif); font-size:1.3rem; font-weight:700; margin-bottom:.4rem; line-height:1.2; }
-  .sys-latin { font-family:var(--mono); font-size:.66rem; color:var(--muted2); font-style:italic; margin-bottom:.9rem; }
+  .sys-latin { font-family:var(--mono); font-size:max(12px,.66rem); color:var(--muted); font-style:italic; margin-bottom:.9rem; }
   .sys-desc { font-size:.85rem; color:var(--muted); line-height:1.65; flex-grow:1; }
   .sys-meta {
     margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border);
-    display:flex; justify-content:space-between; font-family:var(--mono); font-size:.7rem;
+    display:flex; justify-content:space-between; font-family:var(--mono); font-size:max(12px,.7rem);
   }
-  .sys-meta .label { color:var(--muted2); text-transform:uppercase; letter-spacing:.08em; }
+  .sys-meta .label { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
   .sys-meta .val { color:var(--text); font-weight:600; }
   .sys-arrow {
     position:absolute; top:1.8rem; right:1.8rem;
-    font-family:var(--mono); font-size:.9rem; color:var(--card-accent);
-    transition:.3s;
+    font-family:var(--mono); font-size:.9rem; color:var(--text);
+    transition:opacity .3s, transform .3s;
   }
   .sys-card:hover .sys-arrow { transform:translateX(4px); }
 

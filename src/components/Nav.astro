@@ -44,7 +44,7 @@ const systems = [
 </nav>
 
 <style>
-  .nav-tools { display:flex; align-items:center; gap:.6rem; flex-shrink:0; }
+  .nav-tools { min-width:0; display:flex; align-items:center; gap:.6rem; flex-shrink:0; }
   .nav-locator { display:block; width:21.6px; height:36px; pointer-events:none; }
   .site-nav {
     position:fixed; top:0; left:0; right:0; z-index:300;
@@ -54,8 +54,8 @@ const systems = [
     display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
   }
   .nav-logo {
-    font-family:var(--serif); font-size:1.05rem; color:var(--accent);
-    font-style:italic; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis;
+    font-family:var(--serif); font-size:1.05rem; color:var(--accent-text);
+    flex:1 1 0; font-style:italic; white-space:nowrap; min-width:0; overflow:hidden; text-overflow:ellipsis;
   }
   .nav-anchors {
     display:flex; gap:1.6rem; list-style:none;
@@ -65,21 +65,21 @@ const systems = [
     font-size:.78rem; color:var(--muted); text-decoration:none;
     letter-spacing:.04em; font-weight:500;
   }
-  .nav-anchors a:hover { color:var(--accent); }
+  .nav-anchors a:hover { color:var(--accent-text); }
 
   .systems-switcher {
     position:relative;
   }
   .systems-switcher summary {
     list-style:none; cursor:pointer;
-    font-family:var(--mono); font-size:.7rem; color:var(--muted);
+    font-family:var(--mono); font-size:max(12px,.7rem); color:var(--muted);
     text-transform:uppercase; letter-spacing:.12em;
-    padding:.4rem .8rem; border:1px solid var(--border); border-radius:30px;
+    white-space:nowrap; min-height:44px; display:flex; align-items:center; padding:.4rem .8rem; border:1px solid var(--border); border-radius:30px;
     background:var(--cream2);
   }
   .systems-switcher summary::-webkit-details-marker { display:none; }
-  .systems-switcher summary:hover { color:var(--accent); border-color:var(--accent-border); }
-  .systems-switcher[open] summary { color:var(--accent); border-color:var(--accent); }
+  .systems-switcher summary:hover { color:var(--accent-text); border-color:var(--accent-border); }
+  .systems-switcher[open] summary { color:var(--accent-text); border-color:var(--accent); }
   .systems-switcher ul {
     position:absolute; right:0; top:calc(100% + 8px); list-style:none;
     background:var(--cream); border:1px solid var(--border); border-radius:12px;
@@ -91,7 +91,7 @@ const systems = [
     display:block; padding:.45rem .8rem; border-radius:8px;
     font-size:.82rem; color:var(--text); text-decoration:none;
   }
-  .systems-switcher li a:hover { background:var(--accent-soft); color:var(--accent); }
+  .systems-switcher li a:hover { background:var(--accent-soft); color:var(--accent-text); }
 
   a:focus-visible, summary:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
 

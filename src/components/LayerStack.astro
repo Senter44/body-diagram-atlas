@@ -96,8 +96,8 @@ const { title, caption, layers, topLabel, bottomLabel } = Astro.props;
   }
   .ls-scale-top, .ls-scale-bottom {
     font-family:var(--mono);
-    font-size:.6rem;
-    color:var(--muted2);
+    font-size:max(12px,.6rem);
+    color:var(--muted);
     writing-mode:vertical-rl;
     text-transform:uppercase;
     letter-spacing:.1em;
@@ -110,26 +110,26 @@ const { title, caption, layers, topLabel, bottomLabel } = Astro.props;
     display:flex; flex-direction:column; gap:2px;
   }
   .ls-bar {
-    background:var(--bg);
+    background:var(--cream); border-left:12px solid var(--bg);
     flex:1; min-height:42px;
     border-radius:6px;
     display:flex; align-items:center;
     padding:0 1rem;
     position:relative;
-    transition:.2s var(--ease-out);
+    transition:opacity .2s, transform .2s;
   }
   .ls-bar:hover { transform:translateX(4px); }
   .ls-bar-strip {
     display:flex; justify-content:space-between; align-items:center;
     width:100%; gap:1rem;
-    color:rgba(255,255,255,.95);
+    color:var(--text);
   }
   .ls-bar-name {
     font-family:var(--serif); font-size:.9rem; font-weight:700;
   }
   .ls-bar-thickness {
-    font-family:var(--mono); font-size:.65rem;
-    background:rgba(0,0,0,.18);
+    font-family:var(--mono); font-size:max(12px,.65rem);
+    background:var(--cream2);
     padding:.15rem .45rem; border-radius:3px;
   }
 
@@ -152,8 +152,8 @@ const { title, caption, layers, topLabel, bottomLabel } = Astro.props;
     font-weight:700; font-size:.92rem;
   }
   .ls-detail-sub {
-    font-family:var(--mono); font-size:.6rem;
-    color:var(--muted2); font-style:italic;
+    font-family:var(--mono); font-size:max(12px,.6rem);
+    color:var(--muted); font-style:italic;
     margin-bottom:.25rem;
   }
   .ls-detail-text p {

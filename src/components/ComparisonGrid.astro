@@ -1,4 +1,5 @@
 ---
+import LineIcon from "./LineIcon.astro";
 /**
  * ComparisonGrid — N-column comparison (muscle types, innate vs adaptive, etc.)
  * Rows are attributes; columns are items being compared.
@@ -30,7 +31,7 @@ const { title, caption, attributes, items } = Astro.props;
     <div class="cg-cell cg-corner"></div>
     {items.map(it => (
       <div class="cg-cell cg-header" style={`--c:${it.color}`}>
-        {it.emoji && <div class="cg-emoji">{it.emoji}</div>}
+        {it.emoji && <div class="cg-emoji"><LineIcon name={it.name} symbol={it.emoji} /></div>}
         <div class="cg-head-name">{it.name}</div>
       </div>
     ))}
@@ -88,12 +89,12 @@ const { title, caption, attributes, items } = Astro.props;
   .cg-emoji { font-size:1.5rem; line-height:1; margin-bottom:.3rem; }
   .cg-head-name {
     font-family:var(--serif); font-weight:700; font-size:.95rem;
-    color:var(--c);
+    color:var(--text);
   }
   .cg-attr {
-    font-family:var(--mono); font-size:.7rem;
+    font-family:var(--mono); font-size:max(12px,.7rem);
     text-transform:uppercase; letter-spacing:.08em;
-    color:var(--muted2);
+    color:var(--muted);
   }
   .cg-val { font-size:.82rem; color:var(--muted); line-height:1.5; }
   @media(max-width:780px) {

@@ -21,7 +21,7 @@ const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.
 
 <style>
   .fact-card {
-    min-width:0; overflow-wrap:anywhere;
+    min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; align-self:start; height:100%;
     background:var(--cream2);
     border:1px solid var(--border);
     border-radius:14px;
@@ -34,11 +34,11 @@ const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.
     font-size:2.2rem;
     line-height:1;
     margin-bottom:.4rem;
-    color:var(--accent);
+    color:var(--accent-text);
   }
   .fact-label {
-    font-family:var(--mono); font-size:.65rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.65rem);
+    color:var(--muted);
     text-transform:uppercase; letter-spacing:.1em;
     margin-bottom:.5rem;
   }
@@ -47,16 +47,16 @@ const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.
     line-height:1.6;
   }
   .fact-src {
-    margin-top:.6rem; font-family:var(--mono); font-size:.6rem;
-    color:var(--muted2); line-height:1.4;
+    margin-top:auto; padding-top:.8rem; font-family:var(--mono); font-size:max(12px,.6rem);
+    color:var(--muted); line-height:1.4;
   }
-  .fact-src a { color:var(--muted2); text-decoration:underline; }
-  .fact-src a:hover { color:var(--accent); }
+  .fact-src a { color:var(--muted); text-decoration:underline; }
+  .fact-src a:hover { color:var(--accent-text); }
 
-  .tone-accent2 .fact-val { color:var(--accent2); }
-  .tone-gold .fact-val { color:var(--gold); }
-  .tone-rose .fact-val { color:var(--rose); }
+  .tone-accent2 .fact-val { color:var(--accent-text); }
+  .tone-gold .fact-val { color:var(--gold-text); }
+  .tone-rose .fact-val { color:var(--rose-text); }
   .tone-teal .fact-val { color:var(--teal); }
-  .tone-amber .fact-val { color:var(--amber); }
+  .tone-amber .fact-val { color:var(--amber-text); }
   @media(max-width:480px) { .fact-card { grid-column:1 / -1; } }
 </style>

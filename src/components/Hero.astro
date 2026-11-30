@@ -12,18 +12,19 @@ export interface Props {
   stats?: HeroStat[];
   system?: SystemId;
   anatomy?: AnatomyImageProps;
+  explorer?: boolean;
 }
-const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle, stats = [], system, anatomy } = Astro.props;
+const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle, stats = [], system, anatomy, explorer = false } = Astro.props;
 ---
 
-<section class="hero">
+<section class:list={["hero", { "hero-explorer": explorer }]}>
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-eyebrow">{eyebrow}</div>
       <h1>
-        {titleMain}<br />
+        <span>{titleMain}</span>
         <em>{titleEm}</em>
-        {titleSuffix && <><br />{titleSuffix}</>}
+        {titleSuffix && <span>{titleSuffix}</span>}
       </h1>
       <p class="hero-sub">{subtitle}</p>
       {stats.length > 0 && (
@@ -49,7 +50,7 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
       <div>
         <p class="sec-tag">A closer look</p>
         <h2 id="real-anatomy-title">The real anatomy</h2>
-        <p class="real-anatomy-intro">Compare the shared body map with this anatomy illustration. Select a marked point to see its name.</p>
+        <p class="real-anatomy-intro">Compare the shared body map with this anatomy illustration.{anatomy.hotspots?.length ? ' Select a marked point to see its name.' : ''}</p>
       </div>
       <AnatomyImage {...anatomy} />
     </div>
@@ -58,9 +59,11 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
 
 <style>
   .real-anatomy { border-top:1px solid var(--border); background:var(--cream2); }
-  .real-anatomy-inner { max-width:1000px; margin:auto; padding:2.5rem 2rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center; }
+  .real-anatomy-inner { max-width:900px; margin:auto; padding:2.5rem 2rem; display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; align-items:center; }
+  .real-anatomy-inner > div { text-align:center; }
+  .real-anatomy .sec-tag { justify-content:center; }
   .real-anatomy h2 { font:700 2rem/1.15 var(--serif); margin-bottom:1rem; }
-  .real-anatomy-intro { font-size:.9rem; color:var(--muted); max-width:40ch; }
+  .real-anatomy-intro { font-size:.9rem; color:var(--muted); max-width:60ch; margin-inline:auto; }
   .hero-text, .hero-visual { min-width:0; }
   @media(max-width:719px) { .real-anatomy-inner { grid-template-columns:minmax(0,1fr); } }
   .hero {
@@ -85,7 +88,7 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
     background:var(--accent-soft);
     border:1px solid var(--accent-border);
     border-radius:30px; padding:.35rem 1rem;
-    font-family:var(--mono); font-size:.68rem; color:var(--accent);
+    font-family:var(--mono); font-size:max(12px,.68rem); color:var(--accent-text);
     letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.5rem;
     animation:fadeUp .5s .05s both;
   }
@@ -96,8 +99,9 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
     margin-bottom:1.5rem;
     animation:fadeUp .7s .1s both;
   }
+  .hero h1 > span { display:block; }
   .hero h1 em {
-    color:var(--accent);
+    color:var(--accent-text);
     font-style:italic;
     display:block;
   }
@@ -114,16 +118,32 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
   }
   .hs-val {
     font-family:var(--serif);
-    font-size:2rem; color:var(--accent2);
+    font-size:2rem; color:var(--accent-text);
     display:block; line-height:1;
   }
   .hs-label {
-    font-size:.7rem; color:var(--muted2);
+    font-size:max(12px,.7rem); color:var(--muted);
     text-transform:uppercase; letter-spacing:.1em;
     margin-top:.3rem;
   }
   .hero-visual {
     display:flex; justify-content:center; align-items:center;
     animation:fadeUp .7s .2s both;
+  }
+
+  .hero-explorer { min-height:0; padding-top:110px; }
+  .hero-explorer .hero-inner { grid-template-columns:minmax(0,1fr); gap:2rem; }
+  .hero-explorer .hero-text { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,.8fr); column-gap:3rem; align-items:end; }
+  .hero-explorer .hero-eyebrow { grid-column:1 / -1; justify-self:start; }
+  .hero-explorer h1 { grid-row:2 / 4; font-size:clamp(2.8rem,5vw,4rem); margin:0; }
+  .hero-explorer .hero-sub { grid-column:2; margin-bottom:1rem; }
+  .hero-explorer .hero-stats { grid-column:2; gap:1.5rem; }
+  .hero-explorer .hero-visual { width:100%; }
+  @media(max-width:719px) {
+    .hero { padding:90px 1rem 2rem; }
+    .hero-explorer .hero-text { display:block; }
+    .hero-explorer h1 { margin-bottom:1rem; }
+    .hero-explorer .hero-stats { margin-top:1rem; }
+    .real-anatomy-inner { padding:2rem 1rem; }
   }
 </style>

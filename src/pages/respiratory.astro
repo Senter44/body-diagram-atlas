@@ -1,4 +1,6 @@
 ---
+import LineIcon from '../components/LineIcon.astro';
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -90,19 +92,19 @@ const respiratoryDisruptions = [
         body="The airway branches like an inverted tree — 23 generations from trachea to alveolus. Hover any branch to see what lives there." />
       <HotspotImage
         hotspots={[
-          { id:'trachea', x:'50%', y:'10%', label:'Trachea (G0)', description:'~12 cm windpipe with cartilage rings. Splits at the carina into left & right main bronchi.', color:'#3b4d8a' },
-          { id:'mainbronchi', x:'50%', y:'28%', label:'Main bronchi (G1)', description:'Right bronchus is wider and more vertical — why aspirated objects usually end up on the right.', color:'#5b6db0' },
-          { id:'lobar', x:'30%', y:'45%', label:'Lobar bronchi (G2)', description:'One per lung lobe: 3 on the right, 2 on the left.', color:'#6d3f6b' },
-          { id:'segmental', x:'70%', y:'58%', label:'Segmental bronchi (G3–4)', description:'Supply individual bronchopulmonary segments — surgically resectable units.', color:'#c8681a' },
-          { id:'bronchioles', x:'25%', y:'72%', label:'Bronchioles (G5–16)', description:'No cartilage; smooth muscle controls airway diameter (bronchodilation/constriction).', color:'#1a6b5a' },
-          { id:'terminal', x:'75%', y:'82%', label:'Terminal bronchioles (G17–19)', description:'Last conducting airways — past this, gas exchange begins.', color:'#2a8a72' },
-          { id:'alveolarsac', x:'50%', y:'92%', label:'Alveolar sacs (G20–23)', description:'Clusters of 480 M alveoli — the actual respiratory surface.', color:'#c49a3a' },
+          { id:'trachea', x:162, y:55, label:'Trachea (G0)', description:'~12 cm windpipe with cartilage rings. Splits at the carina into left & right main bronchi.', color:'#3b4d8a' },
+          { id:'mainbronchi', x:130, y:120, label:'Main bronchi (G1)', description:'Right bronchus is wider and more vertical — why aspirated objects usually end up on the right.', color:'#5b6db0' },
+          { id:'lobar', x:85, y:160, label:'Lobar bronchi (G2)', description:'One per lung lobe: 3 on the right, 2 on the left.', color:'#6d3f6b' },
+          { id:'segmental', x:245, y:213, label:'Segmental bronchi (G3–4)', description:'Supply individual bronchopulmonary segments — surgically resectable units.', color:'#c8681a' },
+          { id:'bronchioles', x:76, y:245, label:'Bronchioles (G5–16)', description:'No cartilage; smooth muscle controls airway diameter (bronchodilation/constriction).', color:'#1a6b5a' },
+          { id:'terminal', x:258, y:345, label:'Terminal bronchioles (G17–19)', description:'Last conducting airways — past this, gas exchange begins.', color:'#2a8a72' },
+          { id:'alveolarsac', x:145, y:436, markerX:145, markerY:395, label:'Alveolar sacs (G20–23)', description:'Clusters of 480 M alveoli — the actual respiratory surface.', color:'#c49a3a' },
         ]}
       >
         <svg viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg">
           <!-- Trachea -->
           <rect x="155" y="20" width="14" height="80" rx="4" fill="#3b4d8a" opacity=".7"/>
-          <text x="180" y="60" font-size="8" font-family="monospace" fill="#3b4d8a">G0</text>
+
           <!-- Main bronchi -->
           <line x1="162" y1="100" x2="100" y2="140" stroke="#5b6db0" stroke-width="6"/>
           <line x1="162" y1="100" x2="220" y2="140" stroke="#5b6db0" stroke-width="6"/>
@@ -128,7 +130,7 @@ const respiratoryDisruptions = [
           <!-- Bronchioles -->
           <g stroke="#1a6b5a" stroke-width="2" fill="none">
             {[50,80,105,130,185,210,245,260].map((x, i) => {
-              const baseY = 220 + (i % 2) * 20;
+              const baseY = [220,225,230,235,230,240,225,240][i];
               return (
                 <g>
                   <line x1={x} y1={baseY} x2={x - 8} y2={baseY + 25}/>
@@ -137,6 +139,13 @@ const respiratoryDisruptions = [
                   <line x1={x + 8} y1={baseY + 25} x2={x + 12} y2={baseY + 45}/>
                 </g>
               );
+            })}
+          </g>
+          <!-- Terminal branches continue into the sacs. -->
+          <g stroke="#2a8a72" stroke-width="1.5" fill="none">
+            {[50,80,105,130,185,210,245,260].map((x,i) => {
+              const y = [220,225,230,235,230,240,225,240][i] + 45;
+              return <path d={`M${x+12},${y} Q${x+15},350 ${40+i*35},424`} />;
             })}
           </g>
           <!-- Alveolar sacs at bottom -->
@@ -166,66 +175,28 @@ const respiratoryDisruptions = [
         title="The blood–air barrier"
         caption="Gas crosses a membrane just 0.5 µm thick — three fused layers. Diffusion follows Fick's Law: rate ∝ (surface area × pressure difference) ÷ membrane thickness. Huge area (70 m²) and a wafer-thin barrier make exchange near-instant."
         callouts={[
-          { side:'left', top:'10%', label:'Alveolar air', description:'After inhale: high O₂, low CO₂', color:'#3b4d8a' },
-          { side:'left', top:'42%', label:'1 · Type I epithelium', description:'Flat alveolar cells — the air-side layer. (Type II cells nearby make surfactant.)', color:'#c49a3a' },
-          { side:'left', top:'62%', label:'2 · Fused basement membrane', description:'Shared basement membrane of epithelium + endothelium — the middle layer', color:'#6d3f6b' },
-          { side:'left', top:'82%', label:'3 · Capillary endothelium', description:'Single-cell blood-side layer — total barrier ≈ 0.5 µm', color:'#c24e4e' },
-          { side:'right', top:'18%', label:'O₂ diffusion', description:'O₂ moves air → plasma → red cell → haemoglobin (75% → 98% saturated)', color:'#1a6b5a' },
-          { side:'right', top:'50%', label:'Surfactant', description:'Thin lipid film lowers surface tension — without it alveoli collapse', color:'#c87a5d' },
-          { side:'right', top:'82%', label:'CO₂ diffusion', description:'CO₂ moves blood → air, ready to be exhaled', color:'#c8681a' },
+          { side:'left', x:105, y:100, label:'Alveolar air', description:'After inhale: high O₂, low CO₂', color:'#3b4d8a' },
+          { side:'left', x:95, y:216, markerX:45, markerY:205, label:'Type I epithelium', description:'Flat alveolar cells — the air-side layer. (Type II cells nearby make surfactant.)', color:'#c49a3a' },
+          { side:'left', x:95, y:232, markerX:45, markerY:238, label:'Fused basement membrane', description:'Shared basement membrane of epithelium + endothelium — the middle layer', color:'#6d3f6b' },
+          { side:'left', x:95, y:246, markerX:45, markerY:275, label:'Capillary endothelium', description:'Single-cell blood-side layer — total barrier ≈ 0.5 µm', color:'#c24e4e' },
+          { side:'right', x:120, y:190, markerX:100, markerY:165, label:'O₂ diffusion', description:'O₂ moves air → plasma → red cell → haemoglobin (75% → 98% saturated)', color:'#1a6b5a' },
+          { side:'right', x:225, y:206, markerX:275, markerY:188, label:'Surfactant', description:'Thin lipid film lowers surface tension — without it alveoli collapse', color:'#c87a5d' },
+          { side:'right', x:205, y:240, markerX:270, markerY:290, label:'CO₂ diffusion', description:'CO₂ moves blood → air, ready to be exhaled', color:'#c8681a' },
         ]}
       >
-        <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
-          <!-- Alveolus -->
-          <circle cx="160" cy="120" r="90" fill="rgba(59,77,138,.12)" stroke="#3b4d8a" stroke-width="2"/>
-          <text x="160" y="125" font-size="10" font-family="monospace" text-anchor="middle" fill="#3b4d8a">alveolar lumen (air)</text>
-          <text x="160" y="100" font-size="9" font-family="monospace" text-anchor="middle" fill="#3b4d8a" opacity=".7">~0.2 mm</text>
-
-          <!-- Alveolar wall -->
-          <ellipse cx="160" cy="220" rx="90" ry="10" fill="rgba(196,154,58,.4)" stroke="#c49a3a" stroke-width="1"/>
-          <text x="160" y="225" font-size="8" font-family="monospace" text-anchor="middle" fill="#a47e1e">alveolar epithelium + surfactant</text>
-
-          <!-- Capillary -->
-          <ellipse cx="160" cy="265" rx="85" ry="14" fill="rgba(194,78,78,.25)" stroke="#c24e4e" stroke-width="1.5"/>
-          <text x="160" y="270" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e">capillary lumen (blood)</text>
-
-          <!-- RBCs in capillary -->
-          <g fill="#c24e4e" opacity=".75">
-            <ellipse cx="95" cy="265" rx="11" ry="6"/>
-            <ellipse cx="130" cy="265" rx="11" ry="6"/>
-            <ellipse cx="170" cy="265" rx="11" ry="6"/>
-            <ellipse cx="210" cy="265" rx="11" ry="6"/>
-          </g>
-
-          <!-- O2 arrows (down) -->
-          <g stroke="#1a6b5a" stroke-width="2" fill="none">
-            <path d="M120,180 L120,245" marker-end="url(#arrow-down-green)"/>
-            <path d="M180,180 L180,245" marker-end="url(#arrow-down-green)"/>
-          </g>
-          <text x="120" y="172" font-size="11" font-family="monospace" text-anchor="middle" fill="#1a6b5a" font-weight="700">O₂</text>
-          <text x="180" y="172" font-size="11" font-family="monospace" text-anchor="middle" fill="#1a6b5a" font-weight="700">O₂</text>
-
-          <!-- CO2 arrows (up) -->
-          <g stroke="#c8681a" stroke-width="2" fill="none">
-            <path d="M145,245 L145,180" marker-end="url(#arrow-up-orange)"/>
-            <path d="M205,245 L205,180" marker-end="url(#arrow-up-orange)"/>
-          </g>
-          <text x="145" y="295" font-size="11" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">CO₂</text>
-          <text x="205" y="295" font-size="11" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">CO₂</text>
-
-          <!-- Membrane thickness -->
-          <line x1="270" y1="210" x2="270" y2="280" stroke="#7a6a5e" stroke-width="1" stroke-dasharray="2,2"/>
-          <text x="277" y="248" font-size="8" font-family="monospace" fill="#7a6a5e">~1 µm membrane</text>
-
-          <defs>
-            <marker id="arrow-down-green" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
-              <path d="M0,0 L8,0 L4,8 Z" fill="#1a6b5a"/>
-            </marker>
-            <marker id="arrow-up-orange" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
-              <path d="M0,8 L4,0 L8,8 Z" fill="#c8681a"/>
-            </marker>
-          </defs>
-        </svg>
+<svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" aria-label="Alveolar air above three thin barrier layers and a blood capillary">
+  <path d="M70,207V115A90,85 0 0 1 250,115V207Z" fill="rgba(59,77,138,.10)" stroke="#3b4d8a" stroke-width="2"/>
+  <path d="M72,206H248" stroke="#c87a5d" stroke-width="3"/>
+  <rect x="70" y="210" width="180" height="12" fill="rgba(196,154,58,.4)" stroke="#a47e1e"/>
+  <rect x="70" y="224" width="180" height="12" fill="rgba(109,63,107,.3)" stroke="#6d3f6b"/>
+  <rect x="70" y="238" width="180" height="12" fill="rgba(194,78,78,.3)" stroke="#a33438"/>
+  <path d="M70,250H250V285H70Z" fill="rgba(194,78,78,.1)" stroke="#a33438"/>
+  <g fill="rgba(194,78,78,.45)" stroke="#a33438"><ellipse cx="100" cy="268" rx="12" ry="7"/><ellipse cx="145" cy="268" rx="12" ry="7"/><ellipse cx="190" cy="268" rx="12" ry="7"/><ellipse cx="225" cy="268" rx="12" ry="7"/></g>
+  <path d="M120,168V257M115,250L120,257L125,250" fill="none" stroke="#176551" stroke-width="2.5"/>
+  <path d="M205,260V170M200,177L205,170L210,177" fill="none" stroke="#934609" stroke-width="2.5"/>
+  <text x="160" y="323" text-anchor="middle" font-size="16" fill="var(--text)">Barrier ≈ 0.5 µm</text>
+  <text x="160" y="346" text-anchor="middle" font-size="14" fill="var(--text)">Layers enlarged for clarity</text>
+</svg>
       </CrossSection>
     </div>
   </section>
@@ -237,7 +208,7 @@ const respiratoryDisruptions = [
         title="The Breath Cycle & Lung Volumes"
         highlight="Breath Cycle"
         body="Breathing is driven by pressure gradients, not suction. Hover any phase to see the diaphragm + ribs at that moment — or press Play to watch one full breath and the pressures behind it." />
-      <SyncedDiagram
+      <SyncedDiagram mode="states"
         title="One breath cycle (~3.2 seconds at rest)"
         caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min."
         segments={breathSegments}
@@ -246,11 +217,11 @@ const respiratoryDisruptions = [
         anatomyLabel="DIAPHRAGM + RIBS"
       >
         <!-- Trace: lung volume curve -->
-        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="trace" width={600} height={180}><svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
           <line x1="40" y1="30" x2="40" y2="150" stroke="#7a6a5e" stroke-width="1"/>
           <line x1="40" y1="150" x2="580" y2="150" stroke="#7a6a5e" stroke-width="1"/>
-          <text x="20" y="40" font-size="8" font-family="monospace" fill="#7a6a5e">3 L</text>
-          <text x="20" y="155" font-size="8" font-family="monospace" fill="#7a6a5e">0</text>
+          <text x="20" y="40" font-size="12" font-family="monospace" fill="var(--text)">3 L</text>
+          <text x="20" y="155" font-size="12" font-family="monospace" fill="var(--text)">0</text>
 
           <!-- Volume curve -->
           <path d="M40,150 Q100,90 200,40 L260,38 Q320,40 400,100 Q460,140 540,150 L580,150"
@@ -259,28 +230,28 @@ const respiratoryDisruptions = [
           <!-- Segment regions -->
           <g data-segment="inhale-start">
             <rect x="40" y="30" width="80" height="120" fill="#3b4d8a" opacity=".08"/>
-            <text x="80" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#3b4d8a">inhale start</text>
+            <text x="80" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">inhale start</text>
           </g>
           <g data-segment="inhale-peak">
             <rect x="120" y="30" width="120" height="120" fill="#5b6db0" opacity=".08"/>
-            <text x="180" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#5b6db0">inhale peak</text>
+            <text x="180" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">inhale peak</text>
           </g>
           <g data-segment="pause">
             <rect x="240" y="30" width="40" height="120" fill="#a89880" opacity=".08"/>
-            <text x="260" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#a89880">pause</text>
+            <text x="260" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">pause</text>
           </g>
           <g data-segment="exhale">
             <rect x="280" y="30" width="200" height="120" fill="#c8681a" opacity=".08"/>
-            <text x="380" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a">exhale</text>
+            <text x="380" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">exhale</text>
           </g>
           <g data-segment="rest">
             <rect x="480" y="30" width="100" height="120" fill="#7a6a5e" opacity=".06"/>
-            <text x="530" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a6a5e">rest</text>
+            <text x="530" y="22" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">rest</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
 
         <!-- Anatomy: diaphragm + ribs -->
-        <svg slot="anatomy" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={360} height={320} anatomy><svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Torso outline -->
           <path d="M80,50 Q70,90 70,180 Q70,240 90,260 Q180,275 270,260 Q290,240 290,180 Q290,90 280,50" fill="none" stroke="#7a6a5e" stroke-width="1.5"/>
 
@@ -298,14 +269,14 @@ const respiratoryDisruptions = [
               <path d="M78,98 Q180,86 282,98"/>
               <path d="M76,122 Q180,110 284,122"/>
             </g>
-            <text x="180" y="45" font-size="9" font-family="monospace" text-anchor="middle" fill="#5b6db0" font-weight="700">ribs lifted</text>
+            <text x="180" y="45" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">ribs lifted</text>
           </g>
 
           <!-- Lungs (volume varies by segment) -->
           <g data-segment="inhale-peak">
             <path d="M105,80 Q90,140 95,210 Q110,228 130,225 Q148,218 145,180 Q142,120 132,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
             <path d="M255,80 Q270,140 265,210 Q250,228 230,225 Q212,218 215,180 Q218,120 228,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
-            <text x="180" y="165" font-size="11" font-family="serif" font-style="italic" text-anchor="middle" fill="#3b4d8a">full</text>
+            <text x="180" y="165" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">full</text>
           </g>
           <g data-segment="inhale-start">
             <path d="M105,90 Q90,140 95,205 Q110,222 130,220 Q148,215 145,180 Q142,125 132,98Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
@@ -318,7 +289,7 @@ const respiratoryDisruptions = [
           <g data-segment="exhale">
             <path d="M110,110 Q98,140 102,195 Q116,215 134,213 Q150,208 147,180 Q144,135 138,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
             <path d="M250,110 Q262,140 258,195 Q244,215 226,213 Q210,208 213,180 Q216,135 222,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
-            <text x="180" y="165" font-size="11" font-family="serif" font-style="italic" text-anchor="middle" fill="#c8681a">emptying</text>
+            <text x="180" y="165" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">emptying</text>
           </g>
           <g data-segment="rest">
             <path d="M108,100 Q94,140 98,200 Q112,218 132,216 Q148,210 145,180 Q142,128 134,105Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
@@ -328,7 +299,7 @@ const respiratoryDisruptions = [
           <!-- Diaphragm — flat during inhale, dome during exhale -->
           <g data-segment="inhale-peak">
             <line x1="80" y1="248" x2="280" y2="248" stroke="#c8681a" stroke-width="4" stroke-linecap="round"/>
-            <text x="180" y="278" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">diaphragm flat</text>
+            <text x="180" y="278" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">diaphragm flat</text>
           </g>
           <g data-segment="inhale-start">
             <path d="M80,242 Q180,250 280,242" stroke="#c8681a" stroke-width="3.5" fill="none"/>
@@ -338,12 +309,12 @@ const respiratoryDisruptions = [
           </g>
           <g data-segment="exhale">
             <path d="M80,238 Q180,210 280,238" stroke="#c8681a" stroke-width="3.5" fill="none"/>
-            <text x="180" y="278" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a" font-weight="700">diaphragm domed</text>
+            <text x="180" y="278" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">diaphragm domed</text>
           </g>
           <g data-segment="rest">
             <path d="M80,240 Q180,222 280,240" stroke="#c8681a" stroke-width="3.5" fill="none"/>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -378,7 +349,7 @@ const respiratoryDisruptions = [
         body="O₂ rides almost entirely on haemoglobin. CO₂ travels three ways — mostly as bicarbonate dissolved in plasma." />
       <div class="transport-grid reveal">
         <div class="transport-card">
-          <div class="tc-emoji">🫧</div>
+          <div class="tc-emoji"><LineIcon name="cells" /></div>
           <h4>Oxygen (O₂)</h4>
           <ul>
             <li><strong>98.5%</strong> bound to haemoglobin (as oxyhaemoglobin)</li>
@@ -387,7 +358,7 @@ const respiratoryDisruptions = [
           <p>Each Hb molecule carries 4 O₂. Normal saturation: 95–100%.</p>
         </div>
         <div class="transport-card">
-          <div class="tc-emoji">💨</div>
+          <div class="tc-emoji"><LineIcon name="lungs" /></div>
           <h4>Carbon Dioxide (CO₂)</h4>
           <ul>
             <li><strong>70%</strong> as bicarbonate (HCO₃⁻) in plasma</li>
@@ -413,7 +384,7 @@ const respiratoryDisruptions = [
   <!-- SYSTEM DISRUPTIONS -->
   <section id="disruptions">
     <div class="wrap">
-      <SectionHeader tagline="⚠ When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
+      <SectionHeader tagline="When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
         body="Respiratory disease usually falls into two camps — obstructive (trouble getting air OUT) and restrictive (trouble getting air IN)." />
       <div class="disruption-grid">
         {respiratoryDisruptions.map(d => <DisruptionCard {...d} />)}
@@ -480,7 +451,7 @@ const respiratoryDisruptions = [
     display:flex; flex-direction:column; gap:.3rem;
   }
   .transport-card ul li::before {
-    content:'→ '; color:var(--accent); font-family:var(--mono);
+    content:'→ '; color:var(--accent-text); font-family:var(--mono);
   }
   .transport-card p { font-size:.78rem; color:var(--muted); font-style:italic; }
 </style>

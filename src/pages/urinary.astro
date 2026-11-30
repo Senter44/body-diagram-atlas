@@ -1,4 +1,6 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
+import Nephron from "../components/Nephron.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -7,6 +9,7 @@ import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import CrossSection from '../components/CrossSection.astro';
 import BarChart from '../components/BarChart.astro';
 import QuizDeck from '../components/QuizDeck.astro';
@@ -78,48 +81,32 @@ const filtrationSegments = [
         title="Anatomy of a kidney"
         caption="Each kidney filters ~90 L of blood per day. Nephrons span cortex + medulla."
         callouts={[
-          { side:'left', top:'12%', label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
-          { side:'left', top:'38%', label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
-          { side:'left', top:'70%', label:'Medullary pyramids', description:'Cone-shaped inner structures; tips drain into calyces', color:'#e07a25' },
-          { side:'right', top:'15%', label:'Renal artery', description:'Brings blood in (~25% of cardiac output)', color:'#c24e4e' },
-          { side:'right', top:'42%', label:'Renal pelvis', description:'Funnel that collects urine before the ureter', color:'#c49a3a' },
-          { side:'right', top:'80%', label:'Ureter', description:'Carries urine downward to the bladder', color:'#a45614' },
+          { side:'left', x:151, y:29, label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
+          { side:'left', x:66, y:175, label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
+          { side:'left', x:124, y:100, label:'Medullary pyramids', description:'Cone-shaped inner structures; tips drain into calyces', color:'#e07a25' },
+          { side:'right', x:237, y:140, label:'Renal artery', description:'Brings blood in (~25% of cardiac output)', color:'#c24e4e' },
+          { side:'right', x:180, y:175, label:'Renal pelvis', description:'Funnel that collects urine before the ureter', color:'#c49a3a' },
+          { side:'right', x:226, y:280, label:'Ureter', description:'Carries urine downward to the bladder', color:'#a45614' },
         ]}
       >
-        <svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
-          <!-- Kidney outline -->
-          <path d="M140,30 Q70,40 60,150 Q60,260 130,320 Q160,330 200,310 Q230,250 230,180 Q230,80 200,40 Q170,28 140,30Z"
-            fill="rgba(200,104,26,.18)" stroke="#a45614" stroke-width="2"/>
-
-          <!-- Capsule line -->
-          <path d="M140,40 Q80,48 70,150 Q70,255 135,310 Q160,318 195,300 Q220,250 220,180 Q220,86 195,50 Q170,40 140,40Z"
-            fill="none" stroke="#7a6a5e" stroke-width="1.5" stroke-dasharray="3,2"/>
-
-          <!-- Cortex (outer band) -->
-          <path d="M140,55 Q90,62 80,150 Q80,250 138,300 Q160,308 190,292 Q210,250 210,180 Q210,90 190,60 Q170,53 140,55Z"
-            fill="rgba(200,104,26,.32)" stroke="#c8681a" stroke-width="1"/>
-
-          <!-- Medullary pyramids -->
-          <g fill="rgba(224,122,37,.5)" stroke="#e07a25" stroke-width="1.2">
-            <path d="M115,90 L125,160 L105,160 Z"/>
-            <path d="M155,80 L165,155 L145,155 Z"/>
-            <path d="M195,110 L200,180 L180,180 Z"/>
-            <path d="M105,200 L115,275 L95,275 Z"/>
-            <path d="M155,210 L165,285 L145,285 Z"/>
-            <path d="M195,200 L195,265 L175,265 Z"/>
-          </g>
-
-          <!-- Renal pelvis (central) -->
-          <ellipse cx="160" cy="180" rx="14" ry="42" fill="rgba(196,154,58,.7)" stroke="#a47e1e" stroke-width="1.5"/>
-
-          <!-- Renal artery (entering) -->
-          <rect x="20" y="100" width="50" height="10" rx="5" fill="#c24e4e" opacity=".8"/>
-          <text x="20" y="95" font-size="8" font-family="monospace" fill="#c24e4e">renal artery</text>
-
-          <!-- Ureter (exiting) -->
-          <rect x="155" y="320" width="12" height="30" rx="4" fill="#a45614" opacity=".7"/>
-          <text x="175" y="345" font-size="8" font-family="monospace" fill="#a45614">ureter</text>
-        </svg>
+<svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
+  <!-- Convex capsule and concave medial hilum. -->
+  <path d="M151,29 C88,20 53,88 57,174 C58,263 98,326 151,324 C195,326 222,290 215,253 C210,224 177,217 174,181 C171,147 207,137 215,106 C228,62 190,28 151,29Z" fill="rgba(200,104,26,.18)" stroke="#7a6a5e" stroke-width="2"/>
+  <path d="M150,45 C97,37 70,99 74,175 C75,250 107,308 151,306 C184,309 204,281 199,258 C194,235 158,219 157,181 C155,142 191,128 199,101 C208,69 181,46 150,45Z" fill="rgba(200,104,26,.22)" stroke="#c8681a"/>
+  <g fill="rgba(224,122,37,.4)" stroke="#c8681a" stroke-width="1.5">
+    <path d="M105,78 L139,68 L151,139Z"/><path d="M83,126 L95,164 L149,163Z"/>
+    <path d="M85,204 L101,243 L150,199Z"/><path d="M121,275 L157,285 L158,219Z"/>
+  </g>
+  <!-- Calyces join the pelvis; it exits at the hilum and becomes the ureter. -->
+  <g fill="none" stroke="#a47e1e" stroke-width="6" stroke-linecap="round">
+    <path d="M151,139L174,176M149,163L174,176M150,199L174,186M158,219L174,186"/>
+  </g>
+  <path d="M168,159 Q192,171 210,173 L210,191 Q188,194 169,207 Q178,182 168,159Z" fill="rgba(196,154,58,.55)" stroke="#a47e1e" stroke-width="1.5"/>
+  <path d="M210,182 Q230,187 226,220 L226,333" fill="none" stroke="#a45614" stroke-width="9" stroke-linecap="round"/>
+  <!-- Blood vessels enter and leave the same medial indentation. -->
+  <path d="M266,140L216,140Q193,140 181,158" fill="none" stroke="#c24e4e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M266,155L222,155Q202,155 190,169" fill="none" stroke="#3b4d8a" stroke-width="7" stroke-linecap="round"/>
+</svg>
       </CrossSection>
     </div>
   </section>
@@ -133,52 +120,16 @@ const filtrationSegments = [
         title="A nephron, end to end"
         caption="The filtrate's journey: glomerulus → Bowman's capsule → PCT → Loop of Henle → DCT → collecting duct → urine."
         callouts={[
-          { side:'left', top:'15%', label:'Glomerulus', description:'Capillary tuft — coarse filter under pressure', color:'#c24e4e' },
-          { side:'left', top:'40%', label:'PCT (proximal)', description:'65% reabsorption — glucose, amino acids, water', color:'#c8681a' },
-          { side:'left', top:'72%', label:'Descending limb', description:'Water exits — concentrates the filtrate', color:'#1a6b5a' },
-          { side:'right', top:'18%', label:'Bowman\'s capsule', description:'Catches the filtrate as it leaks out', color:'#c49a3a' },
-          { side:'right', top:'48%', label:'Ascending limb', description:'Na⁺ pumps out, water stays — dilutes filtrate', color:'#2a8a72' },
-          { side:'right', top:'80%', label:'Collecting duct', description:'ADH-controlled final water reabsorption → urine', color:'#6d3f6b' },
+          { side:'left', x:55, y:55, label:'Glomerulus', description:'Capillary tuft — coarse filter under pressure', color:'#c24e4e' },
+          { side:'left', x:128, y:110, label:'PCT (proximal)', description:'65% reabsorption — glucose, amino acids, water', color:'#c8681a' },
+          { side:'left', x:108, y:225, markerX:65, markerY:220, label:'Descending limb', description:'Water exits — concentrates the filtrate', color:'#1a6b5a' },
+          { side:'right', x:60, y:25, markerX:105, markerY:30, label:'Bowman\'s capsule', description:'Catches the filtrate as it leaks out', color:'#c49a3a' },
+          { side:'right', x:148, y:225, markerX:165, markerY:255, label:'Ascending limb', description:'Na⁺ pumps out, water stays — dilutes filtrate', color:'#2a8a72' },
+          { side:'right', x:171, y:139, markerX:245, markerY:140, label:'DCT (distal)', description:'Adjusts salt balance before fluid reaches the collecting duct', color:'#3b4d8a' },
+          { side:'right', x:205, y:300, markerX:250, markerY:300, label:'Collecting duct', description:'ADH-controlled final water reabsorption → urine', color:'#6d3f6b' },
         ]}
       >
-        <svg viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
-          <!-- Glomerulus (capillary tuft) -->
-          <circle cx="60" cy="60" r="25" fill="rgba(194,78,78,.25)" stroke="#c24e4e" stroke-width="1.5"/>
-          <g stroke="#c24e4e" stroke-width="1" fill="none">
-            <path d="M45,55 Q55,50 60,60 Q70,70 75,55"/>
-            <path d="M45,65 Q55,75 60,60 Q70,50 75,65"/>
-          </g>
-          <text x="60" y="35" font-size="8" font-family="monospace" text-anchor="middle" fill="#c24e4e">glomerulus</text>
-
-          <!-- Bowman's capsule -->
-          <circle cx="60" cy="60" r="35" fill="none" stroke="#c49a3a" stroke-width="2"/>
-          <text x="60" y="105" font-size="8" font-family="monospace" text-anchor="middle" fill="#c49a3a">Bowman's capsule</text>
-
-          <!-- PCT (proximal convoluted) -->
-          <path d="M85,85 Q120,80 130,110 Q120,140 90,135 Q70,160 100,170" stroke="#c8681a" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <text x="120" y="120" font-size="8" font-family="monospace" fill="#c8681a">PCT</text>
-
-          <!-- Loop of Henle descending -->
-          <path d="M100,170 L100,260" stroke="#1a6b5a" stroke-width="5"/>
-          <!-- Hairpin -->
-          <path d="M100,260 Q100,275 115,275 Q130,275 130,260" stroke="#7a6a5e" stroke-width="5" fill="none"/>
-          <!-- Ascending limb -->
-          <path d="M130,260 L130,180" stroke="#2a8a72" stroke-width="5"/>
-          <text x="80" y="220" font-size="8" font-family="monospace" fill="#1a6b5a">descending</text>
-          <text x="150" y="220" font-size="8" font-family="monospace" fill="#2a8a72">ascending</text>
-
-          <!-- DCT (distal convoluted) -->
-          <path d="M130,180 Q160,170 165,150 Q160,130 180,135" stroke="#3b4d8a" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <text x="160" y="115" font-size="8" font-family="monospace" fill="#3b4d8a">DCT</text>
-
-          <!-- Collecting duct -->
-          <path d="M180,135 L180,330" stroke="#6d3f6b" stroke-width="7"/>
-          <text x="200" y="240" font-size="8" font-family="monospace" fill="#6d3f6b">collecting duct</text>
-
-          <!-- Urine exit -->
-          <polygon points="173,330 180,345 187,330" fill="#a45614"/>
-          <text x="180" y="358" font-size="8" font-family="monospace" text-anchor="middle" fill="#a45614">urine →</text>
-        </svg>
+        <Nephron />
       </CrossSection>
     </div>
   </section>
@@ -188,7 +139,7 @@ const filtrationSegments = [
     <div class="wrap">
       <SectionHeader chapter="05" tagline="Three Processes" title="Filtration · Reabsorption · Secretion" highlight="Three Processes"
         body="The kidney does three jobs in sequence. Watch each step light up on the nephron as it happens." />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="What happens at each nephron stage"
         caption="180 L of plasma enters as filtrate. ~178.5 L is reabsorbed. 1.5 L exits as urine — concentrated waste."
         segments={filtrationSegments}
@@ -196,55 +147,17 @@ const filtrationSegments = [
         traceLabel="STAGES OF URINE FORMATION"
         anatomyLabel="NEPHRON LOCATIONS"
       >
-        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
-          <line x1="40" y1="100" x2="580" y2="100" stroke="#7a6a5e" stroke-width="1.5"/>
-          {[
-            { id:'arrive', x:40, w:100, color:'#c24e4e', label:'Blood in' },
-            { id:'filter', x:145, w:110, color:'#c8681a', label:'Filter' },
-            { id:'reabsorb', x:260, w:110, color:'#1a6b5a', label:'Reabsorb' },
-            { id:'secrete', x:375, w:90, color:'#3b4d8a', label:'Secrete' },
-            { id:'concentrate', x:470, w:110, color:'#6d3f6b', label:'Concentrate' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={50} width={s.w} height={100} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={90} font-size="11" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={108} font-size="8" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace"
+          steps={[
+            { id:'arrive', color:'#c24e4e', label:'Blood in' },
+            { id:'filter', color:'#c8681a', label:'Filter' },
+            { id:'reabsorb', color:'#1a6b5a', label:'Reabsorb' },
+            { id:'secrete', color:'#3b4d8a', label:'Secrete' },
+            { id:'concentrate', color:'#6d3f6b', label:'Concentrate' },
+          ]}
+        />
 
-        <svg slot="anatomy" viewBox="0 0 280 360" xmlns="http://www.w3.org/2000/svg">
-          <g data-segment="arrive">
-            <line x1="20" y1="60" x2="40" y2="60" stroke="#c24e4e" stroke-width="3"/>
-            <circle cx="40" cy="60" r="6" fill="#c24e4e"/>
-          </g>
-          <g data-segment="filter">
-            <circle cx="60" cy="60" r="22" fill="rgba(200,104,26,.3)" stroke="#c8681a" stroke-width="1.5"/>
-            <circle cx="60" cy="60" r="32" fill="none" stroke="#c49a3a" stroke-width="2"/>
-          </g>
-          <path d="M85,80 Q120,85 125,115 Q115,140 90,135 Q70,165 100,175" stroke="#7a6a5e" stroke-width="6" fill="none" opacity=".4"/>
-          <g data-segment="reabsorb">
-            <path d="M85,80 Q120,85 125,115 Q115,140 90,135 Q70,165 100,175" stroke="#1a6b5a" stroke-width="6" fill="none"/>
-            <text x="155" y="125" font-size="9" font-family="monospace" fill="#1a6b5a">reabsorb</text>
-            <g fill="#1a6b5a">
-              <circle cx="140" cy="105" r="2.5"/><circle cx="148" cy="115" r="2.5"/>
-              <circle cx="138" cy="125" r="2.5"/>
-            </g>
-          </g>
-          <path d="M100,175 L100,265 Q100,278 115,278 Q130,278 130,265 L130,180" stroke="#7a6a5e" stroke-width="5" fill="none" opacity=".4"/>
-          <g data-segment="secrete">
-            <path d="M130,180 Q165,170 165,150 Q160,130 180,135" stroke="#3b4d8a" stroke-width="6" fill="none"/>
-            <text x="200" y="155" font-size="9" font-family="monospace" fill="#3b4d8a">secrete K⁺ H⁺</text>
-            <g fill="#3b4d8a">
-              <circle cx="195" cy="170" r="2"/><circle cx="200" cy="178" r="2"/>
-            </g>
-          </g>
-          <g data-segment="concentrate">
-            <path d="M180,135 L180,330" stroke="#6d3f6b" stroke-width="7"/>
-            <text x="200" y="240" font-size="9" font-family="monospace" fill="#6d3f6b">concentrate ↓</text>
-            <polygon points="173,330 180,345 187,330" fill="#a45614"/>
-          </g>
-        </svg>
+        <DiagramViewport slot="anatomy" width={300} height={360} anatomy><Nephron synced /></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -365,7 +278,7 @@ const filtrationSegments = [
     line-height:1.55;
   }
   .balance-card ul li::before {
-    content:'→ '; color:var(--accent); font-family:var(--mono);
+    content:'→ '; color:var(--accent-text); font-family:var(--mono);
   }
   .balance-in li::before { color:#1a6b5a; }
   .balance-out li::before { color:#c8681a; }

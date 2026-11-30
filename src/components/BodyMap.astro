@@ -52,6 +52,16 @@ const label = system ? `${bodySystems[system].label} system in the body` : 'Expl
   .body-map[data-mode="explore"] :global(.body-layer) { display:none; }
   .body-map[data-mode="explore"] :global(.body-layer.visible) { display:block; }
   .body-map[data-mode="locator"] { pointer-events:none; }
+  .body-map[data-mode="highlight"] :global(.body-layer:not([data-highlighted])) { display:none; }
+  .body-map[data-mode="highlight"] :global(.body-layer[data-highlighted] [opacity]) { opacity:1; }
+  .body-map[data-mode="highlight"] :global(.body-map-organ) { stroke:var(--organ-accent); stroke-width:2; }
+  .body-map[data-mode="highlight"] :global([stroke-width=".8"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1.2"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1.4"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1.5"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1.6"]),
+  .body-map[data-mode="highlight"] :global([stroke-width="1.8"]) { stroke-width:2; }
   .body-map :global(.body-map-organ) { transition:opacity .2s var(--ease-out); }
   .body-map :global(.body-map-organ:hover),
   .body-map :global(.body-map-organ:focus) { filter:none; }
