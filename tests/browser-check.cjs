@@ -18,8 +18,10 @@ async function main() {
     await page.screenshot({ path: path.join(out, 'hub-desktop.png'), fullPage: false });
 
     const organs = page.locator('.body-map-organ:not(.is-filtered)');
-    assert.equal(await organs.count(), 49);
+    assert.equal(await page.locator('#body-depth').inputValue(), '2', 'Organs is the clean default view');
     await page.locator('#body-depth').focus();
+    await page.keyboard.press('Home');
+    assert.equal(await organs.count(), 49);
     await page.keyboard.press('End');
     assert.equal(await page.locator('#body-depth').inputValue(), '4');
     assert.equal(await page.locator('#body-depth').getAttribute('aria-valuetext'), 'Skeleton');
@@ -112,7 +114,7 @@ async function main() {
         const anatomy = content.hero.anatomy;
         assert.equal(await page.locator('.real-anatomy img').getAttribute('src'), anatomy.src);
         assert.equal(await page.locator('.real-anatomy img').getAttribute('alt'), anatomy.alt);
-        assert.equal(await page.locator('.real-anatomy .ai-dot').count(), anatomy.hotspots?.length || 0);
+        assert.equal(await page.locator('.real-anatomy [data-organ]').count(), anatomy.hotspots?.length || 0);
         if (anatomy.credit) {
           const actualCredit = await page.locator('.real-anatomy figcaption').innerHTML();
           const expectedCredit = await page.evaluate(html => {

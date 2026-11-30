@@ -1,4 +1,5 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -12,6 +13,7 @@ import CycleDiagram from '../components/CycleDiagram.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import CrossSection from '../components/CrossSection.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -79,7 +81,7 @@ const digestSegments = [
         highlight="Broken Down"
         body="Digestion is mechanical (grinding, churning) and chemical (enzymes, acid, bile) happening together. Hover a stage — or press Play — to follow a meal through the tract and see what breaks it down where."
       />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="From bite to waste"
         caption="The same food is transformed step by step. Each station adds a different tool — teeth, acid, enzymes, bile, bacteria."
         segments={digestSegments}
@@ -89,58 +91,47 @@ const digestSegments = [
         playLabel="Play digestion"
         hint="Hover a stage below (mouth → stomach → intestines) or press Play digestion. This panel explains what breaks the food down, and the tract lights up where it happens."
       >
-        <svg slot="trace" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30" y1="120" x2="580" y2="120" stroke="#7a6a5e" stroke-width="1.5"/>
-          <polygon points="580,115 590,120 580,125" fill="#7a6a5e"/>
-          <text x="300" y="150" font-size="11" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time → (about a day end to end)</text>
-          {[
-            { id:'d-mouth', x:30, w:90, color:'#c8681a', label:'Mouth' },
-            { id:'d-stomach', x:125, w:110, color:'#c24e4e', label:'Stomach' },
-            { id:'d-small', x:240, w:130, color:'#1a6b5a', label:'Small int.' },
-            { id:'d-large', x:375, w:120, color:'#2a8a72', label:'Large int.' },
-            { id:'d-rectum', x:500, w:80, color:'#a89880', label:'Rectum' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={45} width={s.w} height={60} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={70} font-size="13" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={90} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace" note="time → (about a day end to end)"
+          steps={[
+            { id:'d-mouth', color:'#c8681a', label:'Mouth' },
+            { id:'d-stomach', color:'#c24e4e', label:'Stomach' },
+            { id:'d-small', color:'#1a6b5a', label:'Small int.' },
+            { id:'d-large', color:'#2a8a72', label:'Large int.' },
+            { id:'d-rectum', color:'#a89880', label:'Rectum' },
+          ]}
+        />
 
-        <svg slot="anatomy" viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={220} height={320} anatomy><svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Simplified GI tract -->
           <!-- Mouth -->
           <g data-segment="d-mouth">
             <ellipse cx="110" cy="25" rx="26" ry="16" fill="#c8681a" opacity=".5" stroke="#a45614" stroke-width="1.5"/>
-            <text x="110" y="29" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a3d10">mouth</text>
+            <text x="110" y="29" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">mouth</text>
           </g>
           <!-- Esophagus -->
-          <line x1="110" y1="42" x2="110" y2="80" stroke="#e07a25" stroke-width="6" stroke-linecap="round" opacity=".4"/>
+          <line x1="110" y1="42" x2="110" y2="88" stroke="#e07a25" stroke-width="6" stroke-linecap="round" opacity=".4"/>
           <!-- Stomach -->
           <g data-segment="d-stomach">
             <path d="M95,85 Q70,90 66,115 Q62,140 82,155 Q105,168 125,160 Q142,152 145,132 Q148,110 130,92 Q115,84 102,86 Z" fill="#c24e4e" opacity=".55" stroke="#a83838" stroke-width="1.5"/>
-            <text x="100" y="125" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a1f1f">stomach</text>
+            <text x="100" y="125" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">stomach</text>
           </g>
           <!-- Small intestine -->
           <g data-segment="d-small">
-            <path d="M95,165 Q70,172 70,195 Q70,218 95,224 Q120,230 132,216 Q142,202 136,184 Q150,182 150,205 Q150,228 128,236" fill="none" stroke="#1a6b5a" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-            <text x="105" y="200" font-size="8" font-family="monospace" text-anchor="middle" fill="#0f4a3d">small intestine</text>
+            <path d="M145,135 Q166,156 140,182 Q100,178 90,195 Q75,198 80,208 Q84,215 110,212 Q149,205 151,225 Q151,240 119,235 Q78,225 80,245 Q83,255 60,255" fill="none" stroke="#1a6b5a" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+            <text x="115" y="224" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">small intestine</text>
           </g>
           <!-- Large intestine (frame) -->
           <g data-segment="d-large">
-            <path d="M150,170 Q172,170 174,150 Q176,128 160,120" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-            <path d="M62,170 Q52,200 54,240 Q56,262 70,270" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-            <path d="M70,270 Q95,280 120,276 Q135,272 138,262" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-            <text x="150" y="250" font-size="8" font-family="monospace" text-anchor="middle" fill="#155c4a">colon</text>
+            <path d="M60,255 V190 Q60,175 75,175 H165 Q180,175 180,190 V250 Q180,270 150,273 L130,282" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+            <text x="195" y="200" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">colon</text>
           </g>
           <!-- Rectum -->
           <g data-segment="d-rectum">
-            <line x1="130" y1="270" x2="132" y2="300" stroke="#a89880" stroke-width="8" stroke-linecap="round"/>
+            <line x1="130" y1="282" x2="132" y2="300" stroke="#a89880" stroke-width="8" stroke-linecap="round"/>
             <circle cx="132" cy="303" r="6" fill="#a89880"/>
-            <text x="160" y="295" font-size="8" font-family="monospace" fill="#7a6a5e">rectum</text>
+            <text x="160" y="295" font-size="12" font-family="monospace" fill="var(--text)">rectum</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -202,12 +193,12 @@ const digestSegments = [
       />
       <HotspotImage
         hotspots={[
-          { id:'amylase', x:'35%', y:'15%', label:'Salivary amylase', description:'Released in the MOUTH. Begins breaking starch into maltose.', color:'#c8681a' },
-          { id:'pepsin', x:'48%', y:'42%', label:'Pepsin', description:'Released in the STOMACH (activated by HCl). Breaks proteins into peptides.', color:'#c24e4e' },
-          { id:'lipase', x:'42%', y:'58%', label:'Pancreatic lipase', description:'Pancreas → small intestine. Breaks triglycerides into fatty acids + monoglycerides.', color:'#e07a25' },
-          { id:'trypsin', x:'58%', y:'58%', label:'Trypsin & chymotrypsin', description:'Pancreas → small intestine. Continues protein digestion into amino acids.', color:'#c49a3a' },
-          { id:'pamylase', x:'30%', y:'58%', label:'Pancreatic amylase', description:'Pancreas → small intestine. Completes starch → maltose breakdown.', color:'#1a6b5a' },
-          { id:'lactase', x:'48%', y:'78%', label:'Lactase, maltase, sucrase', description:'Brush border of small intestine villi. Final breakdown of disaccharides.', color:'#2a8a72' },
+          { id:'amylase', x:140, y:65, label:'Salivary amylase', description:'Released in the MOUTH. Begins breaking starch into maltose.', color:'#c8681a' },
+          { id:'pepsin', x:133, y:218, label:'Pepsin', description:'Released in the STOMACH (activated by HCl). Breaks proteins into peptides.', color:'#c24e4e' },
+          { id:'lipase', x:124, y:266, markerX:74, markerY:260, label:'Pancreatic lipase', description:'Pancreas → small intestine. Breaks triglycerides into fatty acids + monoglycerides.', color:'#e07a25' },
+          { id:'trypsin', x:173, y:265, markerX:215, markerY:275, label:'Trypsin & chymotrypsin', description:'Pancreas → small intestine. Continues protein digestion into amino acids.', color:'#c49a3a' },
+          { id:'pamylase', x:147, y:265, markerX:147, markerY:235, label:'Pancreatic amylase', description:'Pancreas → small intestine. Completes starch → maltose breakdown.', color:'#1a6b5a' },
+          { id:'lactase', x:102, y:338, label:'Lactase, maltase, sucrase', description:'Brush border of small intestine villi. Final breakdown of disaccharides.', color:'#2a8a72' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -277,47 +268,39 @@ const digestSegments = [
         title="From organ to nanometre"
         caption="Each villus is ~1 mm tall and covered in 600+ microvilli, multiplying surface area 600× over a flat wall."
         callouts={[
-          { side:'left', top:'10%', label:'Intestinal wall', description:'Outer muscular & serosal layers', color:'#c8681a' },
-          { side:'left', top:'45%', label:'Villi', description:'Finger-like projections, ~1 mm tall', color:'#1a6b5a' },
-          { side:'left', top:'78%', label:'Capillary + lacteal', description:'Nutrients absorbed enter blood / lymph here', color:'#c24e4e' },
-          { side:'right', top:'25%', label:'Microvilli (brush border)', description:'10× smaller than villi — final enzymes live here', color:'#2a8a72' },
-          { side:'right', top:'55%', label:'Goblet cells', description:'Secrete mucus to protect wall', color:'#3b4d8a' },
-          { side:'right', top:'82%', label:'Lymphatic vessel', description:'Carries absorbed fats as chyle', color:'#c49a3a' },
+          { side:'left', x:35, y:265, label:'Intestinal wall', description:'Outer muscular & serosal layers', color:'#c8681a' },
+          { side:'left', x:80, y:160, label:'Villi', description:'Finger-like projections, ~1 mm tall', color:'#1a6b5a' },
+          { side:'left', x:125, y:190, label:'Capillary + lacteal', description:'Nutrients absorbed enter blood / lymph here', color:'#c24e4e' },
+          { side:'right', x:166, y:66, markerX:210, markerY:50, label:'Microvilli (brush border)', description:'10× smaller than villi — final enzymes live here', color:'#2a8a72' },
+          { side:'right', x:68, y:145, markerX:45, markerY:110, label:'Goblet cells', description:'Secrete mucus to protect wall', color:'#3b4d8a' },
+          { side:'right', x:240, y:292, label:'Lymphatic vessel', description:'Carries absorbed fats as chyle', color:'#c49a3a' },
         ]}
       >
         <svg viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg">
-          <!-- Wall band -->
-          <rect x="20" y="20" width="280" height="22" fill="#c8681a" opacity=".25" rx="3"/>
-          <text x="160" y="36" font-size="9" font-family="monospace" text-anchor="middle" fill="#8b5a2b">intestinal wall</text>
-          <!-- Villi -->
-          <g>
-            {Array.from({length: 6}).map((_, i) => {
-              const x = 35 + i * 45;
-              return (
-                <g>
-                  <path d={`M${x},42 Q${x-12},150 ${x-4},220 Q${x},230 ${x+4},220 Q${x+12},150 ${x},42`} fill="rgba(26,107,90,.45)" stroke="#1a6b5a" stroke-width="1.2"/>
-                  <!-- microvilli brush -->
-                  {Array.from({length: 12}).map((__, j) => (
-                    <line x1={x - 10 + j * 1.5} y1={50 + j} x2={x - 10 + j * 1.5} y2={45 + j} stroke="#2a8a72" stroke-width=".6"/>
-                  ))}
-                  <!-- Capillary inside villus -->
-                  <path d={`M${x-2},90 Q${x},180 ${x-2},210`} stroke="#c24e4e" stroke-width="1.5" fill="none"/>
-                  <path d={`M${x+2},90 Q${x},180 ${x+2},210`} stroke="#3b4d8a" stroke-width="1.5" fill="none"/>
-                  <!-- Lacteal center -->
-                  <path d={`M${x},80 L${x},215`} stroke="#c49a3a" stroke-width="1" stroke-dasharray="2,2"/>
-                </g>
-              );
-            })}
-          </g>
-          <!-- Capillary bed below -->
-          <rect x="20" y="232" width="280" height="40" fill="#c24e4e" opacity=".15" rx="6"/>
-          <text x="160" y="256" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e">capillary network</text>
-          <!-- Lymphatic vessel below -->
-          <rect x="20" y="280" width="280" height="28" fill="#c49a3a" opacity=".18" rx="6"/>
-          <text x="160" y="298" font-size="9" font-family="monospace" text-anchor="middle" fill="#c49a3a">lymphatic vessel</text>
+          <!-- Villi project from the intestinal wall into the lumen. -->
+          <rect x="20" y="240" width="280" height="32" fill="#c8681a" opacity=".25" rx="3"/>
+          <rect x="20" y="282" width="280" height="20" fill="#c49a3a" opacity=".2" rx="10"/>
+          <path d="M20 252H300" stroke="#c24e4e" stroke-width="3"/>
+          <path d="M20 263H300" stroke="#3b4d8a" stroke-width="3"/>
+          {Array.from({length: 6}).map((_, i) => {
+            const x = 35 + i * 45;
+            return (
+              <g>
+                <path d={`M${x-14} 240 L${x-14} 88 Q${x-14} 70 ${x} 70 Q${x+14} 70 ${x+14} 88 L${x+14} 240`} fill="rgba(26,107,90,.22)" stroke="#1a6b5a" stroke-width="1.5"/>
+                {Array.from({length: 9}).map((__, j) => (
+                  <line x1={x - 8 + j * 2} y1={70 + Math.abs(4-j) * .5} x2={x - 8 + j * 2} y2={63 + Math.abs(4-j) * .5} stroke="#2a8a72" stroke-width="1"/>
+                ))}
+                <path d={`M${x-7} 252 V105 Q${x-7} 91 ${x} 91`} stroke="#c24e4e" stroke-width="2" fill="none"/>
+                <path d={`M${x} 91 Q${x+7} 91 ${x+7} 105 V263`} stroke="#3b4d8a" stroke-width="2" fill="none"/>
+                <path d={`M${x} 292 V112`} stroke="#c49a3a" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            );
+          })}
+          <ellipse cx="68" cy="145" rx="4" ry="7" fill="#3b4d8a" stroke="var(--cream)" stroke-width="1"/>
+
           <!-- Scale -->
           <line x1="30" y1="328" x2="80" y2="328" stroke="#7a6a5e" stroke-width="1"/>
-          <text x="55" y="345" font-size="8" font-family="monospace" text-anchor="middle" fill="#7a6a5e">~1 mm</text>
+          <text x="55" y="345" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">~1 mm</text>
         </svg>
       </CrossSection>
     </div>
@@ -462,15 +445,15 @@ const digestSegments = [
     width:42px; min-height:30px;
     background:var(--c);
     border-radius:6px 6px 0 0;
-    transition:.4s var(--ease-out);
+    transition:opacity .4s, transform .4s;
   }
   .ph-val { font-family:var(--mono); font-size:.78rem; margin-top:.5rem; font-weight:600; }
   .ph-name { font-family:var(--serif); font-weight:700; font-size:.95rem; margin-top:.25rem; }
-  .ph-detail { font-size:.7rem; color:var(--muted); margin-top:.25rem; }
+  .ph-detail { font-size:max(12px,.7rem); color:var(--muted); margin-top:.25rem; }
   .ph-scale {
     display:flex; justify-content:space-between;
-    font-family:var(--mono); font-size:.7rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.7rem);
+    color:var(--muted);
     margin-top:.75rem;
     text-transform:uppercase;
     letter-spacing:.1em;

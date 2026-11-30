@@ -14,8 +14,8 @@ const titleHtml = highlight
 
 <header class="section-header">
   <div class="sec-tag reveal">
-    {chapter && <span class="chapter">Chapter {chapter} · </span>}
-    {tagline}
+    {chapter && <span class="chapter">Chapter {chapter}</span>}
+    <span class="tagline">{tagline}</span>
   </div>
   <h2 class="sec-title reveal" set:html={titleHtml}></h2>
   {body && <p class="sec-body reveal">{body}</p>}
@@ -23,5 +23,7 @@ const titleHtml = highlight
 
 <style>
   .section-header { margin-bottom:2.5rem; }
-  .chapter { font-weight:600; color:var(--accent); }
+  .sec-tag { flex-wrap:wrap; column-gap:.75rem; row-gap:.35rem; }
+  .chapter, .tagline { white-space:normal; }
+  .chapter { flex:none; font-weight:600; color:var(--accent-text); }
 </style>

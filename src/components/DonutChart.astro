@@ -54,7 +54,6 @@ const arcs = slices.map(s => {
           stroke-dasharray={a.dashArray}
           stroke-dashoffset={a.dashOffset}
           transform={`rotate(-90 ${cx} ${cy})`}
-          style="transition: stroke-width .2s;"
         />
       ))}
       {/* Center text */}
@@ -65,8 +64,8 @@ const arcs = slices.map(s => {
       )}
       {centerLabel && (
         <text x={cx} y={cy + 18} text-anchor="middle"
-          font-family="var(--mono)" font-size="8"
-          fill="var(--muted2)" letter-spacing="1.5">{centerLabel.toUpperCase()}</text>
+          font-family="var(--mono)" font-size="12"
+          fill="var(--text)" letter-spacing="1.5">{centerLabel.toUpperCase()}</text>
       )}
     </svg>
 
@@ -124,7 +123,7 @@ const arcs = slices.map(s => {
   }
   .dc-leg-pct {
     font-family:var(--mono); font-size:.75rem;
-    color:var(--muted2);
+    color:var(--muted);
   }
   .dc-leg-sub {
     font-size:.74rem; color:var(--muted);

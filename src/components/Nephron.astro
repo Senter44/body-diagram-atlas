@@ -1,0 +1,33 @@
+---
+/** Shared continuous nephron artwork for the cross-section and synced explanation. */
+export interface Props { synced?: boolean }
+const { synced = false } = Astro.props;
+const segment = (id: string) => synced ? id : undefined;
+---
+<svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" aria-label="Continuous nephron tubule from the renal corpuscle to the collecting duct">
+  <g data-segment={segment('arrive')}>
+    <path d="M18,60H43M42,50L23,34" stroke="#c24e4e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    {synced && <text x="18" y="22" font-size="12" fill="var(--text)">1 · Blood in</text>}
+  </g>
+  <g data-segment={segment('filter')}>
+    <circle cx="65" cy="60" r="22" fill="rgba(194,78,78,.18)" stroke="#c24e4e" stroke-width="1.5"/>
+    <path d="M47,55Q61,40 70,65T80,53M47,65Q62,81 70,55T82,67" fill="none" stroke="#c24e4e" stroke-width="2"/>
+    <path d="M89,81A32,32 0 1 1 95,72" fill="none" stroke="#a47e1e" stroke-width="3"/>
+    {synced && <text x="112" y="52" font-size="12" fill="var(--text)">2 · Filter</text>}
+  </g>
+  <!-- A single base path ensures the connections remain visible between highlighted regions. -->
+  <path d="M89,81Q125,77 130,105Q134,130 110,128Q86,127 92,148Q94,161 108,164L108,260Q108,285 128,285Q148,285 148,260L148,180Q174,170 168,150Q158,132 180,130Q194,128 205,145" fill="none" stroke="#7a6a5e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-segment={segment('reabsorb')} fill="none" stroke="#1a6b5a" stroke-width="6" stroke-linecap="round">
+    <path d="M89,81Q125,77 130,105Q134,130 110,128Q86,127 92,148Q94,161 108,164L108,260Q108,285 128,285Q148,285 148,260L148,180"/>
+  </g>
+  {synced && <text x="12" y="313" font-size="12" fill="var(--text)">3 · Reabsorb</text>}
+  <g data-segment={segment('secrete')}>
+    <path d="M148,180Q174,170 168,150Q158,132 180,130Q194,128 205,145" fill="none" stroke="#3b4d8a" stroke-width="6" stroke-linecap="round"/>
+    {synced && <text x="218" y="130" font-size="12" fill="var(--text)">4 · Secrete</text>}
+  </g>
+  <g data-segment={segment('concentrate')}>
+    <path d="M205,70V325" fill="none" stroke="#6d3f6b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M198,322L205,338L212,322" fill="#6d3f6b"/>
+    {synced && <text x="173" y="354" font-size="12" fill="var(--text)">5 · Concentrate</text>}
+  </g>
+</svg>

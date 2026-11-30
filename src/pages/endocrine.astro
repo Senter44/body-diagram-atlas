@@ -1,4 +1,5 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -7,6 +8,7 @@ import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
@@ -75,17 +77,17 @@ const feedbackSegments = [
     <div class="wrap">
       <SectionHeader chapter="03" tagline="Locations" title="Where the Glands Live" highlight="Live"
         body="Each gland has a specific home in the body and a specific hormone signature. Hover to see what each one secretes." />
-      <HotspotImage
+      <HotspotImage caption="Gonads are shown as alternatives: ovaries within the pelvis and testes below it. Brain and thyroid markers are offset with leader lines so the small glands stay visible."
         hotspots={[
-          { id:'pineal', x:'50%', y:'10%', label:'Pineal', description:'Melatonin — sleep + circadian rhythm', color:'#3b4d8a' },
-          { id:'hypo', x:'45%', y:'15%', label:'Hypothalamus', description:'GnRH, TRH, CRH, GHRH — releasing hormones for pituitary', color:'#6d3f6b' },
-          { id:'pit', x:'55%', y:'18%', label:'Pituitary', description:'GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin', color:'#c49a3a' },
-          { id:'thyroid', x:'50%', y:'25%', label:'Thyroid', description:'T3, T4 — metabolism. Calcitonin — calcium', color:'#c87a5d' },
-          { id:'parathyroid', x:'50%', y:'28%', label:'Parathyroid (×4)', description:'PTH — calcium balance', color:'#a89880' },
-          { id:'thymus', x:'50%', y:'40%', label:'Thymus', description:'Thymosin — T-cell maturation. Shrinks after puberty', color:'#2a8a72' },
-          { id:'adrenal', x:'40%', y:'55%', label:'Adrenals', description:'Cortisol, aldosterone, adrenaline', color:'#c24e4e' },
-          { id:'pancreas', x:'55%', y:'60%', label:'Pancreas (islets)', description:'Insulin (↓ glucose), glucagon (↑ glucose)', color:'#c8681a' },
-          { id:'gonad', x:'50%', y:'80%', label:'Gonads', description:'Testosterone (testes) / oestrogen + progesterone (ovaries)', color:'#d9605f' },
+          { id:'pineal', x:142, y:33, markerX:185, markerY:20, label:'Pineal', description:'Melatonin — sleep + circadian rhythm', color:'#3b4d8a' },
+          { id:'hypo', x:138, y:40, markerX:90, markerY:40, label:'Hypothalamus', description:'GnRH, TRH, CRH, GHRH — releasing hormones for pituitary', color:'#6d3f6b' },
+          { id:'pit', x:148, y:45, markerX:185, markerY:62, label:'Pituitary', description:'GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin', color:'#c49a3a' },
+          { id:'thyroid', x:133, y:110, markerX:100, markerY:100, label:'Thyroid', description:'T3, T4 — metabolism. Calcitonin — calcium', color:'#c87a5d' },
+          { id:'parathyroid', x:147, y:113, markerX:183, markerY:120, label:'Parathyroid (×4)', description:'PTH — calcium balance', color:'#a89880' },
+          { id:'thymus', x:140, y:180, label:'Thymus', description:'Thymosin — T-cell maturation. Shrinks after puberty', color:'#2a8a72' },
+          { id:'adrenal', x:115, y:248, label:'Adrenals', description:'Cortisol, aldosterone, adrenaline', color:'#c24e4e' },
+          { id:'pancreas', x:140, y:270, markerX:190, markerY:270, label:'Pancreas (islets)', description:'Insulin (↓ glucose), glucagon (↑ glucose)', color:'#c8681a' },
+          { id:'gonad', x:128, y:296, markerX:100, markerY:320, label:'Gonads', description:'Testosterone (testes) / oestrogen + progesterone (ovaries)', color:'#d9605f' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
@@ -95,17 +97,23 @@ const feedbackSegments = [
           <path d="M118,312 Q112,360 110,410 Q108,440 112,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
           <path d="M162,312 Q168,360 170,410 Q172,440 168,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
 
+          <!-- Arms complete the silhouette. -->
+          <path d="M85,95Q60,140 55,210M195,95Q220,140 225,210" fill="none" stroke="#f0e8d8" stroke-width="22" stroke-linecap="round"/>
           <!-- Gland markers -->
           <circle cx="138" cy="40" r="5" fill="#6d3f6b"/>
           <circle cx="148" cy="45" r="4" fill="#c49a3a"/>
           <circle cx="142" cy="33" r="3" fill="#3b4d8a"/>
           <ellipse cx="140" cy="110" rx="12" ry="5" fill="#c87a5d"/>
+          <g fill="#7a6a5e"><circle cx="133" cy="108" r="2"/><circle cx="133" cy="113" r="2"/><circle cx="147" cy="108" r="2"/><circle cx="147" cy="113" r="2"/></g>
+          <path d="M128,296Q140,280 152,296" fill="none" stroke="#d9605f"/>
+          <path d="M135,311V319M145,311V319" stroke="#d9605f" stroke-width="2"/>
+          <ellipse cx="135" cy="326" rx="4" ry="6" fill="#d9605f"/><ellipse cx="145" cy="326" rx="4" ry="6" fill="#d9605f"/>
           <ellipse cx="140" cy="180" rx="8" ry="12" fill="#2a8a72" opacity=".7"/>
           <ellipse cx="115" cy="248" rx="6" ry="4" fill="#c24e4e"/>
           <ellipse cx="165" cy="248" rx="6" ry="4" fill="#c24e4e"/>
           <ellipse cx="140" cy="270" rx="22" ry="6" fill="#c8681a" opacity=".75"/>
-          <ellipse cx="128" cy="365" rx="6" ry="8" fill="#d9605f"/>
-          <ellipse cx="152" cy="365" rx="6" ry="8" fill="#d9605f"/>
+          <ellipse cx="128" cy="296" rx="6" ry="8" fill="#d9605f"/>
+          <ellipse cx="152" cy="296" rx="6" ry="8" fill="#d9605f"/>
         </svg>
       </HotspotImage>
     </div>
@@ -116,86 +124,66 @@ const feedbackSegments = [
     <div class="wrap">
       <SectionHeader chapter="04" tagline="The Master Pattern" title="Negative Feedback in Action" highlight="Feedback"
         body="Almost every hormone runs on negative feedback. The body senses 'too much' and shuts off the upstream signal. Press Play to watch the cascade." />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="Example: thyroid axis (HPT)"
         caption="Hypothalamus → Pituitary → Thyroid → Tissues → back to Hypothalamus. The same pattern governs cortisol, sex hormones, growth, and more."
         segments={feedbackSegments}
         cycleMs={5000}
-        traceLabel="THE CASCADE (LEFT → RIGHT, THEN FEEDBACK)"
+        traceLabel="THE HORMONE CASCADE AND FEEDBACK"
         anatomyLabel="THE AXIS"
       >
-        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
-          {[
-            { id:'hypo', x:30, color:'#6d3f6b', label:'Hypothalamus', sub:'TRH' },
-            { id:'pit', x:140, color:'#c49a3a', label:'Pituitary', sub:'TSH' },
-            { id:'target', x:250, color:'#3b4d8a', label:'Thyroid', sub:'T3 T4' },
-            { id:'effect', x:360, color:'#1a6b5a', label:'Tissues', sub:'metabolism ↑' },
-            { id:'feedback', x:470, color:'#c24e4e', label:'Feedback', sub:'shut down' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <circle cx={s.x + 50} cy={80} r="36" fill={s.color} opacity=".18" stroke={s.color} stroke-width="2"/>
-              <text x={s.x + 50} y={75} font-size="10" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + 50} y={92} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-              <text x={s.x + 50} y={130} font-size="8" font-family="monospace" text-anchor="middle" fill={s.color} opacity=".75">{s.sub}</text>
-              {i < 4 && <line x1={s.x + 90} y1={80} x2={s.x + 100} y2={80} stroke="#7a6a5e" stroke-width="2" marker-end="url(#arr)"/>}
-            </g>
-          ))}
-          <!-- Feedback arc -->
-          <path d="M520,80 Q560,30 80,30 Q40,40 65,75" stroke="#c24e4e" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#arr-red)"/>
-          <text x="300" y="22" font-size="9" font-family="monospace" text-anchor="middle" fill="#c24e4e" font-style="italic">negative feedback</text>
+        <StepTrace slot="trace" note="negative feedback: back to hypothalamus + pituitary" feedback
+          steps={[
+            { id:'hypo', color:'#6d3f6b', label:'Hypothalamus', sub:'TRH' },
+            { id:'pit', color:'#c49a3a', label:'Pituitary', sub:'TSH' },
+            { id:'target', color:'#3b4d8a', label:'Thyroid', sub:'T3 T4' },
+            { id:'effect', color:'#1a6b5a', label:'Tissues', sub:'metabolism ↑' },
+            { id:'feedback', color:'#c24e4e', label:'Feedback', sub:'shut down' },
+          ]}
+        />
 
-          <defs>
-            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="#7a6a5e"/>
-            </marker>
-            <marker id="arr-red" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="#c24e4e"/>
-            </marker>
-          </defs>
-        </svg>
-
-        <svg slot="anatomy" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={280} height={320} anatomy><svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Brain (top) -->
           <ellipse cx="140" cy="55" rx="60" ry="45" fill="rgba(109,63,107,.18)" stroke="#6d3f6b" stroke-width="1.5"/>
           <g data-segment="hypo">
             <circle cx="120" cy="55" r="9" fill="#6d3f6b"/>
-            <text x="120" y="38" font-size="8" font-family="monospace" text-anchor="middle" fill="#6d3f6b">hypothalamus</text>
+            <text x="120" y="38" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">hypothalamus</text>
           </g>
           <g data-segment="pit">
             <circle cx="155" cy="65" r="7" fill="#c49a3a"/>
-            <text x="195" y="68" font-size="8" font-family="monospace" fill="#c49a3a">pituitary</text>
+            <text x="171" y="88" font-size="12" font-family="monospace" fill="var(--text)">pituitary</text>
           </g>
 
           <!-- Thyroid -->
           <g data-segment="target">
             <ellipse cx="140" cy="155" rx="34" ry="16" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
-            <text x="140" y="158" font-size="9" font-family="monospace" text-anchor="middle" fill="#3b4d8a">thyroid</text>
+            <text x="140" y="158" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">thyroid</text>
           </g>
 
           <!-- Tissues -->
           <g data-segment="effect">
             <ellipse cx="140" cy="240" rx="60" ry="22" fill="rgba(26,107,90,.22)" stroke="#1a6b5a" stroke-width="1.5"/>
-            <text x="140" y="244" font-size="9" font-family="monospace" text-anchor="middle" fill="#1a6b5a">body tissues</text>
+            <text x="140" y="244" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">body tissues</text>
           </g>
 
           <!-- Arrows down -->
           <line x1="140" y1="105" x2="140" y2="135" stroke="#c49a3a" stroke-width="2" marker-end="url(#arrd1)"/>
           <line x1="140" y1="175" x2="140" y2="215" stroke="#3b4d8a" stroke-width="2" marker-end="url(#arrd2)"/>
-          <text x="155" y="125" font-size="8" font-family="monospace" fill="#c49a3a">TSH</text>
-          <text x="155" y="200" font-size="8" font-family="monospace" fill="#3b4d8a">T3/T4</text>
+          <text x="155" y="125" font-size="12" font-family="monospace" fill="var(--text)">TSH</text>
+          <text x="155" y="200" font-size="12" font-family="monospace" fill="var(--text)">T3/T4</text>
 
           <!-- Feedback arrow up -->
           <g data-segment="feedback">
             <path d="M200,240 Q260,200 250,90 Q230,55 200,55" stroke="#c24e4e" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#arrd-fb)"/>
-            <text x="265" y="155" font-size="8" font-family="monospace" fill="#c24e4e" transform="rotate(90 265 155)">feedback ↩</text>
+            <text x="265" y="155" font-size="12" font-family="monospace" fill="var(--text)" transform="rotate(90 265 155)">feedback ↩</text>
           </g>
 
           <defs>
-            <marker id="arrd1" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 Z" fill="#c49a3a"/></marker>
-            <marker id="arrd2" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto"><path d="M0,0 L8,0 L4,8 Z" fill="#3b4d8a"/></marker>
+            <marker id="arrd1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c49a3a"/></marker>
+            <marker id="arrd2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b4d8a"/></marker>
             <marker id="arrd-fb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c24e4e"/></marker>
           </defs>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -228,9 +216,9 @@ const feedbackSegments = [
   <section id="rhythm">
     <div class="wrap">
       <SectionHeader chapter="06" tagline="The 24-Hour Clock" title="Hormones Across a Day" highlight="Across a Day"
-        body="Hormones are not static. Each runs its own daily curve — cortisol peaks at dawn, melatonin at night, growth hormone during deep sleep." />
+        body="Hormones are not static. Each runs its own daily curve — cortisol peaks around 08:00 after waking, melatonin at night, growth hormone during deep sleep." />
       <div class="diurnal-chart reveal">
-        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport width={700} height={280}><svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
           <!-- Axes -->
           <line x1="50" y1="40" x2="50" y2="240" stroke="#7a6a5e" stroke-width="1"/>
           <line x1="50" y1="240" x2="660" y2="240" stroke="#7a6a5e" stroke-width="1"/>
@@ -238,30 +226,30 @@ const feedbackSegments = [
           {[0,6,12,18,24].map(h => (
             <g>
               <line x1={50 + h * 25} y1="240" x2={50 + h * 25} y2="245" stroke="#7a6a5e" stroke-width="1"/>
-              <text x={50 + h * 25} y="260" font-size="9" font-family="monospace" text-anchor="middle" fill="#7a6a5e">{h}:00</text>
+              <text x={50 + h * 25} y="260" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">{h}:00</text>
             </g>
           ))}
-          <text x="350" y="278" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#7a6a5e">hour of day</text>
+          <text x="350" y="278" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">hour of day</text>
 
           <!-- Cortisol curve (peaks at 6-8am) -->
-          <path d="M50,180 Q120,80 200,100 Q300,180 400,200 Q500,210 650,215" stroke="#c24e4e" stroke-width="2.5" fill="none"/>
-          <text x="180" y="75" font-size="10" font-family="monospace" fill="#c24e4e">cortisol</text>
+          <path d="M50,215 Q125,210 175,150 Q220,70 250,65 Q280,70 315,135 Q390,193 470,205 Q555,215 650,215" stroke="#c24e4e" stroke-width="2.5" fill="none"/>
+          <text x="260" y="54" font-size="12" font-family="monospace" fill="var(--text)">cortisol · ~08:00</text>
 
           <!-- Melatonin curve (peaks at night) -->
-          <path d="M50,80 Q100,180 200,230 Q350,235 500,200 Q600,120 650,60" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
-          <text x="580" y="55" font-size="10" font-family="monospace" fill="#3b4d8a">melatonin</text>
+          <path d="M50,115 Q90,58 125,55 Q160,58 200,180 Q240,230 300,230 L470,230 Q570,225 650,115" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
+          <text x="75" y="42" font-size="12" font-family="monospace" fill="var(--text)">melatonin</text>
 
           <!-- Growth hormone (peak during deep sleep ~2am) -->
-          <path d="M50,140 Q90,90 130,110 Q180,200 250,225 Q400,225 550,220 Q600,210 650,180" stroke="#c49a3a" stroke-width="2.5" fill="none" stroke-dasharray="3,2"/>
-          <text x="100" y="105" font-size="10" font-family="monospace" fill="#c49a3a">growth h.</text>
+          <path d="M50,180 Q75,90 100,105 Q145,180 200,225 Q400,225 550,220 Q600,210 650,180" stroke="#c49a3a" stroke-width="2.5" fill="none" stroke-dasharray="3,2"/>
+          <text x="58" y="88" font-size="12" font-family="monospace" fill="var(--text)">growth hormone</text>
 
           <!-- Testosterone (peak morning, lower evening) -->
           <path d="M50,165 Q120,120 180,135 Q300,180 450,200 Q580,210 650,205" stroke="#1a6b5a" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
-          <text x="450" y="195" font-size="10" font-family="monospace" fill="#1a6b5a">testosterone</text>
+          <text x="455" y="170" font-size="12" font-family="monospace" fill="var(--text)">testosterone</text>
 
           <!-- Title -->
-          <text x="350" y="25" font-size="11" font-family="serif" text-anchor="middle" fill="#7a6a5e" font-style="italic">Relative hormone levels through a 24-hour day</text>
-        </svg>
+          <text x="350" y="25" font-size="12" font-family="serif" text-anchor="middle" fill="var(--text)" font-style="italic">Relative hormone levels through a 24-hour day</text>
+        </svg></DiagramViewport>
       </div>
     </div>
   </section>

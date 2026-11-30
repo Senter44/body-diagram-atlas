@@ -1,125 +1,119 @@
 ---
-/**
- * CrossSection — a labelled SVG/figure with side callouts.
- * Provide the SVG (or image) as the default slot.
- * Pass labels[] for positioned callouts that point into the diagram.
- */
-
+/** Callout anchors use the slotted SVG's viewBox coordinates. */
 export interface Callout {
   label: string;
   description?: string;
-  /** Position of the callout box, percentage from top */
-  top: string;
-  /** 'left' | 'right' — which side of the diagram */
+  x: number;
+  y: number;
   side: 'left' | 'right';
-  /** Hex / CSS color for the leader line + dot */
   color?: string;
+  markerX?: number;
+  markerY?: number;
 }
-
-export interface Props {
-  title?: string;
-  caption?: string;
-  callouts?: Callout[];
-}
-
+export interface Props { title?: string; caption?: string; callouts?: Callout[] }
 const { title, caption, callouts = [] } = Astro.props;
+const orderedCallouts = (['left', 'right'] as const).flatMap(side =>
+  callouts.filter(c => c.side === side).sort((a, b) => a.y - b.y)
+);
 ---
-
 <figure class="cross-section reveal">
   {title && <h3 class="xs-title">{title}</h3>}
   {caption && <p class="xs-caption">{caption}</p>}
   <div class="xs-stage">
-    <div class="xs-callouts xs-callouts-left">
-      {callouts.filter(c => c.side === 'left').map(c => (
-        <div class="xs-callout" style={`top:${c.top};--c:${c.color || 'var(--accent)'}`}>
-          <div class="xs-callout-line"></div>
-          <div class="xs-callout-text">
-            <div class="xs-callout-label">{c.label}</div>
-            {c.description && <div class="xs-callout-desc">{c.description}</div>}
-          </div>
-        </div>
-      ))}
-    </div>
     <div class="xs-visual"><slot /></div>
-    <div class="xs-callouts xs-callouts-right">
-      {callouts.filter(c => c.side === 'right').map(c => (
-        <div class="xs-callout" style={`top:${c.top};--c:${c.color || 'var(--accent)'}`}>
-          <div class="xs-callout-line"></div>
-          <div class="xs-callout-text">
-            <div class="xs-callout-label">{c.label}</div>
-            {c.description && <div class="xs-callout-desc">{c.description}</div>}
-          </div>
-        </div>
-      ))}
-    </div>
+    {(['left', 'right'] as const).map(side => (
+      <ol class={`xs-callouts xs-callouts-${side}`}>
+        {orderedCallouts.map((c, i) => c.side === side && (
+          <li class="xs-callout" data-x={c.x} data-y={c.y} data-marker-x={c.markerX ?? c.x}
+            data-marker-y={c.markerY ?? c.y} data-number={i + 1} style={`--c:${c.color || 'var(--accent)'}`}>
+            <span class="xs-number" aria-hidden="true">{i + 1}</span>
+            <div><h4>{c.label}</h4>{c.description && <p>{c.description}</p>}</div>
+          </li>
+        ))}
+      </ol>
+    ))}
+    <svg class="xs-leaders" aria-hidden="true"></svg>
   </div>
 </figure>
-
+<script>
+  document.querySelectorAll<HTMLElement>('.cross-section').forEach(root => {
+    const stage = root.querySelector<HTMLElement>('.xs-stage')!;
+    const art = root.querySelector<SVGSVGElement>('.xs-visual svg');
+    const overlay = root.querySelector<SVGSVGElement>('.xs-leaders')!;
+    if (!art) return;
+    const labels = [...root.querySelectorAll<HTMLElement>('.xs-callout')];
+    const mobile = matchMedia('(max-width: 900px)');
+    const ns = 'http://www.w3.org/2000/svg';
+    const draw = () => {
+      const matrix = art.getScreenCTM();
+      if (!matrix) return;
+      const rect = stage.getBoundingClientRect();
+      const artRect = art.getBoundingClientRect();
+      const height = mobile.matches ? root.querySelector('.xs-visual')!.getBoundingClientRect().height : rect.height;
+      overlay.style.height = `${height}px`;
+      overlay.setAttribute('viewBox', `0 0 ${rect.width} ${height}`);
+      overlay.replaceChildren();
+      const point = (x: number, y: number) => {
+        const p = new DOMPoint(x, y).matrixTransform(matrix);
+        return { x: p.x - rect.left, y: p.y - rect.top };
+      };
+      const add = (tag: string, attrs: Record<string, string | number>) => {
+        const el = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, String(value)));
+        overlay.append(el);
+        return el;
+      };
+      labels.forEach(label => {
+        const p = point(Number(label.dataset.x), Number(label.dataset.y));
+        const lr = label.getBoundingClientRect();
+        const left = label.closest('.xs-callouts-left');
+        const end = mobile.matches
+          ? point(Number(label.dataset.markerX), Number(label.dataset.markerY))
+          : { x: (left ? lr.right + 6 : lr.left - 6) - rect.left, y: lr.top + 16 - rect.top };
+        const color = getComputedStyle(label).getPropertyValue('--c').trim();
+        // Sorted labels fan out to a shared edge before entering the drawing horizontally.
+        // Keeping both ends of the fan in vertical order prevents same-side crossings.
+        const edge = (left ? artRect.left - 8 : artRect.right + 8) - rect.left;
+        const path = mobile.matches
+          ? `M${end.x},${end.y} L${p.x},${p.y}`
+          : `M${end.x},${end.y} L${edge},${p.y} H${p.x}`;
+        add('path', { d:path, fill:'none', stroke:color, 'stroke-width':1.25 });
+        add('circle', { cx:p.x, cy:p.y, r:3, fill:color, stroke:'var(--cream)', 'stroke-width':1 });
+        if (mobile.matches) {
+          add('circle', { cx:end.x, cy:end.y, r:10, fill:'var(--cream)', stroke:color, 'stroke-width':1.5 });
+          const text = add('text', { x:end.x, y:end.y, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-size':12, 'font-family':'var(--mono)', fill:'var(--text)' });
+          text.textContent = label.dataset.number!;
+        }
+      });
+    };
+    const observer = new ResizeObserver(draw);
+    observer.observe(stage); observer.observe(art);
+    labels.forEach(label => observer.observe(label));
+    document.fonts.ready.then(draw);
+    mobile.addEventListener('change', draw);
+    draw();
+  });
+</script>
 <style>
-  .cross-section {
-    background:var(--cream2);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:1.8rem;
-    margin-top:2rem;
+  .cross-section { background:var(--cream2); border:1px solid var(--border); border-radius:20px; padding:1.8rem; margin-top:2rem; min-width:0; }
+  .xs-title { font:700 1.4rem/1.25 var(--serif); margin-bottom:.4rem; }
+  .xs-caption { font-size:.85rem; color:var(--muted); margin-bottom:1.5rem; max-width:70ch; }
+  .xs-stage { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,400px) minmax(0,1fr); gap:1.5rem; align-items:center; }
+  .xs-visual { grid-column:2; grid-row:1; background:var(--cream); border:1px solid var(--border); border-radius:12px; padding:1rem; display:flex; justify-content:center; min-width:0; }
+  .xs-visual :global(svg) { display:block; width:100%; height:auto; max-height:540px; }
+  .xs-callouts { list-style:none; display:flex; flex-direction:column; justify-content:space-around; gap:1.2rem; align-self:stretch; padding:.5rem 0; }
+  .xs-callouts-left { grid-column:1; grid-row:1; }
+  .xs-callouts-right { grid-column:3; grid-row:1; }
+  .xs-callout { display:flex; gap:.45rem; min-width:0; position:relative; z-index:1; }
+  .xs-number { flex:none; width:24px; height:24px; border:1px solid var(--c); border-radius:50%; text-align:center; font:500 12px/22px var(--mono); background:var(--cream); }
+  .xs-callout h4 { font:600 .8rem/1.4 var(--sans); color:var(--text); }
+  .xs-callout p { font-size:.75rem; line-height:1.5; color:var(--muted); margin-top:.2rem; }
+  .xs-leaders { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  @media(max-width:900px) {
+    .xs-stage { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .xs-visual { grid-column:1; grid-row:1; }
+    .xs-callouts { grid-column:1; grid-row:auto; gap:.9rem; padding:0; }
+    .xs-callouts-left { grid-row:2; } .xs-callouts-right { grid-row:3; }
   }
-  .xs-title {
-    font-family:var(--serif);
-    font-size:1.4rem;
-    margin-bottom:.4rem;
-  }
-  .xs-caption {
-    font-size:.85rem; color:var(--muted);
-    margin-bottom:1.5rem; max-width:60ch;
-  }
-  .xs-stage {
-    display:grid;
-    grid-template-columns:1fr minmax(280px, 360px) 1fr;
-    gap:1.5rem;
-    align-items:start;
-  }
-  @media(max-width:780px) {
-    .xs-stage { grid-template-columns:1fr; }
-  }
-  .xs-callouts { position:relative; min-height:200px; }
-  .xs-callouts-left { text-align:right; }
-  .xs-callout {
-    position:absolute;
-    display:flex; align-items:center; gap:.5rem;
-    width:100%;
-  }
-  .xs-callouts-left .xs-callout { flex-direction:row-reverse; right:0; }
-  .xs-callout-line {
-    flex-shrink:0; width:40px; height:1px;
-    background:var(--c);
-    position:relative;
-  }
-  .xs-callout-line::before {
-    content:''; position:absolute; right:-3px; top:-3px;
-    width:7px; height:7px; border-radius:50%;
-    background:var(--c);
-  }
-  .xs-callouts-left .xs-callout-line::before {
-    left:-3px; right:auto;
-  }
-  .xs-callout-text { flex:1; }
-  .xs-callout-label {
-    font-family:var(--mono); font-size:.72rem;
-    color:var(--c);
-    font-weight:700;
-    text-transform:uppercase; letter-spacing:.06em;
-  }
-  .xs-callout-desc {
-    font-size:.72rem; color:var(--muted);
-    line-height:1.4; margin-top:.15rem;
-  }
-  .xs-visual {
-    display:flex; justify-content:center; align-items:center;
-    background:var(--cream);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:1rem;
-    min-height:300px;
-  }
-  .xs-visual :global(svg) { width:100%; height:auto; max-width:340px; }
+  @media(max-width:480px) { .cross-section { padding:1rem; } .xs-visual { padding:.5rem; } }
 </style>

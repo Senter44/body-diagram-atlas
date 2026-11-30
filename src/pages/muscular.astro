@@ -1,4 +1,5 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -7,6 +8,7 @@ import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -81,16 +83,16 @@ const muscularDisruptions = [
   <section id="map">
     <div class="wrap">
       <SectionHeader chapter="03" tagline="The Atlas" title="Major Muscle Groups" highlight="Major Muscle Groups"
-        body="Front view, simplified. Hover any region to see the major muscle group there." />
+        body="Front view with a separate back-view inset for the gluteals. Hover any region to see the major muscle group there." />
       <HotspotImage
         hotspots={[
-          { id:'pec', x:'50%', y:'20%', label:'Pectorals', description:'Pec major + minor. Push movements, shoulder adduction.', color:'#b25c3d' },
-          { id:'delt', x:'25%', y:'18%', label:'Deltoids', description:'Shoulder caps — 3 heads (anterior, lateral, posterior). Overhead motion.', color:'#c87a5d' },
-          { id:'biceps', x:'18%', y:'30%', label:'Biceps', description:'Elbow flexion + forearm supination.', color:'#d9a08a' },
-          { id:'abs', x:'50%', y:'42%', label:'Rectus Abdominis', description:'Trunk flexion. The "six-pack" muscle.', color:'#b25c3d' },
-          { id:'quads', x:'40%', y:'68%', label:'Quadriceps', description:'4 heads. Knee extension, hip flexion.', color:'#c87a5d' },
-          { id:'glutes', x:'70%', y:'56%', label:'Gluteals', description:'Largest single muscle. Hip extension, posture.', color:'#b25c3d' },
-          { id:'calves', x:'45%', y:'88%', label:'Calves', description:'Gastrocnemius + soleus. Plantar flexion.', color:'#d9a08a' },
+          { id:'pec', x:115, y:120, label:'Pectorals', description:'Pec major + minor. Push movements, shoulder adduction.', color:'#b25c3d' },
+          { id:'delt', x:85, y:100, label:'Deltoids', description:'Shoulder caps — 3 heads (anterior, lateral, posterior). Overhead motion.', color:'#c87a5d' },
+          { id:'biceps', x:78, y:135, label:'Biceps', description:'Elbow flexion + forearm supination.', color:'#d9a08a' },
+          { id:'abs', x:140, y:210, label:'Rectus Abdominis', description:'Trunk flexion. The "six-pack" muscle.', color:'#b25c3d' },
+          { id:'quads', x:110, y:380, label:'Quadriceps', description:'4 heads. Knee extension, hip flexion.', color:'#c87a5d' },
+          { id:'glutes', x:233, y:280, label:'Gluteals', description:'Largest single muscle. Hip extension, posture.', color:'#b25c3d' },
+          { id:'calves', x:168, y:445, label:'Calves', description:'Gastrocnemius + soleus. Plantar flexion.', color:'#d9a08a' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
@@ -104,6 +106,17 @@ const muscularDisruptions = [
           <path d="M118,312 Q112,360 110,410 Q108,440 112,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
           <path d="M162,312 Q168,360 170,410 Q172,440 168,455" fill="none" stroke="#f0e8d8" stroke-width="26" stroke-linecap="round"/>
 
+          <!-- Deltoid caps and biceps sit on the drawn arms. -->
+          <ellipse cx="85" cy="100" rx="15" ry="17" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="195" cy="100" rx="15" ry="17" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="66" cy="170" rx="10" ry="22" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="214" cy="170" rx="10" ry="22" fill="rgba(178,92,61,.4)"/>
+          <!-- Posterior inset keeps the gluteals off the anterior abdomen. -->
+          <rect x="210" y="239" width="65" height="89" rx="10" fill="var(--cream)" stroke="#a89880"/>
+          <path d="M221,252Q240,260 263,252L267,295Q243,312 217,295Z" fill="#f0e8d8" stroke="#d4c4a8"/>
+          <ellipse cx="233" cy="280" rx="12" ry="16" fill="rgba(178,92,61,.4)"/>
+          <ellipse cx="254" cy="280" rx="12" ry="16" fill="rgba(178,92,61,.4)"/>
+          <text x="243" y="320" text-anchor="middle" font-size="16" fill="var(--text)">Back</text>
           <!-- Muscle shading -->
           <ellipse cx="115" cy="120" rx="22" ry="35" fill="rgba(178,92,61,.4)"/>
           <ellipse cx="165" cy="120" rx="22" ry="35" fill="rgba(178,92,61,.4)"/>
@@ -150,17 +163,17 @@ const muscularDisruptions = [
         title="Relaxed vs contracted sarcomere"
         caption="Top: relaxed (~2.5 µm). Bottom: contracted (~1.5 µm). Z-discs pull closer; thin filaments slide over thick."
         callouts={[
-          { side:'left', top:'15%', label:'Z-disc', description:'End of the sarcomere; thin filaments anchor here', color:'#7a6a5e' },
-          { side:'left', top:'45%', label:'Thin filament (actin)', description:'Two intertwined strands of actin protein', color:'#1a6b5a' },
-          { side:'left', top:'78%', label:'Thick filament (myosin)', description:'Bundles with heads that "row" along actin', color:'#c24e4e' },
-          { side:'right', top:'15%', label:'M-line', description:'Center of sarcomere; thick filaments anchor here', color:'#7a6a5e' },
-          { side:'right', top:'48%', label:'Myosin heads', description:'ATP-powered "oars" that grab actin and pull', color:'#c8681a' },
-          { side:'right', top:'80%', label:'H-zone', description:'Region with only thick filaments (in relaxed state)', color:'#a89880' },
+          { side:'left', x:30, y:70, markerX:30, markerY:120, label:'Z-disc', description:'End of the sarcomere; thin filaments anchor here', color:'#7a6a5e' },
+          { side:'left', x:85, y:55, markerX:65, markerY:35, label:'Thin filament (actin)', description:'Two intertwined strands of actin protein', color:'#1a6b5a' },
+          { side:'left', x:140, y:71, markerX:130, markerY:115, label:'Thick filament (myosin)', description:'Bundles with heads that "row" along actin', color:'#c24e4e' },
+          { side:'right', x:180, y:80, markerX:200, markerY:110, label:'M-line', description:'Center of sarcomere; thick filaments anchor here', color:'#7a6a5e' },
+          { side:'right', x:225, y:62, markerX:260, markerY:35, label:'Myosin heads', description:'ATP-powered "oars" that grab actin and pull', color:'#c8681a' },
+          { side:'right', x:180, y:58, markerX:180, markerY:35, label:'H-zone', description:'Region with only thick filaments (in relaxed state)', color:'#a89880' },
         ]}
       >
         <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
           <!-- Relaxed sarcomere -->
-          <text x="180" y="20" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">RELAXED — ~2.5 µm</text>
+          <text x="180" y="20" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">RELAXED — ~2.5 µm</text>
           <!-- Z-discs (top) -->
           <line x1="30" y1="40" x2="30" y2="100" stroke="#7a6a5e" stroke-width="4"/>
           <line x1="330" y1="40" x2="330" y2="100" stroke="#7a6a5e" stroke-width="4"/>
@@ -190,7 +203,7 @@ const muscularDisruptions = [
           <line x1="180" y1="55" x2="180" y2="90" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
 
           <!-- Contracted sarcomere -->
-          <text x="180" y="150" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">CONTRACTED — ~1.5 µm</text>
+          <text x="180" y="150" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">CONTRACTED — ~1.5 µm</text>
           <!-- Z-discs (closer together) -->
           <line x1="80" y1="170" x2="80" y2="230" stroke="#7a6a5e" stroke-width="4"/>
           <line x1="280" y1="170" x2="280" y2="230" stroke="#7a6a5e" stroke-width="4"/>
@@ -213,9 +226,9 @@ const muscularDisruptions = [
           <line x1="180" y1="185" x2="180" y2="220" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
 
           <!-- Arrows showing shortening -->
-          <path d="M50,260 L100,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
-          <path d="M310,260 L260,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
-          <text x="180" y="265" font-size="9" font-family="monospace" text-anchor="middle" fill="#b25c3d">Z-discs pull together</text>
+          <path d="M30,260 L72,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
+          <path d="M330,260 L288,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
+          <text x="180" y="265" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">Z-discs pull together</text>
 
           <defs>
             <marker id="arrow-right" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
@@ -232,7 +245,7 @@ const muscularDisruptions = [
     <div class="wrap">
       <SectionHeader tagline="★ How It Works" title="Action Potential × Contraction" highlight="Action Potential"
         body="The electrical signal arrives first; the mechanical contraction follows ~5 ms later. Press Play to walk through the cascade." />
-      <SyncedDiagram
+      <SyncedDiagram mode="regions"
         title="Excitation–contraction coupling"
         caption="Each event triggers the next — a precisely choreographed cascade from synapse to sarcomere."
         segments={contractionSegments}
@@ -240,31 +253,22 @@ const muscularDisruptions = [
         traceLabel="EVENT TIMELINE"
         anatomyLabel="MUSCLE FIBRE"
       >
-        <svg slot="trace" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
-          <line x1="40" y1="100" x2="580" y2="100" stroke="#7a6a5e" stroke-width="1.5"/>
-          <polygon points="580,95 590,100 580,105" fill="#7a6a5e"/>
-          <text x="300" y="170" font-size="10" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time → (total ~55 ms)</text>
-          {[
-            { id:'signal', x:40, w:90, color:'#6d3f6b', label:'1. Nerve' },
-            { id:'ach', x:130, w:90, color:'#c49a3a', label:'2. ACh' },
-            { id:'ca', x:220, w:120, color:'#3b4d8a', label:'3. Ca²⁺' },
-            { id:'bridge', x:340, w:110, color:'#c8681a', label:'4. Cross-bridge' },
-            { id:'contract', x:450, w:130, color:'#b25c3d', label:'5. Contract' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={50} width={s.w} height={100} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={90} font-size="11" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={108} font-size="8" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace" note="time → (total ~55 ms)"
+          steps={[
+            { id:'signal', color:'#6d3f6b', label:'Nerve' },
+            { id:'ach', color:'#c49a3a', label:'ACh' },
+            { id:'ca', color:'#3b4d8a', label:'Ca²⁺' },
+            { id:'bridge', color:'#c8681a', label:'Cross-bridge' },
+            { id:'contract', color:'#b25c3d', label:'Contract' },
+          ]}
+        />
 
-        <svg slot="anatomy" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={320} height={320} anatomy><svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
           <!-- Motor neuron -->
           <g data-segment="signal">
             <line x1="20" y1="80" x2="120" y2="80" stroke="#6d3f6b" stroke-width="3"/>
             <circle cx="20" cy="80" r="6" fill="#6d3f6b"/>
-            <text x="50" y="70" font-size="9" font-family="monospace" fill="#6d3f6b">motor neuron</text>
+            <text x="50" y="70" font-size="12" font-family="monospace" fill="var(--text)">motor neuron</text>
           </g>
           <!-- NMJ -->
           <g data-segment="ach">
@@ -276,7 +280,7 @@ const muscularDisruptions = [
               <circle cx="148" cy="86" r="2"/>
               <circle cx="156" cy="80" r="2"/>
             </g>
-            <text x="140" y="55" font-size="8" font-family="monospace" text-anchor="middle" fill="#c49a3a">NMJ</text>
+            <text x="140" y="55" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">NMJ</text>
           </g>
           <!-- Muscle fibre with T-tubules + SR (Ca²⁺) -->
           <g data-segment="ca">
@@ -293,7 +297,7 @@ const muscularDisruptions = [
               <circle cx="245" cy="90" r="3"/>
               <circle cx="270" cy="80" r="3"/>
             </g>
-            <text x="230" y="30" font-size="8" font-family="monospace" text-anchor="middle" fill="#3b4d8a">Ca²⁺ release</text>
+            <text x="230" y="30" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">Ca²⁺ release</text>
           </g>
           <!-- Sarcomere zoom (cross-bridge + contraction) -->
           <g data-segment="bridge">
@@ -304,15 +308,15 @@ const muscularDisruptions = [
             <g fill="#c8681a">
               {[120,140,160,200,220,240].map(x => <circle cx={x} cy="200" r="2.5"/>)}
             </g>
-            <text x="180" y="172" font-size="9" font-family="monospace" text-anchor="middle" fill="#c8681a">cross-bridges form</text>
+            <text x="180" y="172" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">cross-bridges form</text>
           </g>
           <g data-segment="contract">
             <line x1="60" y1="270" x2="100" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
             <line x1="260" y1="270" x2="300" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
             <path d="M100,270 L260,270" stroke="#b25c3d" stroke-width="3" stroke-dasharray="4,3"/>
-            <text x="180" y="295" font-size="10" font-family="serif" font-style="italic" text-anchor="middle" fill="#b25c3d" font-weight="700">muscle shortens</text>
+            <text x="180" y="295" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)" font-weight="700">muscle shortens</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -328,7 +332,7 @@ const muscularDisruptions = [
 
   <section id="disruptions">
     <div class="wrap">
-      <SectionHeader tagline="⚠ When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
+      <SectionHeader tagline="When It Goes Wrong" title="System Disruptions" highlight="Disruptions"
         body="When the signal-to-contraction chain breaks — at the nerve junction, the energy supply, or the structural proteins — movement fails in characteristic ways." />
       <div class="disruption-grid">
         {muscularDisruptions.map(d => <DisruptionCard {...d} />)}

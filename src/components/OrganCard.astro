@@ -1,4 +1,5 @@
 ---
+import LineIcon from "./LineIcon.astro";
 export interface OrganStat { label: string; value: string }
 export interface Props {
   icon: string;
@@ -11,7 +12,7 @@ const { icon, name, latin, description, stats = [] } = Astro.props;
 ---
 
 <article class="organ-card reveal">
-  <span class="oc-icon">{icon}</span>
+  <span class="oc-icon"><LineIcon name={name} symbol={icon} /></span>
   <h4 class="oc-name">{name}</h4>
   {latin && <div class="oc-latin">{latin}</div>}
   <p class="oc-desc">{description}</p>
@@ -33,7 +34,7 @@ const { icon, name, latin, description, stats = [] } = Astro.props;
     border:1px solid var(--border);
     border-radius:16px;
     padding:1.8rem;
-    transition:.3s var(--ease-out);
+    transition:opacity .3s, transform .3s;
     cursor:default; position:relative; overflow:hidden;
   }
   .organ-card::before {
@@ -47,8 +48,8 @@ const { icon, name, latin, description, stats = [] } = Astro.props;
   .oc-icon { font-size:2.2rem; margin-bottom:.75rem; display:block; line-height:1; }
   .oc-name { font-family:var(--serif); font-size:1.1rem; font-weight:700; margin-bottom:.3rem; }
   .oc-latin {
-    font-family:var(--mono); font-size:.65rem;
-    color:var(--muted2);
+    font-family:var(--mono); font-size:max(12px,.65rem);
+    color:var(--muted);
     margin-bottom:.75rem;
     font-style:italic;
   }
@@ -65,7 +66,7 @@ const { icon, name, latin, description, stats = [] } = Astro.props;
     padding:.5rem .7rem;
   }
   .oc-stat-label {
-    font-size:.62rem; color:var(--muted2);
+    font-size:max(12px,.62rem); color:var(--muted);
     text-transform:uppercase; letter-spacing:.08em;
     font-family:var(--mono);
   }

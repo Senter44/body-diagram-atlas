@@ -1,4 +1,5 @@
 ---
+import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -11,6 +12,7 @@ import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
+import StepTrace from '../components/StepTrace.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -70,7 +72,7 @@ const healSegments = [
         highlight="Heals Itself"
         body="Bone is the only tissue that heals by regenerating itself rather than scarring. Hover a stage — or press Play — to watch a fracture knit back together over weeks to months."
       />
-      <SyncedDiagram
+      <SyncedDiagram mode="states"
         title="Fracture repair, stage by stage"
         caption="A clot becomes cartilage, cartilage becomes bone, and bone is reshaped — until the break is nearly invisible."
         segments={healSegments}
@@ -80,26 +82,17 @@ const healSegments = [
         playLabel="Play healing"
         hint="Hover a stage (clot → inflammation → callus → remodelling) or press Play healing. The bone below shows what the break looks like at each stage."
       >
-        <svg slot="trace" viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30" y1="120" x2="580" y2="120" stroke="#7a6a5e" stroke-width="1.5"/>
-          <polygon points="580,115 590,120 580,125" fill="#7a6a5e"/>
-          <text x="300" y="150" font-size="11" font-family="monospace" text-anchor="middle" fill="#7a6a5e">time → (hours to a year)</text>
-          {[
-            { id:'h-clot', x:30, w:80, color:'#c24e4e', label:'Clot' },
-            { id:'h-inflam', x:115, w:100, color:'#c8681a', label:'Inflammation' },
-            { id:'h-soft', x:220, w:110, color:'#c49a3a', label:'Soft callus' },
-            { id:'h-hard', x:335, w:120, color:'#2a8a72', label:'Hard callus' },
-            { id:'h-remodel', x:460, w:120, color:'#6d3f6b', label:'Remodelling' },
-          ].map((s, i) => (
-            <g data-segment={s.id}>
-              <rect x={s.x} y={45} width={s.w} height={60} rx="8" fill={s.color} opacity=".22" stroke={s.color} stroke-width="1.5"/>
-              <text x={s.x + s.w / 2} y={70} font-size="13" font-family="serif" font-weight="700" text-anchor="middle" fill={s.color}>{i + 1}</text>
-              <text x={s.x + s.w / 2} y={90} font-size="9" font-family="monospace" text-anchor="middle" fill={s.color}>{s.label}</text>
-            </g>
-          ))}
-        </svg>
+        <StepTrace slot="trace" note="time → (hours to a year)"
+          steps={[
+            { id:'h-clot', color:'#c24e4e', label:'Clot' },
+            { id:'h-inflam', color:'#c8681a', label:'Inflammation' },
+            { id:'h-soft', color:'#c49a3a', label:'Soft callus' },
+            { id:'h-hard', color:'#2a8a72', label:'Hard callus' },
+            { id:'h-remodel', color:'#6d3f6b', label:'Remodelling' },
+          ]}
+        />
 
-        <svg slot="anatomy" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg">
+        <DiagramViewport slot="anatomy" width={280} height={300} anatomy><svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">
           <!-- Bone shaft (always present) -->
           <rect x="92" y="20" width="36" height="260" rx="14" fill="rgba(168,152,128,.45)" stroke="#7a6a5e" stroke-width="2"/>
           <!-- The break gap zone around y=150 -->
@@ -107,7 +100,7 @@ const healSegments = [
           <g data-segment="h-clot">
             <ellipse cx="110" cy="150" rx="26" ry="22" fill="#c24e4e" opacity=".55"/>
             <line x1="92" y1="140" x2="128" y2="160" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="3,2"/>
-            <text x="150" y="150" font-size="8" font-family="monospace" fill="#a83838">clot</text>
+            <text x="150" y="150" font-size="12" font-family="monospace" fill="var(--text)">clot</text>
           </g>
           <!-- Inflammation -->
           <g data-segment="h-inflam">
@@ -115,12 +108,12 @@ const healSegments = [
             <g fill="#c8681a">
               <circle cx="95" cy="140" r="3"/><circle cx="125" cy="158" r="3"/><circle cx="112" cy="166" r="3"/>
             </g>
-            <text x="150" y="150" font-size="8" font-family="monospace" fill="#a45614">immune cells</text>
+            <text x="150" y="150" font-size="12" font-family="monospace" fill="var(--text)">immune cells</text>
           </g>
           <!-- Soft callus -->
           <g data-segment="h-soft">
             <ellipse cx="110" cy="150" rx="32" ry="28" fill="#c49a3a" opacity=".45" stroke="#a47e1e" stroke-width="1.5"/>
-            <text x="152" y="150" font-size="8" font-family="monospace" fill="#a47e1e">cartilage</text>
+            <text x="152" y="150" font-size="12" font-family="monospace" fill="var(--text)">cartilage</text>
           </g>
           <!-- Hard callus -->
           <g data-segment="h-hard">
@@ -128,14 +121,14 @@ const healSegments = [
             <g stroke="#1f6b58" stroke-width="1" opacity=".6">
               <line x1="90" y1="145" x2="130" y2="155"/><line x1="90" y1="155" x2="130" y2="145"/>
             </g>
-            <text x="152" y="150" font-size="8" font-family="monospace" fill="#1f6b58">new bone</text>
+            <text x="152" y="150" font-size="12" font-family="monospace" fill="var(--text)">new bone</text>
           </g>
           <!-- Remodelling -->
           <g data-segment="h-remodel">
             <rect x="94" y="130" width="32" height="40" rx="8" fill="#6d3f6b" opacity=".35"/>
-            <text x="150" y="150" font-size="8" font-family="monospace" fill="#5a325c">reshaped</text>
+            <text x="150" y="150" font-size="12" font-family="monospace" fill="var(--text)">reshaped</text>
           </g>
-        </svg>
+        </svg></DiagramViewport>
       </SyncedDiagram>
     </div>
   </section>
@@ -161,13 +154,13 @@ const healSegments = [
         body="The skeleton splits cleanly into two systems: the axial (head + trunk, 80 bones) protecting vital organs, and the appendicular (limbs + girdles, 126 bones) for movement." />
       <HotspotImage
         hotspots={[
-          { id:'skull', x:'50%', y:'8%', label:'Skull · Axial', description:'22 bones — 8 cranial + 14 facial. Protects brain & senses.', color:'#7a6a5e' },
-          { id:'spine', x:'50%', y:'45%', label:'Vertebral column · Axial', description:'33 vertebrae stacked from neck to tailbone. Houses spinal cord.', color:'#a89880' },
-          { id:'rib', x:'30%', y:'30%', label:'Ribs · Axial', description:'12 pairs forming the thoracic cage. Protects heart & lungs.', color:'#7a6a5e' },
-          { id:'arm', x:'18%', y:'40%', label:'Upper limb · Appendicular', description:'Humerus + radius/ulna + 27 hand bones (per side).', color:'#3b4d8a' },
-          { id:'leg', x:'42%', y:'78%', label:'Lower limb · Appendicular', description:'Femur + tibia/fibula + patella + 26 foot bones (per side).', color:'#3b4d8a' },
-          { id:'pelvis', x:'50%', y:'62%', label:'Pelvis · Appendicular', description:'Connects spine to legs; transfers all upper-body weight to femurs.', color:'#5b6db0' },
-          { id:'shoulder', x:'72%', y:'25%', label:'Shoulder girdle · Appendicular', description:'Clavicle + scapula on each side — connects arms to thorax.', color:'#3b4d8a' },
+          { id:'skull', x:140, y:40, label:'Skull · Axial', description:'22 bones — 8 cranial + 14 facial. Protects brain & senses.', color:'#7a6a5e' },
+          { id:'spine', x:140, y:250, label:'Vertebral column · Axial', description:'33 vertebrae stacked from neck to tailbone. Houses spinal cord.', color:'#a89880' },
+          { id:'rib', x:112, y:157, label:'Ribs · Axial', description:'12 pairs forming the thoracic cage. Protects heart & lungs.', color:'#7a6a5e' },
+          { id:'arm', x:75, y:160, label:'Upper limb · Appendicular', description:'Humerus + radius/ulna + 27 hand bones (per side).', color:'#3b4d8a' },
+          { id:'leg', x:118, y:360, label:'Lower limb · Appendicular', description:'Femur + tibia/fibula + patella + 26 foot bones (per side).', color:'#3b4d8a' },
+          { id:'pelvis', x:140, y:305, label:'Pelvis · Appendicular', description:'Connects spine to legs; transfers all upper-body weight to femurs.', color:'#5b6db0' },
+          { id:'shoulder', x:172, y:100, label:'Shoulder girdle · Appendicular', description:'Clavicle + scapula on each side — connects arms to thorax.', color:'#3b4d8a' },
         ]}
       >
         <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
@@ -200,12 +193,7 @@ const healSegments = [
           <!-- Shoulder girdle -->
           <line x1="100" y1="100" x2="180" y2="100" stroke="#5b6db0" stroke-width="3" stroke-linecap="round"/>
 
-          <!-- Legend -->
-          <rect x="20" y="20" width="14" height="14" fill="rgba(122,106,94,.4)" stroke="#7a6a5e"/>
-          <text x="40" y="32" font-size="9" font-family="monospace" fill="#7a6a5e">axial (80)</text>
-          <rect x="20" y="40" width="14" height="14" fill="rgba(59,77,138,.4)" stroke="#3b4d8a"/>
-          <text x="40" y="52" font-size="9" font-family="monospace" fill="#3b4d8a">appendicular (126)</text>
-        </svg>
+</svg>
       </HotspotImage>
     </div>
   </section>
@@ -219,12 +207,12 @@ const healSegments = [
         title="Anatomy of a long bone"
         caption="Femur cross-section. Cortical = dense outer; Spongy = lightweight lattice; Marrow = blood-cell factory."
         callouts={[
-          { side:'left', top:'10%', label:'Epiphysis', description:'The expanded ends — articulate with other bones', color:'#7a6a5e' },
-          { side:'left', top:'30%', label:'Growth plate', description:'Cartilage zone where bones lengthen in childhood', color:'#3b4d8a' },
-          { side:'left', top:'55%', label:'Spongy (cancellous) bone', description:'Honeycomb structure — lightweight but strong', color:'#c8681a' },
-          { side:'right', top:'15%', label:'Articular cartilage', description:'Slippery covering at joints — reduces friction', color:'#1a6b5a' },
-          { side:'right', top:'45%', label:'Cortical (compact) bone', description:'Dense outer layer — 80% of skeletal mass', color:'#a89880' },
-          { side:'right', top:'75%', label:'Bone marrow', description:'Red marrow makes blood cells; yellow stores fat', color:'#c24e4e' },
+          { side:'left', x:62, y:35, label:'Epiphysis', description:'The expanded ends — articulate with other bones', color:'#7a6a5e' },
+          { side:'left', x:65, y:55, markerX:30, markerY:90, label:'Growth plate', description:'Cartilage zone where bones lengthen in childhood', color:'#3b4d8a' },
+          { side:'left', x:98, y:40, markerX:30, markerY:50, label:'Spongy (cancellous) bone', description:'Honeycomb structure — lightweight but strong', color:'#c8681a' },
+          { side:'right', x:100, y:22.5, markerX:170, markerY:24, label:'Articular cartilage', description:'Slippery covering at joints — reduces friction', color:'#1a6b5a' },
+          { side:'right', x:119, y:185, markerX:165, markerY:185, label:'Cortical (compact) bone', description:'Dense outer layer — 80% of skeletal mass', color:'#a89880' },
+          { side:'right', x:100, y:240, markerX:150, markerY:260, label:'Bone marrow', description:'Red marrow makes blood cells; yellow stores fat', color:'#c24e4e' },
         ]}
       >
         <svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
@@ -242,25 +230,20 @@ const healSegments = [
           <rect x="78" y="65" width="6" height="240" fill="rgba(168,152,128,.7)"/>
           <rect x="116" y="65" width="6" height="240" fill="rgba(168,152,128,.7)"/>
 
-          <!-- Spongy bone (lattice) -->
-          <g stroke="#c8681a" stroke-width=".8" fill="none" opacity=".7">
-            {Array.from({length: 12}).map((_, i) => {
-              const y = 80 + i * 20;
-              return (
-                <g>
-                  <line x1={88} y1={y} x2={112} y2={y + 10}/>
-                  <line x1={112} y1={y} x2={88} y2={y + 10}/>
-                </g>
-              );
-            })}
-          </g>
-
           <!-- Marrow cavity (central) -->
           <rect x="93" y="100" width="14" height="180" fill="#c24e4e" opacity=".55" rx="6"/>
-          <text x="100" y="195" font-size="7" font-family="monospace" text-anchor="middle" fill="white" transform="rotate(-90 100 195)">marrow</text>
+
 
           <!-- Lower epiphysis -->
           <ellipse cx="100" cy="335" rx="55" ry="32" fill="rgba(168,152,128,.4)" stroke="#7a6a5e" stroke-width="2"/>
+          <!-- Trabecular lattice lies in the expanded ends, around the marrow cavity. -->
+          <g stroke="#c8681a" stroke-width="1" fill="none">
+            {[0,300].map(offset => (
+              <g transform={`translate(0 ${offset})`}>
+                <path d="M63 35L80 49L98 35L116 49L135 35M63 45L80 31L98 45L116 31L135 45"/>
+              </g>
+            ))}
+          </g>
           <path d="M55,345 Q100,360 145,345" stroke="#1a6b5a" stroke-width="3" fill="none"/>
           <line x1="55" y1="320" x2="145" y2="320" stroke="#3b4d8a" stroke-width="2" stroke-dasharray="3,2"/>
         </svg>

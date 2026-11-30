@@ -1,4 +1,5 @@
 ---
+import LineIcon from "./LineIcon.astro";
 export interface InfoItem { label: string; value: string }
 export interface Props {
   num: string;
@@ -15,7 +16,7 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
 <div class={`journey-step reveal ${isLast ? 'is-last' : ''}`}>
   <div class="j-line">
     <div class="j-circle">
-      <span class="emoji">{emoji}</span>
+      <span class="emoji"><LineIcon name={title} symbol={emoji} size={28} /></span>
       <span class="num">{num}</span>
     </div>
   </div>
@@ -43,7 +44,7 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
 <style>
   .journey-step {
     display:grid;
-    grid-template-columns:80px 1fr;
+    grid-template-columns:80px minmax(0,1fr);
     gap:0 2.5rem;
     position:relative;
   }
@@ -64,17 +65,16 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
     border:2px solid var(--accent);
     flex-shrink:0; z-index:1;
     background:var(--cream); position:relative;
-    transition:.3s var(--ease-out); cursor:default;
+    transition:opacity .3s, transform .3s; cursor:default;
   }
   .j-circle:hover { transform:scale(1.08); }
   .j-circle .emoji { font-size:1.8rem; line-height:1; }
   .j-circle .num {
-    font-family:var(--mono); font-size:.58rem;
-    position:absolute; top:5px; right:8px;
-    opacity:.6;
-    color:var(--accent);
+    font-family:var(--mono); font-size:12px;
+    position:absolute; top:-10px; right:-5px; background:var(--cream); padding:1px 5px; border-radius:8px;
+    color:var(--accent-text);
   }
-  .j-content { padding:0 0 3.5rem; }
+  .j-content { min-width:0; overflow-wrap:anywhere; padding:0 0 3.5rem; }
   .j-content h3 {
     font-family:var(--serif);
     font-size:1.35rem;
@@ -86,11 +86,11 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
   }
   .j-meta { display:flex; gap:.6rem; margin-top:1rem; flex-wrap:wrap; }
   .j-tag {
-    font-family:var(--mono); font-size:.68rem;
+    font-family:var(--mono); font-size:max(12px,.68rem);
     padding:.2rem .7rem; border-radius:4px;
     background:var(--accent-soft);
     border:1px solid var(--accent-border);
-    color:var(--accent);
+    color:var(--accent-text);
   }
   .j-info-box {
     background:var(--cream2);
@@ -99,11 +99,11 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
     padding:1.2rem 1.5rem;
     margin-top:1.2rem;
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns:repeat(auto-fit, minmax(min(160px,100%), 1fr));
     gap:1rem;
   }
   .j-info-item label {
-    font-size:.66rem; color:var(--muted2);
+    font-size:max(12px,.66rem); color:var(--muted);
     text-transform:uppercase; letter-spacing:.1em;
     display:block; margin-bottom:.2rem;
     font-family:var(--mono);
@@ -111,5 +111,13 @@ const { num, emoji, title, body, tags = [], info = [], isLast = false } = Astro.
   .j-info-item span {
     font-size:.86rem; font-weight:600;
     color:var(--text);
+  }
+
+  @media(max-width:600px) {
+    .journey-step { grid-template-columns:48px minmax(0,1fr); gap:0 .8rem; }
+    .j-circle { width:46px; height:46px; }
+    .journey-step:not(.is-last) .j-line::after { left:23px; top:46px; }
+    .j-content h3 { margin-top:.25rem; }
+    .j-info-box { padding:1rem; }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+import LineIcon from "./LineIcon.astro";
 /**
  * DisruptionCard — a clinical "when it goes wrong" card.
  * `body` supports inline HTML (sub/sup, <strong>) for formulas & terms.
@@ -15,7 +16,7 @@ const { name, type, body, icon = '⚠' } = Astro.props;
 
 <article class="disruption-card reveal">
   <div class="dx-head">
-    <span class="dx-icon">{icon}</span>
+    <span class="dx-icon"><LineIcon symbol="⚠️" size={24} /></span>
     <span class="dx-type">{type}</span>
   </div>
   <h4 class="dx-name">{name}</h4>
@@ -29,7 +30,7 @@ const { name, type, body, icon = '⚠' } = Astro.props;
     border-left:4px solid var(--accent);
     border-radius:14px;
     padding:1.4rem;
-    transition:.3s var(--ease-out);
+    transition:opacity .3s, transform .3s;
   }
   .disruption-card:hover {
     transform:translateY(-3px);
@@ -39,11 +40,11 @@ const { name, type, body, icon = '⚠' } = Astro.props;
     display:flex; align-items:center; gap:.5rem;
     margin-bottom:.6rem;
   }
-  .dx-icon { font-size:1rem; color:var(--accent); }
+  .dx-icon { font-size:1rem; color:var(--accent-text); }
   .dx-type {
-    font-family:var(--mono); font-size:.62rem;
+    font-family:var(--mono); font-size:max(12px,.62rem);
     text-transform:uppercase; letter-spacing:.12em;
-    color:var(--accent);
+    color:var(--accent-text);
     background:var(--accent-soft);
     border:1px solid var(--accent-border);
     padding:.2rem .6rem; border-radius:30px;

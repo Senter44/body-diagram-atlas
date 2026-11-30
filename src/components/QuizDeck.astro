@@ -1,4 +1,5 @@
 ---
+import LineIcon from './LineIcon.astro';
 /**
  * QuizDeck — a self-contained active-recall island generated from a system's
  * collection data. Two modes:
@@ -28,7 +29,7 @@ const cards = [
   ...organs.map(o => ({
     id: `organ-${o.id}`,
     tag: 'Organ',
-    front: `${o.icon} ${o.name}`,
+    front: o.name,
     back: `${o.latin ? `<em>${o.latin}</em><br/>` : ''}${o.description}`,
   })),
   ...facts.map((f, i) => ({
@@ -69,8 +70,8 @@ const mcq = [
 <section class="quiz-deck reveal" id={deckId} aria-label={`Self-test for the ${systemName}`}>
   <div class="qz-head">
     <div class="qz-modes" role="tablist" aria-label="Quiz mode">
-      <button class="qz-mode is-on" data-mode="flash" role="tab" aria-selected="true">🃏 Flashcards</button>
-      <button class="qz-mode" data-mode="mcq" role="tab" aria-selected="false">✓ Multiple choice</button>
+      <button class="qz-mode is-on" data-mode="flash" role="tab" aria-selected="true"><LineIcon name="book" /> Flashcards</button>
+      <button class="qz-mode" data-mode="mcq" role="tab" aria-selected="false"><LineIcon name="activity" /> Multiple choice</button>
     </div>
     <div class="qz-status" aria-live="polite"></div>
   </div>
@@ -288,11 +289,11 @@ const mcq = [
     padding: .5rem .9rem; border-radius: 30px;
     border: 1px solid var(--accent-border);
     background: transparent; color: var(--muted);
-    cursor: pointer; transition: .2s var(--ease-out);
+    cursor: pointer; transition:opacity .2s, transform .2s;
   }
-  .qz-mode:hover { color: var(--accent); }
-  .qz-mode.is-on { background: var(--accent); color: var(--cream); border-color: var(--accent); }
-  .qz-status { font-family: var(--mono); font-size: .68rem; color: var(--muted2); letter-spacing: .05em; }
+  .qz-mode:hover { color: var(--accent-text); }
+  .qz-mode.is-on { background:var(--accent-text); color:var(--cream); border-color: var(--accent); }
+  .qz-status { font-family: var(--mono); font-size:max(12px,.68rem); color: var(--muted); letter-spacing: .05em; }
 
   /* flashcard */
   .flashcard {
@@ -318,16 +319,16 @@ const mcq = [
   .fc-front { border-top: 3px solid var(--accent); }
   .fc-back { transform: rotateY(180deg); border-top: 3px solid var(--accent2); }
   .fc-tag {
-    font-family: var(--mono); font-size: .62rem; text-transform: uppercase;
-    letter-spacing: .12em; color: var(--accent);
+    font-family: var(--mono); font-size:max(12px,.62rem); text-transform: uppercase;
+    letter-spacing: .12em; color: var(--accent-text);
     background: var(--accent-soft); border: 1px solid var(--accent-border);
     padding: .2rem .6rem; border-radius: 20px; margin-bottom: 1rem;
   }
   .fc-front .fc-text { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; }
   .fc-back .fc-text { font-size: 1rem; line-height: 1.7; color: var(--text); }
-  .fc-back .fc-text :global(strong) { font-family: var(--serif); font-size: 1.5rem; color: var(--accent2); display: inline-block; margin-bottom: .3rem; }
+  .fc-back .fc-text :global(strong) { font-family: var(--serif); font-size: 1.5rem; color: var(--accent-text); display: inline-block; margin-bottom: .3rem; }
   .fc-back .fc-text :global(em) { color: var(--muted); font-size: .8rem; }
-  .fc-hint { position: absolute; bottom: .8rem; font-family: var(--mono); font-size: .6rem; color: var(--muted2); letter-spacing: .08em; }
+  .fc-hint { position: absolute; bottom: .8rem; font-family: var(--mono); font-size:max(12px,.6rem); color: var(--muted); letter-spacing: .08em; }
 
   .fc-rate { margin-top: 1.5rem; text-align: center; }
   .fc-rate-label { display: block; font-size: .78rem; color: var(--muted); margin-bottom: .6rem; }
@@ -336,15 +337,15 @@ const mcq = [
     font-family: var(--mono); font-size: .74rem;
     padding: .55rem 1.4rem; border-radius: 10px; cursor: pointer;
     border: 1px solid var(--border); background: var(--cream); color: var(--text);
-    transition: .2s var(--ease-out);
+    transition:opacity .2s, transform .2s;
   }
   .rate:hover { transform: translateY(-2px); }
-  .rate-again { border-color: #c24e4e; color: #c24e4e; }
-  .rate-good { border-color: var(--accent); color: var(--accent); }
-  .rate-easy { border-color: #2a8a72; color: #2a8a72; }
+  .rate-again { border-color: var(--rose-text); color: #c24e4e; }
+  .rate-good { border-color: var(--accent); color: var(--accent-text); }
+  .rate-easy { border-color: var(--teal-text); color: #2a8a72; }
 
   .fc-bar { height: 4px; background: var(--cream3); border-radius: 4px; margin-top: 1.5rem; overflow: hidden; }
-  .fc-bar-fill { height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease-out); }
+  .fc-bar-fill { height: 100%; width: 0; background: var(--accent);  }
 
   .fc-done, .mcq-done { text-align: center; padding: 2rem 1rem; }
   .done-emoji { font-size: 2.5rem; }
@@ -352,8 +353,8 @@ const mcq = [
   .qz-restart {
     font-family: var(--mono); font-size: .74rem;
     padding: .6rem 1.5rem; border-radius: 10px; cursor: pointer;
-    background: var(--accent); color: var(--cream); border: none;
-    transition: .2s var(--ease-out);
+    background:var(--accent-text); color:var(--cream); border: none;
+    transition:opacity .2s, transform .2s;
   }
   .qz-restart:hover { transform: translateY(-2px); }
 
@@ -370,19 +371,19 @@ const mcq = [
     text-align: left; font-size: .95rem;
     padding: .8rem 1rem; border-radius: 10px; cursor: pointer;
     border: 1px solid var(--border); background: var(--cream2); color: var(--text);
-    transition: .15s var(--ease-out);
+    transition:opacity .15s, transform .15s;
   }
   .mcq-opt:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
   .mcq-opt:disabled { cursor: default; }
   .mcq-opt.is-correct { background: rgba(42,138,114,.15); border-color: #2a8a72; color: #1a6b5a; font-weight: 600; }
   .mcq-opt.is-wrong { background: rgba(194,78,78,.12); border-color: #c24e4e; color: #c24e4e; }
   .mcq-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.2rem; }
-  .mcq-score { font-family: var(--mono); font-size: .72rem; color: var(--muted2); letter-spacing: .05em; }
+  .mcq-score { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
   .mcq-next {
     font-family: var(--mono); font-size: .74rem;
     padding: .55rem 1.3rem; border-radius: 10px; cursor: pointer;
-    background: var(--accent); color: var(--cream); border: none;
-    transition: .2s var(--ease-out);
+    background:var(--accent-text); color:var(--cream); border: none;
+    transition:opacity .2s, transform .2s;
   }
   .mcq-next:hover { transform: translateY(-2px); }
 
