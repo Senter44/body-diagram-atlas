@@ -6,7 +6,6 @@ import JourneyStep from '../components/JourneyStep.astro';
 import OrganCard from '../components/OrganCard.astro';
 import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
-import AnatomyImage from '../components/AnatomyImage.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -31,15 +30,15 @@ const healSegments = [
 <BaseLayout title="The Human Skeletal System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
+    system="skeletal"
+    anatomy={hero.anatomy}
     eyebrow={hero.eyebrow}
     titleMain={hero.titleMain}
     titleEm={hero.titleEm}
     titleSuffix={hero.titleSuffix}
     subtitle={hero.subtitle}
     stats={hero.stats}
-  >
-    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
-  </Hero>
+  />
 
   <div class="hr"></div>
 
