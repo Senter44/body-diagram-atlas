@@ -23,3 +23,11 @@ pnpm-debug.log*
 # os
 .DS_Store
 Thumbs.db
+
+# UI audit output
+tests/ui-audit/out/
+
+# Local agent state and preview diagnostics
+.claude/
+grep.exe.stackdump
+tests/ui-audit/preview*.log
