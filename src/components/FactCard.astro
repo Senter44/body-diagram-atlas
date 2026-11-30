@@ -21,11 +21,12 @@ const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.
 
 <style>
   .fact-card {
+    min-width:0; overflow-wrap:anywhere;
     background:var(--cream2);
     border:1px solid var(--border);
     border-radius:14px;
     padding:1.4rem;
-    transition:.3s var(--ease-out);
+    transition:opacity .3s var(--ease-out), transform .3s var(--ease-out);
   }
   .fact-card:hover { transform:translateY(-3px); }
   .fact-val {
@@ -57,4 +58,5 @@ const { label, value, description, tone = 'accent', source, sourceUrl } = Astro.
   .tone-rose .fact-val { color:var(--rose); }
   .tone-teal .fact-val { color:var(--teal); }
   .tone-amber .fact-val { color:var(--amber); }
+  @media(max-width:480px) { .fact-card { grid-column:1 / -1; } }
 </style>
