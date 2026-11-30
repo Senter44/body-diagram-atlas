@@ -12,7 +12,6 @@ import CycleDiagram from '../components/CycleDiagram.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import CrossSection from '../components/CrossSection.astro';
 import SyncedDiagram from '../components/SyncedDiagram.astro';
-import AnatomyImage from '../components/AnatomyImage.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -34,15 +33,15 @@ const digestSegments = [
 <BaseLayout title="The Human Digestive System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
+    system="digestive"
+    anatomy={hero.anatomy}
     eyebrow={hero.eyebrow}
     titleMain={hero.titleMain}
     titleEm={hero.titleEm}
     titleSuffix={hero.titleSuffix}
     subtitle={hero.subtitle}
     stats={hero.stats}
-  >
-    {hero.anatomy && <AnatomyImage {...hero.anatomy} />}
-  </Hero>
+  />
 
   <div class="hr"></div>
 

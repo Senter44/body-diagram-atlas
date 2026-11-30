@@ -1,4 +1,7 @@
 ---
+import BodyMap from './BodyMap.astro';
+import AnatomyImage, { type Props as AnatomyImageProps } from './AnatomyImage.astro';
+import type { SystemId } from '../data/body-map';
 export interface HeroStat { value: string; label: string }
 export interface Props {
   eyebrow?: string;
@@ -7,8 +10,10 @@ export interface Props {
   titleSuffix?: string;
   subtitle: string;
   stats?: HeroStat[];
+  system?: SystemId;
+  anatomy?: AnatomyImageProps;
 }
-const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle, stats = [] } = Astro.props;
+const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle, stats = [], system, anatomy } = Astro.props;
 ---
 
 <section class="hero">
@@ -33,12 +38,31 @@ const { eyebrow = '⬡ Human Biology', titleMain, titleEm, titleSuffix, subtitle
       )}
     </div>
     <div class="hero-visual">
-      <slot />
+      {system ? <BodyMap mode="highlight" system={system} /> : <slot />}
     </div>
   </div>
 </section>
 
+{system && anatomy && (
+  <section class="real-anatomy" aria-labelledby="real-anatomy-title">
+    <div class="real-anatomy-inner">
+      <div>
+        <p class="sec-tag">A closer look</p>
+        <h2 id="real-anatomy-title">The real anatomy</h2>
+        <p class="real-anatomy-intro">Compare the shared body map with this anatomy illustration. Select a marked point to see its name.</p>
+      </div>
+      <AnatomyImage {...anatomy} />
+    </div>
+  </section>
+)}
+
 <style>
+  .real-anatomy { border-top:1px solid var(--border); background:var(--cream2); }
+  .real-anatomy-inner { max-width:1000px; margin:auto; padding:2.5rem 2rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; align-items:center; }
+  .real-anatomy h2 { font:700 2rem/1.15 var(--serif); margin-bottom:1rem; }
+  .real-anatomy-intro { font-size:.9rem; color:var(--muted); max-width:40ch; }
+  .hero-text, .hero-visual { min-width:0; }
+  @media(max-width:719px) { .real-anatomy-inner { grid-template-columns:minmax(0,1fr); } }
   .hero {
     min-height:100vh;
     display:flex; align-items:center; justify-content:center;
