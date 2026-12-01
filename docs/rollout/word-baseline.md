@@ -194,3 +194,25 @@ The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `pre
 All 66 original tip bodies remain verbatim in native Why disclosures, including without JavaScript. Source numbers and conditions remain visible beside the action, part/process and outcome. All eight hub facts retain their exact original values, labels, full descriptions and existing citation. No source JSON or citation changed. The reduction is deliberately modest on pages with detailed qualifications; sourced numbers were not replaced with words to lower the count.
 
 Evidence: `tests/ui-audit/out/batch7-tips-hub/report.json`, `batch7-compare-final/summary.json` and `batch7-compare-repeat/summary.json`. The dedicated suite and final comparison agree on every count. Early measurements before the final muscle “most repair” and reproductive “hormonal balance” labels are superseded. See [Batch 7 verification](batch7-verification.md) and the [per-tip mapping](batch7-tips-mapping.md).
+
+## Round 3 content fixes + trim (2026-12-01)
+
+Visible words at 1440 px, same counter and fixed state. Master = 9568207 (after batch 7); Round 3 = 52 fact-check fixes; Trimmed = after Claude's caveat trim.
+
+| Route | Master | Round 3 | Trimmed |
+|---|---:|---:|---:|
+| Hub | 637 | 670 | 665 |
+| Digestive | 1,318 | 1,360 | 1,349 |
+| Nervous | 1,484 | 1,544 | 1,537 |
+| Circulatory | 1,452 | 1,476 | 1,470 |
+| Respiratory | 1,517 | 1,558 | 1,548 |
+| Skeletal | 1,391 | 1,391 | 1,391 |
+| Muscular | 1,345 | 1,368 | 1,362 |
+| Endocrine | 1,221 | 1,243 | 1,237 |
+| Lymphatic–immune | 1,406 | 1,480 | 1,452 |
+| Urinary | 1,096 | 1,117 | 1,109 |
+| Reproductive | 1,681 | 1,753 | 1,743 |
+| Integumentary | 1,429 | 1,495 | 1,483 |
+| **Total** | **15,977** | **16,455** | **16,346** |
+
+Net effect of the accuracy round: +369 visible words (+2.3%), mostly short qualifiers spread across many labels.

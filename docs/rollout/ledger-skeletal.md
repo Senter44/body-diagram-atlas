@@ -101,8 +101,8 @@ Batch 5 review, 2026-12-01. Recorded only; the claims and their numbers remain u
 
 | ID | Existing claim | Concern and source | Disposition |
 |---|---|---|---|
-| S5 | `#how`: bone is the only tissue that heals by regeneration rather than scarring | The exclusivity is too broad; other tissues regenerate. [NIH/NIGMS, Regeneration](https://nigms.nih.gov/education/fact-sheets/Pages/regeneration) includes bone repair and liver restoration. | Retained in the fracture figure introduction; content review needed. |
-| S6 | `#joints`: ball-and-socket “Full 360° rotation”; plane/gliding “Axes: 2” | Circumduction is not unrestricted axial rotation, and plane joints do not have a universal two-axis classification. [OpenStax 9.4, Synovial Joints](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints) distinguishes movement types and joint constraints. | All six records, including 360° and 2, retained unchanged. |
+| S5 | `#how`: bone is the only tissue that heals by regeneration rather than scarring | The exclusivity is too broad; other tissues regenerate. [NIH/NIGMS, Regeneration](https://nigms.nih.gov/education/fact-sheets/Pages/regeneration) includes bone repair and liver restoration. | Retained in the fracture figure introduction; content review needed.<br>**Resolution (2026-12-01):** Incorrect; [Round 3 S5](content-fixes.md#round3-s5). |
+| S6 | `#joints`: ball-and-socket “Full 360° rotation”; plane/gliding “Axes: 2” | Circumduction is not unrestricted axial rotation, and plane joints do not have a universal two-axis classification. [OpenStax 9.4, Synovial Joints](https://openstax.org/books/anatomy-and-physiology-2e/pages/9-4-synovial-joints) distinguishes movement types and joint constraints. | All six records, including 360° and 2, retained unchanged.<br>**Resolution (2026-12-01):** Incorrect; [Round 3 S6](content-fixes.md#round3-s6). |
 
 ## Batch 5 completeness
 

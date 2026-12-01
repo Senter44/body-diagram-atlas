@@ -11,17 +11,17 @@ const breathSegments = [
 <div class="breath-teaching">
       <SyncedDiagram mode="states"
         title="One breath cycle (~3.2 seconds at rest)"
-        caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min."
+        caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min. Zero marks the resting end-expiratory level, not empty lungs."
         hint="Select a phase or play one breath."
         segments={breathSegments}
         cycleMs={3200}
-        traceLabel="LUNG VOLUME OVER TIME"
+        traceLabel="VOLUME ABOVE REST"
         anatomyLabel="DIAPHRAGM + RIBS"
       >
         <!-- Trace: lung volume curve -->
-        <div slot="trace" class="breath-art"><svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-label="Original lung-volume teaching curve, 0 to 3 L; phases match the numbered controls">
+        <div slot="trace" class="breath-art"><svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-label="Tidal volume change, 0 to about 0.5 L above the end-expiratory level; phases match the numbered controls">
           <path d="M25 65V195H305" fill="none" stroke="var(--muted)" />
-          <text x="5" y="49">3 L</text><text x="5" y="206">0</text>
+          <text x="5" y="49">~0.5 L</text><text x="5" y="206">0</text>
           <path d="M25 195Q55 135 105 85L135 83Q165 85 205 145Q235 185 275 195H305" fill="none" stroke="#3b4d8a" stroke-width="3" />
           {breathSegments.map((seg,i)=><g data-segment={seg.id}><rect x={[25,65,125,145,245][i]} y="70" width={[40,60,20,100,60][i]} height="125" fill={seg.color} opacity=".08" /><text x={[45,95,135,195,275][i]} y="232" text-anchor="middle">{i+1}</text></g>)}
         </svg></div>

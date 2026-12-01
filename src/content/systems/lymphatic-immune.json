@@ -17,10 +17,10 @@
     "titleMain": "The Human",
     "titleEm": "Immune",
     "titleSuffix": "System",
-    "subtitle": "A standing army of 100 billion cells, 600 lymph nodes, and a memory that can last for years — recognising self from non-self, remembering many past invaders.",
+    "subtitle": "An estimated 1.8 trillion immune cells in a reference adult man, 600 lymph nodes, and a memory that can last for years — recognising self from non-self, remembering many past invaders.",
     "stats": [
       { "value": "~600", "label": "Lymph Nodes" },
-      { "value": "100 B", "label": "Immune Cells" },
+      { "value": "~1.8 T", "label": "Immune Cells (adult)" },
       { "value": "5", "label": "White Cell Types" }
     ],
     "anatomy": {
@@ -137,7 +137,7 @@
       "latin": "medulla ossium",
       "description": "Where all immune cells are born. Stem cells differentiate into white cells, red cells, and platelets.",
       "stats": [
-        { "label": "Cells/sec", "value": "~M new immune cells" },
+        { "label": "Neutrophils/day", "value": "~100 B (adult)" },
         { "label": "Cell types", "value": "All blood lineages" }
       ]
     },
@@ -146,9 +146,9 @@
       "icon": "🦠",
       "name": "Tonsils",
       "latin": "tonsillae",
-      "description": "Lymphoid tissue at the throat — first line against airborne and ingested pathogens. Largest in childhood.",
+      "description": "Lymphoid tissue at the throat — first line against airborne and ingested pathogens. Four groups (palatine, tubal, pharyngeal, lingual). Largest in childhood.",
       "stats": [
-        { "label": "Number", "value": "3 pairs" },
+        { "label": "Groups", "value": "4" },
         { "label": "Role", "value": "Throat sentinel" }
       ]
     },
@@ -166,20 +166,20 @@
   ],
   "facts": [
     { "label": "Lymph nodes", "value": "~600", "description": "Scattered along lymph vessels — clusters in neck, armpit, groin, abdomen." },
-    { "label": "Immune cells", "value": "~100 B", "description": "Roughly 1 immune cell for every 4 other body cells.", "tone": "accent2" },
+    { "label": "Immune cells", "value": "~1.8 T", "description": "A 2023 estimate for a reference 73 kg adult man; totals vary with body size and method.", "tone": "accent2" },
     { "label": "Antibody types", "value": "5", "description": "IgM, IgG, IgA, IgE, IgD — each with a different role.", "tone": "gold" },
-    { "label": "Antibody specificities", "value": "10¹⁰", "description": "The theoretical antibody repertoire — enough to recognise any antigen ever made.", "tone": "amber" },
+    { "label": "Antibody specificities", "value": "≥10¹¹", "description": "A textbook estimate of possible antibody specificities, not all present at once; no repertoire recognises every antigen.", "tone": "amber" },
     { "label": "WBC count", "value": "4–11 k", "description": "White blood cells per µL of blood in a healthy adult." },
     { "label": "Pus", "value": "Dead neutrophils", "description": "The yellow-white of pus is mostly used-up neutrophils after a successful battle.", "tone": "rose" },
     { "label": "Vaccine response", "value": "~14 days", "description": "Time for measurable antibody response after vaccination.", "tone": "accent2" },
     { "label": "Memory", "value": "Years", "description": "Some vaccine responses persist for decades; duration and protection vary.", "tone": "amber" }
   ],
   "tips": [
-    { "emoji": "😴", "title": "Sleep", "body": "Immune cells are heavily produced and re-equipped during sleep. <7h doubles cold susceptibility. Consistent 7–9h is one of the strongest immune supports." },
+    { "emoji": "😴", "title": "Sleep", "body": "Sleep supports immune-cell activity. In one adult virus-challenge study, <7h of sleep was linked with ~3× the odds of a cold versus ≥8h, not a universal risk multiplier. Consistent 7–9h supports immune health." },
     { "emoji": "💉", "title": "Vaccinate", "body": "Vaccines train memory cells without the disease. Annual flu, scheduled boosters, travel-specific, COVID — discuss with your doctor." },
-    { "emoji": "🧼", "title": "Hygiene", "body": "Handwashing remains the single most effective intervention against respiratory + GI infections. 20 seconds with soap." },
-    { "emoji": "🌾", "title": "Fibre + Diversity", "body": "A diverse gut microbiome trains and modulates immunity. 30+ plant foods per week. Fermented foods (kimchi, yoghurt, kefir) help." },
-    { "emoji": "🏃", "title": "Moderate Exercise", "body": "Daily movement boosts immune surveillance. But avoid overtraining — extreme endurance temporarily suppresses immunity." },
+    { "emoji": "🧼", "title": "Hygiene", "body": "Handwashing helps prevent respiratory + GI infections, alongside other measures. 20 seconds with soap." },
+    { "emoji": "🌾", "title": "Fibre + Diversity", "body": "A diverse gut microbiome trains and modulates immunity. 30+ plant foods per week was linked with greater gut diversity in an observational study, not proven to boost immunity. Fermented foods (kimchi, yoghurt, kefir) can help support diversity." },
+    { "emoji": "🏃", "title": "Moderate Exercise", "body": "Daily movement supports immune surveillance. Avoid overtraining; extreme endurance temporarily changes circulating immune-cell counts, but this alone does not prove suppressed immunity." },
     { "emoji": "☀️", "title": "Vitamin D", "body": "Low vit D is linked to higher infection rates. Sun, oily fish, fortified foods, or supplement (if levels are low)." }
   ]
 }

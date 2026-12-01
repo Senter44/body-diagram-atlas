@@ -17,11 +17,11 @@
     "titleMain": "The Human",
     "titleEm": "Integumentary",
     "titleSuffix": "System",
-    "subtitle": "Two square metres of skin — your largest organ. A waterproof barrier, a temperature regulator, a sense organ, a vitamin D factory. Renewed entirely every month.",
+    "subtitle": "Two square metres of skin — your largest organ. A waterproof barrier, a temperature regulator, a sense organ, a vitamin D factory. Its outer epidermal cells renew continually.",
     "stats": [
       { "value": "~2 m²", "label": "Skin Area" },
-      { "value": "~28 d", "label": "Turnover" },
-      { "value": "1.5 kg", "label": "Shed / year" }
+      { "value": "~28 d", "label": "Epidermis (varies)" },
+      { "value": "~0.5 kg", "label": "Shed / year (est.)" }
     ],
     "anatomy": {
       "src": "/anatomy/integumentary.jpg",
@@ -38,12 +38,12 @@
           "num": "01",
           "emoji": "🛡️",
           "title": "Epidermis — The Outer Wall",
-          "body": "The outermost layer, 0.05–1.5 mm thick. Five sub-layers in thick skin. Renews itself every ~28 days. Contains keratinocytes (95%), melanocytes (pigment), Langerhans cells (immune), and Merkel cells (touch).",
-          "tags": ["No blood vessels", "28-day turnover", "Keratinocytes"],
+          "body": "The outermost layer, 0.05–1.5 mm thick. Five sub-layers in thick skin. Epidermal turnover is often estimated at ~28 days; age, site and measurement change the estimate. Contains keratinocytes (95%), melanocytes (pigment), Langerhans cells (immune), and Merkel cells (touch).",
+          "tags": ["No blood vessels", "~28 days (varies)", "Keratinocytes"],
           "info": [
             { "label": "Thickness", "value": "0.05–1.5 mm" },
             { "label": "Sub-layers", "value": "4 thin / 5 thick" },
-            { "label": "Renewal", "value": "~28 days" }
+            { "label": "Renewal", "value": "~28 d (varies)" }
           ]
         },
         {
@@ -103,10 +103,10 @@
       "icon": "🛡️",
       "name": "Epidermis",
       "latin": "epidermis",
-      "description": "The waterproof, antimicrobial barrier. Five layers in thick skin; renews itself every 28 days.",
+      "description": "The waterproof, antimicrobial barrier. Five layers in thick skin; epidermal turnover is often estimated at ~28 days, varying with age and site.",
       "stats": [
         { "label": "Layers", "value": "5" },
-        { "label": "Turnover", "value": "~28 days" }
+        { "label": "Turnover", "value": "~28 d (varies)" }
       ]
     },
     {
@@ -167,13 +167,13 @@
   ],
   "facts": [
     { "label": "Total area", "value": "~2 m²", "description": "Surface area of an adult's skin — the body's largest organ." },
-    { "label": "Weight", "value": "~4 kg", "description": "Skin accounts for about 16% of body weight.", "tone": "amber" },
-    { "label": "Renewal", "value": "~28 d", "description": "The epidermis completely replaces itself every 4 weeks.", "tone": "gold" },
-    { "label": "Sheds / year", "value": "~1.5 kg", "description": "Dead skin cells make up a major share of household dust.", "tone": "rose" },
+    { "label": "Weight", "value": "~4 kg", "description": "A rough adult skin-weight estimate. Mass varies with body size and which skin layers are counted.", "tone": "amber" },
+    { "label": "Renewal", "value": "~28 d", "description": "An often-cited epidermal turnover estimate; some studies find 40–56 days. Not whole-skin replacement.", "tone": "gold" },
+    { "label": "Sheds / year", "value": "~0.5 kg", "description": "Annualised from a textbook ~1.5 g/day estimate; measured amounts can be lower. Dead skin cells make up a major share of household dust.", "tone": "rose" },
     { "label": "Sweat / day", "value": "0.5–1 L", "description": "Up to 10 L in extreme heat or heavy exercise.", "tone": "accent2" },
     { "label": "Hair on head", "value": "~100k", "description": "Total body hair ~5 million. Only palms, soles, lips lack follicles." },
     { "label": "Hair growth", "value": "~1 cm/mo", "description": "Scalp hair grows ~1 cm/month; nails grow ~3 mm/month.", "tone": "amber" },
-    { "label": "Cells/cm²", "value": "~1500", "description": "Approximate sensory receptor density on fingertips — among the highest in the body.", "tone": "accent2" }
+    { "label": "Touch units/cm²", "value": "~240", "description": "Estimated low-threshold mechanoreceptive afferent units at the fingertip — sensory nerve units, not a count of skin cells.", "tone": "accent2" }
   ],
   "tips": [
     { "emoji": "☀️", "title": "SPF Daily", "body": "Daily broad-spectrum SPF 30+ even on cloudy days reduces skin cancer, photoaging, and pigmentation. Reapply every 2 hours in direct sun." },
@@ -181,6 +181,6 @@
     { "emoji": "😴", "title": "Sleep", "body": "Skin barrier repair peaks at night. Chronic sleep deprivation increases trans-epidermal water loss and visible aging." },
     { "emoji": "🧼", "title": "Gentle Cleansing", "body": "Hot showers, harsh soaps, and aggressive scrubbing damage the skin barrier. Lukewarm water, pH-balanced cleanser, pat dry." },
     { "emoji": "🌅", "title": "Avoid Peak Sun", "body": "UV is strongest 10am–4pm. Hats, shade, long sleeves are more reliable than sunscreen alone. Avoid tanning beds entirely." },
-    { "emoji": "🔍", "title": "Mole Checks", "body": "Annual full-skin self-exams. Watch for ABCDE: Asymmetry, Border irregularity, Color variation, Diameter >6mm, Evolution. See a derm if anything changes." }
+    { "emoji": "🔍", "title": "Mole Checks", "body": "Regular full-skin self-exams; frequency depends on personal risk. Watch for ABCDE: Asymmetry, Border irregularity, Color variation, Diameter often >6mm (but melanoma can be smaller), Evolution. See a derm if anything changes." }
   ]
 }

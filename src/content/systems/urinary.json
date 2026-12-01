@@ -192,11 +192,11 @@
     { "label": "Yellow color from", "value": "Urobilin", "description": "A breakdown product of haemoglobin. Pale = hydrated; dark = concentrated.", "tone": "amber" }
   ],
   "tips": [
-    { "emoji": "💧", "title": "Hydrate", "body": "2–2.5 L of fluids per day baseline. Pale-yellow urine = well hydrated. Concentrated dark urine stresses the kidneys and raises stone risk." },
+    { "emoji": "💧", "title": "Hydrate", "body": "About 2–2.5 L of fluids per day is a rough baseline for healthy adults without a prescribed fluid limit. Pale-yellow urine = well hydrated. Concentrated dark urine stresses the kidneys and raises stone risk." },
     { "emoji": "🧂", "title": "Low Salt", "body": "High sodium raises blood pressure → strains kidneys long-term. <2,300 mg/day. Watch for hidden sodium in processed foods." },
     { "emoji": "📊", "title": "BP & Blood Sugar", "body": "High BP and diabetes are the two leading causes of kidney failure. Annual screening, treat early." },
     { "emoji": "💊", "title": "NSAID Caution", "body": "Long-term NSAIDs (ibuprofen, naproxen) can damage kidneys, especially when dehydrated. Use sparingly; ask about alternatives." },
-    { "emoji": "🚽", "title": "UTI Prevention", "body": "For females: wipe front to back, urinate after sex, stay hydrated, don't hold urine. Cranberry has weak evidence; hydration is strongest." },
+    { "emoji": "🚽", "title": "UTI Prevention", "body": "For females: wipe front to back, urinate after sex, stay hydrated, don't hold urine. Cranberry can help prevent recurrent UTIs in some groups; extra water helped women with recurrent UTIs who drank little. Neither is a treatment for an existing infection." },
     { "emoji": "🏃", "title": "Move", "body": "Exercise improves blood pressure, blood sugar, weight — all kidney-protective. Avoid extreme dehydration during long endurance events." }
   ]
 }

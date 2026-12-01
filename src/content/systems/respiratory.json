@@ -93,7 +93,7 @@
           "info": [
             { "label": "Diameter", "value": "~0.2 mm each" },
             { "label": "Surface area", "value": "~70 m²" },
-            { "label": "Diffusion time", "value": "<0.3 sec" }
+            { "label": "O₂ equilibration", "value": "~0.25 s (rest)" }
           ]
         }
       ]
@@ -149,7 +149,7 @@
       "icon": "🌳",
       "name": "Bronchi",
       "latin": "bronchi",
-      "description": "Left and right primary bronchi branch into smaller bronchi, then bronchioles — a fractal tree 23 generations deep.",
+      "description": "Left and right primary bronchi branch into smaller bronchi, then bronchioles — about 23 generations in a common teaching model; real branching varies.",
       "stats": [
         { "label": "Generations", "value": "23" },
         { "label": "Smallest", "value": "<1 mm" }
@@ -174,15 +174,15 @@
     { "label": "Lung surface area", "value": "~70 m²", "description": "Total alveolar surface (estimates range ~70–140 m²) — about a third of a tennis court, not a whole one as often claimed.", "tone": "gold", "source": "‘Tennis courts in the human body’ review, 2022 (PMC8863270); Gehr et al. 1978", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8863270/" },
     { "label": "Alveolar count", "value": "~480 M", "description": "Each alveolus is just 0.2 mm across.", "tone": "rose" },
     { "label": "O₂ in air", "value": "21%", "description": "The other 78% is mostly nitrogen. Exhaled air is ~16% O₂, ~4% CO₂." },
-    { "label": "Diffusion time", "value": "<0.3 s", "description": "O₂ crosses the alveolar membrane in less than a third of a second.", "tone": "accent2" },
+    { "label": "O₂ equilibration", "value": "~0.25 s", "description": "At rest near sea level, capillary blood nears alveolar O₂ pressure in ~0.25 s (not one molecule's transit time).", "tone": "accent2" },
     { "label": "Max ventilation", "value": "~150 L/min", "description": "During elite exercise — 15× the resting rate.", "tone": "amber" }
   ],
   "tips": [
-    { "emoji": "🏃", "title": "Cardio", "body": "Aerobic exercise strengthens diaphragm and intercostals, increases lung capacity 5–15%, and improves O₂ extraction efficiency." },
+    { "emoji": "🏃", "title": "Cardio", "body": "Aerobic exercise improves fitness and O₂ use. In healthy adults, lung capacity usually changes little with short-term training; better endurance does not require larger lungs." },
     { "emoji": "🚭", "title": "Smoke-Free Life", "body": "Smoking destroys cilia, scars alveoli (COPD), and is the leading preventable cause of lung cancer. Cessation begins repair within weeks." },
     { "emoji": "🌬️", "title": "Air Quality", "body": "PM2.5 from traffic, wildfires, indoor cooking damages lung tissue. HEPA filters, masks, and good ventilation matter." },
     { "emoji": "🧘", "title": "Breathing Exercises", "body": "Box breathing, diaphragmatic breathing, pursed-lip breathing — all reduce stress and improve O₂ efficiency. Try 4-4-4-4 (in-hold-out-hold) for calm." },
-    { "emoji": "🪑", "title": "Sit Tall", "body": "Slouching compresses the diaphragm and reduces tidal volume by up to 30%. Posture matters for breath." },
+    { "emoji": "🪑", "title": "Sit Tall", "body": "Slouching can restrict chest movement. In one small study of healthy adults, mean tidal volume was ~14% lower when slumped than upright; posture effects vary." },
     { "emoji": "💉", "title": "Vaccinate", "body": "Flu, pneumococcal, COVID-19 — vaccines prevent some of the leading respiratory infections, especially important if you have asthma or COPD." }
   ]
 }

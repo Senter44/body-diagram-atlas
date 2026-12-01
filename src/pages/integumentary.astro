@@ -26,7 +26,7 @@ const editorial: Record<string, Pick<JourneyStation,'id'|'regions'|'name'|'actio
   epidermis:{id:'barrier',regions:['outer-barrier'],name:'Epidermis',action:'Barrier',kind:'layer',x:9,y:204/960*100,labelX:0,
     mechanism:'The outer barrier has no blood vessels: 4 strata in thin skin, 5 in thick skin.',labels:['Keratinocytes: 95%.','Melanocytes: pigment · Langerhans cells: immunity · Merkel cells: touch.'],links:[{href:'#epidermal-layers',label:'Deeper view: body → skin patch → epidermis'}]},
   dermis:{id:'support',regions:['support-layer'],name:'Dermis',action:'Strength + sensation',kind:'layer',x:9,y:401/960*100,labelX:0,
-    mechanism:'Collagen + elastin give strength and elasticity around vessels, nerves, follicles and glands.',labels:['Hair shaft: dead keratin; grows from the follicle.','Capillaries supply nutrients, remove waste and regulate temperature.','Touch: Meissner, Pacinian, Merkel and Ruffini receptors.','Free nerve endings: temperature, pain, light touch.']},
+    mechanism:'Collagen + elastin give strength and elasticity around vessels, nerves, follicles and glands.',labels:['Hair shaft: dead keratin; grows from the follicle.','Capillaries supply nutrients, remove waste and regulate temperature.','Touch glyph is schematic: Meissner in superficial dermis; Pacinian/Ruffini deeper; Merkel in basal epidermis.','Free nerve endings: temperature, pain, light touch.']},
   hypodermis:{id:'padding',regions:['fat-layer'],name:'Hypodermis',action:'Insulation + padding',kind:'layer',x:9,y:821/960*100,labelX:0,
     mechanism:'Subcutaneous fat beneath the dermis cushions impact and stores energy.',labels:['Insulation against cold.','Thickness varies widely across the body.']},
   'sweat-glands':{id:'sweat',regions:['sweat-unit'],name:'Sweat glands',action:'Cooling',kind:'structure',x:9,y:675/960*100,labelX:0,
@@ -65,7 +65,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
         <IntegumentaryRoute />
       </JourneyMap>
       <div class="depth-key"><strong>Layers · surface to deep</strong><ol data-layer-list><li>Epidermis</li><li>Dermis</li><li>Hypodermis (beneath skin)</li></ol></div>
-      <FactTiles layout="stack" facts={[fact('Total area'),fact('Weight'),fact('Cells/cm²')]} />
+      <FactTiles layout="stack" facts={[fact('Total area'),fact('Weight'),fact('Touch units/cm²')]} />
     </div>
   </section>
 

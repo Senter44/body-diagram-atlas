@@ -209,11 +209,11 @@
     { "label": "Serotonin in gut", "value": "90%", "description": "Most of your body's serotonin is produced in the gut — the gut-brain axis.", "tone": "rose" }
   ],
   "tips": [
-    { "emoji": "💧", "title": "Stay Hydrated", "body": "Water is essential for saliva, gastric juices, and lubricating waste. Aim for 2–2.5 L of fluids daily — more if active or in heat." },
-    { "emoji": "🌾", "title": "Eat the Rainbow & Fibre", "body": "30+ different plant foods per week feeds a diverse microbiome. Soluble + insoluble fibre regulates transit and feeds beneficial bacteria." },
-    { "emoji": "🍽️", "title": "Chew Thoroughly", "body": "Aim for 20–30 chews per bite. Chewing is the only digestive step under your conscious control — it slows eating and aids absorption." },
+    { "emoji": "💧", "title": "Stay Hydrated", "body": "Water is essential for saliva, gastric juices, and lubricating waste. About 2–2.5 L of fluids daily is a rough guide for healthy adults without a prescribed fluid limit — more if active or in heat." },
+    { "emoji": "🌾", "title": "Eat the Rainbow & Fibre", "body": "30+ different plant foods per week was linked with greater gut microbiome diversity in an observational study, not established as a universal target. Soluble + insoluble fibre regulates transit and feeds beneficial bacteria." },
+    { "emoji": "🍽️", "title": "Chew Thoroughly", "body": "20–30 chews per bite can be a cue to slow down, not a universal target; food texture matters. Chewing is voluntarily controlled and breaks food up for digestion — it is not the only digestive action you can control." },
     { "emoji": "🏃", "title": "Move Your Body", "body": "Exercise speeds gut transit, reduces constipation risk, and increases microbiome diversity. Athletes have notably more diverse gut bacteria." },
     { "emoji": "😴", "title": "Prioritise Sleep", "body": "Your gut has its own circadian rhythm. 7–9 hours supports microbiome diversity and gut barrier function." },
-    { "emoji": "⏰", "title": "Try Time-Restricted Eating", "body": "A 10–12 hour eating window lets the gut's Migrating Motor Complex (the cleaning wave) do its work overnight." }
+    { "emoji": "⏰", "title": "Try Time-Restricted Eating", "body": "A 10–12 hour eating window leaves an overnight fast. The gut's Migrating Motor Complex (the cleaning wave) works between meals; this specific window is not proven to improve it." }
   ]
 }

@@ -74,7 +74,7 @@
           "tags": ["480 M alveoli", "Pulmonary circulation", "Gas exchange"],
           "info": [
             { "label": "Capillary length", "value": "~1500 km" },
-            { "label": "Diffusion time", "value": "<0.3 sec" },
+            { "label": "O₂ equilibration", "value": "~0.25 s (rest)" },
             { "label": "O₂ gain", "value": "75% → 98%" }
           ]
         },
@@ -199,11 +199,11 @@
     { "label": "Heart weight", "value": "~300 g", "description": "Roughly the size of your closed fist.", "tone": "rose" }
   ],
   "tips": [
-    { "emoji": "🏃", "title": "Move Daily", "body": "150 min/week of moderate cardio (brisk walk, swim, cycle) lowers resting heart rate, improves stroke volume, and drops cardiovascular mortality risk by 30%." },
+    { "emoji": "🏃", "title": "Move Daily", "body": "150 min/week of moderate cardio (brisk walk, swim, cycle) can lower resting heart rate and improve stroke volume. This activity level was linked with ~30% lower cardiovascular mortality than inactivity in adult cohort analyses, not a guaranteed personal reduction." },
     { "emoji": "🧂", "title": "Mind the Salt", "body": "Excess sodium raises blood pressure. Aim for <2,300 mg/day. Reading food labels finds hidden sodium in bread, sauces, processed foods." },
-    { "emoji": "🚭", "title": "Stay Smoke-Free", "body": "Smoking damages vessel linings, raises BP, and is the single largest preventable cause of cardiovascular death. Quitting reverses much of the risk within 5 years." },
+    { "emoji": "🚭", "title": "Stay Smoke-Free", "body": "Smoking damages vessel linings, raises BP, and is the single largest preventable cause of cardiovascular death. Quitting is linked with lower cardiovascular risk within 5 years compared with continuing to smoke; excess risk versus never-smokers can persist much longer." },
     { "emoji": "📊", "title": "Know Your Numbers", "body": "BP, cholesterol (LDL, HDL, triglycerides), HbA1c, resting heart rate. Annual checkups catch silent risks early." },
-    { "emoji": "💧", "title": "Hydrate", "body": "Blood plasma is ~92% water; whole blood is ~80% water overall (red cells make up ~45% of its volume). Mild dehydration thickens blood and strains the heart. 2–2.5 L/day baseline, more in heat or exercise." },
+    { "emoji": "💧", "title": "Hydrate", "body": "Blood plasma is ~92% water; whole blood is ~80% water overall (red cells make up ~45% of its volume). Mild dehydration thickens blood and strains the heart. About 2–2.5 L/day is a rough baseline for healthy adults without a prescribed fluid limit, more in heat or exercise." },
     { "emoji": "🐟", "title": "Omega-3s", "body": "Oily fish 2× a week (or plant sources like flax/chia/walnuts) lowers triglycerides, reduces inflammation, and supports vessel health." }
   ]
 }

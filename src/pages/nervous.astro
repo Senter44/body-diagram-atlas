@@ -47,10 +47,12 @@ const sourceStations: JourneyStation[] = journeys.flatMap(group => group.steps.m
 const timingReferences: Record<string, JourneyStation['references']> = {
   stimulus:[{label:'Sensory transduction · OpenStax',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception',note:'Receptors turn stimuli into electrical changes; perception involves further processing.'}],
   sensory:[
+    {label:'Fibre conduction speeds · StatPearls',url:'https://www.ncbi.nlm.nih.gov/books/NBK551562/',note:'Large myelinated fibres: up to ~120 m/s; unmyelinated C fibres: ~0.5–2 m/s. There is no universal multiplier.'},
     {label:'The action potential · OpenStax',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential',note:'A spike takes place within about 2 ms.'},
     {label:'Sensory-neuron waveforms · systematic review',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8924089/',note:'Spike shape and duration vary; the voltage is a teaching example.'},
   ],
-  spinal:[{label:'Cord dimensions · Frostell et al. 2016',url:'https://doi.org/10.3389/fneur.2016.00238',note:'Pooled adult widths: ~13 mm at C5, ~8 mm at T8, ~9 mm at L3.'}],
+  spinal:[{label:'Cord dimensions · Frostell et al. 2016',url:'https://doi.org/10.3389/fneur.2016.00238',note:'Pooled adult widths: ~13 mm at C5, ~8 mm at T8, ~9 mm at L3.'}, {label:'Spinal nerve distribution · StatPearls',url:'https://www.ncbi.nlm.nih.gov/sites/books/NBK544267/',note:'C1 usually lacks a cutaneous dermatome; the 31 pairs do not each supply a skin region.'}],
+  brain:[{label:'Brainstem stroke · American Stroke Association',url:'https://www.stroke.org/en/about-stroke/types-of-stroke/brain-stem-stroke',note:'Effects and recovery depend on the location and severity of damage; brainstem injury is not uniformly fatal.'}],
   command:[
     {label:'Reaction-time study',url:'https://doi.org/10.1016/j.compbiomed.2007.04.008',note:'Simple reaction tasks vary with stimulus and method; this range is not reflex timing.'},
     {label:'Neuromuscular transmission · NCBI Bookshelf',url:'https://www.ncbi.nlm.nih.gov/books/NBK11013/',note:'Acetylcholine (ACh) opens end-plate channels; electrical activation precedes contraction.'},
@@ -165,7 +167,7 @@ const fact = (label: string) => {
           { id:'temporal', x:140, y:205, label:'Temporal Lobe', description:'Hearing, memory formation (hippocampus), language comprehension (Wernicke\'s area), face recognition.', color:'#1a6b5a' },
           { id:'occipital', x:290, y:170, label:'Occipital Lobe', description:'Visual processing — entirely. Damage here can cause cortical blindness even with healthy eyes.', color:'#3b4d8a' },
           { id:'cerebellum', x:275, y:245, label:'Cerebellum', description:'Motor coordination, balance, fine timing of movement. Contains ~80% of all brain neurons (~69 billion).', color:'#c49a3a' },
-          { id:'brainstem', x:178, y:290, label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Damage here is rapidly fatal.', color:'#c24e4e' },
+          { id:'brainstem', x:178, y:290, label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Severe damage can be fatal; effects depend on site and extent.', color:'#c24e4e' },
         ]}
       >
         <NervousBrain />
@@ -193,7 +195,7 @@ const fact = (label: string) => {
           { side:'left', x:100, y:420, label:'Axon terminals', description:'Release neurotransmitters into synapses with the next cell', color:'#1a6b5a' },
           { side:'right', x:205, y:430, markerX:240, markerY:420, label:'Synapse', description:'Where neurons "talk" — chemical or electrical', color:'#c8681a' },
           { side:'right', x:140, y:287, markerX:180, markerY:285, label:'Axon', description:'Long fibre that carries the action potential — can be over 1 m long', color:'#e07a25' },
-          { side:'right', x:151, y:220, markerX:180, markerY:220, label:'Myelin sheath', description:'Fatty insulation from Schwann cells — makes signals 100× faster', color:'#c49a3a' },
+          { side:'right', x:151, y:220, markerX:180, markerY:220, label:'Myelin sheath', description:'Schwann-cell insulation — speeds conduction; up to ~120 m/s in large fibres', color:'#c49a3a' },
         ]}
       >
         <NervousNeuron />
