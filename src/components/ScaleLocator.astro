@@ -1,20 +1,21 @@
 ---
 import { validateScaleLocator, type ScaleLocatorSpec } from '../data/scale-locators';
-interface Props { locator: ScaleLocatorSpec }
-const { locator } = Astro.props;
+interface Props { locator: ScaleLocatorSpec; idPrefix?: string; stations?: { num: string; scaleId?: string }[] }
+const { locator, idPrefix, stations } = Astro.props;
 validateScaleLocator(locator);
 const current = locator.currentView ?? locator.steps.at(-1)!.id;
 ---
-<aside class="scale-locator" data-orientation={locator.orientation ?? 'horizontal'} style={`--views:${locator.steps.length}`} aria-label={`You are here: ${locator.label}`}>
+<aside class="scale-locator" data-connected={stations ? '' : undefined} data-orientation={locator.orientation ?? 'horizontal'} style={`--views:${locator.steps.length}`} aria-label={`You are here: ${locator.label}`}>
   <p class="sl-heading">You are here <span>· schematic, not to scale</span></p>
   <ol>
-    {locator.steps.map(step => <li aria-current={step.id === current ? 'location' : undefined}>
+    {locator.steps.map(step => <li id={idPrefix ? `${idPrefix}-scale-${step.id}` : undefined} data-scale-view={idPrefix ? step.id : undefined} aria-current={step.id === current ? 'location' : undefined}>
       <svg viewBox={(step.viewBox ?? [0,0,90,150]).join(' ')} style={`width:${90 * (step.viewBox?.[2] ?? 90) / (step.viewBox?.[3] ?? 150)}px`} aria-hidden="true">
         <path d={step.outline} fill="var(--cream3)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round" />
         <path d={step.region} fill="none" stroke="var(--accent-text)" stroke-width="5" stroke-linecap="round" />
         <circle cx={step.mark.x} cy={step.mark.y} r={step.mark.r} fill="none" stroke="var(--accent-text)" stroke-width="2" stroke-dasharray="4 3" />
       </svg>
       <strong>{step.label}</strong><span>{step.note}</span>
+      {stations?.some(s => s.scaleId === step.id) && <span class="sl-stations">Stations {stations.filter(s => s.scaleId === step.id).map(s => s.num).join(' · ')}</span>}
     </li>)}
   </ol>
   <a class="sl-source" href={locator.sourceUrl} target="_blank" rel="noopener noreferrer">{locator.sourceLabel}</a>
@@ -33,4 +34,14 @@ const current = locator.currentView ?? locator.steps.at(-1)!.id;
   .scale-locator strong { font-size:.875rem; line-height:1.3; }
   .scale-locator li span, .sl-source { font-size:.8rem; color:var(--muted); }
   .sl-source { display:block; text-align:right; margin-top:.75rem; text-underline-offset:3px; }
+  [data-connected] li { border:1px solid transparent; border-radius:8px; padding:.3rem; scroll-margin-top:100px; }
+  [data-connected] li[aria-current="location"] { border-color:var(--accent-text); background:var(--cream); }
+  [data-connected] .sl-stations { color:var(--accent-text); font-size:.875rem; }
+  @media(max-width:480px) {
+    [data-connected] ol { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem 1.2rem; }
+    [data-connected] li:nth-child(3) { grid-column:2; grid-row:2; }
+    .scale-locator[data-connected] li:nth-child(3)::before { content:'↓'; left:50%; top:-1.6rem; transform:translateX(-50%); }
+    [data-connected] li:nth-child(4) { grid-column:1; grid-row:2; }
+    .scale-locator[data-connected] li:nth-child(4)::before { content:'←'; left:auto; right:-1.1rem; }
+  }
 </style>

@@ -1,0 +1,40 @@
+---
+const hormones = [
+  {name:'Cortisol · ~08:00',color:'#a13e47',dash:'',path:'M50,215 Q125,210 175,150 Q220,70 250,65 Q280,70 315,135 Q390,193 470,205 Q555,215 650,215'},
+  {name:'Melatonin · night',color:'#3b4d8a',dash:'2 5',path:'M50,115 Q90,58 125,55 Q160,58 200,180 Q240,230 300,230 L470,230 Q570,225 650,115'},
+  {name:'Growth hormone · deep sleep',color:'#795a20',dash:'7 4',path:'M50,180 Q75,90 100,105 Q145,180 200,225 Q400,225 550,220 Q600,210 650,180'},
+  {name:'Testosterone',color:'#176b60',dash:'12 4 2 4',path:'M50,165 Q120,120 180,135 Q300,180 450,200 Q580,210 650,205'},
+];
+---
+<figure class="diurnal-chart reveal" aria-labelledby="rhythm-chart-title">
+  <figcaption><h3 id="rhythm-chart-title">Relative hormone levels through a 24-hour day</h3>
+    <p>Cortisol peaks around 08:00 after waking, melatonin at night, growth hormone during deep sleep. Curves are schematic.</p>
+  </figcaption>
+  <svg viewBox="0 0 440 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rhythm-art-title rhythm-art-desc">
+    <title id="rhythm-art-title">Hormones across a day</title>
+    <desc id="rhythm-art-desc">Cortisol and testosterone are higher in the morning; melatonin and growth hormone rise at night. Each curve has a distinct dash pattern as well as a colour. The horizontal axis runs from midnight to midnight; levels are relative, not concentrations.</desc>
+    <path d="M45 68V270H410" stroke="var(--muted)" fill="none" />
+    <g transform="translate(15 30) scale(.6 1)" fill="none" stroke-width="3">
+      {hormones.map(h => <path d={h.path} stroke={h.color} stroke-dasharray={h.dash || undefined} vector-effect="non-scaling-stroke" />)}
+    </g>
+    <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+      <text x="20" y="32">Relative level</text>
+      {[0,6,12,18,24].map(h => <g>
+        <path d={`M${45+h*15} 270V278`} stroke="var(--muted)" />
+        <text x={45+h*15} y="303" text-anchor="middle">{h}:00</text>
+      </g>)}
+      <text x="220" y="334" text-anchor="middle">Hour of day</text>
+    </g>
+  </svg>
+  <ul>{hormones.map(h => <li><svg viewBox="0 0 40 10" aria-hidden="true"><path d="M1 5H39" stroke={h.color} stroke-width="3" stroke-dasharray={h.dash || undefined} /></svg>{h.name}</li>)}</ul>
+</figure>
+<style>
+  .diurnal-chart { background:var(--cream2); border:1px solid var(--border); border-radius:20px; padding:1.5rem; margin-top:1.5rem; }
+  h3 { font:700 1.4rem/1.25 var(--serif); }
+  p { color:var(--muted); margin:.5rem 0 1rem; }
+  .diurnal-chart > svg { display:block; width:100%; max-width:660px; height:auto; margin:auto; }
+  ul { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; margin:1rem 0 0; padding:0; list-style:none; }
+  li { display:flex; align-items:center; gap:.5rem; font-size:.9rem; }
+  li svg { width:40px; height:10px; flex:none; }
+  @media(max-width:480px) { .diurnal-chart { padding:1rem .6rem; } }
+</style>

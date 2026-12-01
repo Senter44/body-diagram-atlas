@@ -97,7 +97,28 @@ export const nervousNeuronLocator: ScaleLocatorSpec = {
   ],
 };
 
-export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator };
+/** Nested anatomy, not process order: fibres contain myofibrils made of sarcomeres. */
+export const muscularSarcomereLocator: ScaleLocatorSpec = {
+  label:'Body → muscle → fibre → sarcomere', currentView:'body',
+  sourceUrl:'https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle',
+  sourceLabel:'Scale mapping · OpenStax Skeletal Muscle',
+  steps:[
+    {id:'body',label:'Body',note:'Arm muscle marked',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M25 52L22 73',mark:{x:24,y:63,r:17}},
+    {id:'muscle',label:'Muscle',note:'Magnified · fibre marked',
+      outline:'M45 5L40 25Q9 70 39 121L45 145L51 121Q81 70 50 25ZM39 29Q22 70 40 119M48 29Q64 70 49 119',
+      region:'M43 32Q35 72 44 116',mark:{x:41,y:73,r:22}},
+    {id:'fibre',label:'Fibre',note:'Magnified · myofibrils inside',
+      outline:'M20 18Q45 2 70 18V133Q45 148 20 133ZM20 18Q45 33 70 18M29 28V132M40 31V137M51 31V137M62 28V132',
+      region:'M40 63V85M36 63H44M36 85H44',mark:{x:40,y:74,r:17}},
+    {id:'sarcomere',label:'Sarcomere',note:'Magnified · Z-disc to Z-disc',
+      outline:'M12 35V115M78 35V115M12 55H42M48 55H78M12 95H42M48 95H78M24 75H66',
+      region:'M12 35V115M78 35V115',mark:{x:45,y:75,r:38}},
+  ],
+};
+
+export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator, 'muscular-sarcomere': muscularSarcomereLocator };
 
 export function validateScaleLocator(locator: ScaleLocatorSpec) {
   const error = (message: string) => { throw new Error(`[ScaleLocator ${locator.label}] ${message}`); };

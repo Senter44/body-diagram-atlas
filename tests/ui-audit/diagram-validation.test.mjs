@@ -24,6 +24,29 @@ test('an unmapped JSON journey step fails', () => {
   const value = config(); value.stages.pop(); value.playback.order = ['station-a'];
   assert.throws(() => validate(value), /JSON journey step "json-b".*found 0/);
 });
+const scaleHtml = value => html(value).replace('</figure>', '<aside><li data-scale-view="body"></li><li data-scale-view="fibre"></li></aside></figure>');
+const scaleConfig = () => {
+  const value = config(); value.scaleViews = ['body','fibre'];
+  value.stages[0].scaleId = 'fibre'; value.stages[1].scaleId = 'body';
+  return value;
+};
+test('station scales are independent of process and magnification order', () => {
+  assert.doesNotThrow(() => prepareDiagramHtml(scaleHtml(scaleConfig()), 'scales', ['json-a','json-b']));
+});
+test('missing and unknown station scales fail instead of silently highlighting the wrong view', () => {
+  const value = scaleConfig(); delete value.stages[0].scaleId;
+  assert.throws(() => prepareDiagramHtml(scaleHtml(value), 'scales', ['json-a','json-b']), /station "station-a" needs a valid scale view/);
+  value.stages[0].scaleId = 'invented';
+  assert.throws(() => prepareDiagramHtml(scaleHtml(value), 'scales', ['json-a','json-b']), /valid scale view/);
+  delete value.scaleViews;
+  assert.throws(() => prepareDiagramHtml(scaleHtml(value), 'scales', ['json-a','json-b']), /undefined scale view/);
+});
+test('scale configuration must resolve to rendered unique locator views', () => {
+  const value = scaleConfig();
+  assert.throws(() => prepareDiagramHtml(html(value), 'scales', ['json-a','json-b']), /missing rendered scale view/);
+  value.scaleViews.push('body');
+  assert.throws(() => prepareDiagramHtml(scaleHtml(value), 'scales', ['json-a','json-b']), /scale views must be nonempty and unique/);
+});
 test('ambiguous and unknown JSON mappings fail', () => {
   const value = config(); value.stages[1].stepIds = ['json-a'];
   assert.throws(() => validate(value), /"json-a".*found 2/);

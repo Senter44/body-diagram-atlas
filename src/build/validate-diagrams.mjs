@@ -8,7 +8,7 @@ const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value
 const all = node => [node, ...(node.childNodes ?? []).flatMap(all)];
 const fail = (page, message) => { throw new Error(`[diagram validation] ${page}: ${message}`); };
 
-export function validateJourney(config, regions, steps, page, figure, mechanisms = new Set()) {
+export function validateJourney(config, regions, steps, page, figure, mechanisms = new Set(), scaleViews = new Set()) {
   const error = message => fail(page, `JourneyMap "${figure}": ${message}`);
   const { stages, playback, initialStation, cycleMs } = config;
   if (!Array.isArray(stages) || !stages.length) error('requires at least one station');
@@ -19,7 +19,13 @@ export function validateJourney(config, regions, steps, page, figure, mechanisms
   if (!['select-only', 'play-once', 'repeat'].includes(playback?.mode)) error('playback mode must be select-only, play-once or repeat');
   const mapped = [];
   const mappedMechanisms = new Set();
+  if (config.scaleViews !== undefined) {
+    if (!Array.isArray(config.scaleViews) || !config.scaleViews.length || new Set(config.scaleViews).size !== config.scaleViews.length) error('scale views must be nonempty and unique');
+    for (const view of config.scaleViews) if (!scaleViews.has(view)) error(`missing rendered scale view "${view}"`);
+  }
   for (const station of stages) {
+    if (config.scaleViews !== undefined && !config.scaleViews.includes(station.scaleId)) error(`station "${station.id}" needs a valid scale view`);
+    if (station.scaleId !== undefined && !config.scaleViews?.includes(station.scaleId)) error(`station "${station.id}" references an undefined scale view`);
     if (!Array.isArray(station.regions) || !station.regions.length) error(`station "${station.id}" has no regions`);
     for (const region of station.regions) if (!regions.has(region)) error(`station "${station.id}" references missing artwork region "${region}"`);
     if (!Array.isArray(station.stepIds) || (!station.stepIds.length && !station.mechanismId)) error(`station "${station.id}" has no JSON step mapping or page mechanism`);
@@ -80,7 +86,8 @@ export function prepareDiagramHtml(html, page, jsonSteps = []) {
       .map(node => attr(node, 'data-region')).filter(Boolean));
     const mechanisms = new Set(all(figure).filter(node => node.tagName === 'article')
       .map(node => attr(node, 'data-mechanism-id')).filter(Boolean));
-    mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id'), mechanisms));
+    const scaleViews = new Set(all(figure).map(node => attr(node, 'data-scale-view')).filter(Boolean));
+    mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id'), mechanisms, scaleViews));
   }
   if (figures.length) {
     for (const step of jsonSteps) {

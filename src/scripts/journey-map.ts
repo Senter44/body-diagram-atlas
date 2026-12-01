@@ -1,7 +1,7 @@
 import { createStageController, type Stage } from './stage-controller';
 import type { JourneyPlayback } from '../data/journey-map';
 
-interface TrackStage extends Stage { track: string; regions: string[] }
+interface TrackStage extends Stage { track: string; regions: string[]; scaleId?: string }
 export function initJourneyMaps() {
   document.querySelectorAll<HTMLElement>('[data-journey-config]').forEach(root => {
     if (root.dataset.stageReady) return;
@@ -13,6 +13,7 @@ export function initJourneyMaps() {
     const markers = [...root.querySelectorAll<HTMLAnchorElement>('[data-segment]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-station-panel]')];
     const regions = [...root.querySelectorAll<SVGElement>('[data-region]')];
+    const scaleViews = [...root.querySelectorAll<HTMLElement>('[data-scale-view]')];
     const tracks = [...root.querySelectorAll<HTMLButtonElement>('[data-track-select]')];
     const branches = playback.branches ?? [];
     let branch = branches.find(item => item.id === playback.initialBranch) ?? branches[0];
@@ -67,6 +68,10 @@ export function initJourneyMaps() {
         panels.forEach(panel => { panel.hidden = panel.dataset.stationPanel !== activeId; });
         const highlighted = new Set(byId.get(activeId ?? '')?.regions ?? []);
         regions.forEach(region => region.classList.toggle('is-active', highlighted.has(region.dataset.region!)));
+        scaleViews.forEach(view => {
+          if (view.dataset.scaleView === byId.get(activeId ?? '')?.scaleId) view.setAttribute('aria-current', 'location');
+          else view.removeAttribute('aria-current');
+        });
         const track = stages.find(stage => stage.id === selectedId)?.track;
         tracks.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.trackSelect === track)));
       },

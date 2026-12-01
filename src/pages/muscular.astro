@@ -1,15 +1,15 @@
 ---
-import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import MuscularRoute from '../components/MuscularRoute.astro';
+import MuscularSarcomere from '../components/MuscularSarcomere.astro';
+import type { JourneyStation } from '../data/journey-map';
+import { muscularSarcomereLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
+import FactTiles from '../components/FactTiles.astro';
 import TipCard from '../components/TipCard.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
-import StepTrace from '../components/StepTrace.astro';
-import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import DisruptionCard from '../components/DisruptionCard.astro';
@@ -20,13 +20,32 @@ const entry = await getEntry('systems', 'muscular');
 if (!entry) throw new Error('Missing content: systems/muscular');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-const contractionSegments = [
-  { id:'signal', label:'1. Nerve signal arrives', description:'A motor neuron fires; the action potential reaches the axon terminal at the neuromuscular junction (NMJ).', color:'#6d3f6b' },
-  { id:'ach', label:'2. ACh crosses the cleft', description:'Acetylcholine (ACh) floods the synaptic cleft and binds nicotinic receptors on the muscle fibre, triggering its own action potential.', color:'#c49a3a' },
-  { id:'ca', label:'3. Ca²⁺ released', description:'The muscle AP travels down the T-tubules and triggers RyR receptors on the sarcoplasmic reticulum to release a flood of Ca²⁺ into the cytoplasm.', color:'#3b4d8a' },
-  { id:'bridge', label:'4. Cross-bridges form', description:'Ca²⁺ binds Troponin C, shifting Tropomyosin off actin\'s binding sites. Myosin heads (powered by ATP → ADP + Pi) attach to actin.', color:'#c8681a' },
-  { id:'contract', label:'5. Power stroke → shorten', description:'Myosin heads pivot — the power stroke — dragging thin filaments inward and pulling the Z-discs together. In this concentric example, the sarcomere and whole muscle shorten.', color:'#b25c3d' },
-];
+// Editorial summaries supplement, never replace, the immutable paragraphs, stats and tags.
+const editorial: Record<string, Pick<JourneyStation, 'id' | 'regions' | 'scaleId' | 'name' | 'action' | 'mechanism' | 'labels' | 'x' | 'y' | 'labelX'>> = {
+  'motor-neuron-signal': {id:'signal',regions:['motor-axon'],scaleId:'body',name:'Motor neuron',action:'Send an impulse',x:45/440*100,y:120/1060*100,labelX:0,
+    mechanism:'An action potential travels down the motor neuron’s axon to the neuromuscular junction (NMJ).',
+    labels:['Origin: brain or spinal cord.', 'NMJ · the meeting point of nerve and muscle.']},
+  'acetylcholine-released': {id:'junction',regions:['end-plate'],scaleId:'fibre',name:'Neuromuscular junction',action:'Release ACh',x:35/440*100,y:342/1060*100,labelX:0,
+    mechanism:'ACh crosses the synaptic cleft and binds nicotinic receptors; the muscle fibre fires its own action potential.',
+    labels:['ACh = acetylcholine.']},
+  'calcium-released': {id:'calcium',regions:['t-tubule','calcium-store'],scaleId:'fibre',name:'Muscle fibre',action:'Release calcium',x:399/440*100,y:382/1060*100,labelX:0,
+    mechanism:'Sarcolemma → T-tubules → RyR channels in the sarcoplasmic reticulum: Ca²⁺ enters the cytoplasm.',
+    labels:['Electrical activation comes before force develops.']},
+  'cross-bridges-form': {id:'bridges',regions:['cross-bridges'],scaleId:'sarcomere',name:'Sarcomere',action:'Slide filaments',x:40/440*100,y:712/1060*100,labelX:0,
+    mechanism:'Ca²⁺ binds Troponin C; tropomyosin moves off actin’s binding sites. Myosin heads attach and pivot in the power stroke.',
+    labels:['ATP → ADP + Pi powers the cycle.', 'ATP binding detaches myosin from actin.', 'Actin + myosin keep their length; Z-discs move closer.']},
+  contraction: {id:'pull',regions:['whole-muscle'],scaleId:'body',name:'Muscle → tendon → bone',action:'Move the forearm',x:398/440*100,y:888/1060*100,labelX:0,
+    mechanism:'In this concentric example, the whole muscle shortens, pulls its tendon and moves bone.',
+    labels:['Sarcomeres repeat end to end in myofibrils; myofibrils lie side by side.', 'Relaxation: ATP pumps Ca²⁺ back into storage.', 'Other contractions hold still or resist lengthening.']},
+};
+const stations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
+  ...step, ...editorial[step.id], stepIds:[step.id],
+})));
+const fact = (label: string) => {
+  const match = facts.find(item => item.label === label);
+  if (!match) throw new Error('Missing muscular fact: ' + label);
+  return match;
+};
 
 const muscularDisruptions = [
   { name:'Myasthenia Gravis', type:'Autoimmune', icon:'🪫', body:'The immune system destroys <strong>ACh receptors</strong> at the neuromuscular junction. Fewer receptors means the signal often fails to trigger contraction — causing progressive, fluctuating muscle <strong>fatigue</strong> (often drooping eyelids first).' },
@@ -48,22 +67,23 @@ const muscularDisruptions = [
     stats={hero.stats}
   />
 
+  <noscript><style is:inline>.system-muscular .reveal { opacity:1; transform:none; }</style></noscript>
+
   <div class="hr"></div>
 
   <section id="journey">
     <div class="wrap">
-      <SectionHeader chapter="01" tagline="How a Muscle Fires" title="From Thought to Movement" highlight="Thought to Movement"
-        body="A nerve signal triggers a molecular cascade in muscle. The delay and twitch duration vary with the muscle and conditions." />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title">{g.track}</h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
+      <SectionHeader chapter="01" tagline="Action Potential × Contraction" title="From Thought to Movement" highlight="Thought to Movement" />
+      <JourneyMap id="muscular-journey" title="Excitation–contraction coupling" stations={stations}
+        locator={muscularSarcomereLocator} labelMode="artwork" cycleMs={12500}
+        playback={{mode:'play-once',order:['signal','junction','calcium','bridges','pull']}}
+        legend={[{label:'Signal / event sequence',color:'#6d3f6b'}, {label:'Pull / movement',color:'#9b4c30'}]}
+        caption="A nerve signal releases calcium, enables filament sliding and produces a tendon pull. ATP also releases cross-bridges and powers relaxation."
+        viewDescription="Scale chain = nested anatomy; numbered stations = event order. Enlargements are schematic. Timing varies with muscle and conditions; Play runs once.">
+        <MuscularRoute />
+      </JourneyMap>
+      <p class="figure-reference"><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-3-muscle-fiber-contraction-and-relaxation" target="_blank" rel="noopener noreferrer">Contraction & relaxation · OpenStax</a> · <a href="#sarcomere">Compare relaxed and contracted filaments ↓</a></p>
+      <FactTiles layout="stack" facts={[fact('Twitch duration'),fact('Energy at rest')]} />
     </div>
   </section>
 
@@ -74,6 +94,7 @@ const muscularDisruptions = [
       <SectionHeader chapter="02" tagline="Key Muscles" title="A Sampler of Muscles" highlight="Sampler"
         body="There are 600+ skeletal muscles plus smooth + cardiac. These represent the major groups and the three muscle types." />
       <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+      <FactTiles layout="stack" facts={[fact('Total muscles'),fact('% body mass')]} />
     </div>
   </section>
 
@@ -129,6 +150,7 @@ const muscularDisruptions = [
           <ellipse cx="168" cy="445" rx="10" ry="20" fill="rgba(217,160,138,.5)"/>
         </svg>
       </HotspotImage>
+      <FactTiles layout="stack" facts={[fact('Strongest muscle'),fact('Largest muscle')]} />
     </div>
   </section>
 
@@ -151,182 +173,16 @@ const muscularDisruptions = [
           { name:'Cardiac', emoji:'❤️', color:'#c24e4e', values:{ cell:'Branched, single nucleus, intercalated discs', control:'Involuntary, self-stimulating', striated:'Yes', speed:'Rhythmic, never tires', where:'Heart only' }},
         ]}
       />
+      <FactTiles layout="stack" facts={[fact('Cardiac beats')]} />
     </div>
   </section>
 
-  <!-- SARCOMERE -->
+  <!-- The separate comparison keeps equal filament lengths in both states. -->
   <section id="sarcomere">
     <div class="wrap">
-      <SectionHeader chapter="05" tagline="The Engine" title="Inside a Sarcomere" highlight="Sarcomere"
-        body="The sarcomere is the smallest contractile unit — actin and myosin filaments that slide past each other during the shortening shown here." />
-      <CrossSection
-        title="Relaxed vs contracted sarcomere"
-        caption="Top: relaxed (~2.5 µm). Bottom: contracted (~1.5 µm). Z-discs pull closer; thin filaments slide over thick."
-        callouts={[
-          { side:'left', x:30, y:70, markerX:30, markerY:120, label:'Z-disc', description:'End of the sarcomere; thin filaments anchor here', color:'#7a6a5e' },
-          { side:'left', x:85, y:55, markerX:65, markerY:35, label:'Thin filament (actin)', description:'Two intertwined strands of actin protein', color:'#1a6b5a' },
-          { side:'left', x:140, y:71, markerX:130, markerY:115, label:'Thick filament (myosin)', description:'Bundles with heads that "row" along actin', color:'#c24e4e' },
-          { side:'right', x:180, y:80, markerX:200, markerY:110, label:'M-line', description:'Center of sarcomere; thick filaments anchor here', color:'#7a6a5e' },
-          { side:'right', x:225, y:62, markerX:260, markerY:35, label:'Myosin heads', description:'ATP-powered "oars" that grab actin and pull', color:'#c8681a' },
-          { side:'right', x:180, y:58, markerX:180, markerY:35, label:'H-zone', description:'Region with only thick filaments (in relaxed state)', color:'#a89880' },
-        ]}
-      >
-        <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Relaxed sarcomere -->
-          <text x="180" y="20" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">RELAXED — ~2.5 µm</text>
-          <!-- Z-discs (top) -->
-          <line x1="30" y1="40" x2="30" y2="100" stroke="#7a6a5e" stroke-width="4"/>
-          <line x1="330" y1="40" x2="330" y2="100" stroke="#7a6a5e" stroke-width="4"/>
-          <!-- Thin filaments (actin) -->
-          <line x1="30" y1="55" x2="160" y2="55" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="30" y1="65" x2="160" y2="65" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="200" y1="55" x2="330" y2="55" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="200" y1="65" x2="330" y2="65" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="30" y1="80" x2="160" y2="80" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="200" y1="80" x2="330" y2="80" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="30" y1="90" x2="160" y2="90" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="200" y1="90" x2="330" y2="90" stroke="#1a6b5a" stroke-width="2"/>
-          <!-- Thick filament (myosin) -->
-          <rect x="115" y="68" width="130" height="6" fill="#c24e4e"/>
-          <!-- Myosin heads -->
-          <g fill="#c8681a">
-            {[120,135,150,170,190,210,225,240].map(x => (
-              <g>
-                <circle cx={x} cy="62" r="3"/>
-                <line x1={x} y1="65" x2={x} y2="68" stroke="#c8681a" stroke-width="2"/>
-                <circle cx={x} cy="82" r="3"/>
-                <line x1={x} y1="79" x2={x} y2="76" stroke="#c8681a" stroke-width="2"/>
-              </g>
-            ))}
-          </g>
-          <!-- M-line -->
-          <line x1="180" y1="55" x2="180" y2="90" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
-
-          <!-- Contracted sarcomere -->
-          <text x="180" y="150" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">CONTRACTED — ~1.5 µm</text>
-          <!-- Z-discs (closer together) -->
-          <line x1="80" y1="170" x2="80" y2="230" stroke="#7a6a5e" stroke-width="4"/>
-          <line x1="280" y1="170" x2="280" y2="230" stroke="#7a6a5e" stroke-width="4"/>
-          <!-- Overlapping thin + thick filaments -->
-          <line x1="80" y1="185" x2="280" y2="185" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="80" y1="195" x2="280" y2="195" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="80" y1="210" x2="280" y2="210" stroke="#1a6b5a" stroke-width="2"/>
-          <line x1="80" y1="220" x2="280" y2="220" stroke="#1a6b5a" stroke-width="2"/>
-          <rect x="115" y="198" width="130" height="6" fill="#c24e4e"/>
-          <g fill="#c8681a">
-            {[120,135,150,170,190,210,225,240].map(x => (
-              <g>
-                <circle cx={x} cy="192" r="3"/>
-                <line x1={x} y1="195" x2={x} y2="198" stroke="#c8681a" stroke-width="2"/>
-                <circle cx={x} cy="212" r="3"/>
-                <line x1={x} y1="209" x2={x} y2="206" stroke="#c8681a" stroke-width="2"/>
-              </g>
-            ))}
-          </g>
-          <line x1="180" y1="185" x2="180" y2="220" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="2,2"/>
-
-          <!-- Arrows showing shortening -->
-          <path d="M30,260 L72,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
-          <path d="M330,260 L288,260" stroke="#b25c3d" stroke-width="2" marker-end="url(#arrow-right)"/>
-          <text x="180" y="265" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">Z-discs pull together</text>
-
-          <defs>
-            <marker id="arrow-right" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="#b25c3d"/>
-            </marker>
-          </defs>
-        </svg>
-      </CrossSection>
-    </div>
-  </section>
-
-  <!-- AP × CONTRACTION SYNCED -->
-  <section>
-    <div class="wrap">
-      <SectionHeader tagline="★ How It Works" title="Action Potential × Contraction" highlight="Action Potential"
-        body="The electrical signal arrives before force develops. Timing varies by muscle; playback shows the sequence, not a measured clock." />
-      <SyncedDiagram mode="regions"
-        title="Excitation–contraction coupling"
-        caption="Each event triggers the next — a precisely choreographed cascade from synapse to sarcomere."
-        segments={contractionSegments}
-        cycleMs={4500}
-        traceLabel="EVENT SEQUENCE"
-        anatomyLabel="MUSCLE FIBRE"
-      >
-        <StepTrace slot="trace" note="sequence → (timing varies)"
-          steps={[
-            { id:'signal', color:'#6d3f6b', label:'Nerve' },
-            { id:'ach', color:'#c49a3a', label:'ACh' },
-            { id:'ca', color:'#3b4d8a', label:'Ca²⁺' },
-            { id:'bridge', color:'#c8681a', label:'Cross-bridge' },
-            { id:'contract', color:'#b25c3d', label:'Contract' },
-          ]}
-        />
-
-        <DiagramViewport slot="anatomy" width={320} height={320} anatomy><svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Motor neuron -->
-          <g data-segment="signal">
-            <line x1="20" y1="80" x2="120" y2="80" stroke="#6d3f6b" stroke-width="3"/>
-            <circle cx="20" cy="80" r="6" fill="#6d3f6b"/>
-            <text x="50" y="70" font-size="12" font-family="monospace" fill="var(--text)">motor neuron</text>
-          </g>
-          <!-- NMJ -->
-          <g data-segment="ach">
-            <rect x="120" y="65" width="40" height="30" rx="4" fill="rgba(196,154,58,.35)" stroke="#c49a3a" stroke-width="1.5"/>
-            <!-- ACh dots -->
-            <g fill="#c49a3a">
-              <circle cx="128" cy="82" r="2"/>
-              <circle cx="138" cy="78" r="2"/>
-              <circle cx="148" cy="86" r="2"/>
-              <circle cx="156" cy="80" r="2"/>
-            </g>
-            <text x="140" y="55" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">NMJ</text>
-          </g>
-          <!-- Muscle fibre with T-tubules + SR (Ca²⁺) -->
-          <g data-segment="ca">
-            <rect x="160" y="40" width="140" height="80" rx="6" fill="rgba(178,92,61,.15)" stroke="#b25c3d" stroke-width="1.5"/>
-            <!-- T-tubule -->
-            <line x1="180" y1="40" x2="180" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
-            <line x1="220" y1="40" x2="220" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
-            <line x1="260" y1="40" x2="260" y2="120" stroke="#3b4d8a" stroke-width="2.5"/>
-            <!-- Ca²⁺ release -->
-            <g fill="#3b4d8a" opacity=".85">
-              <circle cx="190" cy="75" r="3"/>
-              <circle cx="200" cy="85" r="3"/>
-              <circle cx="230" cy="75" r="3"/>
-              <circle cx="245" cy="90" r="3"/>
-              <circle cx="270" cy="80" r="3"/>
-            </g>
-            <text x="230" y="30" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">Ca²⁺ release</text>
-          </g>
-          <!-- Sarcomere zoom (cross-bridge + contraction) -->
-          <g data-segment="bridge">
-            <rect x="60" y="180" width="240" height="60" rx="4" fill="rgba(200,104,26,.1)" stroke="#c8681a" stroke-width="1.5"/>
-            <line x1="60" y1="185" x2="300" y2="185" stroke="#1a6b5a" stroke-width="1.5"/>
-            <line x1="60" y1="235" x2="300" y2="235" stroke="#1a6b5a" stroke-width="1.5"/>
-            <rect x="110" y="205" width="140" height="6" fill="#c24e4e"/>
-            <g fill="#c8681a">
-              {[120,140,160,200,220,240].map(x => <circle cx={x} cy="200" r="2.5"/>)}
-            </g>
-            <text x="180" y="172" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">cross-bridges form</text>
-          </g>
-          <g data-segment="contract">
-            <line x1="60" y1="270" x2="100" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
-            <line x1="260" y1="270" x2="300" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
-            <path d="M100,270 L260,270" stroke="#b25c3d" stroke-width="3" stroke-dasharray="4,3"/>
-            <text x="180" y="295" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)" font-weight="700">shortening example</text>
-          </g>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <SectionHeader chapter="07" tagline="By the Numbers" title="Muscular System, Measured" highlight="Measured" />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
-      </div>
+      <SectionHeader chapter="05" tagline="The Engine" title="Inside a Sarcomere" highlight="Sarcomere" />
+      <MuscularSarcomere />
+      <FactTiles layout="stack" facts={[fact('Sarcomere length')]} />
     </div>
   </section>
 
@@ -342,7 +198,7 @@ const muscularDisruptions = [
 
   <section id="tips">
     <div class="wrap">
-      <SectionHeader chapter="08" tagline="Care & Curiosities" title="Caring for Your Muscles" highlight="Your Muscles"
+      <SectionHeader chapter="06" tagline="Care & Curiosities" title="Caring for Your Muscles" highlight="Your Muscles"
         body="Muscle is highly adaptable — train it and it grows; ignore it and it shrinks. Use it or lose it." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
     </div>
@@ -372,10 +228,11 @@ const muscularDisruptions = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  :global(#muscular-journey .jm-map) { max-width:334px; }
+  .figure-reference { font-size:.875rem; margin:.8rem 0; color:var(--muted); }
+  .figure-reference a { color:var(--accent-text); text-underline-offset:3px; }
+  @media(max-width:480px) { :global(#muscular-journey .jm-map) { max-width:312px; } }
   .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
 </style>
