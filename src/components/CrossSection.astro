@@ -1,4 +1,6 @@
 ---
+import ScaleLocator from './ScaleLocator.astro';
+import type { ScaleLocatorSpec } from '../data/scale-locators';
 /** Callout anchors use the slotted SVG's viewBox coordinates. */
 export interface Callout {
   label: string;
@@ -10,8 +12,8 @@ export interface Callout {
   markerX?: number;
   markerY?: number;
 }
-export interface Props { title?: string; caption?: string; callouts?: Callout[] }
-const { title, caption, callouts = [] } = Astro.props;
+export interface Props { title?: string; caption?: string; callouts?: Callout[]; locator?: ScaleLocatorSpec }
+const { title, caption, callouts = [], locator } = Astro.props;
 const orderedCallouts = (['left', 'right'] as const).flatMap(side =>
   callouts.filter(c => c.side === side).sort((a, b) => a.y - b.y)
 );
@@ -19,6 +21,7 @@ const orderedCallouts = (['left', 'right'] as const).flatMap(side =>
 <figure class="cross-section reveal">
   {title && <h3 class="xs-title">{title}</h3>}
   {caption && <p class="xs-caption">{caption}</p>}
+  {locator && <ScaleLocator locator={locator} />}
   <div class="xs-stage">
     <div class="xs-visual"><slot /></div>
     {(['left', 'right'] as const).map(side => (

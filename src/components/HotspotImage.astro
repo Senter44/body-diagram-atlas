@@ -1,4 +1,6 @@
 ---
+import ScaleLocator from './ScaleLocator.astro';
+import type { ScaleLocatorSpec } from '../data/scale-locators';
 /** Positions are SVG viewBox coordinates. Marker offsets keep close structures selectable. */
 export interface Hotspot {
   id: string;
@@ -10,13 +12,14 @@ export interface Hotspot {
   description?: string;
   color?: string;
 }
-export interface Props { title?: string; caption?: string; hotspots: Hotspot[] }
-const { title, caption, hotspots } = Astro.props;
+export interface Props { title?: string; caption?: string; hotspots: Hotspot[]; locator?: ScaleLocatorSpec }
+const { title, caption, hotspots, locator } = Astro.props;
 const compId = `hs-${Math.random().toString(36).slice(2, 8)}`;
 ---
 <figure class="hotspot-image reveal" id={compId}>
   {title && <h3 class="hi-title">{title}</h3>}
   {caption && <p class="hi-caption">{caption}</p>}
+  {locator && <ScaleLocator locator={locator} />}
   <div class="hi-stage">
     <div class="hi-visual">
       <div class="hi-art">

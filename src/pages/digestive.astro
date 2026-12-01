@@ -1,19 +1,18 @@
 ---
-import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap, { type JourneyStation } from '../components/JourneyMap.astro';
+import DigestiveRoute from '../components/DigestiveRoute.astro';
+import DigestiveFactTiles from '../components/DigestiveFactTiles.astro';
+import { digestiveVillusLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
 import TipCard from '../components/TipCard.astro';
 import BarChart from '../components/BarChart.astro';
 import DonutChart from '../components/DonutChart.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import CrossSection from '../components/CrossSection.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
-import StepTrace from '../components/StepTrace.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -21,14 +20,47 @@ const entry = await getEntry('systems', 'digestive');
 if (!entry) throw new Error('Missing content: systems/digestive');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-// Coupled to the SyncedDiagram trace/anatomy SVGs (data-segment ids) — stays inline.
-const digestSegments = [
-  { id:'d-mouth', label:'Mouth — mechanical + amylase', description:'Teeth grind food into a pulp; salivary amylase starts breaking starch into sugars.', duration:'30–60 s', color:'#c8681a' },
-  { id:'d-stomach', label:'Stomach — acid + pepsin', description:'Churning muscle + acid (pH 1.5) + the enzyme pepsin break proteins apart. Food becomes liquid chyme.', duration:'2–4 h', color:'#c24e4e' },
-  { id:'d-small', label:'Small intestine — bile + enzymes', description:'Bile emulsifies fat; pancreatic enzymes finish carbs, protein, fat. Nutrients absorbed through villi into blood.', duration:'3–5 h', color:'#1a6b5a' },
-  { id:'d-large', label:'Large intestine — water + microbes', description:'Water + electrolytes reclaimed; gut bacteria ferment fibre. Waste solidifies into stool.', duration:'12–48 h', color:'#2a8a72' },
-  { id:'d-rectum', label:'Rectum — store + expel', description:'Stool stored until elimination through the anus. The journey ends.', duration:'minutes', color:'#a89880' },
-];
+// Editorial labels supplement the immutable JSON; the full body stays in Read more.
+const digestStages: Record<string, Pick<JourneyStation, 'name' | 'action' | 'mechanism' | 'labels' | 'x' | 'y' | 'labelX' | 'labelSide'>> = {
+  mouth: {
+    name:'Mouth', action:'Chew', x:50, y:70/650*100, labelX:67,
+    mechanism:'Teeth grind food to pulp; salivary amylase starts starch → simpler sugars.',
+    labels:['32 teeth · mastication', '3 pairs of salivary glands · up to 1.5 litres/day'],
+  },
+  esophagus: {
+    name:'Esophagus', action:'Push', x:50, y:170/650*100, labelX:37, labelSide:'left',
+    mechanism:'Peristalsis: muscle waves push the swallowed bolus down to the stomach.',
+    labels:['Works even upside down', 'Lower esophageal sphincter (LES) · one-way valve against acid reflux'],
+  },
+  stomach: {
+    name:'Stomach', action:'Churn', x:60, y:275/650*100, labelX:74,
+    mechanism:'Churning muscle + hydrochloric acid (pH 1.5) + pepsin break proteins apart into liquid chyme.',
+    labels:['Acid strong enough to dissolve zinc', 'Renewing lining protects against self-digestion', 'Chyme · creamy food paste'],
+  },
+  'small-intestine': {
+    name:'Small intestine', action:'Absorb', x:49, y:450/650*100, labelX:74,
+    mechanism:'Liver bile emulsifies fat; pancreatic enzymes finish carbs, protein and fat. Villi transfer nutrients to blood; absorbed fats also enter lymph.',
+    labels:['Villi + microvilli expand the folded wall', '~30 m² · about half a badminton court', 'The “tennis court” figure is a myth'],
+  },
+  'large-intestine': {
+    name:'Large intestine', action:'Reclaim', x:32, y:430/650*100, labelX:24, labelSide:'left',
+    mechanism:'Water + electrolytes reclaimed; liquid chyme becomes solid stool. Microbiome bacteria ferment fibre.',
+    labels:['Fibre → short-chain fatty acids (SCFAs)', 'Bacterial vitamin production · K + B12'],
+  },
+  rectum: {
+    name:'Rectum & anus', action:'Expel', x:50, y:585/650*100, labelX:37, labelSide:'left',
+    mechanism:'The final 15 cm stores faecal material until elimination through the anus.',
+    labels:['2 sphincters · one involuntary, one voluntary', 'Conscious control of defecation'],
+  },
+};
+const stations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
+  ...step, ...digestStages[step.id], track:group.track,
+})));
+const fact = (label: string) => {
+  const match = facts.find(item => item.label === label);
+  if (!match) throw new Error('Missing digestive fact: ' + label);
+  return match;
+};
 
 ---
 
@@ -36,103 +68,30 @@ const digestSegments = [
 
   <Hero
     system="digestive"
-    anatomy={hero.anatomy}
+    anatomy={hero.anatomy && { ...hero.anatomy, credit:'Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons' }}
     eyebrow={hero.eyebrow}
     titleMain={hero.titleMain}
     titleEm={hero.titleEm}
     titleSuffix={hero.titleSuffix}
-    subtitle={hero.subtitle}
+    subtitle="Food → breakdown → absorption → waste, along 9 metres of digestive tract."
     stats={hero.stats}
   />
 
+  <noscript><style is:inline>.system-digestive .reveal { opacity:1; transform:none; }</style></noscript>
+
   <div class="hr"></div>
 
-  <!-- JOURNEY -->
+  <!-- One route replaces the journey cards and mechanism diagram. -->
   <section id="journey">
+    <span id="how" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
-      <SectionHeader
-        chapter="01"
-        tagline="The Journey"
-        title="Food's Epic Journey Through Your Body"
-        highlight="Epic Journey"
-        body="Every meal travels through 9 metres of digestive tract. Here's the complete story — organ by organ, transit time by transit time."
-      />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title">{g.track}</h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
-    </div>
-  </section>
-
-  <div class="hr"></div>
-
-  <!-- ★ HOW IT WORKS — mechanism -->
-  <section id="how">
-    <div class="wrap">
-      <SectionHeader
-        tagline="★ How It Works"
-        title="Watch a Meal Get Broken Down"
-        highlight="Broken Down"
-        body="Digestion is mechanical (grinding, churning) and chemical (enzymes, acid, bile) happening together. Hover a stage — or press Play — to follow a meal through the tract and see what breaks it down where."
-      />
-      <SyncedDiagram mode="regions"
-        title="From bite to waste"
-        caption="The same food is transformed step by step. Each station adds a different tool — teeth, acid, enzymes, bile, bacteria."
-        segments={digestSegments}
-        cycleMs={6000}
-        traceLabel="STAGE OF DIGESTION"
-        anatomyLabel="WHERE IT HAPPENS"
-        playLabel="Play digestion"
-        hint="Hover a stage below (mouth → stomach → intestines) or press Play digestion. This panel explains what breaks the food down, and the tract lights up where it happens."
-      >
-        <StepTrace slot="trace" note="time → (about a day end to end)"
-          steps={[
-            { id:'d-mouth', color:'#c8681a', label:'Mouth' },
-            { id:'d-stomach', color:'#c24e4e', label:'Stomach' },
-            { id:'d-small', color:'#1a6b5a', label:'Small int.' },
-            { id:'d-large', color:'#2a8a72', label:'Large int.' },
-            { id:'d-rectum', color:'#a89880', label:'Rectum' },
-          ]}
-        />
-
-        <DiagramViewport slot="anatomy" width={220} height={320} anatomy><svg viewBox="0 0 220 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Simplified GI tract -->
-          <!-- Mouth -->
-          <g data-segment="d-mouth">
-            <ellipse cx="110" cy="25" rx="26" ry="16" fill="#c8681a" opacity=".5" stroke="#a45614" stroke-width="1.5"/>
-            <text x="110" y="29" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">mouth</text>
-          </g>
-          <!-- Esophagus -->
-          <line x1="110" y1="42" x2="110" y2="88" stroke="#e07a25" stroke-width="6" stroke-linecap="round" opacity=".4"/>
-          <!-- Stomach -->
-          <g data-segment="d-stomach">
-            <path d="M95,85 Q70,90 66,115 Q62,140 82,155 Q105,168 125,160 Q142,152 145,132 Q148,110 130,92 Q115,84 102,86 Z" fill="#c24e4e" opacity=".55" stroke="#a83838" stroke-width="1.5"/>
-            <text x="100" y="125" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">stomach</text>
-          </g>
-          <!-- Small intestine -->
-          <g data-segment="d-small">
-            <path d="M145,135 Q166,156 140,182 Q100,178 90,195 Q75,198 80,208 Q84,215 110,212 Q149,205 151,225 Q151,240 119,235 Q78,225 80,245 Q83,255 60,255" fill="none" stroke="#1a6b5a" stroke-width="7" stroke-linecap="round" opacity=".6"/>
-            <text x="115" y="224" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">small intestine</text>
-          </g>
-          <!-- Large intestine (frame) -->
-          <g data-segment="d-large">
-            <path d="M60,255 V190 Q60,175 75,175 H165 Q180,175 180,190 V250 Q180,270 150,273 L130,282" fill="none" stroke="#2a8a72" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-            <text x="195" y="200" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">colon</text>
-          </g>
-          <!-- Rectum -->
-          <g data-segment="d-rectum">
-            <line x1="130" y1="282" x2="132" y2="300" stroke="#a89880" stroke-width="8" stroke-linecap="round"/>
-            <circle cx="132" cy="303" r="6" fill="#a89880"/>
-            <text x="160" y="295" font-size="12" font-family="monospace" fill="var(--text)">rectum</text>
-          </g>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
+      <SectionHeader chapter="01" tagline="The Journey · How It Works"
+        title="One meal. Six stations." highlight="Six stations." />
+      <JourneyMap id="digestive-journey" title="From bite to waste" stations={stations}
+        caption="Grinding and churning work with enzymes, acid and bile to turn food into absorbable nutrients.">
+        <DigestiveRoute />
+      </JourneyMap>
+      <DigestiveFactTiles facts={[fact('Total length'), fact('Bile / day')]} />
     </div>
   </section>
 
@@ -189,9 +148,11 @@ const digestSegments = [
         tagline="Chemical Workforce"
         title="Where Each Enzyme Acts"
         highlight="Each Enzyme"
-        body="Hover any hotspot to see which enzyme is released at that station and what it breaks down."
+
       />
+      <p class="control-hint"><span aria-hidden="true">◎</span> Select a number to locate its enzyme.</p>
       <HotspotImage
+        caption="Enzymes break food into smaller molecules at specific sites."
         hotspots={[
           { id:'amylase', x:140, y:65, label:'Salivary amylase', description:'Released in the MOUTH. Begins breaking starch into maltose.', color:'#c8681a' },
           { id:'pepsin', x:133, y:218, label:'Pepsin', description:'Released in the STOMACH (activated by HCl). Breaks proteins into peptides.', color:'#c24e4e' },
@@ -216,6 +177,7 @@ const digestSegments = [
           <path d="M175,290 Q200,280 210,260 Q215,238 210,215" stroke="rgba(42,138,114,.7)" stroke-width="6" fill="none" stroke-linecap="round"/>
         </svg>
       </HotspotImage>
+      <DigestiveFactTiles facts={[fact('Saliva / day')]} />
     </div>
   </section>
 
@@ -227,9 +189,9 @@ const digestSegments = [
         tagline="The Acid Highway"
         title="pH Across the Tract"
         highlight="pH"
-        body="The digestive tract changes chemistry dramatically as food moves through. Acid in the stomach, base in the small intestine, slightly acidic again in the colon."
+        body="The tract shifts from stomach acid to an alkaline small intestine, then a slightly acidic colon."
       />
-      <div class="ph-chart reveal">
+      <div class="ph-chart reveal" role="figure" aria-label="pH across the digestive tract">
         <div class="ph-grid">
           {[
             { name:'Mouth', ph:6.8, color:'#c8681a', detail:'Slightly acidic' },
@@ -251,6 +213,7 @@ const digestSegments = [
           <span>Acidic</span><span>Neutral</span><span>Basic</span>
         </div>
       </div>
+      <DigestiveFactTiles facts={[fact('Stomach acid pH')]} />
     </div>
   </section>
 
@@ -262,16 +225,16 @@ const digestSegments = [
         tagline="The Absorption Surface"
         title="Villi & Microvilli"
         highlight="Villi"
-        body="The small intestine wall is folded, then folded again, then again at microscopic scale. The result: about 30 m² of absorption surface in a 6-metre tube — not the 'tennis court' often quoted."
       />
       <CrossSection
-        title="From organ to nanometre"
-        caption="Each villus is ~1 mm tall and covered in 600+ microvilli, multiplying surface area 600× over a flat wall."
+        title="Inside the intestinal lining"
+        caption="Repeated folds, villi and microscopic brush borders expand the surface that absorbs nutrients."
+        locator={digestiveVillusLocator}
         callouts={[
           { side:'left', x:35, y:265, label:'Intestinal wall', description:'Outer muscular & serosal layers', color:'#c8681a' },
           { side:'left', x:80, y:160, label:'Villi', description:'Finger-like projections, ~1 mm tall', color:'#1a6b5a' },
           { side:'left', x:125, y:190, label:'Capillary + lacteal', description:'Nutrients absorbed enter blood / lymph here', color:'#c24e4e' },
-          { side:'right', x:166, y:66, markerX:210, markerY:50, label:'Microvilli (brush border)', description:'10× smaller than villi — final enzymes live here', color:'#2a8a72' },
+          { side:'right', x:166, y:66, markerX:210, markerY:50, label:'Microvilli (brush border)', description:'Final digestive enzymes live here', color:'#2a8a72' },
           { side:'right', x:68, y:145, markerX:45, markerY:110, label:'Goblet cells', description:'Secrete mucus to protect wall', color:'#3b4d8a' },
           { side:'right', x:240, y:292, label:'Lymphatic vessel', description:'Carries absorbed fats as chyle', color:'#c49a3a' },
         ]}
@@ -298,11 +261,17 @@ const digestSegments = [
           })}
           <ellipse cx="68" cy="145" rx="4" ry="7" fill="#3b4d8a" stroke="var(--cream)" stroke-width="1"/>
 
-          <!-- Scale -->
-          <line x1="30" y1="328" x2="80" y2="328" stroke="#7a6a5e" stroke-width="1"/>
-          <text x="55" y="345" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">~1 mm</text>
+          <!-- Size label rather than a misleading calibrated scale bar. -->
+          <text x="160" y="340" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">Villus height ~1 mm</text>
         </svg>
       </CrossSection>
+      <DigestiveFactTiles facts={[fact('Absorption area')]} />
+      <details class="scale-notes">
+        <summary>Original scale notes</summary>
+        <p>The original illustration described about 30 m² in a 6-metre tube, with villi ~1 mm tall, “600+ microvilli” per villus, a “600×” area increase over a flat wall, and microvilli “10× smaller than villi”; its heading was “From organ to nanometre”.</p>
+        <p>Those original estimates are preserved here, but the microvillus count and scale ratios are unverified and do not calibrate this drawing. Microvilli are projections on the cells covering each villus; the locator shows enlarged views, not a measured zoom.</p>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6040026/" target="_blank" rel="noopener noreferrer">Scale reference: Exploring the villus</a>
+      </details>
     </div>
   </section>
 
@@ -314,11 +283,11 @@ const digestSegments = [
         tagline="The Timeline"
         title="A Meal's Day-Long Journey"
         highlight="Day-Long"
-        body="From the moment you swallow to the moment of elimination — a full meal typically transits in 24 hours."
       />
+      <DigestiveFactTiles facts={[fact('Transit time')]} />
       <CycleDiagram
-        title="Cumulative time at each station"
-        caption="Times vary with meal composition, hydration, exercise, and individual physiology."
+        title="Time spent at each station"
+        caption="Timing varies with meal composition, hydration, exercise and individual physiology."
         centerLabel="24 h"
         steps={[
           { label:'Mouth', description:'30–60 seconds — chewing & saliva', emoji:'👄', color:'#c8681a' },
@@ -340,8 +309,11 @@ const digestSegments = [
         tagline="Your Inner Garden"
         title="The Microbiome"
         highlight="Microbiome"
-        body="Around 38 trillion bacteria of 1000+ species live in your gut — collectively weighing 1–2 kg. They train your immune system, make vitamins, and even talk to your brain."
       />
+      <ul class="microbiome-labels" aria-label="Microbiome roles and scale">
+        <li><strong>1000+</strong> species</li><li><strong>1–2 kg</strong> collectively</li>
+        <li>Immune training</li><li>Vitamin production</li><li>Brain communication</li>
+      </ul>
       <DonutChart
         title="One example gut microbiome — by phylum"
         caption="Illustrative only — phylum proportions vary enormously between healthy people; there is no single fixed 'healthy' ratio (Bacteroidetes alone ranges ~0.4–99% across individuals)."
@@ -355,6 +327,7 @@ const digestSegments = [
           { label:'Other', value:3, color:'#6d3f6b', sublabel:'Verrucomicrobia, Archaea, yeasts' },
         ]}
       />
+      <DigestiveFactTiles facts={[fact('Gut bacteria')]} />
     </div>
   </section>
 
@@ -364,12 +337,10 @@ const digestSegments = [
       <SectionHeader
         chapter="09"
         tagline="By the Numbers"
-        title="Digestive System, Measured"
-        highlight="Measured"
+        title="The Gut–Brain Connection"
+        highlight="Gut–Brain"
       />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
-      </div>
+      <DigestiveFactTiles facts={[fact('Serotonin in gut')]} />
     </div>
   </section>
 
@@ -413,17 +384,21 @@ const digestSegments = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  #journey { position:relative; scroll-margin-top:80px; }
+  .anchor-alias { position:absolute; top:0; scroll-margin-top:80px; }
+  .control-hint { font-size:.875rem; color:var(--muted); margin-top:1rem; }
+  .scale-notes { margin-top:1rem; border:1px solid var(--border); border-radius:12px; padding:.75rem 1rem; }
+  .scale-notes summary { min-height:44px; padding:.6rem 0; cursor:pointer; color:var(--accent-text); }
+  .scale-notes p { font-size:1rem; line-height:1.7; margin:.75rem 0; }
+  .scale-notes a { color:var(--accent-text); font-size:.875rem; }
+  .microbiome-labels { list-style:none; display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; padding:0; font-size:.9rem; }
+  .microbiome-labels strong { font-family:var(--serif); font-size:1.3rem; }
   .organ-grid, .tips-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
     margin-top:1rem;
   }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row {
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem;
-  }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
 
   /* pH chart */
   .ph-chart {
