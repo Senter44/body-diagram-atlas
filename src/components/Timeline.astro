@@ -48,7 +48,7 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
 
   <div class="tl-strip">
     {sized.map(p => (
-      <div class="tl-phase" style={`flex:${p.weight};--bg:${p.color}`}>
+      <div class="tl-phase" style={`flex:${p.weight} 1 0;--bg:${p.color};--pct:${p.pct}%`}>
         <div class="tl-phase-bar"></div>
         <div class="tl-phase-meta">
           {p.anchor && <div class="tl-phase-anchor">{p.anchor}</div>}
@@ -98,7 +98,8 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
     margin-bottom:.5rem;
   }
   .tl-phase {
-    min-width:0; display:flex; flex-direction:column;
+    /* min-width:auto keeps the longest word (e.g. "Ovulation") from being clipped */
+    min-width:min-content; display:flex; flex-direction:column;
     transition:opacity .2s, transform .2s;
   }
   .tl-phase:hover .tl-phase-bar { filter:brightness(1.08); }
@@ -108,7 +109,7 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
   }
   .tl-phase-meta {
     padding:.6rem .4rem 0;
-    overflow:hidden;
+    overflow-wrap:break-word;
   }
   .tl-phase-anchor {
     font-family:var(--mono); font-size:max(12px,.62rem);
@@ -141,4 +142,13 @@ const sized = phases.map(p => ({ ...p, pct: (p.weight / totalWeight) * 100 }));
     width:12px; height:12px; border-radius:3px;
   }
   .tl-ov-desc { color:var(--muted); }
+
+  /* Phones: one phase per row; the bar keeps its share of the total as a width. */
+  @media (max-width:720px) {
+    .tl-strip { flex-direction:column; gap:.75rem; padding:.75rem; }
+    .tl-phase { flex:none !important; min-width:0; }
+    .tl-phase-bar { height:10px; width:max(var(--pct), 12px); }
+    .tl-phase-meta { padding:.35rem 0 0; }
+    .tl-phase-detail { font-size:.8rem; }
+  }
 </style>

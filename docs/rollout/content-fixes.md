@@ -125,3 +125,9 @@ The 39 problem rows record 211 exact source substitutions. A final source-wide s
 ## Follow-up by Claude (2026-12-01)
 
 The ten step durations set to "Varies" in the nervous reflex and muscular cascade diagrams were removed (the `duration` field is optional). The readout no longer repeats "· Varies" on every step, and the trace note "(timing varies)" still says it once. Build, audit (nervous, muscular) and the 85-check pilot suite pass.
+
+## New issues fixed by Claude (2026-12-01, owner: "Fix 3 new issues")
+
+1. **NK cells** (`src/pages/lymphatic-immune.astro`, Lymphocyte card): "Adaptive immunity. T cells coordinate, B cells make antibodies, NK cells kill virus-infected cells." → "T and B cells drive adaptive immunity: T cells coordinate, B cells make antibodies. NK cells are innate and kill virus-infected cells." Source: Mak, Saunders & Jett, Introduction to the Immune Response (https://pmc.ncbi.nlm.nih.gov/articles/PMC7184560/). The Innate vs Adaptive table already listed NK cells as innate.
+2. **Pregnancy dating** (`src/pages/reproductive.astro`, fertilisation timeline): title "Week 1 of pregnancy" → "The first week after fertilisation"; caption adds "about week 3 of pregnancy when counted from the last period". Source: OpenStax A&P 2e, 28.2 Embryonic Development (https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development).
+3. **Timeline clipping** (`src/components/Timeline.astro`): removed `overflow:hidden` from phase text and let each phase be at least as wide as its longest word (desktop "Ovulation" no longer clipped). At ≤720 px, phases stack one per row, and each bar keeps its share of the total as a width. Checked all 5 timelines (immune, 3 reproductive, integumentary) at 1440 and 390 px: 0 clipped elements, no strip overflow; audit 0 issues on those 3 pages.
