@@ -136,3 +136,23 @@ All five full JSON paragraphs per page remain verbatim in native Read more discl
 The final dedicated suites agree with the comparison counts. Evidence: `tests/ui-audit/out/{skeletal-batch,integumentary-batch}/report.json`, `batch5-compare/summary.json` and `batch5-compare-repeat/summary.json`. The first skeletal desktop capture preceded the final consolidation of the remodelling caption and was superseded by a fresh capture; its earlier 1,428 count is not the delivered result.
 
 The full comparison covers all 24 route/width pairs. Only these two pages have substantive differences. All 20 other full-page captures keep identical words/heights and differ by at most two pixels with maximum channel delta 1; their diagram crops have no significant differences. No large offscreen-crop anomaly recurred. Both intended pages' large differences are captured again separately. See [Batch 5 verification](batch5-verification.md) for final results and source concerns.
+
+
+## Batch 6 — lymphatic–immune and reproductive, 2026-12-01
+
+Baseline: **bb2a065** (full HEAD `bb2a0657d21398275efae2f23f3832cad512dcdf`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original commits.
+
+The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, settled fonts / images / reveals, and decorative loops pinned to t=0. Initial selections are immune **barriers** and reproductive **female / release**. Retained SyncedDiagrams use their original initial-state rules.
+
+| Page | Width | Baseline bb2a065 | Batch 6 | Visible words saved |
+|---|---:|---:|---:|---:|
+| Lymphatic–immune | 1440 px | 1,706 | **1,419** | **287 (16.82%)** |
+| Reproductive | 1440 px | 1,996 | **1,687** | **309 (15.48%)** |
+| Lymphatic–immune | 390 px | 1,713 | **1,410** | **303 (17.69%)** |
+| Reproductive | 390 px | 2,031 | **1,682** | **349 (17.18%)** |
+
+All 13 source journey paragraphs remain verbatim in native Read more disclosures, including with JavaScript disabled. All stats, tags and 16 contextual fact records retain their current corrected values and citation fields. Full content is retained; these counts describe a fixed visible state, not deleted content. The reproductive reference image remains intact and gains a readable HTML label key, included in these counts.
+
+Final dedicated suites agree with the repeated comparison counts. Evidence: `tests/ui-audit/out/{lymphatic-immune-batch,reproductive-batch}/report.json`, `batch6-compare-final/summary.json` and `batch6-compare-repeat/summary.json`. Early pre-final reproductive counts (1,656 / 1,659) preceded the reference-label key and are superseded by this table. See [Batch 6 verification](batch6-verification.md) for comparison details, audit totals and source concerns.
+
+The final 24-case comparison changes only the two intended pages. The other 20 full-page captures and every corresponding diagram crop are pixel-identical, with unchanged words and heights. Both intended pages were recaptured at both widths. An early skeletal phone crop anomaly cleared on repeat and in the final full comparison.

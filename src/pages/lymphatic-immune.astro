@@ -1,18 +1,18 @@
 ---
-import DiagramViewport from '../components/DiagramViewport.astro';
 import LineIcon from "../components/LineIcon.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import ImmuneRoute from '../components/ImmuneRoute.astro';
+import ImmuneAntibody from '../components/ImmuneAntibody.astro';
+import type { JourneyStation, JourneyTimeAxis } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
+import FactTiles from '../components/FactTiles.astro';
 import TipCard from '../components/TipCard.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
-import Timeline from '../components/Timeline.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
-import StepTrace from '../components/StepTrace.astro';
+import ImmuneLymphFlow from '../components/ImmuneLymphFlow.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -20,13 +20,29 @@ const entry = await getEntry('systems', 'lymphatic-immune');
 if (!entry) throw new Error('Missing content: systems/lymphatic-immune');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-const lymphSegments = [
-  { id:'l-leak', label:'Fluid leaks from blood', description:'Blood capillaries leak ~3 L of plasma into the tissues every day. This excess fluid must be returned — that is the lymphatic system\'s core job.', duration:'Continuous', color:'#c24e4e' },
-  { id:'l-capillary', label:'Enters lymphatic capillaries', description:'Tiny one-way lymphatic capillaries collect the fluid (now called lymph). Flap-like cell junctions let fluid in but not out.', duration:'—', color:'#3eac8f' },
-  { id:'l-node', label:'Filtered at a lymph node', description:'Lymph passes through a node, where immune cells scan it for pathogens. This is where infections are detected and fought.', duration:'—', color:'#2a8a72' },
-  { id:'l-vessel', label:'Pumped up larger vessels', description:'No central pump — lymph is squeezed upward by muscle movement and breathing, with one-way valves preventing backflow.', duration:'—', color:'#1a6b5a' },
-  { id:'l-return', label:'Returns to the bloodstream', description:'Lymph empties back into veins near the heart (subclavian veins), completing the loop. Fluid balance restored.', duration:'—', color:'#3b4d8a' },
-];
+// Interval positions are schematic layout percentages, not durations in days.
+const timeAxis:JourneyTimeAxis={label:'Days · schematic, timing varies',startLabel:'Exposure',endLabel:'During + after'};
+const editorial:Record<string,Pick<JourneyStation,'id'|'name'|'action'|'mechanism'|'labels'|'location'|'timeBand'>>={
+  'physical-barriers':{id:'barriers',name:'Physical barriers',action:'Keep pathogens out',location:'Skin / tissue surfaces',timeBand:{start:0,end:100},
+    mechanism:'Barriers are already present at exposure and continue throughout the response.',labels:['Saliva also protects entry surfaces.','Intact skin is a strong barrier; protection has no fixed percentage.']},
+  'innate-response':{id:'innate',name:'Innate response',action:'Recognise + attack',location:'Skin / infected tissue',timeBand:{start:0,end:64},
+    mechanism:'Neutrophils and macrophages recognise broad pathogen patterns; NK cells are also innate.',labels:['Inflammation · fever · swelling.','Symptoms and timing vary; training differs from adaptive memory.']},
+  'antigen-presentation':{id:'present',name:'Antigen presentation',action:'Display to T cells',location:'Tissue → lymph node',timeBand:{start:12,end:67},
+    mechanism:'Dendritic cells engulf pathogens and display their antigens to T cells in a lymph node.',labels:['Presentation overlaps innate defence and adaptive activation.']},
+  'adaptive-response':{id:'activate',name:'Adaptive activation',action:'Multiply + specialise',location:'Lymph node',timeBand:{start:28,end:83},
+    mechanism:'Antigen-matched T and B cells multiply and specialise over days on first exposure.',labels:['T cells coordinate; B cells produce specific antibodies.','Antibody timing varies.']},
+  'memory-cells':{id:'remember',name:'Memory cells',action:'Persist afterwards',location:'Lymphoid sites / blood / tissue',timeBand:{start:54,end:100},
+    mechanism:'Some activated T and B cells become memory cells during the response and persist afterwards.',labels:['A later response is often stronger as well as faster.','Vaccines can build memory; protection is not guaranteed.']},
+};
+const sourceStations:JourneyStation[]=journeys.flatMap(g=>g.steps.map(step=>({...step,...editorial[step.id],stepIds:[step.id],regions:[editorial[step.id].id],x:0,y:0,labelX:0})));
+const effector:JourneyStation={id:'effectors',num:'4b',stepIds:[],mechanismId:'adaptive-effector-response',regions:['effectors'],name:'Effector response',title:'Adaptive Effectors — Pathogen Control',action:'Act in blood + tissue',
+  location:'Blood / infected tissue',timeBand:{start:42,end:88},x:0,y:0,labelX:0,
+  mechanism:'Antibodies and cytotoxic T cells help control the pathogen.',
+  body:'Antibodies and cytotoxic T cells help control the pathogen. Clearance and recovery are not guaranteed on a fixed day.',tags:['Antibodies','Cytotoxic T cells'],info:[],labels:['Timing varies; this is the effector part of adaptive response.']};
+const stations=[...sourceStations.slice(0,4),effector,sourceStations[4]];
+const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw new Error('Missing fact: '+label);return f;};
+
+
 ---
 
 <BaseLayout title="The Human Lymphatic & Immune System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
@@ -46,18 +62,19 @@ const lymphSegments = [
 
   <section id="journey">
     <div class="wrap">
-      <SectionHeader chapter="01" tagline="Defense in Depth" title="The Five-Stage Defense" highlight="Five-Stage Defense"
-        body="Your immune system doesn't have one strategy — it has five overlapping layers, from passive barriers to long-lived memory." />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title">{g.track}</h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
+      <SectionHeader chapter="01" tagline="Defense in Depth" title="The Five-Stage Defense" highlight="Five-Stage Defense" />
+      <div id="timeline" class="anchor-alias"></div>
+      <JourneyMap id="lymphatic-immune-journey" title="Immune Response Timeline · Primary response — schematic"
+        caption="Innate defence, antigen presentation and adaptive responses overlap; memory develops during the response and can persist afterwards."
+        {stations} {timeAxis} labelMode="artwork" cycleMs={12000}
+        playback={{mode:'play-once',order:stations.map(s=>s.id)}}
+        legend={[{label:'Overlapping activity · schematic',color:'#267b68'}]}
+        viewDescription="Numbers select phases; Play visits them once and does not measure biological time.">
+        <ImmuneRoute id="lymphatic-immune-journey" {stations} {timeAxis} />
+      </JourneyMap>
+      <p class="figure-link"><a href="#how">Follow lymph fluid separately: tissue → node → bloodstream</a></p>
+      <details class="figure-note"><summary>Response signals</summary><p>Fever: peaks early; clears with infection. Antibodies: timing varies. Memory cells: can persist for years.</p></details>
+      <FactTiles layout="stack" facts={[fact('Vaccine response'),fact('Memory')]} />
     </div>
   </section>
 
@@ -70,59 +87,9 @@ const lymphSegments = [
         tagline="★ How It Works"
         title="How Lymph Circulates & Gets Filtered"
         highlight="Circulates"
-        body="The lymphatic system is a one-way drainage network with no central pump. Hover a stage — or press Play — to follow a drop of fluid from the tissues, through a filtering node, back to the blood."
       />
-      <SyncedDiagram mode="regions"
-        title="The lymphatic loop"
-        caption="Unlike blood, lymph flows in only one direction — from tissues back toward the heart — driven by your own muscle movement."
-        segments={lymphSegments}
-        cycleMs={6000}
-        traceLabel="THE FIVE STEPS"
-        anatomyLabel="WHERE IT HAPPENS IN A LIMB"
-        playLabel="Play lymph flow"
-        hint="Hover a step (leak → capillary → node → vessel → return) or press Play lymph flow. The limb below lights up where each step happens."
-      >
-        <StepTrace slot="trace" note="tissue → node → bloodstream"
-          steps={[
-            { id:'l-leak', color:'#c24e4e', label:'Leak' },
-            { id:'l-capillary', color:'#3eac8f', label:'Capillary' },
-            { id:'l-node', color:'#2a8a72', label:'Node' },
-            { id:'l-vessel', color:'#1a6b5a', label:'Vessels' },
-            { id:'l-return', color:'#3b4d8a', label:'To blood' },
-          ]}
-        />
-
-        <DiagramViewport slot="anatomy" width={300} height={320} anatomy><svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Leg/limb outline -->
-          <path d="M80,20 Q70,100 75,180 Q78,250 95,300 L130,300 Q145,250 148,180 Q150,100 140,20 Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
-
-          <!-- Fluid enters low in this schematic limb, then travels toward the vein. -->
-          <g data-segment="l-leak">
-            <path d="M95,278 Q110,283 125,278" stroke="#c24e4e" stroke-width="3" fill="none"/>
-            <g fill="#c24e4e"><circle cx="100" cy="267" r="2"/><circle cx="110" cy="263" r="2"/><circle cx="120" cy="267" r="2"/></g>
-            <text x="155" y="282" font-size="12" font-family="monospace" fill="var(--text)">plasma leaks</text>
-          </g>
-          <g data-segment="l-capillary">
-            <path d="M110,255 V194" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>
-            <path d="M104,224 L110,218 L116,224" stroke="#1a6b5a" stroke-width="1.5" fill="none"/>
-            <text x="150" y="232" font-size="12" font-family="monospace" fill="var(--text)">lymph capillary</text>
-          </g>
-          <g data-segment="l-node">
-            <ellipse cx="110" cy="180" rx="18" ry="14" fill="#2a8a72" opacity=".55" stroke="#1f6b58" stroke-width="1.5"/>
-            <path d="M98,180 Q110,173 122,180 M98,183 Q110,176 122,183" stroke="#1f6b58" stroke-width=".8" fill="none"/>
-            <text x="150" y="184" font-size="12" font-family="monospace" fill="var(--text)">lymph node</text>
-          </g>
-          <g data-segment="l-vessel">
-            <path d="M110,166 V60" stroke="#1a6b5a" stroke-width="5" stroke-linecap="round"/>
-            <g stroke="#0f4a3d" stroke-width="1.5" fill="none"><path d="M104,130 L110,124 L116,130"/><path d="M104,100 L110,94 L116,100"/></g>
-            <text x="150" y="118" font-size="12" font-family="monospace" fill="var(--text)">valves (one-way)</text>
-          </g>
-          <g data-segment="l-return">
-            <ellipse cx="110" cy="50" rx="16" ry="10" fill="#3b4d8a" opacity=".5" stroke="#2d3d7a" stroke-width="1.5"/>
-            <text x="150" y="54" font-size="12" font-family="monospace" fill="var(--text)">to vein</text>
-          </g>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
+      <ImmuneLymphFlow />
+      <p class="figure-link"><a href="#timeline">See the overlapping immune response</a></p>
     </div>
   </section>
 
@@ -199,6 +166,8 @@ const lymphSegments = [
           </g>
         </svg>
       </HotspotImage>
+      <FactTiles layout="stack" facts={[fact('Lymph nodes')]} />
+      <details class="figure-note"><summary>Node clusters</summary><p>Many lymph nodes are palpable when swollen.</p></details>
     </div>
   </section>
 
@@ -207,6 +176,7 @@ const lymphSegments = [
     <div class="wrap">
       <SectionHeader chapter="04" tagline="The Specialists" title="The White Cell Zoo" highlight="White Cell Zoo"
         body="Five types of white blood cells, each with its own shape, lifespan, and role. They circulate in blood + lymph, swarm to infection sites, and coordinate response." />
+      <FactTiles layout="stack" facts={[fact('Immune cells'),fact('WBC count'),fact('Pus')]} />
       <div class="cell-grid reveal">
         {[
           { name:'Neutrophil', emoji:'⚪', count:'40–70%', life:'~6 hours', role:'First responder. Phagocytoses bacteria. Pus is mostly dead neutrophils.', color:'#1a6b5a' },
@@ -265,97 +235,13 @@ const lymphSegments = [
     </div>
   </section>
 
-  <!-- IMMUNE RESPONSE TIMELINE -->
-  <section id="timeline">
-    <div class="wrap">
-      <SectionHeader chapter="06" tagline="Overlapping Responses" title="Immune Response Timeline" highlight="Timeline"
-        body="A primary response begins with innate defence while antigen presentation starts adaptive responses. These processes overlap; their timing varies by infection and person." />
-      <Timeline
-        title="Primary response — schematic"
-        caption="These bands show interacting processes, not fixed durations. Adaptive responses build over days; memory develops during the response and can persist afterward."
-        startLabel="Exposure"
-        totalLabel="Outcome varies"
-        phases={[
-          { label:'Innate Response', weight:5, color:'#c8681a', anchor:'Early', detail:'Fast, broad — neutrophils + macrophages + inflammation. Symptoms and their timing vary.' },
-          { label:'Antigen Presentation', weight:2, color:'#c49a3a', anchor:'During response', detail:'Dendritic cells travel to lymph nodes, display antigens to T cells.' },
-          { label:'Adaptive Activation', weight:5, color:'#2a8a72', anchor:'Over days', detail:'T and B cells specific to this antigen multiply and specialise. Antibody timing varies.' },
-          { label:'Adaptive Peak', weight:5, color:'#1a6b5a', anchor:'Timing varies', detail:'Antibodies and cytotoxic T cells help control the pathogen. Clearance and recovery are not guaranteed on a fixed day.' },
-          { label:'Memory Formation', weight:4, color:'#3b4d8a', anchor:'During + after', detail:'Some activated T/B cells become memory cells. Persistence and protection vary by pathogen and person.' },
-        ]}
-        overlays={[
-          { name:'Fever', color:'#c24e4e', description:'Peaks early; clears with infection' },
-          { name:'Antibodies', color:'#1a6b5a', description:'Timing varies' },
-          { name:'Memory cells', color:'#6d3f6b', description:'Can persist for years' },
-        ]}
-      />
-    </div>
-  </section>
-
   <!-- ANTIBODY-ANTIGEN BINDING -->
   <section>
     <div class="wrap">
       <SectionHeader chapter="07" tagline="The Molecular Lock" title="Antibody × Antigen" highlight="Lock"
         body="An antibody is a Y-shaped protein. Its tips have a unique 3D shape that fits exactly one antigen — like a key in a lock. Each B cell makes only one antibody design." />
-      <div class="antibody-diagram reveal">
-        <DiagramViewport width={600} height={280}><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Antibody Y -->
-          <g transform="translate(180,30)">
-            <!-- Heavy chain -->
-            <path d="M0,0 L40,80 L40,180" stroke="#1a6b5a" stroke-width="14" stroke-linecap="round" fill="none"/>
-            <path d="M80,0 L40,80" stroke="#1a6b5a" stroke-width="14" stroke-linecap="round" fill="none"/>
-            <!-- Light chains -->
-            <path d="M-10,-10 L5,5" stroke="#3eac8f" stroke-width="8" stroke-linecap="round"/>
-            <path d="M85,-10 L75,5" stroke="#3eac8f" stroke-width="8" stroke-linecap="round"/>
-            <!-- Variable region (binding tips) -->
-            <circle cx="-8" cy="-10" r="10" fill="#c49a3a" stroke="#a47e1e" stroke-width="2"/>
-            <circle cx="88" cy="-10" r="10" fill="#c49a3a" stroke="#a47e1e" stroke-width="2"/>
-
-            <!-- Labels -->
-            <text x="-105" y="-15" font-size="12" font-family="monospace" fill="var(--text)">variable</text>
-            <text x="-105" y="-3" font-size="12" font-family="monospace" fill="var(--text)">region</text>
-            <text x="55" y="120" font-size="12" font-family="monospace" fill="var(--text)">heavy chain</text>
-            <text x="55" y="205" font-size="12" font-family="monospace" fill="var(--text)">constant region</text>
-            <text x="-105" y="55" font-size="12" font-family="monospace" fill="var(--text)">light chain</text>
-            <path d="M-24,51 L2,5" fill="none" stroke="var(--muted)" stroke-width="1"/>
-            <path d="M-42,-10 H-20" fill="none" stroke="var(--muted)" stroke-width="1"/>
-          </g>
-
-          <!-- Antigen (pathogen surface) -->
-          <g transform="translate(450,40)">
-            <ellipse cx="40" cy="80" rx="50" ry="40" fill="rgba(194,78,78,.3)" stroke="#c24e4e" stroke-width="2"/>
-            <text x="40" y="84" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">virus</text>
-            <text x="40" y="100" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">/ bacterium</text>
-            <!-- Surface antigens (spikes) -->
-            <g fill="#c49a3a" stroke="#a47e1e" stroke-width="1.5">
-              <path d="M5,50 l-8,-15 l16,0 z"/>
-              <path d="M75,50 l-8,-15 l16,0 z" transform="scale(-1,1) translate(-150,0)"/>
-              <path d="M40,30 l-8,-12 l16,0 z"/>
-            </g>
-            <text x="40" y="170" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">surface antigens</text>
-          </g>
-
-          <!-- Lock-and-key arrow -->
-          <path d="M310,40 L420,40" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#abarrow)"/>
-          <text x="365" y="32" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">binds</text>
-
-
-          <defs>
-            <marker id="abarrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M0,0 L8,4 L0,8 Z" fill="#7a6a5e"/>
-            </marker>
-          </defs>
-        </svg></DiagramViewport>
-        <p class="ab-caption">Once bound, the antibody marks the pathogen for destruction — by phagocytosis (macrophages eat it), complement (membrane attack), or neutralisation (blocks the virus from entering cells).</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <SectionHeader chapter="08" tagline="By the Numbers" title="Immune System, Measured" highlight="Measured" />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} />)}
-      </div>
+      <ImmuneAntibody />
+      <FactTiles layout="stack" facts={[fact('Antibody types'),fact('Antibody specificities')]} />
     </div>
   </section>
 
@@ -391,12 +277,13 @@ const lymphSegments = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  .anchor-alias { scroll-margin-top:90px; }
+  .figure-link, .figure-note { font-size:.9rem; line-height:1.7; margin-top:1rem; }
+  .figure-link a { color:var(--accent-text); }
+  .figure-note summary { cursor:pointer; min-height:44px; padding:.6rem 0; }
   .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
 
   /* Cell type grid */
   .cell-grid {
@@ -426,14 +313,4 @@ const lymphSegments = [
   .m-val { font-weight:700; color:var(--text); }
   .cell-card p { font-size:.8rem; color:var(--muted); line-height:1.55; }
 
-  /* Antibody */
-  .antibody-diagram {
-    background:var(--cream2); border:1px solid var(--border);
-    border-radius:20px; padding:1.8rem; margin-top:2rem;
-  }
-  .antibody-diagram svg { width:100%; height:auto; max-width:700px; display:block; margin:0 auto; }
-  .ab-caption {
-    font-size:.85rem; color:var(--muted); line-height:1.65;
-    max-width:60ch; margin:1.5rem auto 0; text-align:center;
-  }
 </style>

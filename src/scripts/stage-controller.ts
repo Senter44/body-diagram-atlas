@@ -20,6 +20,8 @@ interface Options {
   sequence?: (selected: string | null) => Stage[];
   playbackSequence?: (selected: string | null) => Stage[];
   playback?: PlaybackMode;
+  /** Independent tracks reset within their own spatial sequence. */
+  resetId?: (selected: string | null) => string;
 }
 
 export function createStageController(root: HTMLElement, options: Options) {
@@ -122,8 +124,8 @@ export function createStageController(root: HTMLElement, options: Options) {
   });
   root.querySelector('[data-action="reset"]')!.addEventListener('click', () => {
     stop();
-    selectedId = initialId;
-    paint(initialId);
+    selectedId = options.resetId?.(selectedId) ?? initialId;
+    paint(selectedId);
     status.textContent = 'Highlight reset.';
   });
   motion.addEventListener('change', () => {

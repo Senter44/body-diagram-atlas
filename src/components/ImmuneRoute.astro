@@ -1,0 +1,54 @@
+---
+import type { JourneyStation, JourneyTimeAxis } from '../data/journey-map';
+interface Props { id:string; stations:JourneyStation[]; timeAxis:JourneyTimeAxis }
+const {id,stations,timeAxis}=Astro.props;
+const colors=['#78613d','#a45015','#a47e1e','#267b68','#165d50','#535f98'];
+---
+<div class="immune-route">
+  <p class="axis-title">{timeAxis.label}</p>
+  <div class="time-axis"><span>{timeAxis.startLabel}</span><span>{timeAxis.endLabel}</span></div>
+  <div class="jm-stations" aria-label="Overlapping immune phases">
+    {stations.map((station,i)=><div class="phase">
+      <div class="phase-heading">
+        <a id={`${id}-marker-${station.id}`} href={`#${id}-panel-${station.id}`} data-segment={station.id}
+          aria-label={`${station.num}. ${station.name}: ${station.action}`}>
+          <span class="jm-number">{station.num}</span><strong>{station.name}</strong>
+        </a>
+      </div>
+      <div class="phase-place">
+        <svg viewBox="0 0 64 40" width="64" height="40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <g data-region={station.regions[0]} fill="none" stroke={colors[i]} stroke-width="2">
+            {i<2 ? <><path d="M3 9H61M3 16H61"/><path d="M3 28Q12 18 21 28T39 28T61 28"/><circle cx="18" cy="34" r="3"/><circle cx="45" cy="34" r="3"/></>
+              : i<4 ? <><path d="M17 7C41 -3 61 12 50 29Q45 38 29 35Q11 33 15 24Q25 20 14 16Z"/><circle cx="31" cy="12" r="3"/><circle cx="40" cy="25" r="3"/></>
+              : i===4 ? <><path d="M3 9H61M3 31H61"/><ellipse cx="18" cy="20" rx="6" ry="4"/><circle cx="43" cy="20" r="6"/></>
+              : <><circle cx="18" cy="20" r="12"/><circle cx="46" cy="20" r="12"/><circle cx="18" cy="20" r="5"/><circle cx="46" cy="20" r="5"/></>}
+          </g>
+        </svg>
+        <span>{station.location}</span>
+      </div>
+      <div class="band-lane">
+        <div data-time-band={station.id} data-start={station.timeBand!.start} data-end={station.timeBand!.end}
+          style={`--start:${station.timeBand!.start}%;--length:${station.timeBand!.end-station.timeBand!.start}%;--band:${colors[i]}`}></div>
+      </div>
+    </div>)}
+  </div>
+  <p class="band-note">Bands overlap; their lengths do not give fixed durations. Memory can persist after the response.</p>
+</div>
+<style>
+  .axis-title { font:700 1rem var(--sans); margin-bottom:.5rem; }
+  .time-axis { display:flex; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--muted); padding-bottom:.6rem; font-size:.875rem; }
+  .phase { margin-top:1rem; }
+  .phase-heading a { display:flex; align-items:center; gap:.6rem; min-height:44px; color:var(--text); text-decoration:none; border-radius:8px; }
+  .phase-heading a:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  .jm-number { border:2px solid var(--accent-text); border-radius:50%; width:34px; height:34px; flex-shrink:0; display:grid; place-items:center; font:600 .875rem var(--mono); background:var(--cream); }
+  .is-active .jm-number { background:var(--accent-text); color:var(--cream); }
+  .phase-heading strong { font-size:1rem; }
+  .phase-place { display:flex; align-items:center; gap:.7rem; font-size:.875rem; padding-left:3px; }
+  .phase-place svg { flex:0 0 52px; width:52px; height:33px; }
+  .immune-route [data-region] { opacity:1; }
+  .band-lane { height:20px; margin-top:.3rem; border-inline:1px solid var(--border); background:var(--cream); }
+  [data-time-band] { margin-left:var(--start); width:var(--length); height:20px; border:2px solid var(--band); background:var(--band); opacity:.5; transition:opacity .2s; }
+  [data-time-band].is-active { opacity:1; outline:2px solid var(--text); outline-offset:2px; }
+  .band-note { font-size:.875rem; line-height:1.6; margin-top:1rem; }
+  @media(prefers-reduced-motion:reduce) { [data-time-band] { transition:none; } }
+</style>

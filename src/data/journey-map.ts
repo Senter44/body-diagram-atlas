@@ -17,6 +17,9 @@ export interface JourneyStation {
   tags: string[];
   info: { label: string; value: string }[];
   track?: string;
+  /** Schematic positions on a shared 0–100 axis, never measured day values. */
+  timeBand?: { start: number; end: number };
+  location?: string;
   name: string;
   action: string;
   mechanism: string;
@@ -31,6 +34,12 @@ export interface JourneyStation {
   labelX: number;
   labelY?: number;
   labelSide?: 'left' | 'right';
+}
+
+export interface JourneyTimeAxis {
+  label: string;
+  startLabel: string;
+  endLabel: string;
 }
 
 /** Each track supplies its own ordered station IDs; no order is inferred from regions. */

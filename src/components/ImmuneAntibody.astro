@@ -1,0 +1,28 @@
+<figure class="antibody-diagram reveal">
+  <svg viewBox="0 0 320 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Antibody chains and antigen binding, schematic">
+    <g fill="none" stroke="#1a6b5a" stroke-width="12" stroke-linecap="round">
+      <path d="M100 80L150 160V250M200 80L150 160"/>
+    </g>
+    <g fill="none" stroke="#3eac8f" stroke-width="7" stroke-linecap="round"><path d="M87 96L117 143M213 96L183 143"/></g>
+    <g fill="#c49a3a" stroke="#a47e1e" stroke-width="2"><circle cx="100" cy="80" r="9"/><circle cx="200" cy="80" r="9"/></g>
+    <ellipse cx="160" cy="410" rx="60" ry="35" fill="#efd3d1" stroke="#ae4144" stroke-width="2"/>
+    <g fill="#c49a3a" stroke="#a47e1e" stroke-width="2"><path d="M111 390L108 370L125 377ZM151 375L160 355L169 375ZM202 390L215 373L220 393Z"/></g>
+    <g fill="none" stroke="#786a5c" stroke-width="1.2"><path d="M76 61L96 70M110 154L107 132M144 267L150 257M160 335V350"/></g>
+    <path data-binding-arrow d="M216 70H290V382H225" fill="none" stroke="#786a5c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#immune-binding)"/>
+    <defs><marker id="immune-binding" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#786a5c"/></marker></defs>
+    <g class="labels">
+      <text x="10" y="24">Variable region</text><text x="10" y="52">Binding tips</text>
+      <text x="235" y="47">Binds</text><text x="10" y="177">Light chain</text>
+      <text x="171" y="219">Heavy chain</text><text x="10" y="289">Constant region</text>
+      <text x="87" y="324">Surface antigens</text>
+      <text x="88" y="477">Virus / bacterium</text>
+    </g>
+  </svg>
+  <figcaption>Once bound, the antibody marks the pathogen for destruction — by phagocytosis (macrophages eat it), complement (membrane attack), or neutralisation (blocks the virus from entering cells).</figcaption>
+</figure>
+<style>
+  .antibody-diagram { background:var(--cream2); border:1px solid var(--border); border-radius:20px; padding:1rem; margin-top:1.5rem; }
+  svg { display:block; width:100%; max-width:400px; margin:auto; }
+  .labels { font:17px var(--sans); fill:var(--text); }
+  figcaption { max-width:60ch; margin:1rem auto 0; font-size:.9rem; line-height:1.7; }
+</style>

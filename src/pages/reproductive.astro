@@ -1,18 +1,18 @@
 ---
-import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import ReproductiveRoute from '../components/ReproductiveRoute.astro';
+import type { JourneyStation } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
+import FactTiles from '../components/FactTiles.astro';
 import TipCard from '../components/TipCard.astro';
-import CrossSection from '../components/CrossSection.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import Timeline from '../components/Timeline.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import BarChart from '../components/BarChart.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
+import ReproductiveCycle from '../components/ReproductiveCycle.astro';
 import QuizDeck from '../components/QuizDeck.astro';
 import { getEntry } from 'astro:content';
 
@@ -20,19 +20,40 @@ const entry = await getEntry('systems', 'reproductive');
 if (!entry) throw new Error('Missing content: systems/reproductive');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-const cycleSegments = [
-  { id:'c-menses', label:'Menstruation (days 1–5)', description:'With no pregnancy, progesterone falls and the thickened uterine lining sheds as the period. This overlaps the early ovarian follicular phase, which starts on day 1.', duration:'Days 1–5', color:'#c24e4e' },
-  { id:'c-follicular', label:'Late follicular (days 6–13)', description:'FSH matures a follicle; rising oestrogen rebuilds and thickens the uterine lining, preparing a nest.', duration:'Days 6–13', color:'#c49a3a' },
-  { id:'c-ovulation', label:'Ovulation (day ~14)', description:'Sustained high oestrogen drives an LH surge that bursts the follicle and releases the egg into the fallopian tube. The egg lives about 24 hours; sperm survival extends the fertile window to days before ovulation.', duration:'~Day 14', color:'#e07a25' },
-  { id:'c-luteal', label:'Luteal phase (days 15–28)', description:'The emptied follicle becomes the corpus luteum, pumping out progesterone to maintain the lining in case of pregnancy.', duration:'Days 15–28', color:'#1a6b5a' },
-];
+const editorial:Record<string,Pick<JourneyStation,'id'|'regions'|'name'|'action'|'mechanism'|'labels'|'x'|'y'|'labelX'>>={
+  ovary:{id:'release',regions:['ovaries'],name:'Ovary',action:'Release an oocyte',x:26/320*100,y:210/680*100,labelX:0,
+    mechanism:'In an ovulatory cycle, an ovary usually releases one oocyte.',labels:['Day 14 of a 28-day cycle is an example; timing varies.']},
+  'fallopian-tube':{id:'carry',regions:['tubes'],name:'Fallopian tube',action:'Transport toward uterus',x:26/320*100,y:80/680*100,labelX:0,
+    mechanism:'Fimbriae collect the egg; cilia and muscle move it toward the uterus.',labels:['If fertilised: dividing embryo travels over several days.']},
+  uterus:{id:'receive',regions:['uterine-body'],name:'Uterus',action:'Possible implantation',x:26/320*100,y:308/680*100,labelX:0,
+    mechanism:'The endometrium thickens for possible implantation of an embryo after fertilisation.',labels:['Muscular, pear-sized organ when not pregnant.']},
+  'cervix-vagina':{id:'lower',regions:['lower-tract'],name:'Cervix + vagina',action:'Sperm entry / menstrual exit',x:26/320*100,y:380/680*100,labelX:0,
+    mechanism:'Sperm enter and menstrual fluid leaves through the vagina and cervix.',labels:['Cervical mucus: thick most days; thin and stretchy around ovulation.','Organ station; the egg / embryo transport arrow ends in the uterus.']},
+  testes:{id:'produce',regions:['testicular-tissue'],name:'Testes',action:'Produce sperm',x:26/320*100,y:590/850*100,labelX:0,
+    mechanism:'Spermatogenesis takes about 74 days in the testes; epididymal maturation follows.',labels:['Two testes in the scrotum, outside the body cavity.','2°C cooler than the body.']},
+  epididymis:{id:'mature',regions:['epididymal-duct'],name:'Epididymis',action:'Mature + store',x:26/320*100,y:500/850*100,labelX:0,
+    mechanism:'A coiled duct on the back of each testis supports further maturation and storage.',labels:['Transit time varies.','Later changes in the female tract prepare sperm for fertilisation.']},
+  'vas-deferens':{id:'transport',regions:['deferens'],name:'Vas deferens',action:'Carry sperm',x:26/320*100,y:108/850*100,labelX:0,
+    mechanism:'During ejaculation, this muscular duct transports sperm toward the ejaculatory duct and urethra.',labels:['The dashed segment passes behind the bladder.']},
+  'glands-urethra':{id:'glands',regions:['accessory-glands','urethral-lumen'],name:'Glands',action:'Add seminal fluid',x:26/320*100,y:295/850*100,labelX:0,
+    mechanism:'Seminal vesicles, prostate and bulbourethral glands add fluid that nourishes and protects sperm.',labels:['Sperm + added fluids form semen.']},
+};
+const sourceStations:JourneyStation[]=journeys.flatMap((group,i)=>group.steps.map(step=>({...step,...editorial[step.id],stepIds:[step.id],track:i?'male':'female'})));
+const exit:JourneyStation={id:'exit',track:'male',num:'M5',stepIds:[],mechanismId:'urethral-exit',regions:['urethral-lumen'],name:'Urethra',title:'Urethra — Exit',action:'Carry semen out',
+  x:26/320*100,y:420/850*100,labelX:0,mechanism:'Semen exits through the urethra.',body:'Final exit through the urethra.',tags:[],info:[],labels:['The urethra passes through the prostate and penis.']};
+const stations=[...sourceStations,exit];
+const tracks=[{id:'female',label:'Female · Organs & egg transport',order:stations.filter(s=>s.track==='female').map(s=>s.id)},
+  {id:'male',label:'Male · Sperm path',order:stations.filter(s=>s.track==='male').map(s=>s.id)}];
+const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw new Error('Missing fact: '+label);return f;};
+
+
 ---
 
 <BaseLayout title="The Human Reproductive System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
 
   <Hero
     system="reproductive"
-    anatomy={hero.anatomy}
+    anatomy={{...hero.anatomy, credit:hero.anatomy.credit + '<span class="reference-label-key"><strong>Reference image labels:</strong> Ovary · Uterus · Cervix · Vagina · Urinary bladder · Urethra · Rectum · Symphysis pubis · Mons pubis · Clitoris · Labia majora · Labia minora</span>'}}
     eyebrow={hero.eyebrow}
     titleMain={hero.titleMain}
     titleEm={hero.titleEm}
@@ -46,108 +67,19 @@ const cycleSegments = [
   <!-- SIDE-BY-SIDE ANATOMY -->
   <section id="anatomy">
     <div class="wrap">
-      <SectionHeader chapter="01" tagline="Two Anatomies"
-        title="Female & Male Reproductive Anatomy"
-        highlight="Two Anatomies"
-        body="Both systems share an embryonic origin and many parallel structures, but specialise around different roles in reproduction." />
-
-      <div class="dual-anatomy reveal">
-        <div class="anatomy-panel anatomy-female">
-          <h3>Female</h3>
-          <DiagramViewport width={320} height={320}><svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
-            <!-- Uterus -->
-            <path d="M140,80 Q110,90 105,140 Q108,180 115,210 Q140,235 165,210 Q172,180 175,140 Q170,90 140,80 Z" fill="rgba(217,96,95,.3)" stroke="#c44d4d" stroke-width="1.5"/>
-            <!-- Endometrium lining -->
-            <path d="M140,90 Q115,98 112,145 Q116,180 122,200 Q140,215 158,200 Q164,180 168,145 Q165,98 140,90 Z" fill="rgba(217,96,95,.5)"/>
-            <!-- Fallopian tubes -->
-            <path d="M105,120 Q70,110 50,120" stroke="#c44d4d" stroke-width="3" fill="none"/>
-            <path d="M175,120 Q210,110 230,120" stroke="#c44d4d" stroke-width="3" fill="none"/>
-            <!-- Fimbriae -->
-            <g fill="#c44d4d" opacity=".7">
-              <path d="M50,118 L45,113 M50,120 L42,121 M50,124 L43,128"/>
-              <path d="M230,118 L235,113 M230,120 L238,121 M230,124 L237,128"/>
-            </g>
-            <!-- Ovaries -->
-            <ellipse cx="40" cy="125" rx="11" ry="14" fill="rgba(196,77,77,.65)" stroke="#a83838" stroke-width="1.5"/>
-            <ellipse cx="240" cy="125" rx="11" ry="14" fill="rgba(196,77,77,.65)" stroke="#a83838" stroke-width="1.5"/>
-            <!-- Eggs (in ovary) -->
-            <circle cx="40" cy="123" r="3" fill="#fff" opacity=".8"/>
-            <circle cx="240" cy="125" r="3" fill="#fff" opacity=".8"/>
-            <!-- Cervix -->
-            <ellipse cx="140" cy="232" rx="14" ry="8" fill="rgba(196,77,77,.55)" stroke="#a83838" stroke-width="1.5"/>
-            <!-- Vagina -->
-            <path d="M126,240 L130,280 M154,240 L150,280" stroke="#c44d4d" stroke-width="1.5" fill="none"/>
-            <path d="M126,280 L154,280" stroke="#c44d4d" stroke-width="1.5"/>
-
-            <!-- Labels -->
-            <line x1="51" y1="125" x2="15" y2="115" stroke="rgba(196,77,77,.5)" stroke-width=".8" stroke-dasharray="2,2"/>
-            <text x="5" y="118" font-size="12" font-family="monospace" fill="var(--text)">ovary</text>
-            <line x1="70" y1="118" x2="40" y2="60" stroke="rgba(196,77,77,.5)" stroke-width=".8" stroke-dasharray="2,2"/>
-            <text x="10" y="58" font-size="12" font-family="monospace" fill="var(--text)">fallopian tube</text>
-            <line x1="140" y1="150" x2="220" y2="200" stroke="rgba(196,77,77,.5)" stroke-width=".8" stroke-dasharray="2,2"/>
-            <text x="225" y="202" font-size="12" font-family="monospace" fill="var(--text)">uterus</text>
-            <line x1="156" y1="232" x2="220" y2="245" stroke="rgba(196,77,77,.5)" stroke-width=".8" stroke-dasharray="2,2"/>
-            <text x="225" y="247" font-size="12" font-family="monospace" fill="var(--text)">cervix</text>
-            <line x1="140" y1="280" x2="220" y2="285" stroke="rgba(196,77,77,.5)" stroke-width=".8" stroke-dasharray="2,2"/>
-            <text x="225" y="287" font-size="12" font-family="monospace" fill="var(--text)">vagina</text>
-          </svg></DiagramViewport>
-        </div>
-
-        <div class="anatomy-panel anatomy-male">
-          <h3>Male</h3>
-<DiagramViewport width={430} height={360}><svg viewBox="0 0 430 360" xmlns="http://www.w3.org/2000/svg" aria-label="Male reproductive pathway in side view">
-  <text x="18" y="22" font-size="12" fill="var(--text)">Side view · schematic</text>
-  <ellipse cx="170" cy="88" rx="46" ry="33" fill="rgba(200,104,26,.12)" stroke="#c8681a" stroke-width="1.5"/>
-  <text x="170" y="92" text-anchor="middle" font-size="12" fill="var(--text)">Bladder</text>
-  <!-- Seminal vesicle behind the bladder, joining the ejaculatory duct. -->
-  <path d="M223,104Q239,95 237,112Q244,125 228,127L212,119Z" fill="rgba(217,96,95,.35)" stroke="#a33438" stroke-width="1.5"/>
-  <path d="M218,119L186,147" fill="none" stroke="#a33438" stroke-width="3"/>
-  <ellipse cx="181" cy="149" rx="25" ry="18" fill="rgba(217,96,95,.3)" stroke="#a33438" stroke-width="1.5"/>
-  <!-- The deferens ascends from the epididymis, turns around the bladder, and returns posteriorly. -->
-  <path d="M164,279Q183,267 181,237L199,174Q222,137 226,105L223,65Q220,47 199,47Q179,47 178,62" fill="none" stroke="#a33438" stroke-width="3" stroke-linecap="round"/>
-  <path d="M178,62Q178,80 203,105L203,123L186,147" fill="none" stroke="#a33438" stroke-width="3" stroke-dasharray="4,3"/>
-  <!-- Continuous urethra from bladder, through prostate and penis. -->
-  <path d="M170,122L181,165Q204,203 162,216L51,216Q39,215 39,205Q39,193 51,194L131,198" fill="rgba(217,96,95,.12)" stroke="#c44d4d" stroke-width="12" stroke-linejoin="round"/>
-  <path d="M170,121L181,165Q201,203 160,207L43,205" fill="none" stroke="#934609" stroke-width="2.5"/>
-  <path d="M123,238Q105,274 127,309Q162,331 182,303Q193,276 173,242" fill="rgba(168,152,128,.12)" stroke="#7a6a5e" stroke-width="1.5"/>
-  <ellipse cx="146" cy="279" rx="20" ry="27" fill="rgba(217,96,95,.3)" stroke="#a33438" stroke-width="1.5"/>
-  <path d="M150,250Q170,250 170,265Q175,280 164,298L160,291Q170,276 164,265Q164,257 153,258" fill="none" stroke="#a33438" stroke-width="2"/>
-  <g stroke="#7a6a5e" stroke-width="1" fill="none">
-    <path d="M226,72H276"/><path d="M238,114H276"/><path d="M204,149H276"/>
-    <path d="M171,264H276"/><path d="M165,287L276,300"/><path d="M71,208L60,247"/>
-  </g>
-  <g font-size="12" font-family="var(--mono)" fill="var(--text)">
-    <text x="284" y="76">Vas deferens</text><text x="284" y="118">Seminal vesicle</text>
-    <text x="284" y="153">Prostate</text><text x="284" y="268">Epididymis</text>
-    <text x="284" y="304">Testis</text><text x="18" y="264">Urethra</text>
-    <text x="18" y="345">Dashed duct passes behind the bladder.</text>
-  </g>
-</svg></DiagramViewport>
-        </div>
-      </div>
+      <SectionHeader chapter="01" tagline="Two Independent Tracks" title="Female & Male Reproductive Anatomy" highlight="Reproductive Anatomy" />
+      <JourneyMap id="reproductive-journey" title="The Female + Male Reproductive Paths"
+        caption="Two independent organ tours, without a shared clock: egg / early embryo transport ends in the uterus; sperm follow the male duct route."
+        {stations} artworkTracks labelMode="artwork" cycleMs={10000} playback={{mode:'play-once',order:tracks[0].order,tracks}}
+        legend={[{label:'Transport where it occurs',color:'#784783'},{label:'Duct behind bladder',color:'#a34449',style:'dashed'}]}
+        viewDescription="Schematic anatomy; numbers select organs. Play follows only the chosen track.">
+        <ReproductiveRoute slot="female" track="female" />
+        <ReproductiveRoute slot="male" track="male" />
+      </JourneyMap>
+      <details class="figure-note"><summary>Shared development</summary><p>Both systems share an embryonic origin and many parallel structures, but specialise around different roles in reproduction.</p></details>
+      <FactTiles layout="stack" facts={[fact('Eggs at birth'),fact('Sperm lifespan')]} />
     </div>
   </section>
-
-  <div class="hr"></div>
-
-  <!-- TWO JOURNEYS -->
-  <section>
-    <div class="wrap">
-      <SectionHeader chapter="02" tagline="Two Paths" title="The Female + Male Reproductive Paths" highlight="Paths"
-        body="Explore female reproductive organs and the sperm pathway. Testicular sperm production takes about 74 days; epididymal maturation follows." />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title" set:html={g.track}></h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
-    </div>
-  </section>
-
   <div class="hr"></div>
 
   <!-- KEY ORGANS -->
@@ -165,81 +97,9 @@ const cycleSegments = [
         tagline="★ How It Works"
         title="The Ovary & Uterus, in Sync"
         highlight="in Sync"
-        body="The menstrual cycle is two coordinated cycles: a follicle ripening and bursting in the ovary, and the uterine lining thickening then shedding. Hover a phase — or press Play — to see both change together."
+
       />
-      <SyncedDiagram mode="states" stateTrace
-        title="Example: 28-day ovulatory cycle"
-        caption="An illustrative ovulatory cycle: the follicle grows → ovulates → becomes the corpus luteum as the uterine lining changes. Actual timing varies."
-        segments={cycleSegments}
-        cycleMs={6000}
-        traceLabel="OVARY — FOLLICLE STAGE"
-        anatomyLabel="UTERUS — LINING THICKNESS"
-        playLabel="Play cycle"
-        hint="Hover a phase (early follicular → late follicular → ovulation → luteal) or press Play cycle. The ovary and the uterine lining both respond at each stage."
-      >
-        <!-- Trace: ovary with follicle stages -->
-        <DiagramViewport slot="trace" width={400} height={220}><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="200" cy="110" rx="120" ry="80" fill="rgba(217,96,95,.1)" stroke="#c44d4d" stroke-width="1.5"/>
-          <text x="200" y="200" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">ovary</text>
-          <!-- Menstruation: small new follicle -->
-          <g data-segment="c-menses">
-            <circle cx="110" cy="100" r="8" fill="#c24e4e" opacity=".6"/>
-            <text x="110" y="80" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">new follicle</text>
-          </g>
-          <!-- Follicular: growing follicle -->
-          <g data-segment="c-follicular">
-            <circle cx="175" cy="105" r="20" fill="#c49a3a" opacity=".55" stroke="#a47e1e" stroke-width="1.5"/>
-            <circle cx="175" cy="105" r="7" fill="#fff" opacity=".8"/>
-            <text x="175" y="75" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">maturing</text>
-          </g>
-          <!-- Ovulation: bursting + egg released -->
-          <g data-segment="c-ovulation">
-            <circle cx="240" cy="100" r="22" fill="none" stroke="#e07a25" stroke-width="2.5" stroke-dasharray="4,3"/>
-            <circle cx="285" cy="90" r="9" fill="#e07a25" opacity=".8"/>
-            <path d="M262,98 L278,92" stroke="#e07a25" stroke-width="2" marker-end="url(#ov-arr)"/>
-            <text x="270" y="70" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">egg released!</text>
-          </g>
-          <!-- Luteal: corpus luteum -->
-          <g data-segment="c-luteal">
-            <circle cx="180" cy="115" r="20" fill="#1a6b5a" opacity=".5" stroke="#0f4a3d" stroke-width="1.5"/>
-            <text x="180" y="150" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">corpus luteum</text>
-          </g>
-          <defs>
-            <marker id="ov-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e07a25"/></marker>
-          </defs>
-        </svg></DiagramViewport>
-
-        <!-- Anatomy: uterus with lining thickness -->
-        <DiagramViewport slot="anatomy" width={400} height={220} anatomy><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
-          <!-- Uterus outline -->
-          <path d="M150,30 Q105,45 100,110 Q103,160 115,185 Q150,205 185,185 Q197,160 200,110 Q195,45 150,30 Z" fill="rgba(217,96,95,.12)" stroke="#c44d4d" stroke-width="1.5"/>
-          <text x="150" y="210" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">uterus (cross-section)</text>
-
-          <!-- Lining (endometrium) — thickness varies by segment -->
-          <g data-segment="c-menses">
-            <path d="M150,45 Q120,58 116,110 Q119,150 128,172 Q150,186 172,172 Q181,150 184,110 Q180,58 150,45 Z" fill="#c24e4e" opacity=".4"/>
-            <path d="M150,58Q128,72 126,110Q128,145 137,164Q150,173 163,164Q172,145 174,110Q172,72 150,58Z" fill="var(--cream)" stroke="#a33438" stroke-width=".6"/>
-            <!-- shedding bits -->
-            <g fill="#c24e4e"><circle cx="140" cy="178" r="2"/><circle cx="158" cy="182" r="2"/></g>
-            <text x="245" y="110" font-size="12" font-family="monospace" fill="var(--text)">shedding</text>
-          </g>
-          <g data-segment="c-follicular">
-            <path d="M150,48 Q124,60 120,110 Q123,148 131,168 Q150,182 169,168 Q177,148 180,110 Q176,60 150,48 Z" fill="#c49a3a" opacity=".4"/>
-            <path d="M150,66Q135,80 134,110Q135,143 142,157Q150,165 158,157Q165,143 166,110Q165,80 150,66Z" fill="var(--cream)" stroke="#a33438" stroke-width=".6"/>
-            <text x="245" y="110" font-size="12" font-family="monospace" fill="var(--text)">rebuilding</text>
-          </g>
-          <g data-segment="c-ovulation">
-            <path d="M150,46 Q120,58 116,110 Q119,150 128,172 Q150,186 172,172 Q181,150 184,110 Q180,58 150,46 Z" fill="#e07a25" opacity=".4"/>
-            <path d="M150,72Q140,84 139,110Q140,140 145,153Q150,160 155,153Q160,140 161,110Q160,84 150,72Z" fill="var(--cream)" stroke="#a33438" stroke-width=".6"/>
-            <text x="245" y="110" font-size="12" font-family="monospace" fill="var(--text)">thick</text>
-          </g>
-          <g data-segment="c-luteal">
-            <path d="M150,44 Q116,57 112,110 Q115,152 125,174 Q150,188 175,174 Q185,152 188,110 Q184,57 150,44 Z" fill="#1a6b5a" opacity=".4"/>
-            <path d="M150,80Q145,90 145,110L147,148Q150,155 153,148L155,110Q155,90 150,80Z" fill="var(--cream)" stroke="#a33438" stroke-width=".6"/>
-            <text x="245" y="110" font-size="12" font-family="monospace" fill="var(--text)">thickest (ready)</text>
-          </g>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
+      <ReproductiveCycle />
     </div>
   </section>
 
@@ -247,7 +107,8 @@ const cycleSegments = [
   <section id="cycle">
     <div class="wrap">
       <SectionHeader chapter="04" tagline="A 28-Day Symphony" title="The Menstrual Cycle — Hormones" highlight="Hormones"
-        body="The same cycle, viewed through its four hormones. The chart above shows the anatomy; this shows the chemistry driving it." />
+ />
+      <FactTiles layout="stack" facts={[fact('Cycle length')]} />
       <Timeline
         title="A 28-day cycle (example)"
         caption="Hormones rise and fall in coordinated waves. Day 14 illustrates ovulation here; timing varies. Bands are schematic, not exact durations."
@@ -273,7 +134,7 @@ const cycleSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="05" tagline="The Conductor" title="The HPG Axis" highlight="HPG Axis"
-        body="Hypothalamus → Pituitary → Gonads usually uses negative feedback. Before ovulation, sustained high oestrogen switches to positive feedback, driving the LH surge." />
+         />
       <CycleDiagram
         title="Hormonal control of reproduction"
         caption="GnRH drives FSH + LH, then gonadal hormones. Feedback usually reduces upstream drive; sustained high oestrogen before ovulation instead stimulates the LH surge."
@@ -293,7 +154,8 @@ const cycleSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="06" tagline="The Sperm Factory" title="Spermatogenesis" highlight="Spermatogenesis"
-        body="Sperm production in the testes takes about 74 days; further maturation follows. ~100 million per day." />
+ />
+      <FactTiles layout="stack" facts={[fact('Sperm / day'),fact('Spermatogenesis')]} />
       <ComparisonGrid
         attributes={[
           { key:'chr', label:'Chromosomes' },
@@ -315,7 +177,8 @@ const cycleSegments = [
   <section id="fertilization">
     <div class="wrap">
       <SectionHeader chapter="07" tagline="Days 0–7" title="Fertilisation → Implantation" highlight="Implantation"
-        body="From sperm meeting egg to embryo embedding in the uterine wall — the first week of a new human life." />
+         />
+      <FactTiles layout="stack" facts={[fact('Chromosomes'),fact('Monthly fertility')]} />
       <Timeline
         title="The first week after fertilisation"
         caption="Roughly 7 days from fertilisation to implantation, about week 3 of pregnancy when counted from the last period. All happens before most people even know."
@@ -368,7 +231,8 @@ const cycleSegments = [
   <section id="pregnancy">
     <div class="wrap">
       <SectionHeader chapter="09" tagline="40 Weeks" title="Pregnancy Trimester Timeline" highlight="Pregnancy"
-        body="A typical pregnancy lasts ~40 weeks from the start of last period (~38 weeks from conception). Three trimesters mark major developmental milestones." />
+ />
+      <FactTiles layout="stack" facts={[fact('Pregnancy')]} />
       <Timeline
         title="40 weeks · Three trimesters"
         caption="Each trimester brings different changes for the fetus and the pregnant person."
@@ -385,15 +249,6 @@ const cycleSegments = [
           { name:'Lung maturity', color:'#1a6b5a', description:'~Week 37' },
         ]}
       />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <SectionHeader chapter="10" tagline="By the Numbers" title="Reproductive System, Measured" highlight="Measured" />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} />)}
-      </div>
     </div>
   </section>
 
@@ -429,33 +284,14 @@ const cycleSegments = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  :global(.system-reproductive .real-anatomy .diagram-canvas) { min-width:0; }
+  :global(.system-reproductive .reference-label-key) { display:block; margin-top:.8rem; font:400 14px/1.7 var(--sans); color:var(--text); }
+  :global(.system-reproductive .cd-svg text) { font-size:20px; fill:var(--text); }
+  .figure-note { margin-top:1rem; font-size:.9rem; line-height:1.7; }
+  .figure-note summary { cursor:pointer; min-height:44px; padding:.6rem 0; }
   .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
-
-  .dual-anatomy {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; margin-top:2rem;
-  }
-  @media(max-width:780px) { .dual-anatomy { grid-template-columns:minmax(0,1fr); } }
-  .anatomy-panel {
-    min-width:0; background:var(--cream2); border:1px solid var(--border);
-    border-radius:18px; padding:1.5rem;
-  }
-  .anatomy-panel h3 {
-    font-family:var(--serif); font-size:1.3rem;
-    color:var(--accent-text); margin-bottom:1rem;
-  }
-  .anatomy-panel svg { width:100%; height:auto; max-width:none; display:block; margin:0 auto; }
-
-  .path-title {
-    font-family:var(--serif); font-size:1.4rem; color:var(--accent-text);
-    margin:3rem 0 1.5rem;
-    padding-left:1rem; border-left:4px solid var(--accent);
-  }
-
   .contraception-types {
     background:var(--cream2); border:1px solid var(--border);
     border-radius:18px; padding:1.6rem; margin-top:1.5rem;
