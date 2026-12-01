@@ -53,3 +53,14 @@ node tests/ui-audit/run.mjs --base http://127.0.0.1:4323
 ```
 
 The new tests cover real invalid mapping/ID failures, shared/multiple regions, independent keyboard/playback order, separate tracks, all playback modes, reduced motion, and four wide locator views at 390px in both orientations. Fixture behavior is tested without enabling any future rollout page. The original digestive pilot test and general audit assertions are unchanged.
+
+## Batch 1 additions — urinary only
+
+The sections above record Step 0. Urinary now also consumes JourneyMap and ScaleLocator:
+
+- Optional JourneyMap `locator` renders a checked scale chain inside the figure; `labelMode="artwork"` uses permanent SVG labels while keeping named, numbered HTML controls. Both props default to the old rendering, so digestive stays unchanged.
+- `JourneyLegendItem.style` also accepts `dotted`, for secretion. Filtration is solid and reabsorption dashed; exchange paths remain fully visible when their station is inactive.
+- `urinaryNephronLocator` registers body → kidney → nephron. Enlargements say “Magnified”; no calibrated ratio is invented.
+- FactTiles accepts `layout="stack"` to put long values, units and complete qualifications above their descriptions in compact rows. The existing default layout is unchanged.
+- No stage-controller, SyncedDiagram or build-validator code changes. Urinary uses existing `play-once`, explicit playback order and many-region stations with UI IDs different from JSON step IDs.
+- `digestive-pilot.mjs` now checks urinary's replacement JourneyMap instead of requiring its removed SyncedDiagram. All nine remaining legacy routes retain the original checks; the suite passes 84 assertions. `urinary-batch.mjs` adds 106 checks, including full source preservation, geometry/style checks for static exchange arrows, all station controls, Play/Reset, reduced motion, touch, JavaScript off and anchors. Shared preparation still passes 21 checks; build-validator tests pass 13.

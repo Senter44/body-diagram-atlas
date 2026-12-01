@@ -1,5 +1,7 @@
 ---
 import type { JourneyStation, JourneyPlayback, JourneyLegendItem } from '../data/journey-map';
+import ScaleLocator from './ScaleLocator.astro';
+import type { ScaleLocatorSpec } from '../data/scale-locators';
 interface Props {
   id: string;
   title: string;
@@ -10,8 +12,11 @@ interface Props {
   playback: JourneyPlayback;
   initialStation?: string;
   cycleMs?: number;
+  locator?: ScaleLocatorSpec;
+  /** Artwork can carry its own labels while markers retain accessible names. */
+  labelMode?: 'overlay' | 'artwork';
 }
-const { id, title, caption, stations, legend, viewDescription, playback, initialStation = stations[0]?.id, cycleMs = 18000 } = Astro.props;
+const { id, title, caption, stations, legend, viewDescription, playback, initialStation = stations[0]?.id, cycleMs = 18000, locator, labelMode = 'overlay' } = Astro.props;
 if (new Set(stations.map(s => s.id)).size !== stations.length) throw new Error('JourneyMap station IDs must be unique across tracks');
 const tracks = playback.tracks ?? [];
 const config = {
@@ -26,6 +31,7 @@ const config = {
     <h3 id={`${id}-title`}>{title}</h3>
     <p class="jm-takeaway">{caption}</p>
   </figcaption>
+  {locator && <ScaleLocator locator={locator} />}
   <div class="jm-controls" hidden>
     {playback.mode !== 'select-only' && <button type="button" data-action="play" aria-label="Play journey" aria-pressed="false">
       <span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play journey</span>
@@ -50,7 +56,7 @@ const config = {
               aria-label={`${station.num}. ${station.name}: ${station.action}${station.track ? `, ${station.track}` : ''}`}>
               <span class="jm-number">{station.num}</span>
             </a>
-            <span class="jm-marker-label"><span>{station.name}</span><strong>{station.action}</strong></span>
+            {labelMode === 'overlay' && <span class="jm-marker-label"><span>{station.name}</span><strong>{station.action}</strong></span>}
             </div>
           ))}
         </div>

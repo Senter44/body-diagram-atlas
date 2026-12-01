@@ -50,3 +50,16 @@ node tests/ui-audit/compare.mjs --old http://127.0.0.1:4325 --new http://127.0.0
 The script writes all 24 counts, UI state snapshots, paired full-page and diagram PNGs, pixel-difference images and review crops to `tests/ui-audit/out/compare/` (gitignored). `summary.json` is the machine-readable record. Diagram pairs follow the audit's DOM order; labels and boxes remain in the report so additions or removals can be reviewed as structural changes.
 
 For later batches retain this table, archive each capture directory, and run the same counter and state helper against the Step 0 and batch builds. Compare widths separately. Do not substitute static HTML counts or counts from a different station, flashcard or disclosure state.
+
+## Batch 1 — urinary only, 2026-12-01
+
+Measured with the unchanged counter and the exact state helper above (`installInitialState` + `prepareCapture`). Initial station `arrive`, source-first flashcard, empty storage, closed disclosures, stopped playback, fonts/images settled. All eight facts remain visible. The other five complete station paragraphs remain available in their native Read more disclosures, including without JavaScript.
+
+| Width | Requested Step 0 reference | Live pre-batch 2771ede (4325) | Batch 1 (4323) | Saved vs Step 0 | Saved vs 2771ede |
+|---|---:|---:|---:|---:|---:|
+| 1440 px | 1,510 | 1,537 | **1,059** | 451 (29.9%) | 478 (31.1%) |
+| 390 px | 1,523 | 1,550 | **1,057** | 466 (30.6%) | 493 (31.8%) |
+
+The historical table is preserved. Its 1,510 / 1,523 values predate the approved content corrections; the current 2771ede baseline has 27 more visible words at each width. Do not attribute that intervening change to Batch 1. The urinary interaction suite and two historical comparison runs agree on the new counts.
+
+Evidence: `tests/ui-audit/out/urinary-batch/report.json`, `urinary-compare/summary.json` and `urinary-compare-repeat/summary.json` (ignored local artifacts). Full-page height changes from 14,090 to 10,015 px at 1440 px, and 20,104 to 14,469 px at 390 px. Only urinary has a substantive full-page difference; other route counts and heights remain identical. The reproductive phone **offscreen diagram crop** has a background-paint difference that persists on repeat (`urinary-reproductive-repeat/summary.json`). Its corresponding full page, inspected DOM/styles and direct visible-viewport capture match: the viewport has only the same 2 nav-icon pixels, maximum channel delta 1, as other unchanged pages. This bounds the anomaly to offscreen capture; the raw crop comparison is not claimed pixel-identical. See `urinary-reproductive-investigation/viewport-diff.json` and paired viewport PNGs.

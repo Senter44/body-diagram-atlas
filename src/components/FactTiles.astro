@@ -1,9 +1,9 @@
 ---
 import type { Props as Fact } from './FactCard.astro';
-interface Props { facts: Fact[] }
-const { facts } = Astro.props;
+interface Props { facts: Fact[]; layout?: 'row' | 'stack' }
+const { facts, layout } = Astro.props;
 ---
-<div class="digestive-fact-tiles">
+<div class="digestive-fact-tiles" data-layout={layout}>
   {facts.map(fact => <article class="df-tile">
     <div class="df-number"><h3>{fact.label}</h3><strong>{fact.value}</strong></div>
     <div><p>{fact.description}</p>{fact.source && <p class="df-source">{fact.sourceUrl
@@ -19,5 +19,9 @@ const { facts } = Astro.props;
   .df-tile p { font-size:.9rem; line-height:1.6; }
   .df-source { margin-top:.5rem; }
   .df-source a { color:var(--accent-text); text-underline-offset:3px; }
+  [data-layout="stack"] { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+  [data-layout="stack"] .df-tile { display:block; }
+  [data-layout="stack"] .df-number { margin-bottom:.75rem; }
+  [data-layout="stack"] .df-number strong { white-space:normal; overflow-wrap:anywhere; }
   @media(max-width:480px) { .df-tile { align-items:flex-start; gap:1rem; padding:1rem; } .df-number { min-width:80px; } .df-source { overflow-wrap:anywhere; } }
 </style>
