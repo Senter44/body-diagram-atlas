@@ -1,0 +1,64 @@
+---
+import SyncedDiagram from './SyncedDiagram.astro';
+import StepTrace from './StepTrace.astro';
+const lymphSegments = [
+  { id:'l-leak', label:'Fluid leaks from blood', description:'Blood capillaries leak ~3 L of plasma into the tissues every day. This excess fluid must be returned — that is the lymphatic system\'s core job.', duration:'Continuous', color:'#c24e4e' },
+  { id:'l-capillary', label:'Enters lymphatic capillaries', description:'Tiny one-way lymphatic capillaries collect the fluid (now called lymph). Flap-like cell junctions let fluid in but not out.', duration:'—', color:'#3eac8f' },
+  { id:'l-node', label:'Filtered at a lymph node', description:'Lymph passes through a node, where immune cells scan it for pathogens. This is where infections are detected and fought.', duration:'—', color:'#2a8a72' },
+  { id:'l-vessel', label:'Pumped up larger vessels', description:'No central pump — lymph is squeezed upward by muscle movement and breathing, with one-way valves preventing backflow.', duration:'—', color:'#1a6b5a' },
+  { id:'l-return', label:'Returns to the bloodstream', description:'Lymph empties back into veins near the heart (subclavian veins), completing the loop. Fluid balance restored.', duration:'—', color:'#3b4d8a' },
+];
+---
+<SyncedDiagram mode="regions"
+  title="The lymphatic loop"
+  caption="Unlike blood, lymph flows in only one direction — from tissues back toward the heart — driven by your own muscle movement."
+  segments={lymphSegments}
+  cycleMs={6000}
+  traceLabel="THE FIVE STEPS"
+  anatomyLabel="WHERE IT HAPPENS IN A LIMB"
+  playLabel="Play lymph flow"
+  hint="Select a stage to see its mechanism."
+>
+  <StepTrace slot="trace" note="tissue → node → bloodstream"
+    steps={[
+      { id:'l-leak', color:'#c24e4e', label:'Leak' },
+      { id:'l-capillary', color:'#3eac8f', label:'Capillary' },
+      { id:'l-node', color:'#2a8a72', label:'Node' },
+      { id:'l-vessel', color:'#1a6b5a', label:'Vessels' },
+      { id:'l-return', color:'#3b4d8a', label:'To blood' },
+    ]}
+  />
+
+  <svg slot="anatomy" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+    <!-- Leg/limb outline -->
+    <path d="M80,20 Q70,100 75,180 Q78,250 95,300 L130,300 Q145,250 148,180 Q150,100 140,20 Z" fill="#f0e8d8" stroke="#d4c4a8" stroke-width="1.5"/>
+
+    <!-- Fluid enters low in this schematic limb, then travels toward the vein. -->
+    <g data-segment="l-leak">
+      <path d="M95,278 Q110,283 125,278" stroke="#c24e4e" stroke-width="3" fill="none"/>
+      <g fill="#c24e4e"><circle cx="100" cy="267" r="2"/><circle cx="110" cy="263" r="2"/><circle cx="120" cy="267" r="2"/></g>
+      <text x="155" y="282" font-size="17" font-family="sans-serif" style="fill:var(--text)">plasma leaks</text>
+    </g>
+    <g data-segment="l-capillary">
+      <path d="M110,255 V194" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M104,224 L110,218 L116,224" stroke="#1a6b5a" stroke-width="1.5" fill="none"/>
+      <text x="150" y="232" font-size="17" font-family="sans-serif" style="fill:var(--text)">lymph capillary</text>
+    </g>
+    <g data-segment="l-node">
+      <ellipse cx="110" cy="180" rx="18" ry="14" fill="#2a8a72" opacity=".55" stroke="#1f6b58" stroke-width="1.5"/>
+      <path d="M98,180 Q110,173 122,180 M98,183 Q110,176 122,183" stroke="#1f6b58" stroke-width=".8" fill="none"/>
+      <text x="150" y="184" font-size="17" font-family="sans-serif" style="fill:var(--text)">lymph node</text>
+    </g>
+    <g data-segment="l-vessel">
+      <path d="M110,166 V60" stroke="#1a6b5a" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#0f4a3d" stroke-width="1.5" fill="none"><path d="M104,130 L110,124 L116,130"/><path d="M104,100 L110,94 L116,100"/></g>
+      <text x="150" y="118" font-size="17" font-family="sans-serif" style="fill:var(--text)">valves (one-way)</text>
+    </g>
+    <g data-segment="l-return">
+      <ellipse cx="110" cy="50" rx="16" ry="10" fill="#3b4d8a" opacity=".5" stroke="#2d3d7a" stroke-width="1.5"/>
+      <text x="150" y="54" font-size="17" font-family="sans-serif" style="fill:var(--text)">to vein</text>
+    </g>
+  </svg>
+</SyncedDiagram>
+
+<style>svg { max-width:360px; }</style>

@@ -1,0 +1,56 @@
+---
+import SyncedDiagram from './SyncedDiagram.astro';
+const cycleSegments = [
+  { id:'c-menses', label:'Menstruation (days 1–5)', description:'With no pregnancy, progesterone falls and the thickened uterine lining sheds as the period. This overlaps the early ovarian follicular phase, which starts on day 1.', duration:'Days 1–5', color:'#c24e4e' },
+  { id:'c-follicular', label:'Late follicular (days 6–13)', description:'FSH matures a follicle; rising oestrogen rebuilds and thickens the uterine lining, preparing a nest.', duration:'Days 6–13', color:'#c49a3a' },
+  { id:'c-ovulation', label:'Ovulation (day ~14)', description:'Sustained high oestrogen drives an LH surge that bursts the follicle and releases the egg into the fallopian tube. The egg lives about 24 hours; sperm survival extends the fertile window to days before ovulation.', duration:'~Day 14', color:'#e07a25' },
+  { id:'c-luteal', label:'Luteal phase (days 15–28)', description:'The emptied follicle becomes the corpus luteum, pumping out progesterone to maintain the lining in case of pregnancy.', duration:'Days 15–28', color:'#1a6b5a' },
+];
+---
+<SyncedDiagram mode="states" stateTrace
+  title="Example: 28-day ovulatory cycle"
+  caption="An illustrative ovulatory cycle: the follicle grows → ovulates → becomes the corpus luteum as the uterine lining changes. Actual timing varies."
+  segments={cycleSegments}
+  cycleMs={6000}
+  traceLabel="OVARY — FOLLICLE STAGE"
+  anatomyLabel="UTERUS — LINING THICKNESS"
+  playLabel="Play cycle"
+  hint="Select a stage to see its mechanism."
+>
+
+  <svg slot="trace" viewBox="0 0 300 310" xmlns="http://www.w3.org/2000/svg" aria-label="Ovary, changing follicle state">
+    <ellipse cx="150" cy="135" rx="105" ry="80" fill="#f5e4e1" stroke="#a34449" stroke-width="2"/>
+    <g data-segment="c-menses"><circle cx="150" cy="130" r="10" fill="#c24e4e"/><text x="80" y="32">New follicle</text></g>
+    <g data-segment="c-follicular"><circle cx="150" cy="130" r="25" fill="#d9b15d" stroke="#a47e1e" stroke-width="2"/><circle cx="150" cy="130" r="8" fill="#fff"/><text x="90" y="32">Maturing</text></g>
+    <g data-segment="c-ovulation"><circle cx="180" cy="140" r="24" fill="none" stroke="#b56622" stroke-width="3" stroke-dasharray="5 4"/><circle cx="267" cy="95" r="9" fill="#b56622"/><path d="M206 125L255 102" fill="none" stroke="#b56622" stroke-width="3" marker-end="url(#cycle-egg)"/><text x="145" y="32">Egg released</text></g>
+    <g data-segment="c-luteal"><circle cx="150" cy="135" r="28" fill="#81ad98" stroke="#1a6b5a" stroke-width="2"/><text x="70" y="32">Corpus luteum</text></g>
+    <text x="150" y="260" text-anchor="middle">Ovary · schematic</text>
+    <defs><marker id="cycle-egg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#b56622"/></marker></defs>
+  </svg>
+  <svg slot="anatomy" viewBox="0 0 300 310" xmlns="http://www.w3.org/2000/svg" aria-label="Uterine lining changes during the cycle">
+    <path d="M110 50Q65 65 60 130Q63 180 75 205Q110 225 145 205Q157 180 160 130Q155 65 110 50Z" fill="#f5e4e1" stroke="#a34449" stroke-width="2"/>
+    <g data-segment="c-menses">
+      <path d="M110 65Q80 78 76 130Q79 170 88 192Q110 206 132 192Q141 170 144 130Q140 78 110 65Z" fill="#c24e4e" opacity=".4"/>
+      <path d="M110 78Q88 92 86 130Q88 165 97 184Q110 193 123 184Q132 165 134 130Q132 92 110 78Z" fill="#faf6ee"/>
+      <circle cx="100" cy="207" r="3" fill="#c24e4e"/><circle cx="118" cy="210" r="3" fill="#c24e4e"/><text x="180" y="120">Shedding</text>
+    </g>
+    <g data-segment="c-follicular">
+      <path d="M110 68Q84 80 80 130Q83 168 91 188Q110 202 129 188Q137 168 140 130Q136 80 110 68Z" fill="#c49a3a" opacity=".6"/>
+      <path d="M110 86Q95 100 94 130Q95 163 102 177Q110 185 118 177Q125 163 126 130Q125 100 110 86Z" fill="#faf6ee"/><text x="180" y="120">Rebuilding</text>
+    </g>
+    <g data-segment="c-ovulation">
+      <path d="M110 66Q80 78 76 130Q79 170 88 192Q110 206 132 192Q141 170 144 130Q140 78 110 66Z" fill="#e07a25" opacity=".5"/>
+      <path d="M110 92Q100 104 99 130Q100 160 105 173Q110 180 115 173Q120 160 121 130Q120 104 110 92Z" fill="#faf6ee"/><text x="180" y="120">Thick</text>
+    </g>
+    <g data-segment="c-luteal">
+      <path d="M110 64Q76 77 72 130Q75 172 85 194Q110 208 135 194Q145 172 148 130Q144 77 110 64Z" fill="#1a6b5a" opacity=".5"/>
+      <path d="M110 100Q105 110 105 130L107 168Q110 175 113 168L115 130Q115 110 110 100Z" fill="#faf6ee"/><text x="180" y="120">Thickest</text><text x="180" y="147">(ready)</text>
+    </g>
+    <text x="150" y="260" text-anchor="middle">Uterus · cross-section</text>
+  </svg>
+</SyncedDiagram>
+<noscript><style is:inline>.system-reproductive #how svg > [data-segment]:not([data-segment="c-menses"]) { display:none; }</style></noscript>
+<style>
+  svg { max-width:360px; }
+  text { font:18px var(--sans); fill:var(--text); }
+</style>

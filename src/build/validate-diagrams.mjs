@@ -54,8 +54,21 @@ export function validateJourney(config, regions, steps, page, figure, mechanisms
     if (!track.id || !track.label || trackIds.has(track.id)) error('track IDs must be unique and tracks need labels');
     trackIds.add(track.id); checkOrder(track.order, `track "${track.id}"`);
     if (track.order.some(id => stages.find(stage => stage.id === id).track !== track.id)) error(`track "${track.id}" includes a station from another track`);
+    const members = stages.filter(stage => stage.track === track.id);
+    if (track.order.length !== members.length || new Set(track.order).size !== members.length) error(`track "${track.id}" must include each member exactly once`);
   }
   for (const station of stages) if (station.track && !trackIds.has(station.track)) error(`station "${station.id}" references undefined track "${station.track}"`);
+  if (trackIds.size && stages.some(stage => !stage.track)) error('independent tracks require membership for every station');
+  if (config.timeAxis) {
+    if (trackIds.size || playback.branches?.length) error('time bands cannot share an axis with independent tracks or branches');
+    if (['label','startLabel','endLabel'].some(key => typeof config.timeAxis[key] !== 'string' || !config.timeAxis[key].trim())) error('timeAxis needs labelled units and endpoints');
+    for (const station of stages) {
+      const band = station.timeBand;
+      if (!band || !Number.isFinite(band.start) || !Number.isFinite(band.end) || band.start < 0 || band.end > 100 || band.start >= band.end) error(`station "${station.id}" has an invalid schematic time band`);
+      if (typeof station.location !== 'string' || !station.location.trim()) error(`station "${station.id}" needs a location`);
+    }
+    if (!stages.some((a, i) => stages.slice(i + 1).some(b => Math.max(a.timeBand.start,b.timeBand.start) < Math.min(a.timeBand.end,b.timeBand.end)))) error('time bands must overlap');
+  } else if (stages.some(stage => stage.timeBand)) error('time bands require a timeAxis');
   if (playback.branches !== undefined) {
     if (!Array.isArray(playback.branches) || playback.branches.length < 2) error('branching requires at least two paths');
     if (playback.tracks?.length || stages.some(stage => stage.track)) error('branches and independent tracks cannot be combined');
@@ -93,6 +106,17 @@ export function prepareDiagramHtml(html, page, jsonSteps = []) {
       .map(node => attr(node, 'data-mechanism-id')).filter(Boolean));
     const scaleViews = new Set(all(figure).map(node => attr(node, 'data-scale-view')).filter(Boolean));
     mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id'), mechanisms, scaleViews));
+    if (config.timeAxis) {
+      const bands = all(figure).filter(node => attr(node, 'data-time-band') !== undefined);
+      if (bands.length !== config.stages.length || config.stages.some(stage => {
+        const matches = bands.filter(node => attr(node, 'data-time-band') === stage.id);
+        return matches.length !== 1 || Number(attr(matches[0], 'data-start')) !== stage.timeBand.start || Number(attr(matches[0], 'data-end')) !== stage.timeBand.end;
+      })) fail(page, `JourneyMap "${attr(figure, 'id')}": rendered time bands must match every configured interval`);
+    }
+    if (config.artworkTracks) {
+      const tracks = all(figure).map(node => attr(node, 'data-track-artwork')).filter(Boolean);
+      if (!config.playback.tracks?.length || tracks.length !== config.playback.tracks.length || config.playback.tracks.some(track => tracks.filter(id => id === track.id).length !== 1)) fail(page, 'independent track artwork must match every configured track');
+    }
   }
   if (figures.length) {
     for (const step of jsonSteps) {

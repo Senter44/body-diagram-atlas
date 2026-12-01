@@ -1,0 +1,107 @@
+---
+interface Props { track:'female'|'male' }
+const {track}=Astro.props;
+const id=`reproductive-${track}`;
+---
+<svg class="reproductive-route" data-anatomy-track={track} viewBox={track==='female'?'0 0 320 680':'0 0 320 850'} xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>{track==='female'?'Female organs and egg / early embryo transport':'Male sperm transport in side view'}</title>
+  <desc id={`${id}-desc`}>{track==='female'
+    ? 'Paired ovaries lie near the open fimbriae of the tubes. The transport arrow follows a tube into the uterus and ends there. The cervix connects the uterus to the vagina. Sperm enter and menstrual fluid leaves through the vagina and cervix; these organ stations are not an onward egg route. Implantation is possible only after fertilisation.'
+    : 'Testicular sperm production takes about 74 days. Sperm then mature in the epididymis, pass through the vas deferens behind the bladder and through the ejaculatory duct into the urethra. Seminal vesicles, prostate and bulbourethral glands add fluid. This track has no connection or shared timing with the female panel.'}</desc>
+  <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#784783" /></marker></defs>
+  {track==='female' ? <>
+    <g class="organs" fill="#efd5d2" stroke="#a34449" stroke-width="2">
+      <path data-anatomy="uterus" data-region="uterine-body" d="M180 160C150 158 140 178 142 210Q150 260 168 285V310H192V285Q210 260 218 210C220 178 210 158 180 160Z"/>
+      <path data-anatomy="endometrium" d="M180 177Q154 177 155 210L180 275L205 210Q206 177 180 177Z" fill="#dca8a5" stroke="none"/>
+      <g data-region="tubes" fill="none" stroke-width="7">
+        <path data-anatomy="left-tube" d="M144 185Q126 135 99 160L95 174"/>
+        <path data-anatomy="right-tube" d="M216 185Q243 135 268 160L273 174"/>
+      </g>
+      <g data-anatomy="fimbriae" fill="none" stroke-width="2">
+        <path d="M95 172L82 189M95 172L92 191M95 172L101 188M273 172L265 189M273 172L278 191M273 172L287 188"/>
+      </g>
+      <g data-region="ovaries"><ellipse cx="90" cy="213" rx="12" ry="17"/><ellipse cx="280" cy="213" rx="12" ry="17"/></g>
+      <g data-region="lower-tract">
+        <path data-anatomy="vagina" d="M168 330L166 420H194L192 330"/>
+        <rect data-anatomy="cervix" x="168" y="302" width="24" height="28" rx="7" fill="#dca8a5"/>
+      </g>
+    </g>
+    <path data-flow="egg-or-embryo" data-from="fimbriae" data-to="uterus" d="M95 183Q102 147 122 164Q140 180 155 208L180 240" fill="none" stroke="#784783" stroke-width="3" marker-end={`url(#${id}-arrow)`}/>
+    <g class="leaders">
+      <path data-label-for="tubes" d="M174 119L150 164"/>
+      <path data-label-for="fimbriae" d="M82 158L91 174"/>
+      <path data-label-for="ovaries" d="M65 249L83 232"/>
+      <path data-label-for="uterine-body" d="M121 308L155 259"/>
+      <path data-label-for="endometrium" d="M215 264L203 246"/>
+      <path data-label-for="cervix" d="M121 380L166 319"/>
+      <path data-label-for="vagina" d="M122 432L164 404"/>
+    </g>
+    <g class="labels">
+      <text x="10" y="28">Front view · schematic</text>
+      <text x="58" y="85">Fallopian tube</text><text x="58" y="110">~10 cm</text>
+      <text x="10" y="153">Fimbriae</text><text x="10" y="255">Ovary</text>
+      <text x="58" y="314">Uterus</text><text x="215" y="290">Lining</text>
+      <text x="58" y="386">Cervix</text><text x="58" y="445">Vagina</text>
+      <text x="10" y="501" font-weight="700">Egg / early embryo transport</text>
+      <text x="10" y="528">Fimbriae → tube → uterus</text>
+      <text x="10" y="571">If fertilised: possible</text><text x="10" y="598">implantation in the lining</text>
+      <text x="10" y="641">Sperm in · menstrual fluid out</text>
+      <text x="10" y="667">Through vagina + cervix</text>
+    </g>
+  </> : <>
+    <g class="organs" fill="#efddd1" stroke="#a34449" stroke-width="2">
+      <path data-anatomy="scrotum" d="M80 540Q60 590 70 640Q111 670 154 636Q174 590 150 543" fill="#efe6dc" stroke="#86715d"/>
+      <ellipse data-anatomy="testis" data-region="testicular-tissue" cx="110" cy="585" rx="25" ry="34"/>
+      <path data-anatomy="epididymis" data-region="epididymal-duct" d="M122 551Q147 552 145 574Q153 600 126 619L122 611Q140 591 136 574Q140 561 122 559Z" fill="#d8b6aa"/>
+      <ellipse data-anatomy="bladder" cx="125" cy="215" rx="37" ry="33" fill="#f0dfb4" stroke="#987038"/>
+      <g data-region="accessory-glands">
+        <path data-anatomy="seminal-vesicle" d="M177 231Q192 219 193 233Q203 245 188 255L173 253Z"/>
+        <path data-anatomy="seminal-duct" d="M179 251L144 286" fill="none" stroke-width="3"/>
+        <ellipse data-anatomy="prostate" cx="140" cy="296" rx="25" ry="20"/>
+        <circle data-anatomy="bulbourethral" cx="176" cy="336" r="7"/>
+        <path data-anatomy="bulbourethral-duct" d="M173 341L150 348" fill="none" stroke-width="3"/>
+      </g>
+      <g data-region="deferens" fill="none" stroke-width="4">
+        <path data-anatomy="vas-deferens" d="M126 619Q167 570 168 535L190 380Q193 285 192 235V157Q190 132 160 132Q124 132 124 165"/>
+        <path data-anatomy="behind-bladder" d="M124 165Q116 198 165 236V263L144 286" stroke-dasharray="5 4"/>
+      </g>
+      <path data-anatomy="penis" d="M140 320Q165 356 127 366L39 366Q27 355 39 348L107 350" fill="#efddd1" stroke-width="9"/>
+      <path data-anatomy="urethra" data-region="urethral-lumen" d="M125 248L140 320Q165 356 127 356L39 356" fill="none" stroke="#9c5925" stroke-width="3"/>
+    </g>
+    <g fill="none" stroke="#784783" stroke-width="3" marker-end={`url(#${id}-arrow)`}>
+      <path data-flow="sperm" data-from="testis" data-to="epididymis" d="M110 580Q110 557 134 559"/>
+      <path data-flow="sperm" data-from="epididymis" data-to="vas" d="M138 602Q162 572 168 535L174 480"/>
+      <path data-flow="sperm" data-from="vas" data-to="ejaculatory-duct" d="M192 200V157Q190 132 160 132"/>
+      <path data-flow="sperm" data-from="ejaculatory-duct" data-to="urethra" d="M165 263L144 286L140 313"/>
+      <path data-flow="sperm" data-from="urethra" data-to="exit" d="M121 356H43"/>
+    </g>
+    <g class="leaders">
+      <path data-label-for="bladder" d="M205 100L147 184"/>
+      <path data-label-for="deferens" d="M175 119L187 142"/>
+      <path data-label-for="seminal-vesicle" d="M202 239H198"/>
+      <path data-label-for="prostate" d="M203 299H167"/>
+      <path data-label-for="bulbourethral" d="M203 346L185 339"/>
+      <path data-label-for="urethra" d="M104 403L84 369"/>
+      <path data-label-for="epididymis" d="M203 520L149 565"/>
+      <path data-label-for="testis" d="M203 608L137 590"/>
+    </g>
+    <g class="labels">
+      <text x="10" y="28">Side view · schematic</text><text x="205" y="90">Bladder</text>
+      <text x="58" y="113">Vas deferens</text><text x="58" y="302">Glands</text>
+      <text x="205" y="226">Seminal</text><text x="205" y="251">vesicle</text>
+      <text x="205" y="306">Prostate</text>
+      <text x="205" y="358">Bulbo-</text><text x="205" y="383">urethral</text><text x="205" y="408">gland</text>
+      <text x="58" y="426">Urethra</text>
+      <text x="205" y="514">Epididymis</text><text x="205" y="615">Testis</text>
+      <text x="10" y="714" data-duration-at="testes" font-weight="700">Testes: ~74 days</text><text x="10" y="741">Spermatogenesis</text>
+      <text x="10" y="783">Then: epididymal maturation</text>
+      <text x="10" y="822">Dashed duct: behind bladder</text>
+    </g>
+  </>}
+</svg>
+<style>
+  .reproductive-route .labels { font:17px var(--sans); fill:var(--text); }
+  .leaders { fill:none; stroke:#786a5c; stroke-width:1.2; }
+  .reproductive-route [data-region] { opacity:.75; }
+  .reproductive-route [data-region].is-active { opacity:1; }
+</style>

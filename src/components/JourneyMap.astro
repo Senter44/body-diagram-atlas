@@ -1,5 +1,5 @@
 ---
-import type { JourneyStation, JourneyPlayback, JourneyLegendItem } from '../data/journey-map';
+import type { JourneyStation, JourneyPlayback, JourneyLegendItem, JourneyTimeAxis } from '../data/journey-map';
 import ScaleLocator from './ScaleLocator.astro';
 import type { ScaleLocatorSpec } from '../data/scale-locators';
 interface Props {
@@ -15,10 +15,14 @@ interface Props {
   locator?: ScaleLocatorSpec;
   /** Artwork can carry its own labels while markers retain accessible names. */
   labelMode?: 'overlay' | 'artwork';
+  timeAxis?: JourneyTimeAxis;
+  /** A named artwork slot per independent track; panels stay readable together. */
+  artworkTracks?: boolean;
 }
-const { id, title, caption, stations, legend, viewDescription, playback, initialStation = stations[0]?.id, cycleMs = 18000, locator, labelMode = 'overlay' } = Astro.props;
+const { id, title, caption, stations, legend, viewDescription, playback, initialStation = stations[0]?.id, cycleMs = 18000, locator, labelMode = 'overlay', timeAxis, artworkTracks } = Astro.props;
 if (new Set(stations.map(s => s.id)).size !== stations.length) throw new Error('JourneyMap station IDs must be unique across tracks');
 const tracks = playback.tracks ?? [];
+const trackArtwork = artworkTracks ? await Promise.all(tracks.map(track => Astro.slots.render(track.id))) : [];
 const branches = playback.branches ?? [];
 const connectedScales = stations.some(s => s.scaleId !== undefined);
 if (connectedScales && (!locator || stations.some(s => !locator.steps.some(view => view.id === s.scaleId)))) {
@@ -27,9 +31,9 @@ if (connectedScales && (!locator || stations.some(s => !locator.steps.some(view 
 const scale = (station: JourneyStation) => locator?.steps.find(view => view.id === station.scaleId);
 const config = {
   stages: stations.map(s => ({ id: s.id, stepIds: s.stepIds, mechanismId: s.mechanismId, regions: s.regions,
-    scaleId: s.scaleId, label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '' })),
+    scaleId: s.scaleId, label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '', timeBand:s.timeBand, location:s.location })),
   scaleViews: connectedScales ? locator!.steps.map(view => view.id) : undefined,
-  cycleMs, initialStation, playback,
+  cycleMs, initialStation, playback, timeAxis, artworkTracks,
 };
 ---
 
@@ -55,11 +59,24 @@ const config = {
   </div>
   <p class="jm-timing" data-playback-note hidden>Step timing is illustrative, not real duration.</p>
   <p class="jm-status" data-stage-status role="status" aria-live="polite" aria-atomic="true"></p>
-  <div class="jm-layout">
+  <div class="jm-layout" data-independent-tracks={artworkTracks || undefined}>
     <div class="jm-anatomy">
-      <div class="jm-map">
+      {artworkTracks ? <div class="jm-track-maps">
+        {tracks.map((track,index) => <div class="jm-track-art" data-track-artwork={track.id}>
+          <h4>{track.label}</h4>
+          <div class="jm-map">
+            <Fragment set:html={trackArtwork[index]} />
+            <div class="jm-stations" aria-label={track.label}>
+              {stations.filter(station => station.track === track.id).map(station => <div class="jm-station" style={`--x:${station.x}%;--y:${station.y}%`}>
+                <a id={`${id}-marker-${station.id}`} class="jm-marker" href={`#${id}-panel-${station.id}`} data-segment={station.id}
+                  aria-label={`${station.num}. ${station.name}: ${station.action}, ${track.label}`}><span class="jm-number">{station.num}</span></a>
+              </div>)}
+            </div>
+          </div>
+        </div>)}
+      </div> : <div class="jm-map">
         <slot />
-        <div class="jm-stations" aria-label="Journey stations">
+        {!timeAxis && <div class="jm-stations" aria-label="Journey stations">
           {stations.map(station => (
             <div class={`jm-station jm-label-${station.labelSide ?? 'right'}`} style={`--x:${station.x}%;--y:${station.y}%;--label-x:${station.labelX}%;--label-y:${station.labelY ?? station.y}%`}>
             <a id={`${id}-marker-${station.id}`} class="jm-marker"
@@ -71,9 +88,9 @@ const config = {
             {labelMode === 'overlay' && <span class="jm-marker-label"><span>{station.name}</span><strong>{station.action}</strong></span>}
             </div>
           ))}
-        </div>
-      </div>
-      <ul class="jm-key" aria-label={playback.mode === 'select-only' ? 'Selection key' : 'Arrow key'}>
+        </div>}
+      </div>}
+      <ul class="jm-key" aria-label={timeAxis ? 'Time band key' : playback.mode === 'select-only' ? 'Selection key' : 'Arrow key'}>
         {legend.map(item => <li><span class="jm-key-line" data-end={item.end} aria-hidden="true"
           style={`border-color:${item.color};border-top-style:${item.style ?? 'solid'};border-top-width:${item.width ?? 3}px`}></span>{item.label}</li>)}
       </ul>
@@ -84,7 +101,7 @@ const config = {
         <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id} data-station-kind={station.kind} data-mechanism-id={station.mechanismId}>
           {station.kind && <p class="jm-kind">{station.kind === 'layer' ? 'Depth layer' : 'Structure within the layers'}</p>}
           {station.scaleId && <a class="jm-scale" href={`#${id}-scale-${station.scaleId}`}>Scale: {scale(station)!.label}</a>}
-          {station.track && <p class="jm-track">{station.track}</p>}
+          {station.track && <p class="jm-track">{tracks.find(track => track.id === station.track)?.label ?? station.track}</p>}
           <div class="jm-panel-heading"><span class="jm-panel-num" aria-hidden="true">{station.num}</span><h4>{station.title}</h4></div>
           <p class="jm-mechanism">{station.mechanism}</p>
           {station.info.length > 0 && <dl class="jm-stats">
@@ -120,6 +137,14 @@ const config = {
   .jm-branches { display:flex; gap:.5rem; flex-wrap:wrap; width:100%; }
   .jm-branches button[aria-pressed="true"] { color:var(--cream); background:var(--accent-text); }
   .jm-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+  .jm-layout[data-independent-tracks] { grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); }
+  .jm-track-maps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  .jm-track-art { min-width:0; }
+  .jm-track-art .jm-map { max-width:300px; }
+  .jm-track-art h4 { font:700 1.05rem/1.5 var(--sans); min-height:3.2em; margin-bottom:1rem; }
+  @media(max-width:1100px) { .jm-layout[data-independent-tracks] { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:600px) { .jm-track-maps { grid-template-columns:minmax(0,1fr); gap:2rem; } .jm-track-art h4 { min-height:0; } }
+  @media(max-width:480px) { .jm-track-art .jm-map { max-width:280px; } }
   .jm-anatomy { min-width:0; }
   .jm-map { position:relative; width:100%; max-width:500px; margin-inline:auto; }
   .jm-map :global(svg) { display:block; width:100%; height:auto; }
