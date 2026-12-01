@@ -19,8 +19,9 @@ interface Props {
 const { id, title, caption, stations, legend, viewDescription, playback, initialStation = stations[0]?.id, cycleMs = 18000, locator, labelMode = 'overlay' } = Astro.props;
 if (new Set(stations.map(s => s.id)).size !== stations.length) throw new Error('JourneyMap station IDs must be unique across tracks');
 const tracks = playback.tracks ?? [];
+const branches = playback.branches ?? [];
 const config = {
-  stages: stations.map(s => ({ id: s.id, stepIds: s.stepIds, regions: s.regions,
+  stages: stations.map(s => ({ id: s.id, stepIds: s.stepIds, mechanismId: s.mechanismId, regions: s.regions,
     label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '' })),
   cycleMs, initialStation, playback,
 };
@@ -40,6 +41,9 @@ const config = {
     <span class="jm-hint"><span aria-hidden="true">⌨</span> Select a station · arrow keys to move</span>
     {tracks.length > 1 && <div class="jm-tracks" role="group" aria-label="Journey tracks">
       {tracks.map(track => <button type="button" data-track-select={track.id} aria-pressed="false">{track.label}</button>)}
+    </div>}
+    {branches.length > 1 && <div class="jm-branches" role="group" aria-label="Choose a pathway">
+      {branches.map(branch => <button type="button" data-branch-select={branch.id} aria-pressed="false">{branch.label}</button>)}
     </div>}
   </div>
   <p class="jm-timing" data-playback-note hidden>Step timing is illustrative, not real duration.</p>
@@ -69,13 +73,14 @@ const config = {
     </div>
     <div class="jm-panels">
       {stations.map(station => (
-        <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id}>
+        <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id} data-mechanism-id={station.mechanismId}>
           {station.track && <p class="jm-track">{station.track}</p>}
           <div class="jm-panel-heading"><span class="jm-panel-num" aria-hidden="true">{station.num}</span><h4>{station.title}</h4></div>
           <p class="jm-mechanism">{station.mechanism}</p>
-          <dl class="jm-stats">
+          {station.info.length > 0 && <dl class="jm-stats">
             {station.info.map(stat => <div><dt>{stat.label}</dt><dd class:list={{ 'jm-stat-words': stat.value.length > 13 }}>{stat.value}</dd></div>)}
-          </dl>
+          </dl>}
+          {station.references?.map(ref => <p class="jm-reference">{ref.note && <span>{ref.note} </span>}{ref.url ? <a href={ref.url} target="_blank" rel="noopener noreferrer">{ref.label}</a> : ref.label}</p>)}
           <ul class="jm-tags" aria-label="Key terms">{station.tags.map(tag => <li>{tag}</li>)}</ul>
           <ul class="jm-facts">{station.labels.map(label => <li>{label}</li>)}</ul>
           <details><summary>Read more</summary><p set:html={station.body}></p></details>
@@ -101,6 +106,8 @@ const config = {
   .jm-hint { font-size:.875rem; color:var(--muted); margin-left:.2rem; }
   .jm-timing { font-size:.8rem; color:var(--muted); margin:-.5rem 0 1rem; }
   .jm-tracks { display:flex; gap:.5rem; flex-wrap:wrap; width:100%; }
+  .jm-branches { display:flex; gap:.5rem; flex-wrap:wrap; width:100%; }
+  .jm-branches button[aria-pressed="true"] { color:var(--cream); background:var(--accent-text); }
   .jm-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
   .jm-anatomy { min-width:0; }
   .jm-map { position:relative; width:100%; max-width:500px; margin-inline:auto; }
@@ -137,6 +144,8 @@ const config = {
   .jm-panel summary { cursor:pointer; padding:.5rem 0; color:var(--accent-text); font-size:.9rem; min-height:44px; }
   .jm-panel details p { font-size:1rem; line-height:1.7; margin:.5rem 0; }
   .jm-track { font-size:.875rem; color:var(--muted); margin-bottom:.5rem; }
+  .jm-reference { font-size:.875rem; line-height:1.6; margin-top:.75rem; }
+  .jm-reference a { color:var(--accent-text); text-underline-offset:3px; }
   .jm-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
   @media(max-width:800px) { .jm-layout { grid-template-columns:minmax(0,1fr); } }
   @media(max-width:480px) {

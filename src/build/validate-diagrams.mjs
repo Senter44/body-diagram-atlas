@@ -8,7 +8,7 @@ const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value
 const all = node => [node, ...(node.childNodes ?? []).flatMap(all)];
 const fail = (page, message) => { throw new Error(`[diagram validation] ${page}: ${message}`); };
 
-export function validateJourney(config, regions, steps, page, figure) {
+export function validateJourney(config, regions, steps, page, figure, mechanisms = new Set()) {
   const error = message => fail(page, `JourneyMap "${figure}": ${message}`);
   const { stages, playback, initialStation, cycleMs } = config;
   if (!Array.isArray(stages) || !stages.length) error('requires at least one station');
@@ -18,10 +18,16 @@ export function validateJourney(config, regions, steps, page, figure) {
   if (!Number.isFinite(cycleMs) || cycleMs <= 0) error('cycleMs must be positive');
   if (!['select-only', 'play-once', 'repeat'].includes(playback?.mode)) error('playback mode must be select-only, play-once or repeat');
   const mapped = [];
+  const mappedMechanisms = new Set();
   for (const station of stages) {
     if (!Array.isArray(station.regions) || !station.regions.length) error(`station "${station.id}" has no regions`);
     for (const region of station.regions) if (!regions.has(region)) error(`station "${station.id}" references missing artwork region "${region}"`);
-    if (!Array.isArray(station.stepIds) || !station.stepIds.length) error(`station "${station.id}" has no JSON step mapping`);
+    if (!Array.isArray(station.stepIds) || (!station.stepIds.length && !station.mechanismId)) error(`station "${station.id}" has no JSON step mapping or page mechanism`);
+    if (station.mechanismId) {
+      if (!mechanisms.has(station.mechanismId)) error(`station "${station.id}" references missing page mechanism "${station.mechanismId}"`);
+      if (mappedMechanisms.has(station.mechanismId)) error(`duplicate page mechanism "${station.mechanismId}"`);
+      mappedMechanisms.add(station.mechanismId);
+    }
     for (const step of station.stepIds) {
       if (!steps.includes(step)) error(`station "${station.id}" references unknown JSON step "${step}"`);
       mapped.push(step);
@@ -39,6 +45,24 @@ export function validateJourney(config, regions, steps, page, figure) {
     if (track.order.some(id => stages.find(stage => stage.id === id).track !== track.id)) error(`track "${track.id}" includes a station from another track`);
   }
   for (const station of stages) if (station.track && !trackIds.has(station.track)) error(`station "${station.id}" references undefined track "${station.track}"`);
+  if (playback.branches !== undefined) {
+    if (!Array.isArray(playback.branches) || playback.branches.length < 2) error('branching requires at least two paths');
+    if (playback.tracks?.length || stages.some(stage => stage.track)) error('branches and independent tracks cannot be combined');
+    const branches = playback.branches, branchIds = new Set(), covered = new Set();
+    for (const branch of branches) {
+      if (!branch.id || !branch.label || branchIds.has(branch.id)) error('branch IDs must be unique and branches need labels');
+      branchIds.add(branch.id); checkOrder(branch.order, `branch "${branch.id}"`);
+      if (branch.order.length < 3 || new Set(branch.order).size !== branch.order.length) error(`branch "${branch.id}" needs a nonrepeating path`);
+      if (branch.order[0] !== branches[0].order[0] || branch.order.at(-1) !== branches[0].order.at(-1)) error(`branch "${branch.id}" must share the start and end`);
+      branch.order.forEach(id => covered.add(id));
+    }
+    if (new Set(branches.map(branch => JSON.stringify(branch.order))).size !== branches.length) error('branch paths must differ');
+    const initial = branches.find(branch => branch.id === (playback.initialBranch ?? branches[0].id));
+    if (!initial) error('unknown initial branch');
+    if (!initial.order.includes(initialStation)) error('initial station must belong to the initial branch');
+    if (JSON.stringify(playback.order) !== JSON.stringify(initial.order)) error('default playback order must match the initial branch');
+    for (const id of stationIds) if (!covered.has(id)) error(`orphan station "${id}" belongs to no branch`);
+  } else if (playback.initialBranch !== undefined) error('initialBranch requires branches');
   return mapped;
 }
 
@@ -54,7 +78,9 @@ export function prepareDiagramHtml(html, page, jsonSteps = []) {
     catch { fail(page, `invalid JourneyMap configuration in "${attr(figure, 'id')}"`); }
     const regions = new Set(all(figure).filter(node => node.namespaceURI === 'http://www.w3.org/2000/svg')
       .map(node => attr(node, 'data-region')).filter(Boolean));
-    mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id')));
+    const mechanisms = new Set(all(figure).filter(node => node.tagName === 'article')
+      .map(node => attr(node, 'data-mechanism-id')).filter(Boolean));
+    mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id'), mechanisms));
   }
   if (figures.length) {
     for (const step of jsonSteps) {

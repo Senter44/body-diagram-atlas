@@ -12,7 +12,7 @@ interface Options {
   elements: StageElement[];
   initialId: string | null;
   cycleMs: number;
-  playLabel: string;
+  playLabel: string | (() => string);
   render: (active: string | null, selected: string | null) => void;
   previewOnHover?: boolean;
   selectDuringPlayback?: boolean;
@@ -37,6 +37,7 @@ export function createStageController(root: HTMLElement, options: Options) {
   let timer: number | null = null;
   let sequence = stages;
   let playIndex = 0;
+  const label = () => typeof playLabel === 'function' ? playLabel() : playLabel;
 
   const paint = (id: string | null) => {
     activeId = id || initialId;
@@ -46,8 +47,8 @@ export function createStageController(root: HTMLElement, options: Options) {
     if (timer !== null) window.clearInterval(timer);
     timer = null;
     if (playIcon) playIcon.textContent = '▶';
-    if (playText) playText.textContent = playLabel;
-    playButton?.setAttribute('aria-label', playLabel);
+    if (playText) playText.textContent = label();
+    playButton?.setAttribute('aria-label', label());
     playButton?.setAttribute('aria-pressed', 'false');
     playButton?.classList.remove('is-playing');
     if (playbackNote) playbackNote.hidden = true;

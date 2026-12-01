@@ -1,0 +1,86 @@
+---
+/** Somatic hand example. Routes are separated for legibility, not a tract cross-section. */
+const { id = 'nervous-route' } = Astro.props;
+---
+<svg class="nervous-route" viewBox="0 0 440 930" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>One stimulus, two routes to an arm muscle</title>
+  <desc id={`${id}-desc`}>A hand touches a hot surface. Sensory input enters the spinal cord and forks. The spinal reflex passes through an interneuron to a motor neuron without entering the brain. In parallel, sensory information ascends to the brain. A conscious decision can send a descending motor command to the motor neuron. Both paths end at the arm muscle.</desc>
+  <defs>
+    <marker id={`${id}-sensory`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9b4e13" /></marker>
+    <marker id={`${id}-conscious`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6d3f6b" /></marker>
+    <marker id={`${id}-reflex`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176b60" /></marker>
+  </defs>
+  <!-- Upper body with a lowered arm and a hand at the hot surface. -->
+  <path d="M260 15C201 15 190 75 205 126Q213 155 237 165L233 214Q169 229 154 287L87 643L68 723L44 751Q33 781 51 798Q70 810 83 785L105 748L116 674L181 405L184 747Q263 777 355 747L354 393L390 576L420 570L384 285Q373 235 284 214L282 165Q309 151 315 122C331 61 315 15 260 15Z"
+    fill="var(--cream3)" stroke="var(--border)" stroke-width="2" />
+  <!-- Brain stays visibly above the spinal shortcut. -->
+  <path data-anatomy="brain" d="M221 72Q215 43 245 42Q260 31 272 44Q303 43 303 77Q317 100 297 120Q280 134 262 123Q242 135 226 117Q208 101 221 72Z" fill="#e2ccdf" stroke="#6d3f6b" stroke-width="2" />
+  <path d="M240 52Q256 64 242 79Q226 88 241 105M271 50Q254 79 279 85Q298 91 281 117" fill="none" stroke="#6d3f6b" stroke-width="2" />
+  <rect data-anatomy="spinal-cord" x="203" y="222" width="93" height="395" rx="28" fill="#e4dce2" stroke="#92798b" stroke-width="2" />
+  <path d="M257 132V222" stroke="#92798b" stroke-width="13" />
+  <ellipse data-anatomy="muscle" cx="126" cy="527" rx="15" ry="47" transform="rotate(12 126 527)" fill="#dbb27d" stroke="#98501b" stroke-width="2" />
+  <path d="M121 494L112 551M130 499L121 556" stroke="#98501b" stroke-width="2" />
+  <path d="M26 813H99L104 826H21Z" fill="#9a493b" />
+  <path d="M37 806Q29 791 40 782M91 805Q84 790 93 781" fill="none" stroke="#9a493b" stroke-width="2" />
+  <!-- Halos alone respond to station selection; all directional paths stay opaque. -->
+  <g class="nr-halos" fill="none" stroke="#c69b44" stroke-width="15" stroke-linecap="round">
+    <circle data-region="stimulus" cx="64" cy="781" r="15" />
+    <path data-region="sensory" d="M70 753L95 660Q118 515 169 446L235 410" />
+    <circle data-region="spinal-entry" cx="235" cy="410" r="18" />
+    <circle data-region="interneuron" cx="245" cy="485" r="16" />
+    <path data-region="brain" d="M242 99Q263 74 282 101" />
+    <path data-region="descending" d="M280 170V525" />
+    <circle data-region="motor-neuron" cx="265" cy="570" r="18" />
+    <ellipse data-region="muscle" cx="126" cy="527" rx="19" ry="46" />
+  </g>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#9b4e13" marker-end={`url(#${id}-sensory)`}>
+      <path data-route-edge="stimulus sensory" d="M64 781Q80 732 95 660" />
+      <path data-route-edge="sensory spinal" d="M95 660Q118 515 169 446L235 410" />
+    </g>
+    <!-- Sensory ascending information is present even during reflex playback. -->
+    <g stroke="#6d3f6b" stroke-dasharray="10 7" marker-end={`url(#${id}-conscious)`}>
+      <path data-route-edge="spinal brain" data-pathway="conscious" d="M235 410Q220 384 220 350V156Q220 136 240 118" />
+      <path data-route-edge="brain command" data-pathway="conscious" d="M242 99Q260 78 282 101Q280 145 280 260" />
+      <path data-route-edge="command motor" data-pathway="conscious" d="M280 260V525Q280 553 265 570" />
+    </g>
+    <g stroke="#176b60" marker-end={`url(#${id}-reflex)`}>
+      <path data-route-edge="spinal interneuron" data-pathway="reflex" d="M235 410Q245 434 245 485" />
+      <path data-route-edge="interneuron motor" data-pathway="reflex" d="M245 485Q239 536 265 570" />
+      <path data-route-edge="motor muscle" d="M265 570Q211 609 165 580Q140 554 126 527" />
+    </g>
+  </g>
+  <g class="nr-branch-halo" fill="none" stroke-width="12" pointer-events="none">
+    <path data-branch-path="reflex" d="M235 410Q245 434 245 485Q239 536 265 570" stroke="#176b60" />
+    <path data-branch-path="conscious" d="M235 410Q220 384 220 350V156Q220 136 240 118M282 120L280 260V525Q280 553 265 570" stroke="#6d3f6b" />
+  </g>
+  <g fill="var(--cream)" stroke-width="3">
+    <circle data-junction="split" cx="235" cy="410" r="6" stroke="#9b4e13" />
+    <circle cx="245" cy="485" r="7" stroke="#176b60" />
+    <circle data-junction="rejoin" cx="265" cy="570" r="7" stroke="#176b60" />
+  </g>
+  <!-- Leaders terminate at the named structure, never an adjacent route segment. -->
+  <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+    <path d="M155 100H222M170 204H219M311 260H281M311 390L294 390M311 490H253M311 590L272 573M86 490L112 506M91 710L90 694M64 818V799" />
+    <path d="M203 382L231 405M238 612L262 578" />
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="33">Brain</text><text x="20" y="60">Perceive + decide</text>
+    <text x="20" y="177">Ascend to</text><text x="20" y="204">brain</text><text x="20" y="237">In parallel</text>
+    <text x="313" y="170">Motor</text><text x="313" y="197">command</text><text x="313" y="224">descends</text>
+    <text x="310" y="310">Cervical</text><text x="310" y="334">cord</text><text x="310" y="358">enlarged</text>
+    <text x="161" y="376">Split</text>
+    <text x="310" y="535">Interneuron</text>
+    <text x="310" y="640">Motor</text><text x="310" y="667">neuron</text>
+    <text x="202" y="635">Rejoin</text>
+    <text x="20" y="411">Arm</text><text x="20" y="438">muscle</text>
+    <text x="107" y="714">Sensory neuron</text>
+    <text x="117" y="801">Hand on</text><text x="117" y="828">hot surface</text>
+    <text x="20" y="908">Sequence only · timing varies</text>
+  </g>
+</svg>
+<style>
+  .nervous-route .nr-branch-halo :global(path) { opacity:0; transition:opacity .2s; }
+  .nervous-route .nr-branch-halo :global(.is-branch-selected) { opacity:.18; }
+  @media(prefers-reduced-motion:reduce) { .nervous-route :global(*) { transition:none !important; } }
+</style>

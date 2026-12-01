@@ -14,6 +14,10 @@ export function initJourneyMaps() {
     const panels = [...root.querySelectorAll<HTMLElement>('[data-station-panel]')];
     const regions = [...root.querySelectorAll<SVGElement>('[data-region]')];
     const tracks = [...root.querySelectorAll<HTMLButtonElement>('[data-track-select]')];
+    const branches = playback.branches ?? [];
+    let branch = branches.find(item => item.id === playback.initialBranch) ?? branches[0];
+    const branchButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-branch-select]')];
+    const playLabel = () => branch ? `Play ${branch.label.toLowerCase()}` : 'Play journey';
     root.querySelector('.jm-stations')!.setAttribute('role', 'tablist');
     markers.forEach(marker => {
       marker.setAttribute('role', 'tab');
@@ -26,16 +30,34 @@ export function initJourneyMaps() {
     });
     const controller = createStageController(root, {
       stages, elements: markers, initialId: initialStation, cycleMs, playback: playback.mode,
-      playLabel: 'Play journey', arrowKeys: true, selectDuringPlayback: true,
+      playLabel, arrowKeys: true, selectDuringPlayback: true,
       playbackSequence: id => {
+        if (branch) return ordered(branch.order);
         const track = byId.get(id ?? '')?.track;
         return ordered(playback.tracks?.find(item => item.id === track)?.order ?? playback.order);
       },
       sequence: id => {
+        if (branch) return ordered(branch.order);
         const track = stages.find(stage => stage.id === id)?.track ?? stages[0]?.track;
         return stages.filter(stage => stage.track === track);
       },
       render: (activeId, selectedId) => {
+        // Clicking an exclusive station chooses its path; shared stations retain it.
+        if (branch && selectedId && !branch.order.includes(selectedId)) {
+          branch = branches.find(item => item.order.includes(selectedId))!;
+        }
+        if (branch) {
+          root.dataset.activeBranch = branch.id;
+          branchButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.branchSelect === branch.id)));
+          root.querySelectorAll<SVGElement>('[data-branch-path]').forEach(path => {
+            path.classList.toggle('is-branch-selected', path.dataset.branchPath!.split(' ').includes(branch.id));
+          });
+          const play = root.querySelector<HTMLButtonElement>('[data-action="play"]');
+          if (play && play.getAttribute('aria-pressed') !== 'true') {
+            play.setAttribute('aria-label', playLabel());
+            play.querySelector('.play-label')!.textContent = playLabel();
+          }
+        }
         markers.forEach(marker => {
           const selected = marker.dataset.segment === selectedId;
           marker.classList.toggle('is-active', marker.dataset.segment === activeId);
@@ -53,6 +75,20 @@ export function initJourneyMaps() {
       const first = stages.find(stage => stage.track === button.dataset.trackSelect);
       if (first) controller.select(first.id, true);
     }));
+    branchButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        branch = branches.find(item => item.id === button.dataset.branchSelect)!;
+        controller.select(branch.order[0], true);
+      });
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? branchButtons.length - 1
+          : (index + (event.key === 'ArrowLeft' ? -1 : 1) + branchButtons.length) % branchButtons.length;
+        branchButtons[next].focus();
+        branchButtons[next].click();
+      });
+    });
     root.querySelector<HTMLElement>('.jm-controls')!.hidden = false;
     root.dataset.stageReady = 'true';
   });
