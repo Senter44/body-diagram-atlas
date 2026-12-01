@@ -1,0 +1,73 @@
+---
+const id = 'integumentary-route';
+---
+<svg class="integumentary-route" viewBox="0 0 400 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>Hair-bearing thin skin: three depth layers and two gland structures</title>
+  <desc id={`${id}-desc`}>Epidermis lies above dermis; hypodermal fat lies beneath skin proper. Eccrine sweat glands coil in deep dermis and upper hypodermis with a duct opening at a surface pore. Sebaceous glands lie in dermis and open into a hair follicle. Glands are structures within layers, not further layers. Numbers are selection order, not flow. The separate thick-skin enlargement includes stratum lucidum; this hair-bearing example has four epidermal strata.</desc>
+  <g data-depth-layers>
+    <g data-layer="epidermis" data-region="outer-barrier">
+      <rect x="205" y="160" width="185" height="25" fill="#dfd2ba" />
+      <rect x="205" y="185" width="185" height="25" fill="#b7a686" />
+      <rect x="205" y="210" width="185" height="32" fill="#958368" />
+      <rect x="205" y="242" width="185" height="18" fill="#789c5c" />
+      <path d="M205 160H390V260H205Z" fill="none" stroke="#5b713b" stroke-width="2" />
+    </g>
+    <rect data-layer="dermis" data-region="support-layer" x="205" y="260" width="185" height="460" fill="#efe0cf" stroke="#96744b" stroke-width="2" />
+    <g data-layer="hypodermis" data-region="fat-layer">
+      <rect x="205" y="720" width="185" height="180" fill="#f2dfab" stroke="#97722f" stroke-width="2" />
+      <g fill="#e9ce85" stroke="#a47e1e">
+        {[750,800,850].map(y=>[228,272,316,364].map(x=><ellipse cx={x} cy={y} rx="18" ry="19" />))}
+      </g>
+    </g>
+  </g>
+  <!-- Hair follicle remains continuous with the surface and receives the sebaceous duct. -->
+  <path data-anatomy="follicle" d="M343 160L337 600Q330 663 352 674Q374 663 365 600L361 160" fill="#d0b9a4" stroke="#725849" stroke-width="2" />
+  <path data-anatomy="hair" d="M352 650V80" fill="none" stroke="#654735" stroke-width="6" />
+  <g data-region="oil-gland" data-structure="sebaceous-gland">
+    <path data-anatomy="sebaceous-duct" d="M320 490H352" fill="none" stroke="#ad5b22" stroke-width="7" />
+    <path data-anatomy="sebaceous-lobules" d="M331 485Q334 469 322 467Q313 451 302 466Q287 461 289 479Q278 491 291 501Q289 517 306 515Q318 530 330 514Q343 509 331 485Z" fill="#e6aa78" stroke="#ad5b22" stroke-width="2" />
+  </g>
+  <g data-region="sweat-unit" data-structure="eccrine-gland" fill="none" stroke="#3b4d8a">
+    <path data-anatomy="sweat-duct" d="M240 677Q222 590 239 520Q250 443 236 360V160" stroke-width="4" />
+    <path data-anatomy="sweat-coil" d="M240 677C209 653 211 726 246 730C281 733 281 678 248 679C222 680 223 718 248 716C270 714 265 692 249 696C240 699 241 707 250 707" stroke-width="5" />
+    <ellipse data-anatomy="pore" cx="236" cy="160" rx="7" ry="3" stroke-width="3" />
+  </g>
+  <g data-anatomy="blood-capillaries" fill="none" stroke="#ae4144" stroke-width="3">
+    <path d="M283 719V595Q296 580 311 595V719M283 594V310Q288 282 295 310V588M311 595Q325 566 333 586M311 616H383" />
+  </g>
+  <g data-anatomy="nerve-fibres" fill="none" stroke="#176b69" stroke-width="2" stroke-dasharray="4 3">
+    <path d="M377 720V298L369 280M377 425L359 393M377 551L362 531M377 351H307" />
+  </g>
+  <g data-anatomy="touch-receptor" fill="#eaddeb" stroke="#6d3f6b">
+    <ellipse cx="290" cy="351" rx="16" ry="20" /><ellipse cx="290" cy="351" rx="10" ry="14" fill="none" /><ellipse cx="290" cy="351" rx="4" ry="6" />
+  </g>
+  <g class="leaders">
+    <path data-label-for="hair" d="M121 88H347" /><path data-label-for="pore" d="M136 137L230 158" />
+    <path data-label-for="outer-barrier" d="M192 204H203" /><path data-label-for="sweat-duct" d="M135 253H231" />
+    <path data-label-for="touch-receptor" d="M162 347H270" /><path data-label-for="support-layer" d="M159 401H203" />
+    <path data-label-for="oil-gland" d="M192 499H282" /><path data-label-for="nerve-fibres" d="M146 553H372" />
+    <path data-label-for="blood-capillaries" d="M163 604H279" /><path data-label-for="sweat-unit" d="M158 675H216" />
+    <path data-label-for="fat-layer" d="M197 821H203" />
+  </g>
+  <g class="labels">
+    <text x="12" y="29" font-weight="700">A patch of skin, top to bottom</text>
+    <text x="12" y="94">Hair shaft</text><text x="12" y="143">Skin pore</text>
+    <text x="76" y="211">Epidermis</text><text x="12" y="259">Sweat duct</text>
+    <text x="12" y="324">Touch</text><text x="12" y="351">receptor</text>
+    <text x="76" y="408">Dermis</text>
+    <text x="76" y="488">Sebaceous</text><text x="76" y="515">glands</text>
+    <text x="12" y="560">Nerve fibres</text>
+    <text x="12" y="597">Blood</text><text x="12" y="624">capillaries</text>
+    <text x="76" y="663">Sweat</text><text x="76" y="690">glands</text>
+    <text x="12" y="746">Eccrine coil</text>
+    <text x="76" y="828">Hypodermis</text><text x="12" y="875">Fat below skin</text>
+    <text x="12" y="939">Hair-bearing thin skin · schematic</text>
+  </g>
+</svg>
+<style>
+  .integumentary-route [data-region] { opacity:1; }
+  .integumentary-route [data-region].is-active { outline:3px solid var(--accent-text); outline-offset:4px; }
+  .integumentary-route [data-region]:not(.is-active) { opacity:.7; }
+  .leaders { fill:none; stroke:#706a62; stroke-width:1.3; }
+  .labels { fill:var(--text); font:20px var(--sans); }
+</style>

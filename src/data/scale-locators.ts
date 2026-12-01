@@ -136,7 +136,43 @@ export const respiratoryAlveolusLocator: ScaleLocatorSpec = {
   ],
 };
 
-export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator, 'muscular-sarcomere': muscularSarcomereLocator, 'respiratory-alveolus':respiratoryAlveolusLocator };
+/** Femur is in the thigh; compact and spongy tissue are parts of the long bone. */
+export const skeletalBoneLocator: ScaleLocatorSpec = {
+  label:'Body → femur → bone tissue', currentView:'bone-tissue',
+  sourceUrl:'https://openstax.org/books/anatomy-and-physiology-2e/pages/6-3-bone-structure',
+  sourceLabel:'Scale mapping · OpenStax Bone Structure',
+  steps:[
+    {id:'body',label:'Body',note:'Thigh bone marked',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M36 96L35 119',mark:{x:35,y:107,r:15}},
+    {id:'femur',label:'Femur',note:'Magnified · tissue marked',
+      outline:'M32 14Q45 5 50 18L63 28L54 42L53 121Q69 138 53 142L45 136Q27 146 24 135L35 120L35 42L24 30ZM35 42L46 48V117',
+      region:'M35 64V102',mark:{x:40,y:82,r:19}},
+    {id:'bone-tissue',label:'Bone tissue',note:'Magnified · cortex + lattice',
+      outline:'M12 15H78V135H12ZM12 38H78M12 105H78M22 41L40 65L65 43M20 66L45 90L70 66M20 100L40 65L67 101',
+      region:'M13 17H77M13 133H77',mark:{x:45,y:75,r:31}},
+  ],
+};
+
+/** The epidermis is the surface of a skin patch; thick and thin are alternate sites. */
+export const integumentaryEpidermisLocator: ScaleLocatorSpec = {
+  label:'Body → skin patch → epidermis', currentView:'epidermis',
+  sourceUrl:'https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin',
+  sourceLabel:'Scale mapping · OpenStax Layers of the Skin',
+  steps:[
+    {id:'body',label:'Body',note:'Skin at the surface',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M19 70L18 85L27 88',mark:{x:23,y:79,r:12}},
+    {id:'skin-patch',label:'Skin patch',note:'Magnified · surface marked',
+      outline:'M8 30H82V135H8ZM8 48H82M8 104H82M20 117L28 126L36 117L44 126L52 117L60 126L68 117',
+      region:'M9 31H81M9 40H81',mark:{x:45,y:39,r:22}},
+    {id:'epidermis',label:'Epidermis',note:'Magnified · thick / thin compared',
+      outline:'M8 25H82V125H8ZM8 45H82M8 57H82M8 75H82M8 104H82',
+      region:'M9 46H81M9 56H81',mark:{x:45,y:51,r:20}},
+  ],
+};
+
+export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator, 'muscular-sarcomere': muscularSarcomereLocator, 'respiratory-alveolus':respiratoryAlveolusLocator, 'skeletal-bone':skeletalBoneLocator, 'integumentary-epidermis':integumentaryEpidermisLocator };
 
 export function validateScaleLocator(locator: ScaleLocatorSpec) {
   const error = (message: string) => { throw new Error(`[ScaleLocator ${locator.label}] ${message}`); };
