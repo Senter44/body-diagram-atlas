@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyMap, { type JourneyStation } from '../components/JourneyMap.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import type { JourneyStation } from '../data/journey-map';
 import DigestiveRoute from '../components/DigestiveRoute.astro';
-import DigestiveFactTiles from '../components/DigestiveFactTiles.astro';
+import FactTiles from '../components/FactTiles.astro';
 import { digestiveVillusLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
 import TipCard from '../components/TipCard.astro';
@@ -54,7 +55,7 @@ const digestStages: Record<string, Pick<JourneyStation, 'name' | 'action' | 'mec
   },
 };
 const stations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
-  ...step, ...digestStages[step.id], track:group.track,
+  ...step, ...digestStages[step.id], stepIds:[step.id], regions:[step.id], track:group.track,
 })));
 const fact = (label: string) => {
   const match = facts.find(item => item.label === label);
@@ -88,10 +89,13 @@ const fact = (label: string) => {
       <SectionHeader chapter="01" tagline="The Journey · How It Works"
         title="One meal. Six stations." highlight="Six stations." />
       <JourneyMap id="digestive-journey" title="From bite to waste" stations={stations}
+        playback={{ mode:'repeat', order:['mouth','esophagus','stomach','small-intestine','large-intestine','rectum'] }}
+        legend={[{label:'Food route',color:'#9c4915'},{label:'Secretions in',color:'#795a20',style:'dashed'},{label:'Nutrients out',color:'#176b69',width:5}]}
+        viewDescription="Front view · schematic, not to scale"
         caption="Grinding and churning work with enzymes, acid and bile to turn food into absorbable nutrients.">
         <DigestiveRoute />
       </JourneyMap>
-      <DigestiveFactTiles facts={[fact('Total length'), fact('Bile / day')]} />
+      <FactTiles facts={[fact('Total length'), fact('Bile / day')]} />
     </div>
   </section>
 
@@ -177,7 +181,7 @@ const fact = (label: string) => {
           <path d="M175,290 Q200,280 210,260 Q215,238 210,215" stroke="rgba(42,138,114,.7)" stroke-width="6" fill="none" stroke-linecap="round"/>
         </svg>
       </HotspotImage>
-      <DigestiveFactTiles facts={[fact('Saliva / day')]} />
+      <FactTiles facts={[fact('Saliva / day')]} />
     </div>
   </section>
 
@@ -213,7 +217,7 @@ const fact = (label: string) => {
           <span>Acidic</span><span>Neutral</span><span>Basic</span>
         </div>
       </div>
-      <DigestiveFactTiles facts={[fact('Stomach acid pH')]} />
+      <FactTiles facts={[fact('Stomach acid pH')]} />
     </div>
   </section>
 
@@ -265,7 +269,7 @@ const fact = (label: string) => {
           <text x="160" y="340" font-size="16" font-family="monospace" text-anchor="middle" fill="var(--text)">Villus height ~1 mm</text>
         </svg>
       </CrossSection>
-      <DigestiveFactTiles facts={[fact('Absorption area')]} />
+      <FactTiles facts={[fact('Absorption area')]} />
       <details class="scale-notes">
         <summary>Original scale notes</summary>
         <p>The original illustration described about 30 m² in a 6-metre tube, with villi ~1 mm tall, “600+ microvilli” per villus, a “600×” area increase over a flat wall, and microvilli “10× smaller than villi”; its heading was “From organ to nanometre”.</p>
@@ -284,7 +288,7 @@ const fact = (label: string) => {
         title="A Meal's Day-Long Journey"
         highlight="Day-Long"
       />
-      <DigestiveFactTiles facts={[fact('Transit time')]} />
+      <FactTiles facts={[fact('Transit time')]} />
       <CycleDiagram
         title="Time spent at each station"
         caption="Timing varies with meal composition, hydration, exercise and individual physiology."
@@ -327,7 +331,7 @@ const fact = (label: string) => {
           { label:'Other', value:3, color:'#6d3f6b', sublabel:'Verrucomicrobia, Archaea, yeasts' },
         ]}
       />
-      <DigestiveFactTiles facts={[fact('Gut bacteria')]} />
+      <FactTiles facts={[fact('Gut bacteria')]} />
     </div>
   </section>
 
@@ -340,7 +344,7 @@ const fact = (label: string) => {
         title="The Gut–Brain Connection"
         highlight="Gut–Brain"
       />
-      <DigestiveFactTiles facts={[fact('Serotonin in gut')]} />
+      <FactTiles facts={[fact('Serotonin in gut')]} />
     </div>
   </section>
 
