@@ -11,7 +11,7 @@ import IntegumentaryMelanin from '../components/IntegumentaryMelanin.astro';
 import ScaleLocator from '../components/ScaleLocator.astro';
 import { integumentaryEpidermisLocator } from '../data/scale-locators';
 import type { JourneyStation } from '../data/journey-map';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import LayerStack from '../components/LayerStack.astro';
 import Timeline from '../components/Timeline.astro';
 import QuizDeck from '../components/QuizDeck.astro';
@@ -151,7 +151,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
     <div class="wrap">
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Skin" highlight="Your Skin"
         body="Skin reflects total-body health, and many skin conditions respond strongly to sleep, sun protection, hydration, and gentle care." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="integumentary" tips={tips} />
     </div>
   </section>
 
@@ -183,10 +183,10 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
   :global(#integumentary-journey .jm-map) { max-width:330px; }
   @media(max-width:480px) { :global(#integumentary-journey .jm-map) { max-width:312px; } }
   .anchor-alias { display:block; scroll-margin-top:100px; }
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:1rem; }
+  .organ-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:1rem; }
   .figure-note { font-size:.9rem; line-height:1.6; color:var(--muted); margin:1rem 0; }
   .depth-key { margin:1rem 0; font-size:.9rem; }
   .depth-key ol { display:flex; flex-wrap:wrap; gap:.75rem 2rem; padding:1rem 1.5rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2,1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 </style>

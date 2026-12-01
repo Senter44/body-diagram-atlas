@@ -9,7 +9,7 @@ import type { JourneyStation } from '../data/journey-map';
 import { muscularSarcomereLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import DisruptionCard from '../components/DisruptionCard.astro';
@@ -200,7 +200,7 @@ const muscularDisruptions = [
     <div class="wrap">
       <SectionHeader chapter="06" tagline="Care & Curiosities" title="Caring for Your Muscles" highlight="Your Muscles"
         body="Muscle is highly adaptable — train it and it grows; ignore it and it shrinks. Use it or lose it." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="muscular" tips={tips} />
     </div>
   </section>
 
@@ -232,7 +232,7 @@ const muscularDisruptions = [
   .figure-reference { font-size:.875rem; margin:.8rem 0; color:var(--muted); }
   .figure-reference a { color:var(--accent-text); text-underline-offset:3px; }
   @media(max-width:480px) { :global(#muscular-journey .jm-map) { max-width:312px; } }
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .organ-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 </style>

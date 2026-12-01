@@ -8,7 +8,7 @@ import DigestiveRoute from '../components/DigestiveRoute.astro';
 import FactTiles from '../components/FactTiles.astro';
 import { digestiveVillusLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import BarChart from '../components/BarChart.astro';
 import DonutChart from '../components/DonutChart.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
@@ -358,9 +358,7 @@ const fact = (label: string) => {
         highlight="Inner Factory"
         body="Gut health is deeply tied to immunity, mood, and overall wellbeing. A few habits go further than any supplement."
       />
-      <div class="tips-grid">
-        {tips.map(t => <TipCard {...t} />)}
-      </div>
+      <HabitList system="digestive" tips={tips} />
     </div>
   </section>
 
@@ -397,12 +395,12 @@ const fact = (label: string) => {
   .scale-notes a { color:var(--accent-text); font-size:.875rem; }
   .microbiome-labels { list-style:none; display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; padding:0; font-size:.9rem; }
   .microbiome-labels strong { font-family:var(--serif); font-size:1.3rem; }
-  .organ-grid, .tips-grid {
+  .organ-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
     margin-top:1rem;
   }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 
   /* pH chart */
   .ph-chart {

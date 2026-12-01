@@ -1,0 +1,33 @@
+---
+import LineIcon from './LineIcon.astro';
+import type { Props as Fact } from './FactCard.astro';
+interface HubFact extends Fact { home: string; href?: string; icon: string }
+interface Props { facts: HubFact[] }
+const { facts } = Astro.props;
+---
+<div class="hub-facts">
+  {facts.map(fact => <article class="hub-fact">
+    <div class="hub-fact-number"><h3>{fact.label}</h3><strong class:list={{ 'fact-word': !/\d/.test(fact.value) }}>{fact.value}</strong></div>
+    <div class="hub-fact-copy">
+      {fact.href
+        ? <a class="fact-home" href={fact.href}><LineIcon name={fact.icon} size={20} />{fact.home}<span aria-hidden="true"> ↗</span></a>
+        : <span class="fact-home"><LineIcon name={fact.icon} size={20} />{fact.home}</span>}
+      <p class="hub-fact-description">{fact.description}</p>
+      {fact.source && <p class="hub-fact-source">{fact.sourceUrl
+        ? <a href={fact.sourceUrl} target="_blank" rel="noopener noreferrer">{fact.source}</a> : fact.source}</p>}
+    </div>
+  </article>)}
+</div>
+<style>
+  .hub-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 2rem; }
+  .hub-fact { display:grid; grid-template-columns:115px minmax(0,1fr); gap:1.2rem; padding:1.4rem 0; border-top:1px solid var(--border); }
+  .hub-fact-number h3 { font:500 .875rem/1.4 var(--sans); color:var(--muted); margin-bottom:.5rem; }
+  .hub-fact-number strong { font:700 2rem/1.1 var(--serif); color:var(--accent-text); }
+  .hub-fact-number .fact-word { font-size:1.6rem; }
+  .fact-home { display:flex; gap:.4rem; align-items:center; min-height:44px; font-size:.875rem; color:var(--accent-text); text-underline-offset:4px; }
+  .hub-fact-description { font-size:.875rem; line-height:1.65; color:var(--muted); }
+  .hub-fact-source { margin-top:.5rem; font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; }
+  .hub-fact-source a { color:var(--accent-text); text-underline-offset:3px; }
+  @media(max-width:800px) { .hub-facts { grid-template-columns:1fr; } }
+  @media(max-width:480px) { .hub-fact { grid-template-columns:88px minmax(0,1fr); gap:.9rem; } .hub-fact-number strong { font-size:1.75rem; } .hub-fact-number .fact-word { font-size:1.25rem; } }
+</style>

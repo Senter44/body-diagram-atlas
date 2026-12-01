@@ -12,7 +12,7 @@ import type { JourneyStation } from '../data/journey-map';
 import { nervousNeuronLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -308,7 +308,7 @@ const fact = (label: string) => {
   </section>
 
   <!-- TIPS -->
-  <section>
+  <section id="tips">
     <div class="wrap">
       <SectionHeader
         chapter="09"
@@ -317,9 +317,7 @@ const fact = (label: string) => {
         highlight="Your Mind"
         body="Brain health compounds over a lifetime. The habits below are the strongest interventions backed by research."
       />
-      <div class="tips-grid">
-        {tips.map(t => <TipCard {...t} />)}
-      </div>
+      <HabitList system="nervous" tips={tips} />
     </div>
   </section>
 
@@ -356,12 +354,12 @@ const fact = (label: string) => {
   .figure-note summary { cursor:pointer; min-height:44px; padding:.5rem 0; }
   #neuron :global(.sl-source), #neuron :global(.scale-locator li span) { font-size:.875rem; }
   #neuron :global(.xs-leaders text) { font-size:14px; }
-  .organ-grid, .tips-grid {
+  .organ-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
     margin-top:1rem;
   }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
   /* Deep-dive card */
   .deepdive-card {
     display:grid; grid-template-columns:1fr 200px; gap:2rem; align-items:center;

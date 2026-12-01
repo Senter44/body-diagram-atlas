@@ -1,0 +1,13 @@
+---
+import HabitRow from './HabitRow.astro';
+import { habitMapping } from '../data/habit-rows';
+interface Props { system: string; tips: { title: string; body: string }[] }
+const { system, tips } = Astro.props;
+---
+<ul class="habit-list" role="list">
+  {tips.map(tip => <HabitRow {...tip} mapping={habitMapping(system, tip.title)} />)}
+</ul>
+<style>
+  .habit-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:.8rem; margin:1rem 0 0; padding:0; list-style:none; }
+  @media(max-width:900px) { .habit-list { grid-template-columns:1fr; } }
+</style>
