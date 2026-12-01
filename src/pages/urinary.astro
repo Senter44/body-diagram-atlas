@@ -43,7 +43,7 @@ const urinaryStages: Record<string, Pick<JourneyStation, 'id' | 'regions' | 'nam
     id:'gradient', regions:['descending-limb','ascending-limb'], name:'Loop of Henle', action:'Build a gradient',
     x:185/440*100, y:650/1120*100, labelX:0,
     mechanism:'A salt gradient in the medulla supports concentrated urine when dehydrated.',
-    labels:['Descending limb: water exits; filtrate concentrates.', 'Ascending limb: Na⁺ pumps out; water stays; filtrate dilutes.'],
+    labels:['Descending limb: water exits; filtrate concentrates.', 'Ascending limb: salt exits; water stays; filtrate dilutes.'],
   },
   'distal-tubule': {
     id:'tune', regions:['distal','collecting-duct'], name:'Distal tubule + collecting duct', action:'Fine tune',
@@ -126,7 +126,7 @@ const fact = (label: string) => {
       <SectionHeader chapter="03" tagline="Inside the Kidney" title="Kidney Cross-Section" highlight="Cross-Section" />
       <CrossSection
         title="Anatomy of a kidney"
-        caption="A kidney has three layers — outer cortex, inner medulla (with pyramids), and central pelvis where urine collects before draining to the ureter."
+        caption="A kidney has an outer cortex and inner medulla (with pyramids). Urine collects in the central renal pelvis before draining to the ureter."
         callouts={[
           { side:'left', x:151, y:29, label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
           { side:'left', x:66, y:175, label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
@@ -164,17 +164,18 @@ const fact = (label: string) => {
     <div class="wrap">
       <SectionHeader chapter="04" tagline="What's in It" title="Urine vs Blood Plasma" highlight="Urine vs Blood" />
       <BarChart
-        title="Concentration ratio: urine / plasma"
-        caption="A healthy kidney concentrates waste many times over while reclaiming everything useful."
+        title="Example ratios: urine / plasma"
+        caption="Kidneys recover needed water and solutes while excreting waste. First four bars: rounded averages from a Swiss adult study using 24-hour urine; ratios vary with hydration, diet and kidney function."
         bars={[
-          { label:'Urea (waste)', value:60, display:'~60×', where:'CONCENTRATED for excretion', color:'#c24e4e' },
-          { label:'Creatinine (waste)', value:140, display:'~140×', where:'Used to measure GFR', color:'#a45614' },
-          { label:'K⁺', value:7, display:'~7×', where:'Excess potassium dumped', color:'#c49a3a' },
-          { label:'Na⁺', value:1, display:'~1×', where:'Tightly conserved', color:'#3b4d8a' },
-          { label:'Glucose', value:0, display:'0×', where:'Normally 100% reabsorbed', color:'#1a6b5a' },
-          { label:'Protein', value:0, display:'~0×', where:'Too big to filter', color:'#2a8a72' },
+          { label:'Urea (waste)', value:50, display:'~50×', where:'CONCENTRATED for excretion', color:'#c24e4e' },
+          { label:'Creatinine (waste)', value:120, display:'~120×', where:'Used to measure GFR', color:'#a45614' },
+          { label:'K⁺', value:10, display:'~10×', where:'Excess potassium dumped', color:'#c49a3a' },
+          { label:'Na⁺', value:0.7, display:'~0.7×', where:'Tightly conserved', color:'#3b4d8a' },
+          { label:'Glucose', value:0, display:'~0×', where:'Normally nearly all reabsorbed', color:'#1a6b5a' },
+          { label:'Protein', value:0, display:'~0×', where:'Mostly retained; filtered proteins largely reabsorbed', color:'#2a8a72' },
         ]}
-        scaleNote="Bar widths show concentration ratio. Higher = more concentrated relative to plasma."
+        scaleToMax
+        scaleNote="Linear scale: 0–120× plasma; full width = 120×. Glucose and protein are shown near zero as a healthy-kidney comparison, not study averages."
       />
       <FactTiles layout="stack" facts={[fact('Urine pH'),fact('Yellow color from')]} />
     </div>

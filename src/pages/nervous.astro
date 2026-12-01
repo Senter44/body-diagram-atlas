@@ -45,11 +45,16 @@ const sourceStations: JourneyStation[] = journeys.flatMap(group => group.steps.m
   ...step, ...editorial[step.id], stepIds:[step.id],
 })));
 const timingReferences: Record<string, JourneyStation['references']> = {
-  stimulus:[{label:'Source review pending: no citation was supplied for this detection interval.', note:'Existing atlas estimate; not a measured hot-pan response.'}],
-  sensory:[{label:'Action-potential duration reference',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4611155/',note:'Approximate spike duration; varies across neurons.'}],
+  stimulus:[{label:'Sensory transduction · OpenStax',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception',note:'Receptors turn stimuli into electrical changes; perception involves further processing.'}],
+  sensory:[
+    {label:'The action potential · OpenStax',url:'https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential',note:'A spike takes place within about 2 ms.'},
+    {label:'Sensory-neuron waveforms · systematic review',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC8924089/',note:'Spike shape and duration vary; the voltage is a teaching example.'},
+  ],
+  spinal:[{label:'Cord dimensions · Frostell et al. 2016',url:'https://doi.org/10.3389/fneur.2016.00238',note:'Pooled adult widths: ~13 mm at C5, ~8 mm at T8, ~9 mm at L3.'}],
   command:[
     {label:'Reaction-time study',url:'https://doi.org/10.1016/j.compbiomed.2007.04.008',note:'Simple reaction tasks vary with stimulus and method; this range is not reflex timing.'},
-    {label:'NMJ timing review',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9332499/',note:'Approximate synaptic delay; measurement endpoint and temperature matter.'},
+    {label:'Neuromuscular transmission · NCBI Bookshelf',url:'https://www.ncbi.nlm.nih.gov/books/NBK11013/',note:'Acetylcholine (ACh) opens end-plate channels; electrical activation precedes contraction.'},
+    {label:'NMJ synaptic delay · review',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9332499/',note:'ACh release starts ~0.2–0.5 ms after the nerve spike (room temperature); conditions matter.'},
   ],
 };
 sourceStations.forEach(station => { station.references = timingReferences[station.id]; });
@@ -203,7 +208,7 @@ const fact = (label: string) => {
     <div class="wrap">
       <SectionHeader chapter="05" tagline="The Voltage Spike" title="How a Neuron Fires" highlight="Fires" />
       <NervousActionPotential />
-      <details class="figure-note"><summary>Original waveform note · source review pending</summary><p>An action potential is the same shape in every neuron in your body. Read it from left to right — a single millisecond of cellular drama.</p><p>The uniform-shape claim is unverified; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1193364/">neuron recordings show variation</a>. The approximate duration is retained in the sensory station with its reference.</p></details>
+      <details class="figure-note"><summary>About this waveform</summary><p>Read left to right: this is one teaching example of an action potential. Its shape and duration vary between neurons.</p><p>The voltage labels illustrate this example; the time axis is schematic. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8924089/">review of sensory-neuron recordings</a> describes this variation.</p></details>
       <FactTiles layout="stack" facts={[fact('Top signal speed')]} />
     </div>
   </section>
