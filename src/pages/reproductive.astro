@@ -203,15 +203,16 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
       <BarChart
         title="Typical-use effectiveness (%)"
         bars={[
-          { label:'Implant', value:99.9, display:'99.9%', where:'3-year contraceptive implant — most effective reversible', color:'#1a6b5a' },
+          { label:'Implant', value:99.9, display:'99.9%', where:'Lasts 3–5 years depending on product/label', color:'#1a6b5a' },
           { label:'IUD (hormonal/copper)', value:99.2, display:'99.2–99.9%', where:'Copper: 99.2%; hormonal: 99.6–99.9%. Lasts 3–10 years', color:'#2a8a72' },
-          { label:'Sterilisation (tubal/vas)', value:99.5, display:'99.5%', where:'Permanent', color:'#3b4d8a' },
+          { label:'Tubal surgery', value:99.5, display:'99.5%', where:'Permanent', color:'#3b4d8a' },
+          { label:'Vasectomy', value:99.85, display:'99.85%', where:'Permanent', color:'#3b4d8a' },
           { label:'Pill / patch / ring', value:93, display:'93%', where:'Hormonal — daily/weekly/monthly', color:'#c49a3a' },
           { label:'Condom (male)', value:87, display:'87%', where:'Also reduces STI risk with correct, consistent use', color:'#c8681a' },
-          { label:'Withdrawal', value:78, display:'78%', where:'Not recommended as primary method', color:'#a89880' },
-          { label:'Fertility awareness', value:76, display:'76%', where:'Requires consistent tracking', color:'#d9605f' },
+          { label:'Withdrawal', value:80, display:'80%', where:'Withdrawal before ejaculation', color:'#a89880' },
+          { label:'Fertility awareness', value:77, display:'77–98%', where:'Varies by method: Billings 77%; Sensiplan 98%', color:'#d9605f' },
         ]}
-        scaleNote="Higher = fewer unintended pregnancies per 100 users / year. Implant, IUD, pill/patch/ring and condom: CDC (2024) / WHO (2025), checked Dec 2026. IUD bar shows the lower end; rates vary by product and population."
+        scaleNote="US first-year typical use: WHO (2025), Table 1.1; IUD range: CDC (2024). Range bars show lower ends."
       />
       <div class="contraception-types reveal">
         <h4>Methods by category</h4>

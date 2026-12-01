@@ -135,7 +135,7 @@
       "icon": "🦴",
       "name": "Bone Marrow",
       "latin": "medulla ossium",
-      "description": "Where all immune cells are born. Stem cells differentiate into white cells, red cells, and platelets.",
+      "description": "Produces many immune cells. Stem cells differentiate into white cells, red cells, and platelets.",
       "stats": [
         { "label": "Neutrophils/day", "value": "~100 B (adult)" },
         { "label": "Cell types", "value": "All blood lineages" }

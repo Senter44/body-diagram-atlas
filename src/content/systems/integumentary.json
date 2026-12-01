@@ -169,7 +169,7 @@
     { "label": "Total area", "value": "~2 m²", "description": "Surface area of an adult's skin — the body's largest organ." },
     { "label": "Weight", "value": "~4 kg", "description": "A rough adult skin-weight estimate. Mass varies with body size and which skin layers are counted.", "tone": "amber" },
     { "label": "Renewal", "value": "~28 d", "description": "An often-cited epidermal turnover estimate; some studies find 40–56 days. Not whole-skin replacement.", "tone": "gold" },
-    { "label": "Sheds / year", "value": "~0.5 kg", "description": "Annualised from a textbook ~1.5 g/day estimate; measured amounts can be lower. Dead skin cells make up a major share of household dust.", "tone": "rose" },
+    { "label": "Sheds / year", "value": "~0.5 kg", "description": "Annualised from a textbook ~1.5 g/day estimate; measured amounts can be lower. Dead skin cells contribute to household dust.", "tone": "rose" },
     { "label": "Sweat / day", "value": "0.5–1 L", "description": "Up to 10 L in extreme heat or heavy exercise.", "tone": "accent2" },
     { "label": "Hair on head", "value": "~100k", "description": "Total body hair ~5 million. Only palms, soles, lips lack follicles." },
     { "label": "Hair growth", "value": "~1 cm/mo", "description": "Scalp hair grows ~1 cm/month; nails grow ~3 mm/month.", "tone": "amber" },
