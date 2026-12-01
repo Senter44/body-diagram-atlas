@@ -16,6 +16,18 @@ const validate = value => prepareDiagramHtml(html(value), 'fixture/index.html', 
 test('station identity, shared/multiple regions, JSON identity and playback order can differ', () => {
   assert.doesNotThrow(() => validate(config()));
 });
+test('closed circuits visit all stations once before returning, without changing ordinary playback', () => {
+  const value = config(); value.playback.order.reverse(); value.playback.closeLoop = true;
+  assert.doesNotThrow(() => validate(value));
+  value.playback.order.push('station-a');
+  assert.throws(() => validate(value), /closed circuit must visit every station once/);
+  value.playback.order.pop(); value.playback.mode = 'repeat';
+  assert.throws(() => validate(value), /closed circuit requires play-once/);
+  value.playback.mode = 'play-once'; value.playback.order.reverse();
+  assert.throws(() => validate(value), /starting at the initial station/);
+  value.playback.closeLoop = 'yes';
+  assert.throws(() => validate(value), /closeLoop must be boolean/);
+});
 test('missing artwork region fails with page, station and region context', () => {
   const value = config(); value.stages[0].regions.push('absent');
   assert.throws(() => validate(value), /fixture\/index.html.*station-a.*missing artwork region "absent"/);

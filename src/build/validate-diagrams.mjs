@@ -44,6 +44,11 @@ export function validateJourney(config, regions, steps, page, figure, mechanisms
     for (const id of order) if (!stationIds.includes(id)) error(`${label} references unknown station "${id}"`);
   };
   checkOrder(playback.order, 'playback');
+  if (playback.closeLoop !== undefined && typeof playback.closeLoop !== 'boolean') error('closeLoop must be boolean');
+  if (playback.closeLoop) {
+    if (playback.mode !== 'play-once' || playback.branches || playback.tracks?.length) error('closed circuit requires play-once without branches or tracks');
+    if (playback.order[0] !== initialStation || playback.order.length !== stationIds.length || new Set(playback.order).size !== stationIds.length) error('closed circuit must visit every station once, starting at the initial station');
+  }
   const trackIds = new Set();
   for (const track of playback.tracks ?? []) {
     if (!track.id || !track.label || trackIds.has(track.id)) error('track IDs must be unique and tracks need labels');

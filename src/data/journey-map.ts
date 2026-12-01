@@ -34,6 +34,8 @@ export interface JourneyStation {
 export interface JourneyPlayback {
   mode: PlaybackMode;
   order: string[];
+  /** Complete one circuit and return to its first station, then stop. */
+  closeLoop?: boolean;
   tracks?: { id: string; label: string; order: string[] }[];
   /** Complete paths may share stations at a fork/rejoin; unlike independent tracks. */
   branches?: { id: string; label: string; order: string[] }[];

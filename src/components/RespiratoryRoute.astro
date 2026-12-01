@@ -1,0 +1,84 @@
+---
+const id = 'respiratory-route';
+const branches = [
+  {level:'mainbronchi',d:'M320 390L265 450M320 390L385 450',width:12},
+  {level:'lobar',d:'M265 450L240 525M265 450V535M265 450L290 525M385 450L355 525M385 450L410 525',width:9},
+  {level:'segmental',d:'M240 525L235 605M240 525L253 605M265 535L272 605M290 525L292 605M355 525L347 605M355 525L366 605M410 525L395 605M410 525L420 605',width:6},
+  {level:'conducting',d:'M235 605L242 730M253 605L262 730M272 605L278 730M292 605L292 730M347 605L345 730M366 605L364 730M395 605L390 730M420 605L410 730',width:4},
+  {level:'respiratory',d:'M242 730L252 855M262 730L270 855M278 730L285 855M292 730L300 855M345 730L340 855M364 730L355 855M390 730L378 855M410 730L400 855',width:3},
+  {level:'ducts-sacs',d:'M252 855L262 980M270 855L280 980M285 855L298 980M300 855L312 980M340 855L333 980M355 855L350 980M378 855L370 980M400 855L390 980',width:2},
+];
+---
+<svg class="respiratory-route" viewBox="0 0 440 1220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>From nasal cavity through a branching airway tree to alveoli</title>
+  <desc id={`${id}-desc`}>Air enters the nasal cavity, passes the pharynx and larynx, and moves through trachea G0, main bronchi G1, lobar bronchi G2, segmental and subsegmental branches G3–4, conducting airways G5–16, respiratory bronchioles G17–19, alveolar ducts G20–22 and sacs G23. This is a schematic generation model, not every branch. Solid double-ended arrows show bulk airflow in and out of airways. Only dotted O₂ and CO₂ arrows cross the blood–air barrier into or out of a separate capillary. Bulk air does not enter blood.</desc>
+  <defs>
+    <marker id={`${id}-air`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#3b4d8a" /></marker>
+    <marker id={`${id}-gas`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176551" /></marker>
+  </defs>
+  <!-- Profile above a front-view tree: the change of view is explicit below. -->
+  <path data-anatomy="head" d="M315 42Q395 25 400 105Q408 160 367 186L370 244H305V184L284 178L285 150L268 140L282 111Q280 66 315 42Z" fill="var(--cream3)" stroke="var(--border)" stroke-width="2" />
+  <path data-region="nasal-cavity" d="M277 130H325V153H300" fill="none" stroke="#c4cce5" stroke-width="20" />
+  <path data-anatomy="sinus" d="M299 94Q315 80 324 98M342 130Q353 112 362 135" fill="none" stroke="#92798b" stroke-width="5" />
+  <path data-region="throat" d="M325 150V237" fill="none" stroke="#d3b8cf" stroke-width="22" />
+  <path data-region="windpipe" d="M320 237V390" fill="none" stroke="#c4cce5" stroke-width="22" />
+  <path data-airway="upper" d="M275 137H320V390" fill="none" stroke="#5b6db0" stroke-width="6" />
+  <g stroke="#3b4d8a" stroke-width="2">{[260,280,300,320,340,360].map(y=><path d={`M308 ${y}H332`} />)}</g>
+  <path data-anatomy="lungs" d="M300 390Q242 410 228 535L230 795Q264 814 306 786V475M340 390Q406 410 430 535V795Q390 814 336 786V475" fill="var(--cream3)" stroke="var(--border)" stroke-width="2" />
+  {branches.map(branch=><path data-region={branch.level} data-airway={branch.level} d={branch.d} fill="none" stroke="#5b6db0" stroke-width={branch.width} />)}
+  <!-- Alveoli already appear along respiratory bronchioles, before terminal sacs. -->
+  <g data-anatomy="respiratory-alveoli" fill="#e8d8a6" stroke="#795a20">
+    {[252,285,340,378,400].map(x=><><circle cx={x-4} cy="830" r="7" /><circle cx={x+5} cy="860" r="7" /></>)}
+  </g>
+  <g data-region="alveolar-surface" data-anatomy="sacs" fill="#e8d8a6" stroke="#795a20" stroke-width="1.5">
+    {[262,280,298,312,333,350,370,390].map(x=><><circle cx={x} cy="985" r="10" /><circle cx={x-5} cy="1002" r="10" /><circle cx={x+5} cy="1015" r="10" /></>)}
+  </g>
+  <!-- Solid, bidirectional airflow stops on the air side, well above the capillary. -->
+  <g data-bulk-flow fill="none" stroke="#3b4d8a" stroke-width="3" marker-start={`url(#${id}-air)`} marker-end={`url(#${id}-air)`}>
+    <path d="M281 137H317" /><path d="M320 268V368" />
+    <path d="M304 410L272 439" /><path d="M340 410L374 440" />
+    <path d="M270 650L276 703" /><path d="M365 650L364 703" />
+    <path d="M299 900L306 954" />
+  </g>
+  <path data-enlargement d="M312 1028V1045M350 1028V1045" stroke="var(--muted)" stroke-dasharray="4 5" />
+  <rect data-anatomy="air-space" x="265" y="1048" width="130" height="40" rx="20" fill="#e1e8ef" stroke="#3b4d8a" />
+  <path data-barrier d="M265 1092H395M265 1100H395" stroke="#795a20" stroke-width="2" />
+  <rect data-anatomy="capillary" x="250" y="1160" width="170" height="32" rx="12" fill="#edcccc" stroke="#a33438" />
+  <g fill="#a33438"><ellipse cx="275" cy="1176" rx="11" ry="6" /><ellipse cx="330" cy="1176" rx="11" ry="6" /><ellipse cx="390" cy="1176" rx="11" ry="6" /></g>
+  <g data-diffusion fill="none" stroke="#176551" stroke-width="3" stroke-dasharray="2 5" marker-end={`url(#${id}-gas)`}>
+    <path data-gas="o2" data-from="air" data-to="blood" d="M300 1080V1170" />
+    <path data-gas="co2" data-from="blood" data-to="air" d="M350 1170V1080" />
+  </g>
+  <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+    <path data-label-for="nasal-cavity" d="M240 128H272" />
+    <path data-label-for="throat" d="M235 224H312" />
+    <path data-label-for="windpipe" d="M240 325H305" />
+    <path data-label-for="mainbronchi" d="M205 416L287 427" />
+    <path data-label-for="lobar" d="M200 515L245 510" />
+    <path data-label-for="segmental" d="M211 612L251 596" />
+    <path data-label-for="conducting" d="M208 713L261 700" />
+    <path data-label-for="respiratory" d="M205 850L266 844" />
+    <path data-label-for="ducts-sacs" d="M177 965L297 945M155 1029L264 1004" />
+    <path data-label-for="alveoli" d="M165 1064H263" />
+    <path data-label-for="barrier" d="M170 1125L265 1096" />
+  </g>
+  <g fill="var(--text)" font-size="24" font-family="var(--sans)">
+    <text x="15" y="27" font-weight="700">Airways · a branching tree</text>
+    <text x="85" y="106">Nose &amp; sinuses</text><text x="85" y="139">Nasal cavity</text>
+    <text x="85" y="206">Pharynx &amp;</text><text x="85" y="239">larynx</text>
+    <text x="85" y="313">Trachea (G0)</text><text x="85" y="346">Cartilage rings</text>
+    <text x="15" y="416">Main bronchi (G1)</text>
+    <text x="15" y="510">Lobar bronchi (G2)</text><text x="15" y="543">3 right · 2 left</text>
+    <text x="15" y="606">Segmental branches</text><text x="15" y="639">G3–4</text>
+    <text x="15" y="708">Conducting airways</text><text x="15" y="741">G5–16</text><text x="15" y="774">Terminal at G16</text>
+    <text x="15" y="844">Resp. bronchioles</text><text x="15" y="877">G17–19</text><text x="15" y="910">Exchange begins</text>
+    <text x="15" y="959">Alveolar ducts</text><text x="15" y="992">G20–22</text><text x="15" y="1029">Sacs (G23)</text>
+    <text x="85" y="1072">Alveoli</text>
+    <text x="15" y="1128">Blood–air barrier</text>
+    <text x="268" y="1142">O₂</text><text x="366" y="1142">CO₂</text>
+    <text x="15" y="1174">Capillary blood</text>
+  </g>
+</svg>
+<style>
+  text { paint-order:stroke; stroke:var(--cream2); stroke-width:5px; stroke-linejoin:round; }
+</style>

@@ -34,6 +34,7 @@ export function initJourneyMaps() {
       playLabel, arrowKeys: true, selectDuringPlayback: true,
       playbackSequence: id => {
         if (branch) return ordered(branch.order);
+        if (playback.closeLoop) return ordered([...playback.order, playback.order[0]]);
         const track = byId.get(id ?? '')?.track;
         return ordered(playback.tracks?.find(item => item.id === track)?.order ?? playback.order);
       },

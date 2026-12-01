@@ -1,0 +1,101 @@
+---
+import SyncedDiagram from "./SyncedDiagram.astro";
+const breathSegments = [
+  { id:'inhale-start', label:'1. Inhale begins', description:'The diaphragm contracts and flattens, descending ~1–2 cm; external intercostals lift the ribs up and out. Thoracic volume increases.', duration:'0 → 0.5 s', color:'#3b4d8a' },
+  { id:'inhale-peak', label:'2. Inhale peak', description:'Intrapleural pressure drops to about −7.5 cm H₂O relative to the atmosphere. The pressure gradient draws in a ~500 mL tidal volume of air.', duration:'~1 s', color:'#5b6db0' },
+  { id:'pause', label:'3. Brief pause', description:'A momentary hold at full inhale — alveolar and atmospheric pressure briefly equalise before exhale begins.', duration:'~0.2 s', color:'#a89880' },
+  { id:'exhale', label:'4. Passive exhale', description:'No muscle work needed: the elastic recoil of lung parenchyma reverses the gradient. The diaphragm domes upward and air flows out.', duration:'~1.5 s', color:'#c8681a' },
+  { id:'rest', label:'5. Rest', description:'A brief pause before the next breath. The cycle repeats ~12–18 times per minute at rest.', duration:'~0.5 s', color:'#7a6a5e' },
+];
+---
+<div class="breath-teaching">
+      <SyncedDiagram mode="states"
+        title="One breath cycle (~3.2 seconds at rest)"
+        caption="Inhale = active (muscles work). Exhale = passive (elastic recoil). Resting rate ~12–18 breaths/min."
+        hint="Select a phase or play one breath."
+        segments={breathSegments}
+        cycleMs={3200}
+        traceLabel="LUNG VOLUME OVER TIME"
+        anatomyLabel="DIAPHRAGM + RIBS"
+      >
+        <!-- Trace: lung volume curve -->
+        <div slot="trace" class="breath-art"><svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" aria-label="Original lung-volume teaching curve, 0 to 3 L; phases match the numbered controls">
+          <path d="M25 65V195H305" fill="none" stroke="var(--muted)" />
+          <text x="5" y="49">3 L</text><text x="5" y="206">0</text>
+          <path d="M25 195Q55 135 105 85L135 83Q165 85 205 145Q235 185 275 195H305" fill="none" stroke="#3b4d8a" stroke-width="3" />
+          {breathSegments.map((seg,i)=><g data-segment={seg.id}><rect x={[25,65,125,145,245][i]} y="70" width={[40,60,20,100,60][i]} height="125" fill={seg.color} opacity=".08" /><text x={[45,95,135,195,275][i]} y="232" text-anchor="middle">{i+1}</text></g>)}
+        </svg></div>
+
+        <!-- Anatomy: diaphragm + ribs -->
+        <div slot="anatomy" class="breath-art"><svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+          <!-- Torso outline -->
+          <path d="M80,50 Q70,90 70,180 Q70,240 90,260 Q180,275 270,260 Q290,240 290,180 Q290,90 280,50" fill="none" stroke="#7a6a5e" stroke-width="1.5"/>
+
+          <!-- Ribs — inhale state (raised) -->
+          <g data-segment="inhale-start">
+            <g stroke="#a89880" stroke-width="2" fill="none" opacity=".6">
+              <path d="M85,80 Q180,72 275,80"/>
+              <path d="M82,105 Q180,98 278,105"/>
+              <path d="M80,130 Q180,123 280,130"/>
+            </g>
+          </g>
+          <g data-segment="inhale-peak">
+            <g stroke="#5b6db0" stroke-width="2.5" fill="none">
+              <path d="M80,72 Q180,60 280,72"/>
+              <path d="M78,98 Q180,86 282,98"/>
+              <path d="M76,122 Q180,110 284,122"/>
+            </g>
+            <text x="180" y="45" font-size="22" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">ribs lifted</text>
+          </g>
+
+          <!-- Lungs (volume varies by segment) -->
+          <g data-segment="inhale-peak">
+            <path d="M105,80 Q90,140 95,210 Q110,228 130,225 Q148,218 145,180 Q142,120 132,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,80 Q270,140 265,210 Q250,228 230,225 Q212,218 215,180 Q218,120 228,90Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <text x="180" y="165" font-size="22" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">full</text>
+          </g>
+          <g data-segment="inhale-start">
+            <path d="M105,90 Q90,140 95,205 Q110,222 130,220 Q148,215 145,180 Q142,125 132,98Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,90 Q270,140 265,205 Q250,222 230,220 Q212,215 215,180 Q218,125 228,98Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+          <g data-segment="pause">
+            <path d="M105,82 Q90,140 95,208 Q110,225 130,223 Q148,217 145,180 Q142,120 132,92Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M255,82 Q270,140 265,208 Q250,225 230,223 Q212,217 215,180 Q218,120 228,92Z" fill="rgba(59,77,138,.4)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+          <g data-segment="exhale">
+            <path d="M110,110 Q98,140 102,195 Q116,215 134,213 Q150,208 147,180 Q144,135 138,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M250,110 Q262,140 258,195 Q244,215 226,213 Q210,208 213,180 Q216,135 222,118Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <text x="180" y="165" font-size="22" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">emptying</text>
+          </g>
+          <g data-segment="rest">
+            <path d="M108,100 Q94,140 98,200 Q112,218 132,216 Q148,210 145,180 Q142,128 134,105Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+            <path d="M252,100 Q266,140 262,200 Q248,218 228,216 Q212,210 215,180 Q218,128 226,105Z" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
+          </g>
+
+          <!-- Diaphragm — flat during inhale, dome during exhale -->
+          <g data-segment="inhale-peak">
+            <line x1="80" y1="248" x2="280" y2="248" stroke="#c8681a" stroke-width="4" stroke-linecap="round"/>
+            <text x="180" y="278" font-size="22" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">diaphragm flat</text>
+          </g>
+          <g data-segment="inhale-start">
+            <path d="M80,242 Q180,250 280,242" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+          </g>
+          <g data-segment="pause">
+            <line x1="80" y1="248" x2="280" y2="248" stroke="#c8681a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g data-segment="exhale">
+            <path d="M80,238 Q180,210 280,238" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+            <text x="180" y="278" font-size="22" font-family="monospace" text-anchor="middle" fill="var(--text)" font-weight="700">diaphragm domed</text>
+          </g>
+          <g data-segment="rest">
+            <path d="M80,240 Q180,222 280,240" stroke="#c8681a" stroke-width="3.5" fill="none"/>
+          </g>
+        </svg></div>
+      </SyncedDiagram>
+</div>
+<style>
+  .breath-art { width:100%; max-width:500px; }
+  .breath-art text { font-size:22px; fill:var(--text); paint-order:stroke; stroke:var(--cream); stroke-width:5px; stroke-linejoin:round; }
+  .breath-teaching :global(.sd-anatomy .sd-svg-host) { max-width:440px; margin:auto; }
+  @media(max-width:480px) { .breath-teaching :global(.synced-diagram) { padding:1rem; } .breath-teaching :global(.sd-panel) { padding:.6rem; } }
+</style>
