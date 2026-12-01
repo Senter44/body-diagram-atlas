@@ -21,7 +21,7 @@
     "stats": [
       { "value": "~9", "label": "Major Glands" },
       { "value": "50+", "label": "Hormones" },
-      { "value": "ppt", "label": "Sensitivity" }
+      { "value": "12–22 pM", "label": "Free T4 example" }
     ],
     "anatomy": {
       "src": "/anatomy/endocrine.png",
@@ -83,7 +83,7 @@
           "body": "The target gland releases its hormone (thyroxine, cortisol, oestrogen, testosterone) into the bloodstream, where it reaches every cell with the right receptor.",
           "tags": ["Steroid / peptide / amine", "Cell-specific"],
           "info": [
-            { "label": "Concentration", "value": "part-per-trillion" }
+            { "label": "Free T4 (example)", "value": "12–22 pmol/L" }
           ]
         },
         {
@@ -171,7 +171,7 @@
   "facts": [
     { "label": "Major glands", "value": "~9", "description": "Count is definition-dependent — NIH/NCI lists 8 (the hypothalamus is often classed as CNS). Here: hypothalamus, pituitary, pineal, thyroid, parathyroid, thymus, adrenals, pancreas islets, gonads.", "source": "NCI SEER — Endocrine glands", "sourceUrl": "https://www.training.seer.cancer.gov/anatomy/endocrine/glands" },
     { "label": "Hormones", "value": "50+", "description": "NIH counts \"more than 50\"; broader tallies of signalling molecules run to 200+. The number keeps growing as new ones are identified.", "tone": "gold", "source": "NIH NIGMS — What is a hormone?", "sourceUrl": "https://nigms.nih.gov/biobeat/2024/07/what-is-a-hormone" },
-    { "label": "Sensitivity", "value": "ppt", "description": "Some hormones act at parts-per-trillion (picomolar) concentrations — like one drop in 20 Olympic pools.", "tone": "amber", "source": "Estradiol assay LOQ ~0.6 pmol/L, J Endocr Soc 2020", "sourceUrl": "https://academic.oup.com/jes/article/4/6/bvaa047/5823274" },
+    { "label": "Sensitivity", "value": "12–22 pM", "description": "Example adult free T4 range (labs vary; total T4 is much higher). Picomolar = picomoles per litre.", "tone": "amber", "source": "York and Scarborough NHS — free T4 adult reference range", "sourceUrl": "https://www.yorkhospitals.nhs.uk/our-services/organdonation/a-z-of-services/laboratory-medicine/test-directory/clinical-biochemistry/free-t4/index.php?o=110" },
     { "label": "Cortisol peak", "value": "~8 am", "description": "Peaks ~30–45 min after waking (the cortisol awakening response; ~08:30 in studies); lowest around midnight.", "tone": "rose", "source": "Debono et al., J Clin Endocrinol Metab", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3475279/" },
     { "label": "Melatonin peak", "value": "~2–4 am", "description": "Suppressed by light, especially blue. Begins rising ~2 h before sleep." },
     { "label": "Insulin half-life", "value": "~6 min", "description": "Fast clearance — necessary for tight glucose control.", "tone": "accent2" },
@@ -181,7 +181,7 @@
   "tips": [
     { "emoji": "😴", "title": "Protect Sleep", "body": "Most hormones (cortisol, melatonin, GH, leptin) follow a daily rhythm tied to sleep. 7–9 hours nightly, consistent timing." },
     { "emoji": "☀️", "title": "Morning Light", "body": "Bright light within 1 hour of waking sets your circadian clock and anchors hormonal rhythms. Outdoor is best." },
-    { "emoji": "🧘", "title": "Manage Stress", "body": "Chronic stress = chronically high cortisol = belly fat, immune suppression, blood sugar issues. Meditation, breathwork, time outdoors." },
+    { "emoji": "🧘", "title": "Manage Stress", "body": "Chronic stress can alter cortisol rhythms and is linked with abdominal fat, immune changes and blood sugar problems; cortisol is not always high. Meditation, breathwork, time outdoors." },
     { "emoji": "🥗", "title": "Stable Blood Sugar", "body": "Spikes drive insulin spikes. Prefer fibre, protein, healthy fats over refined carbs. Helps thyroid, adrenals, reproductive hormones." },
     { "emoji": "📱", "title": "Limit Evening Screens", "body": "Blue light after sunset suppresses melatonin. Dim screens, use night mode, avoid screens 1 hour before bed." },
     { "emoji": "🏃", "title": "Exercise", "body": "Improves insulin sensitivity, raises growth hormone + testosterone, normalises cortisol rhythm. Mix cardio + resistance." }

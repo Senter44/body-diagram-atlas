@@ -53,10 +53,10 @@
           "num": "02",
           "emoji": "⚡",
           "title": "Acetylcholine Released",
-          "body": "At the NMJ, the neuron releases <strong>acetylcholine</strong> into the synaptic cleft. ACh binds to receptors on the muscle fibre, triggering its own action potential.",
+          "body": "At the NMJ, the neuron releases <strong>acetylcholine</strong> into the synaptic cleft. ACh binds to receptors on the muscle fibre, triggering its own action potential. The release delay is measured from the nerve impulse peak to ACh release at room temperature, not to contraction.",
           "tags": ["Acetylcholine", "Receptor binding"],
           "info": [
-            { "label": "Delay", "value": "~0.5 ms" },
+            { "label": "Release delay", "value": "~0.2–0.5 ms" },
             { "label": "Vesicles released", "value": "~200" }
           ]
         },
@@ -74,9 +74,9 @@
           "num": "04",
           "emoji": "🔗",
           "title": "Cross-Bridges Form",
-          "body": "Ca²⁺ binds troponin, moving tropomyosin off actin binding sites. Myosin heads (powered by ATP) attach to actin and pull — the <em>sliding filament</em> mechanism.",
+          "body": "Ca²⁺ binds troponin, moving tropomyosin off actin binding sites. Myosin heads (powered by ATP) attach to actin and pull — the <em>sliding filament</em> mechanism. Example maximal lab forces for human thigh fibres are ~0.5–0.8 mN; fibre size, type and conditions matter.",
           "tags": ["Sliding filaments", "ATP-powered"],
-          "info": [{ "label": "Force/fibre", "value": "~30 µN" }]
+          "info": [{ "label": "Force/fibre (lab)", "value": "~0.5–0.8 mN" }]
         },
         {
           "id": "contraction",
@@ -172,8 +172,8 @@
     { "emoji": "🥩", "title": "Adequate Protein", "body": "~1.2–2 g/kg body weight daily for active adults. Distribute across meals. Critical for muscle repair and growth." },
     { "emoji": "🏋️", "title": "Strength Train", "body": "Resistance 2–3×/week preserves muscle mass into old age. From mid-life, muscle mass falls ~3–8% per decade, accelerating after 60 (sarcopenia)." },
     { "emoji": "😴", "title": "Recover", "body": "Most muscle repair happens during sleep. 48 hours between training the same muscle group. Overtraining stalls progress." },
-    { "emoji": "💧", "title": "Hydrate", "body": "Muscle is ~75% water. Dehydration saps endurance more than maximal strength (~10% vs ~2%). The old \"dehydration causes cramps\" idea is now considered a myth — exercise cramps are mainly neuromuscular." },
+    { "emoji": "💧", "title": "Hydrate", "body": "Muscle is ~75% water. A review estimated dehydration-related losses of ~10% in high-intensity endurance and ~2% in maximal strength; effects vary with fluid loss and protocol. Exercise cramps are mainly linked to neuromuscular fatigue, but are multifactorial; fluid and electrolyte losses can contribute." },
     { "emoji": "🧘", "title": "Stretch & Mobilise", "body": "Daily mobility work preserves range of motion. Tight muscles → poor posture → joint stress." },
-    { "emoji": "☀️", "title": "Vitamin D", "body": "Low vit D is strongly linked to muscle weakness and falls in older adults. 15 min of sun daily, or supplement if deficient." }
+    { "emoji": "☀️", "title": "Vitamin D", "body": "Low vit D is linked to muscle weakness and falls in older adults. Around 15 min of sun daily is an example for some light-skinned adults in UK summer, not a universal target; skin, season and UV levels matter. Supplement if deficient." }
   ]
 }

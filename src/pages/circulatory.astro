@@ -25,7 +25,7 @@ const editorial: Record<string, Pick<JourneyStation,'id'|'regions'|'name'|'actio
   'right-ventricle':{id:'pump-lungs',regions:['right-ventricle'],name:'Right ventricle',action:'Pump to lungs',x:152/440*100,y:620/1000*100,labelX:0,
     mechanism:'Tricuspid valve → ventricle → pulmonary valve → pulmonary artery.',labels:['Short, low-pressure pulmonary trip.','Pulmonary artery carries O₂-poor blood away from the heart.']},
   lungs:{id:'exchange-lungs',regions:['lung-exchange'],name:'Lung capillaries',action:'Exchange gases',x:40/440*100,y:165/1000*100,labelX:0,
-    mechanism:'O₂ crosses into capillary blood; CO₂ crosses into alveolar air.',labels:['Bright red, oxygenated blood returns through 4 pulmonary veins.']},
+    mechanism:'O₂ crosses into capillary blood; CO₂ crosses into alveolar air.',labels:['Bright red, oxygenated blood returns through 4 pulmonary veins. O₂ equilibration estimate: healthy lungs, at rest near sea level.']},
   'left-atrium':{id:'receive-left',regions:['left-atrium'],name:'Left atrium',action:'Receive',x:302/440*100,y:424/1000*100,labelX:0,
     mechanism:'Pulmonary veins return O₂-rich blood to the heart.',labels:['Bright red blood fills the left atrium.']},
   'left-ventricle':{id:'pump-body',regions:['left-ventricle'],name:'Left ventricle',action:'Pump to body',x:302/440*100,y:620/1000*100,labelX:0,
@@ -165,7 +165,7 @@ const fact = (label:string) => { const item=facts.find(f=>f.label===label); if(!
   <path d="M174,125Q177,139 181,126Q185,139 188,125" fill="var(--cream)" stroke="#66574b" stroke-width="2"/>
 </svg>
       </CrossSection>
-      <details class="figure-note"><summary>Heart wall notes</summary><p>Four chambers, four valves, three layers of muscle. The left ventricle's wall is three times thicker than the right — for good reason.</p></details>
+      <details class="figure-note"><summary>Heart wall notes</summary><p>Four chambers, four valves, three wall layers, with muscle in the middle. The left ventricle's wall is three times thicker than the right — for good reason.</p></details>
       <FactTiles layout="stack" facts={[fact('Heart weight')]} />
     </div>
   </section>

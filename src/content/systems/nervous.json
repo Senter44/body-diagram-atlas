@@ -135,7 +135,7 @@
       "icon": "🌀",
       "name": "Brainstem",
       "latin": "truncus encephali",
-      "description": "The base of the brain — midbrain, pons, medulla. Controls breathing, heartbeat, blood pressure, swallowing, sleep-wake. Damage here is rapidly fatal.",
+      "description": "The base of the brain — midbrain, pons, medulla. Controls breathing, heartbeat, blood pressure, swallowing, sleep-wake. Severe damage can be fatal; effects depend on its site and extent.",
       "stats": [
         { "label": "Parts", "value": "3 (M+P+M)" },
         { "label": "Controls", "value": "Vital autonomic" }
@@ -178,19 +178,19 @@
   "facts": [
     { "label": "Neurons", "value": "86 B", "description": "Roughly 86 billion in the average adult brain — the modern measured value (the round \"100 billion\" was never actually measured).", "source": "Azevedo & Herculano-Houzel, J Comp Neurol 2009", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/19226510/" },
     { "label": "Synapses", "value": "100 T", "description": "Each neuron connects to thousands of others. Whole-brain estimates span ~100 trillion to ~1 quadrillion — known only to an order of magnitude.", "tone": "accent2", "source": "Tang et al., Synapse 2001", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11418939/" },
-    { "label": "Top signal speed", "value": "120 m/s", "description": "In thick myelinated fibres. Unmyelinated fibres are 100× slower (1–2 m/s).", "tone": "gold" },
+    { "label": "Top signal speed", "value": "120 m/s", "description": "In thick myelinated fibres; unmyelinated C fibres conduct at ~0.5–2 m/s. Speed depends on fibre type and size.", "tone": "gold" },
     { "label": "Brain weight", "value": "~1.4 kg", "description": "2% of body weight but uses ~20% of total energy and oxygen." },
     { "label": "Spinal cord length", "value": "~45 cm", "description": "Ends around the L1–L2 vertebra in adults — below that is the cauda equina.", "tone": "amber" },
     { "label": "Cranial nerves", "value": "12 pairs", "description": "From olfactory (smell) to hypoglossal (tongue) — each with a specific role.", "tone": "rose" },
-    { "label": "Spinal nerves", "value": "31 pairs", "description": "Each pair innervates a specific dermatome (skin region) and myotome (muscle group)." },
+    { "label": "Spinal nerves", "value": "31 pairs", "description": "Most pairs serve a dermatome (skin region) and myotome (muscle group). C1 usually has no cutaneous dermatome." },
     { "label": "Reaction time", "value": "150–250 ms", "description": "From stimulus to voluntary response. Reflex timing varies with the stimulus and pathway.", "tone": "accent2" }
   ],
   "tips": [
-    { "emoji": "😴", "title": "Protect Sleep", "body": "During deep sleep, the glymphatic system flushes metabolic waste (including amyloid-β) from your brain. Chronic sleep loss accelerates neurodegeneration." },
+    { "emoji": "😴", "title": "Protect Sleep", "body": "During deep sleep, brain-fluid movement changes; how this affects waste clearance, including amyloid-β, is still being studied. Chronic sleep loss is linked with neurodegenerative disease, but causation and direction are complex." },
     { "emoji": "📚", "title": "Keep Learning", "body": "Novelty and challenge build new synapses at any age (neuroplasticity). Languages, instruments, dance — anything that stretches you mentally." },
     { "emoji": "🏃", "title": "Move Often", "body": "Aerobic exercise boosts BDNF (brain-derived neurotrophic factor) — essentially fertilizer for neurons. Even 20 min/day shows measurable cognitive gains." },
-    { "emoji": "👥", "title": "Stay Social", "body": "Social connection is one of the strongest predictors of cognitive health in aging. Loneliness raises dementia risk as much as smoking." },
-    { "emoji": "🧘", "title": "Mindfulness", "body": "Regular meditation thickens prefrontal cortex and reduces amygdala reactivity — measurable in MRI within 8 weeks." },
-    { "emoji": "🐟", "title": "Omega-3s & Antioxidants", "body": "Brain is 60% fat by weight, much of it DHA. Oily fish, walnuts, flax. Berries and dark leafy greens for antioxidants." }
+    { "emoji": "👥", "title": "Stay Social", "body": "Social connection is linked with cognitive health in aging. Loneliness is associated with higher dementia risk in observational studies; comparisons with smoking concern mortality, not equivalent dementia risk." },
+    { "emoji": "🧘", "title": "Mindfulness", "body": "Regular meditation has been linked with changes in amygdala-related activity on functional MRI after 8 weeks in some studies. Prefrontal cortex thickening after this short course is not consistently demonstrated." },
+    { "emoji": "🐟", "title": "Omega-3s & Antioxidants", "body": "Brain is ~60% fat by dry weight; DHA is one of its important fatty acids. Oily fish, walnuts, flax. Berries and dark leafy greens for antioxidants." }
   ]
 }

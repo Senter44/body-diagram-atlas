@@ -214,11 +214,11 @@
     { "label": "Monthly fertility", "value": "~20%", "description": "A young healthy couple's chance per cycle. Declines with age.", "tone": "accent2" }
   ],
   "tips": [
-    { "emoji": "🛡️", "title": "Safe Sex", "body": "Condoms remain the only contraception that also prevents STIs. Combine methods for higher efficacy. Discuss long-acting reversible options (IUD, implant) for reliability." },
-    { "emoji": "📅", "title": "Screenings", "body": "Pap test (cervical, every 3–5 years 21–65), STI testing if sexually active, prostate exam discussion 50+. Catch issues early." },
+    { "emoji": "🛡️", "title": "Safe Sex", "body": "Latex or synthetic condoms reduce STI risk with correct, consistent use, alongside preventing pregnancy; protection is incomplete. Combine methods for higher efficacy. Discuss long-acting reversible options (IUD, implant) for reliability." },
+    { "emoji": "📅", "title": "Screenings", "body": "For average-risk US adults with a cervix (HRSA): ages 21–29: Pap every 3 years; ages 30–65: HPV testing every 5 years (preferred), or Pap every 3 years. STI testing if sexually active. Discuss PSA screening at 50–69 for average prostate-cancer risk (ACS); risk and health affect timing." },
     { "emoji": "🥦", "title": "Diet & Weight", "body": "Healthy weight supports balanced sex hormones. Both very low and very high body fat disrupt cycles + fertility." },
-    { "emoji": "😴", "title": "Sleep", "body": "Sleep is when growth hormone, testosterone, and most reproductive hormones are secreted. Chronic deprivation suppresses them all." },
+    { "emoji": "😴", "title": "Sleep", "body": "Sleep influences growth hormone, testosterone and reproductive hormone rhythms in different ways. Chronic deprivation can disrupt these rhythms; it does not uniformly suppress every hormone." },
     { "emoji": "🚭", "title": "No Smoking", "body": "Smoking is linked to lower fertility, earlier menopause, erectile dysfunction, and pregnancy complications." },
-    { "emoji": "🧘", "title": "Stress & Pelvic Health", "body": "Chronic stress raises cortisol → suppresses sex hormones. Pelvic floor exercises (Kegels) support continence and sexual function for all genders." }
+    { "emoji": "🧘", "title": "Stress & Pelvic Health", "body": "Chronic stress can alter cortisol rhythms and reproductive hormone signalling. Pelvic floor exercises (Kegels) support continence and sexual function for all genders." }
   ]
 }

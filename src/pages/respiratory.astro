@@ -147,7 +147,7 @@ const respiratoryDisruptions = [
         <p>At 0.2 mm across, each alveolus is wrapped in pulmonary capillaries. The thin gas-exchange regions are less than 1 µm thick — far thinner than a sheet of paper.</p>
         <p>Gas crosses thin barrier regions less than 1 µm thick — epithelium, basal laminae and endothelium. Diffusion follows Fick's Law: rate ∝ (surface area × pressure difference) ÷ membrane thickness. Huge area (70 m²) and a wafer-thin barrier make exchange near-instant.</p>
       </details>
-      <FactTiles layout="stack" facts={[fact('Lung surface area'),fact('Alveolar count'),fact('Diffusion time')]} />
+      <FactTiles layout="stack" facts={[fact('Lung surface area'),fact('Alveolar count'),fact('O₂ equilibration')]} />
     </div>
   </section>
 
@@ -173,14 +173,15 @@ const respiratoryDisruptions = [
         body="Your lungs hold ~6 L but you only use ~500 mL per normal breath. The reserves matter — during exercise, panic, or coughing." />
       <BarChart
         bars={[
-          { label:'Tidal Volume (TV)', value:10, display:'500 mL', where:'Normal quiet breath in/out', color:'#3b4d8a' },
-          { label:'Inspiratory Reserve (IRV)', value:60, display:'3,000 mL', where:'Extra you CAN inhale beyond tidal', color:'#5b6db0' },
-          { label:'Expiratory Reserve (ERV)', value:24, display:'1,200 mL', where:'Extra you can FORCEFULLY exhale', color:'#c8681a' },
-          { label:'Residual Volume (RV)', value:24, display:'1,200 mL', where:'Always remains — keeps alveoli open', color:'#7a6a5e' },
-          { label:'Vital Capacity (VC)', value:94, display:'4,700 mL', where:'IRV + TV + ERV = full conscious range', color:'#1a6b5a' },
-          { label:'Total Lung Capacity', value:118, display:'5,900 mL', where:'Everything — VC + RV', color:'#6d3f6b' },
+          { label:'Tidal Volume (TV)', value:500, display:'500 mL', where:'Normal quiet breath in/out', color:'#3b4d8a' },
+          { label:'Inspiratory Reserve (IRV)', value:3000, display:'3,000 mL', where:'Extra you CAN inhale beyond tidal', color:'#5b6db0' },
+          { label:'Expiratory Reserve (ERV)', value:1200, display:'1,200 mL', where:'Extra you can FORCEFULLY exhale', color:'#c8681a' },
+          { label:'Residual Volume (RV)', value:1200, display:'1,200 mL', where:'Always remains — keeps alveoli open', color:'#7a6a5e' },
+          { label:'Vital Capacity (VC)', value:4700, display:'4,700 mL', where:'IRV + TV + ERV = full conscious range', color:'#1a6b5a' },
+          { label:'Total Lung Capacity', value:5900, display:'5,900 mL', where:'Everything — VC + RV', color:'#6d3f6b' },
         ]}
-        scaleNote="Approximate values for a healthy 70 kg adult male. Bar widths indicate proportional volume."
+        scaleToMax={true}
+        scaleNote="Illustrative volumes for a healthy 70 kg adult male; actual values vary. Bar widths share a 0–5,900 mL scale."
       />
       <FactTiles layout="stack" facts={[fact('Max ventilation')]} />
     </div>

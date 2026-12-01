@@ -203,20 +203,20 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
       <BarChart
         title="Typical-use effectiveness (%)"
         bars={[
-          { label:'Implant', value:99.95, display:'99.95%', where:'3-year contraceptive implant — most effective reversible', color:'#1a6b5a' },
-          { label:'IUD (hormonal/copper)', value:99.8, display:'99.8%', where:'Lasts 3–10 years', color:'#2a8a72' },
+          { label:'Implant', value:99.9, display:'99.9%', where:'3-year contraceptive implant — most effective reversible', color:'#1a6b5a' },
+          { label:'IUD (hormonal/copper)', value:99.2, display:'99.2–99.9%', where:'Copper: 99.2%; hormonal: 99.6–99.9%. Lasts 3–10 years', color:'#2a8a72' },
           { label:'Sterilisation (tubal/vas)', value:99.5, display:'99.5%', where:'Permanent', color:'#3b4d8a' },
-          { label:'Pill / patch / ring', value:91, display:'91%', where:'Hormonal — daily/weekly/monthly', color:'#c49a3a' },
-          { label:'Condom (male)', value:85, display:'85%', where:'Also prevents STIs (the only common method that does)', color:'#c8681a' },
+          { label:'Pill / patch / ring', value:93, display:'93%', where:'Hormonal — daily/weekly/monthly', color:'#c49a3a' },
+          { label:'Condom (male)', value:87, display:'87%', where:'Also reduces STI risk with correct, consistent use', color:'#c8681a' },
           { label:'Withdrawal', value:78, display:'78%', where:'Not recommended as primary method', color:'#a89880' },
           { label:'Fertility awareness', value:76, display:'76%', where:'Requires consistent tracking', color:'#d9605f' },
         ]}
-        scaleNote="Higher = fewer unintended pregnancies per 100 users / year. Source: CDC/WHO typical-use rates."
+        scaleNote="Higher = fewer unintended pregnancies per 100 users / year. Implant, IUD, pill/patch/ring and condom: CDC (2024) / WHO (2025), checked Dec 2026. IUD bar shows the lower end; rates vary by product and population."
       />
       <div class="contraception-types reveal">
         <h4>Methods by category</h4>
         <ul>
-          <li><strong>Barrier</strong> — condom, diaphragm, cervical cap. Physical block. Some also prevent STIs.</li>
+          <li><strong>Barrier</strong> — condom, diaphragm, cervical cap. Physical block. Latex/synthetic condoms also reduce STI risk with correct, consistent use.</li>
           <li><strong>Hormonal</strong> — pill, patch, ring, injection, implant. Suppress ovulation and thicken cervical mucus.</li>
           <li><strong>IUD</strong> — small device in uterus. Hormonal or copper. Lasts years.</li>
           <li><strong>Sterilisation</strong> — vasectomy (male), tubal ligation (female). Permanent.</li>

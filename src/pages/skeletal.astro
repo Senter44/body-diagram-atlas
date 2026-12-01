@@ -82,7 +82,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
         tagline="★ How It Works"
         title="How a Broken Bone Heals Itself"
         highlight="Heals Itself"
-        body="Bone is the only tissue that heals by regenerating itself rather than scarring."
+        body="Bone can repair fractures by forming and remodelling new bone."
       />
       <SkeletalHealing />
     </div>
@@ -166,11 +166,11 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
           { key:'axes', label:'Axes' },
         ]}
         items={[
-          { name:'Ball & socket', emoji:'⚪', color:'#c24e4e', values:{ motion:'Full 360° rotation', example:'Shoulder, hip', axes:'3' }},
+          { name:'Ball & socket', emoji:'⚪', color:'#c24e4e', values:{ motion:'Rotation + circumduction', example:'Shoulder, hip', axes:'3' }},
           { name:'Hinge', emoji:'🚪', color:'#c8681a', values:{ motion:'Flex/extend only', example:'Elbow, knee', axes:'1' }},
           { name:'Pivot', emoji:'🔁', color:'#c49a3a', values:{ motion:'Rotational', example:'Atlas-axis (neck), radioulnar', axes:'1' }},
           { name:'Saddle', emoji:'🐎', color:'#1a6b5a', values:{ motion:'2-axis curvilinear', example:'Thumb base (carpometacarpal)', axes:'2' }},
-          { name:'Plane (gliding)', emoji:'➡️', color:'#3b4d8a', values:{ motion:'Sliding', example:'Wrist carpals, intervertebral facets', axes:'2' }},
+          { name:'Plane (gliding)', emoji:'➡️', color:'#3b4d8a', values:{ motion:'Sliding (nonaxial)', example:'Wrist carpals, intervertebral facets', axes:'0 for gliding' }},
           { name:'Condyloid', emoji:'🥚', color:'#6d3f6b', values:{ motion:'Flex/extend + side-to-side', example:'Knuckle, wrist', axes:'2' }},
         ]}
       />

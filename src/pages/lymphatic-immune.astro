@@ -112,7 +112,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         body="Your ~600 lymph nodes cluster in strategic regions — wherever lymph drains from key tissues. Many are palpable when swollen." />
       <HotspotImage
         hotspots={[
-          { id:'cervical', x:125, y:68, label:'Cervical (neck)', description:'~30 nodes drain head and neck. Swell with throat infections.', color:'#2a8a72' },
+          { id:'cervical', x:125, y:68, label:'Cervical (neck)', description:'~300 nodes in the neck; counts vary. Drain head and neck; can swell with throat infections.', color:'#2a8a72' },
           { id:'axillary', x:80, y:125, label:'Axillary (armpit)', description:'~30 nodes drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
           { id:'mediastinal', x:140, y:190, label:'Mediastinal (chest)', description:'Around heart and great vessels. Drain lungs and chest organs.', color:'#1a6b5a' },
           { id:'mesenteric', x:140, y:250, label:'Mesenteric (abdomen)', description:'Embedded in mesentery of small intestine. Filter gut-derived antigens.', color:'#2a8a72' },
@@ -239,7 +239,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
   <section>
     <div class="wrap">
       <SectionHeader chapter="07" tagline="The Molecular Lock" title="Antibody × Antigen" highlight="Lock"
-        body="An antibody is a Y-shaped protein. Its tips have a unique 3D shape that fits exactly one antigen — like a key in a lock. Each B cell makes only one antibody design." />
+        body="An antibody is a Y-shaped protein. Its tips bind particular antigen features (epitopes), but can cross-react with others. Each B cell usually expresses one binding specificity." />
       <ImmuneAntibody />
       <FactTiles layout="stack" facts={[fact('Antibody types'),fact('Antibody specificities')]} />
     </div>
