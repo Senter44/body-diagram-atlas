@@ -49,8 +49,8 @@ export async function openBrowser(base) {
       if (message.method) events.get(message.method)?.(message.params);
       if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails);
     });
-    ws.addEventListener('close', () => pending.forEach(({ reject, timer }) => {
-      clearTimeout(timer); reject(new Error('DevTools closed during a command'));
+    ws.addEventListener('close', event => pending.forEach(({ reject, timer }) => {
+      clearTimeout(timer); reject(new Error(`DevTools closed during a command (${event.code}: ${event.reason})`));
     }));
     const send = (method, params = {}) => new Promise((resolve, reject) => {
       const id = ++nextId;
@@ -72,11 +72,13 @@ export async function openBrowser(base) {
       throw new Error(`Condition timed out: ${expression}`);
     };
     const navigate = async route => {
+      const destination = new URL(route, base);
+      if (!['127.0.0.1', 'localhost', '[::1]'].includes(destination.hostname)) throw new Error('Local preview only');
       const loaded = new Promise((resolve, reject) => {
         const timer = setTimeout(() => { events.delete('Page.loadEventFired'); reject(new Error('Page load timed out')); }, 20000);
         events.set('Page.loadEventFired', () => { clearTimeout(timer); events.delete('Page.loadEventFired'); resolve(); });
       });
-      await send('Page.navigate', { url: base + route });
+      await send('Page.navigate', { url: destination.href });
       await loaded;
       await evaluate('document.fonts.ready.then(() => true)');
     };

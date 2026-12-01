@@ -1,4 +1,5 @@
 /** Shared interaction/playback engine. Rendering stays with each diagram adapter. */
+import type { PlaybackMode } from '../data/journey-map';
 export interface Stage {
   id: string;
   label: string;
@@ -17,6 +18,8 @@ interface Options {
   selectDuringPlayback?: boolean;
   arrowKeys?: boolean;
   sequence?: (selected: string | null) => Stage[];
+  playbackSequence?: (selected: string | null) => Stage[];
+  playback?: PlaybackMode;
 }
 
 export function createStageController(root: HTMLElement, options: Options) {
@@ -24,9 +27,11 @@ export function createStageController(root: HTMLElement, options: Options) {
   const byId = new Map(stages.map(stage => [stage.id, stage]));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const status = root.querySelector<HTMLElement>('[data-stage-status]')!;
-  const playButton = root.querySelector<HTMLButtonElement>('[data-action="play"]')!;
-  const playText = playButton.querySelector<HTMLElement>('.play-label')!;
-  const playIcon = playButton.querySelector<HTMLElement>('.play-icon')!;
+  const playButton = root.querySelector<HTMLButtonElement>('[data-action="play"]');
+  const playText = playButton?.querySelector<HTMLElement>('.play-label');
+  const playIcon = playButton?.querySelector<HTMLElement>('.play-icon');
+  const playbackNote = root.querySelector<HTMLElement>('[data-playback-note]');
+  const playback = options.playback ?? 'repeat';
   let selectedId = initialId;
   let activeId = initialId;
   let timer: number | null = null;
@@ -40,11 +45,12 @@ export function createStageController(root: HTMLElement, options: Options) {
   const stop = () => {
     if (timer !== null) window.clearInterval(timer);
     timer = null;
-    playIcon.textContent = '▶';
-    playText.textContent = playLabel;
-    playButton.setAttribute('aria-label', playLabel);
-    playButton.setAttribute('aria-pressed', 'false');
-    playButton.classList.remove('is-playing');
+    if (playIcon) playIcon.textContent = '▶';
+    if (playText) playText.textContent = playLabel;
+    playButton?.setAttribute('aria-label', playLabel);
+    playButton?.setAttribute('aria-pressed', 'false');
+    playButton?.classList.remove('is-playing');
+    if (playbackNote) playbackNote.hidden = true;
   };
   const select = (id: string, announce = false) => {
     const stage = byId.get(id);
@@ -89,22 +95,25 @@ export function createStageController(root: HTMLElement, options: Options) {
     element.addEventListener('focus', () => select(id));
   });
 
-  playButton.disabled = stages.length === 0;
-  playButton.addEventListener('click', () => {
+  if (playButton) playButton.disabled = stages.length === 0 || playback === 'select-only';
+  playButton?.addEventListener('click', () => {
+    if (playback === 'select-only') return;
     if (timer !== null) { stop(); paint(selectedId); return; }
-    sequence = options.sequence?.(selectedId) ?? stages;
+    sequence = options.playbackSequence?.(selectedId) ?? options.sequence?.(selectedId) ?? stages;
     if (!sequence.length) return;
     if (motion.matches) { select(sequence[0].id, true); return; }
     playIndex = 0;
     selectedId = options.selectDuringPlayback ? sequence[0].id : null;
     status.textContent = '';
-    playIcon.textContent = '■';
-    playText.textContent = 'Stop';
+    if (playIcon) playIcon.textContent = '■';
+    if (playText) playText.textContent = 'Stop';
     playButton.setAttribute('aria-label', 'Stop animation');
     playButton.setAttribute('aria-pressed', 'true');
     playButton.classList.add('is-playing');
+    if (playbackNote) playbackNote.hidden = false;
     paint(sequence[0].id);
     timer = window.setInterval(() => {
+      if (playback === 'play-once' && playIndex === sequence.length - 1) { stop(); return; }
       playIndex = (playIndex + 1) % sequence.length;
       if (options.selectDuringPlayback) selectedId = sequence[playIndex].id;
       paint(sequence[playIndex].id);

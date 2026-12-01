@@ -1,10 +1,15 @@
 import { createStageController, type Stage } from './stage-controller';
+import type { JourneyPlayback } from '../data/journey-map';
 
-interface TrackStage extends Stage { track: string }
+interface TrackStage extends Stage { track: string; regions: string[] }
 export function initJourneyMaps() {
   document.querySelectorAll<HTMLElement>('[data-journey-config]').forEach(root => {
     if (root.dataset.stageReady) return;
-    const { stages, cycleMs }: { stages: TrackStage[]; cycleMs: number } = JSON.parse(root.dataset.journeyConfig!);
+    const { stages, cycleMs, initialStation, playback }: {
+      stages: TrackStage[]; cycleMs: number; initialStation: string; playback: JourneyPlayback;
+    } = JSON.parse(root.dataset.journeyConfig!);
+    const byId = new Map(stages.map(stage => [stage.id, stage]));
+    const ordered = (ids: string[]) => ids.map(id => byId.get(id)!);
     const markers = [...root.querySelectorAll<HTMLAnchorElement>('[data-segment]')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-station-panel]')];
     const regions = [...root.querySelectorAll<SVGElement>('[data-region]')];
@@ -20,8 +25,12 @@ export function initJourneyMaps() {
       panel.tabIndex = 0;
     });
     const controller = createStageController(root, {
-      stages, elements: markers, initialId: stages[0]?.id ?? null, cycleMs,
+      stages, elements: markers, initialId: initialStation, cycleMs, playback: playback.mode,
       playLabel: 'Play journey', arrowKeys: true, selectDuringPlayback: true,
+      playbackSequence: id => {
+        const track = byId.get(id ?? '')?.track;
+        return ordered(playback.tracks?.find(item => item.id === track)?.order ?? playback.order);
+      },
       sequence: id => {
         const track = stages.find(stage => stage.id === id)?.track ?? stages[0]?.track;
         return stages.filter(stage => stage.track === track);
@@ -34,7 +43,8 @@ export function initJourneyMaps() {
           marker.tabIndex = selected ? 0 : -1;
         });
         panels.forEach(panel => { panel.hidden = panel.dataset.stationPanel !== activeId; });
-        regions.forEach(region => region.classList.toggle('is-active', region.dataset.region === activeId));
+        const highlighted = new Set(byId.get(activeId ?? '')?.regions ?? []);
+        regions.forEach(region => region.classList.toggle('is-active', highlighted.has(region.dataset.region!)));
         const track = stages.find(stage => stage.id === selectedId)?.track;
         tracks.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.trackSelect === track)));
       },

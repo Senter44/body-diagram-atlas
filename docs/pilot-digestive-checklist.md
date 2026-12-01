@@ -153,12 +153,11 @@ as a selectable mechanism stage from its existing journey facts.
   hover/keyboard/Play/Reset on all ten other system pages; legacy touch; digestive
   flashcards/quiz, hero/locator presence, hub filters/picker/depth and Escape.
   Evidence: `tests/ui-audit/out/digestive-pilot.json`.
-- Initial visible words: supplied baseline **1,881**; after **1,339 at 1440 px** and
-  **1,340 at 390 px**. The new counter includes rendered SVG labels and excludes closed
-  details, hidden station panels, visually hidden status text and unflipped flashcard
-  backs. Tests fix the random quiz shuffle for repeatability; ordinary reloads may
-  vary slightly with the first flashcard. The old 1,881 is the supplied count, not a
-  remeasurement using this new counter.
+- Fair Step 0 remeasurement supersedes the old mixed-counter comparison:
+  **1,959 → 1,339 at 1440 px** and **1,960 → 1,340 at 390 px**, saving **620 visible
+  words** at either width (31.65% / 31.63%). Both builds use the unchanged rendered-text
+  counter, initial stations, source-first flashcard and closed disclosures. See
+  [the twelve-route baseline](rollout/word-baseline.md) for the method and all counts.
 - The supplied `A-Brainstorm/topic/body-atlas-visual/baseline/` directory was empty.
   Before implementation/build, the original `dist` was captured at both widths in
   `tests/ui-audit/out/before/` (also 0 audit issues). Both full-page before/after PNGs,
@@ -226,3 +225,17 @@ node tests/ui-audit/digestive-pilot.mjs http://127.0.0.1:4323
 the normal sandboxed Edge launch exited before enabling the DevTools Page domain in
 this environment. No audit checks were modified. Work remains uncommitted on
 `feat/visual-journey`; nothing was pushed or published.
+
+## Known problems — Step 0 review, 2026-12-01
+
+**3 open scale problems.** These inherited claims are quoted in the page's
+`Original scale notes` disclosure (`src/pages/digestive.astro`, `.scale-notes`) and
+inventoried in section C above. Keeping the quotation does not resolve the claim.
+The owner must decide corrected wording and any source updates in a later content
+task; no JSON or page facts are changed by this review.
+
+| ID | Where / inherited statement | Why it is doubtful | Evidence and correction to consider |
+|---|---|---|---|
+| D1 | Original villi caption; current scale notes: each villus “covered in 600+ microvilli” | This gives a count at the wrong anatomical level and risks confusing a multicellular villus with the apical surface of an enterocyte. “600+” is an uninformative lower bound for a whole villus, not a validated villus-level count. | Describe the many enterocytes covering a villus and their individual microvillus brush borders. [Ensari & Marsh, Exploring the villus (2018), p. 182](https://applications.emro.who.int/imemrf/Gastroenterol_Hepatol_Bed%20Bench/Gastroenterol_Hepatol_Bed%20Bench_2018_11_3_181_190.pdf) locates microvilli on individual cells. Its quoted per-cell count is attributed to unpublished work and has problematic printed formatting, so it should not simply replace 600+ with another unsupported exact count. |
+| D2 | Original caption; current scale notes: “600×” surface increase over a flat wall, alongside the page's ~30 m² fact | This combines incompatible-looking morphometric conventions without explaining the baseline, included structures or study. A 600-fold textbook figure exists, but that does not automatically validate using it with the revised ~30 m² estimate. | Choose one documented model and state which folds are included. [Helander & Fändriks, Surface area of the digestive tract — revisited (2014)](https://www.tandfonline.com/doi/full/10.3109/00365521.2014.898326) reports villi plus microvilli amplification of 60–120, circular folds about 1.6, and total gut mucosa ~32 m² (~2 m² large intestine). [OpenStax, Small and Large Intestines](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) retains the older >600-fold combined-fold statement. This is a source/model discrepancy for the owner to resolve, not proof that all 600-fold statements are fabricated. |
+| D3 | Original microvilli callout; current scale notes: microvilli “10× smaller” than villi | It neither specifies a dimension nor matches the lengths described by the anatomical sources. A tissue projection measured in millimetres and a cell-surface projection measured in micrometres are separated by hundreds to about a thousand in length, not ten. | [OpenStax, Small and Large Intestines](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines) gives villi about 0.5–1 mm and microvilli about 1 µm; [Ensari & Marsh (2018), p. 182](https://applications.emro.who.int/imemrf/Gastroenterol_Hepatol_Bed%20Bench/Gastroenterol_Hepatol_Bed%20Bench_2018_11_3_181_190.pdf) also gives microvillus length near 1 µm. The 500–1,000 length ratio is an explicit unit-conversion inference, not a calibrated magnification for the illustration. Prefer separate approximate lengths and clearly labelled schematic views. |

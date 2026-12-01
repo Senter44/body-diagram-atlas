@@ -1,0 +1,40 @@
+export type PlaybackMode = 'select-only' | 'play-once' | 'repeat';
+
+/** Content identity, anatomy highlights and sequence are intentionally independent. */
+export interface JourneyStation {
+  id: string;
+  /** Immutable JSON step IDs represented by this station. */
+  stepIds: string[];
+  /** Several stations may highlight one region; one station may highlight several. */
+  regions: string[];
+  num: string;
+  title: string;
+  body: string;
+  tags: string[];
+  info: { label: string; value: string }[];
+  track?: string;
+  name: string;
+  action: string;
+  mechanism: string;
+  labels: string[];
+  /** Marker coordinates are percentages of the artwork viewBox. */
+  x: number;
+  y: number;
+  labelX: number;
+  labelY?: number;
+  labelSide?: 'left' | 'right';
+}
+
+/** Each track supplies its own ordered station IDs; no order is inferred from regions. */
+export interface JourneyPlayback {
+  mode: PlaybackMode;
+  order: string[];
+  tracks?: { id: string; label: string; order: string[] }[];
+}
+
+export interface JourneyLegendItem {
+  label: string;
+  color: string;
+  style?: 'solid' | 'dashed';
+  width?: number;
+}

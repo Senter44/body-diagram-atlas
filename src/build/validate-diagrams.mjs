@@ -1,0 +1,150 @@
+// parse5 already ships with the locked Astro toolchain; no additional dependency.
+import { parse, serialize } from 'parse5';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
+const all = node => [node, ...(node.childNodes ?? []).flatMap(all)];
+const fail = (page, message) => { throw new Error(`[diagram validation] ${page}: ${message}`); };
+
+export function validateJourney(config, regions, steps, page, figure) {
+  const error = message => fail(page, `JourneyMap "${figure}": ${message}`);
+  const { stages, playback, initialStation, cycleMs } = config;
+  if (!Array.isArray(stages) || !stages.length) error('requires at least one station');
+  const stationIds = stages.map(stage => stage.id);
+  if (stationIds.some(id => !id) || new Set(stationIds).size !== stationIds.length) error('station IDs must be nonempty and unique');
+  if (!stationIds.includes(initialStation)) error(`unknown initial station "${initialStation}"`);
+  if (!Number.isFinite(cycleMs) || cycleMs <= 0) error('cycleMs must be positive');
+  if (!['select-only', 'play-once', 'repeat'].includes(playback?.mode)) error('playback mode must be select-only, play-once or repeat');
+  const mapped = [];
+  for (const station of stages) {
+    if (!Array.isArray(station.regions) || !station.regions.length) error(`station "${station.id}" has no regions`);
+    for (const region of station.regions) if (!regions.has(region)) error(`station "${station.id}" references missing artwork region "${region}"`);
+    if (!Array.isArray(station.stepIds) || !station.stepIds.length) error(`station "${station.id}" has no JSON step mapping`);
+    for (const step of station.stepIds) {
+      if (!steps.includes(step)) error(`station "${station.id}" references unknown JSON step "${step}"`);
+      mapped.push(step);
+    }
+  }
+  const checkOrder = (order, label) => {
+    if (!Array.isArray(order) || (!order.length && playback.mode !== 'select-only')) error(`${label} requires an explicit station order`);
+    for (const id of order) if (!stationIds.includes(id)) error(`${label} references unknown station "${id}"`);
+  };
+  checkOrder(playback.order, 'playback');
+  const trackIds = new Set();
+  for (const track of playback.tracks ?? []) {
+    if (!track.id || !track.label || trackIds.has(track.id)) error('track IDs must be unique and tracks need labels');
+    trackIds.add(track.id); checkOrder(track.order, `track "${track.id}"`);
+    if (track.order.some(id => stages.find(stage => stage.id === id).track !== track.id)) error(`track "${track.id}" includes a station from another track`);
+  }
+  for (const station of stages) if (station.track && !trackIds.has(station.track)) error(`station "${station.id}" references undefined track "${station.track}"`);
+  return mapped;
+}
+
+/** Namespace each rendered SVG figure, repair its local references, then reject duplicate IDs. */
+export function prepareDiagramHtml(html, page, jsonSteps = []) {
+  const document = parse(html);
+  const nodes = all(document);
+  const mapped = [];
+  const figures = nodes.filter(node => attr(node, 'data-journey-config') !== undefined);
+  for (const figure of figures) {
+    let config;
+    try { config = JSON.parse(attr(figure, 'data-journey-config')); }
+    catch { fail(page, `invalid JourneyMap configuration in "${attr(figure, 'id')}"`); }
+    const regions = new Set(all(figure).filter(node => node.namespaceURI === 'http://www.w3.org/2000/svg')
+      .map(node => attr(node, 'data-region')).filter(Boolean));
+    mapped.push(...validateJourney(config, regions, jsonSteps, page, attr(figure, 'id')));
+  }
+  if (figures.length) {
+    for (const step of jsonSteps) {
+      const count = mapped.filter(id => id === step).length;
+      if (count !== 1) fail(page, `JSON journey step "${step}" must map to exactly one station; found ${count}`);
+    }
+  }
+  const pageKey = page.replace(/[^a-z0-9]+/gi, '-');
+  const svgs = nodes.filter(node => node.tagName === 'svg' && node.namespaceURI === 'http://www.w3.org/2000/svg');
+  const svgNodes = new Set(svgs.flatMap(all));
+  const externalIds = new Set(nodes.filter(node => !svgNodes.has(node)).map(node => attr(node, 'id')).filter(Boolean));
+  const renamed = new Map();
+  for (const [index, svg] of svgs.entries()) {
+    // Atlas figures have no nested SVG viewports. Treat any future nested view as one figure.
+    let ancestor = svg.parentNode;
+    while (ancestor && ancestor.tagName !== 'svg') ancestor = ancestor.parentNode;
+    if (ancestor) continue;
+    const descendants = all(svg);
+    if (descendants.some(node => node.tagName === 'style')) {
+      fail(page, `SVG figure ${index + 1}: embedded SVG styles are unsupported; use presentation attributes or component CSS classes`);
+    }
+    const prefix = `atlas-${pageKey}-figure-${index + 1}-`;
+    const ids = new Map();
+    for (const node of descendants) {
+      const id = attr(node, 'id');
+      if (id === undefined) continue;
+      if (!id || ids.has(id)) fail(page, `SVG figure ${index + 1} has duplicate/empty ID "${id}"`);
+      ids.set(id, prefix + id);
+      renamed.set(id, [...(renamed.get(id) ?? []), prefix + id]);
+    }
+    const reference = (id, allowExternal = false) => {
+      if (allowExternal && externalIds.has(id) && !ids.has(id)) return id;
+      if (!ids.has(id)) fail(page, `SVG figure ${index + 1} references missing local ID "${id}"`);
+      return ids.get(id);
+    };
+    for (const node of descendants) for (const item of node.attrs ?? []) {
+      if (item.name === 'id') item.value = ids.get(item.value);
+      else if (['aria-labelledby', 'aria-describedby'].includes(item.name)) item.value = item.value.split(/\s+/).map(id => reference(id, true)).join(' ');
+      else if (item.name === 'href' && item.value.startsWith('#')) item.value = '#' + reference(item.value.slice(1));
+      else item.value = item.value.replace(/url\(\s*['"]?#([^)'"\s]+)['"]?\s*\)/g, (_, id) => `url(#${reference(id)})`);
+    }
+  }
+  const externalReference = id => {
+    const targets = renamed.get(id);
+    if (!targets || externalIds.has(id)) return id;
+    if (targets.length !== 1) fail(page, `outside reference to ambiguous SVG ID "${id}"; use a figure-specific ID`);
+    return targets[0];
+  };
+  for (const node of nodes.filter(node => !svgNodes.has(node))) for (const item of node.attrs ?? []) {
+    if (['aria-labelledby', 'aria-describedby'].includes(item.name)) item.value = item.value.split(/\s+/).map(externalReference).join(' ');
+    else if (item.name === 'href' && item.value.startsWith('#')) item.value = '#' + externalReference(item.value.slice(1));
+    else item.value = item.value.replace(/url\(\s*['"]?#([^)'"\s]+)['"]?\s*\)/g, (_, id) => `url(#${externalReference(id)})`);
+  }
+  const seen = new Set();
+  for (const node of nodes) {
+    const id = attr(node, 'id');
+    if (id === undefined) continue;
+    if (seen.has(id)) fail(page, `duplicate page ID "${id}" (SVG IDs must be namespaced per figure)`);
+    seen.add(id);
+  }
+  return serialize(document);
+}
+
+async function htmlFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return (await Promise.all(entries.map(entry => entry.isDirectory() ? htmlFiles(join(directory, entry.name))
+    : entry.name.endsWith('.html') ? [join(directory, entry.name)] : []))).flat();
+}
+
+export default function diagramValidation() {
+  return {
+    name: 'atlas-diagram-validation',
+    hooks: {
+      'astro:build:done': async ({ dir, logger }) => {
+        const root = fileURLToPath(dir);
+        const files = await htmlFiles(root);
+        for (const file of files) {
+          const page = relative(root, file).replaceAll('\\', '/');
+          const html = await readFile(file, 'utf8');
+          let steps = [];
+          if (html.includes('data-journey-config=')) {
+            const system = page.split('/')[0];
+            const source = new URL(`../content/systems/${system}.json`, import.meta.url);
+            const content = JSON.parse(await readFile(source, 'utf8'));
+            steps = content.journeys.flatMap(journey => journey.steps.map(step => step.id));
+          }
+          await writeFile(file, prepareDiagramHtml(html, page, steps));
+        }
+        logger.info(`Validated journey mappings and namespaced SVG IDs on ${files.length} pages.`);
+      },
+    },
+  };
+}
