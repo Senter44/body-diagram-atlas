@@ -1,0 +1,108 @@
+---
+/** Unfolded exchange schematic, not a literal section or a calibrated enlargement. */
+const { id = 'urinary-route' } = Astro.props;
+const blood = 'M80 105V180C45 180 44 240 80 240C112 240 112 185 80 185C57 185 57 225 86 225C110 225 108 205 89 205C67 205 67 250 80 265V745H25';
+const tubule = 'M285 225V270C285 295 350 270 350 300C350 327 255 303 255 330C255 357 325 337 325 365C325 391 255 372 255 405V665Q255 705 290 705Q325 705 325 665V490C325 465 380 490 380 465C380 445 420 445 420 475V800Q420 835 340 860L310 910V965Q310 990 240 1015V1090';
+---
+<svg class="urinary-route" viewBox="0 0 440 1120" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>Separate blood and filtrate paths through a kidney</title>
+  <desc id={`${id}-desc`}>Blood travels from the renal artery through glomerular capillaries and peritubular capillaries to the renal vein. Filtration moves water and small solutes from glomerular blood into Bowman's capsule. Filtrate continues through proximal tubule, descending and ascending limbs of the loop of Henle, distal tubule and collecting duct. Dashed reabsorption arrows point from tubule to blood; dotted secretion arrows point from blood to tubule at overlapping sites. Collecting ducts drain via calyces to the renal pelvis, then ureter, bladder and urethra. The bottom view returns to body scale.</desc>
+  <defs>
+    <marker id={`${id}-blood`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#a13e47" /></marker>
+    <marker id={`${id}-urine`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#995015" /></marker>
+    <marker id={`${id}-filter`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#a85816" /></marker>
+    <marker id={`${id}-reabsorb`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#176b69" /></marker>
+    <marker id={`${id}-secrete`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#624482" stroke-width="2" /></marker>
+  </defs>
+
+  <g class="ur-zone" fill="var(--cream)" stroke="var(--border)">
+    <rect x="2" y="3" width="436" height="823" rx="18" />
+    <rect x="2" y="848" width="436" height="269" rx="18" />
+  </g>
+  <g class="ur-labels" fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="35" font-weight="700">Nephron · magnified</text>
+    <text x="20" y="70" fill="#a13e47">BLOOD</text>
+    <text x="260" y="70" fill="#995015">FILTRATE</text>
+    <text x="94" y="100">Renal artery</text>
+    <text x="111" y="147">Glomerular</text><text x="111" y="172">capillaries</text>
+    <text x="242" y="150">Bowman's</text><text x="242" y="175">capsule</text>
+    <text x="345" y="262">Proximal</text><text x="345" y="286">tubule</text>
+    <text x="100" y="300">Peritubular</text><text x="100" y="325">capillaries</text>
+    <text x="292" y="434">Distal tubule</text>
+    <text x="130" y="565">Loop of</text><text x="130" y="590">Henle</text>
+    <text x="243" y="540" text-anchor="end">Down</text><text x="339" y="540">Up</text>
+    <text x="222" y="759">Collecting duct</text>
+    <text x="20" y="787">Renal vein</text>
+    <text x="20" y="883" font-weight="700">Back to body scale</text>
+  </g>
+
+  <!-- Highlights sit behind permanent paths, arrows and labels. -->
+  <g fill="none" stroke-width="23" stroke-linecap="round" class="ur-halos">
+    <path data-region="arterial-supply" stroke="#d69aa2" d="M80 105V180" />
+    <ellipse data-region="glomerular-blood" stroke="#d69aa2" cx="80" cy="211" rx="34" ry="33" />
+    <path data-region="bowman-space" stroke="#e4bc8d" d="M255 194Q235 237 285 237Q330 237 317 194" />
+    <path data-region="proximal" stroke="#e4bc8d" d="M285 250V270C285 295 350 270 350 300C350 327 255 303 255 330C255 357 325 337 325 365C325 391 255 372 255 405" />
+    <path data-region="descending-limb" stroke="#e4bc8d" d="M255 405V665Q255 705 290 705" />
+    <path data-region="ascending-limb" stroke="#e4bc8d" d="M290 705Q325 705 325 665V490" />
+    <path data-region="distal" stroke="#e4bc8d" d="M325 490C325 465 380 490 380 465C380 445 420 445 420 475" />
+    <path data-region="collecting-duct" stroke="#e4bc8d" d="M420 475V800" />
+    <path data-region="collecting-system" stroke="#e4bc8d" d="M340 860L310 910V965Q310 990 240 1015V1090" />
+  </g>
+
+  <!-- Blood stays connected to the venous return. The tubule never joins it. -->
+  <path data-flow="blood" d={blood} fill="none" stroke="#a13e47" stroke-width="6" stroke-linejoin="round" />
+  <g fill="none" stroke="#a13e47" stroke-width="5" marker-end={`url(#${id}-blood)`}>
+    <path d="M80 112V135" /><path d="M80 420V455" /><path d="M80 615V655" /><path d="M80 745H28" />
+  </g>
+  <!-- A separate receptacle shows Bowman space in this unfolded schematic. -->
+  <path d="M255 194Q235 237 285 237Q330 237 317 194" fill="#f0d7b6" stroke="#995015" stroke-width="3" />
+  <path data-flow="filtrate" d={tubule} fill="none" stroke="#995015" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d={tubule} fill="none" stroke="var(--cream)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="none" stroke="#995015" stroke-width="3" marker-end={`url(#${id}-urine)`}>
+    <path d="M285 242V267" /><path d="M345 311Q335 319 311 319" />
+    <path d="M255 600V630" /><path d="M325 630V600" />
+    <path d="M420 590V625" /><path d="M420 785Q420 818 390 829" />
+    <path d="M310 938V965" /><path d="M240 1063V1095" />
+  </g>
+
+  <!-- Opposite transport directions also differ by dash and arrowhead, not just hue. -->
+  <g fill="none">
+    <path data-region="filtration" data-exchange="filtration" data-from="blood" data-to="filtrate"
+      d="M121 211H252" stroke="#a85816" stroke-width="3" marker-end={`url(#${id}-filter)`} />
+    <path data-region="reabsorption" data-exchange="reabsorption" data-from="filtrate" data-to="blood"
+      d="M270 350H85" stroke="#176b69" stroke-width="3" stroke-dasharray="10 6" marker-end={`url(#${id}-reabsorb)`} />
+    <path data-region="secretion" data-exchange="secretion" data-from="blood" data-to="filtrate"
+      d="M85 395H251" stroke="#624482" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round" marker-end={`url(#${id}-secrete)`} />
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)" text-anchor="middle">
+    <text x="184" y="195">Filtration</text>
+    <text x="175" y="375">Reabsorb</text>
+    <text x="170" y="425">Secrete</text>
+  </g>
+
+  <!-- The scale boundary is crossed by urine output, not by a blood vessel. -->
+  <g fill="var(--cream3)" stroke="var(--muted)" stroke-width="2">
+    <path d="M125 903C85 900 87 970 119 970Q142 968 128 952Q117 938 133 925Q140 912 125 903Z" />
+    <path d="M325 903C365 900 363 970 331 970Q308 968 322 952Q333 938 317 925Q310 912 325 903Z" />
+  </g>
+  <path d="M130 937V965Q130 992 217 1015" fill="none" stroke="#995015" stroke-width="7" />
+  <path d="M205 1014Q240 1000 272 1014Q280 1055 240 1057Q201 1055 205 1014Z" fill="#f0d7b6" stroke="#995015" stroke-width="3" />
+  <g fill="none" stroke="#995015" stroke-width="3" marker-end={`url(#${id}-urine)`}>
+    <path d="M130 943V967" /><path d="M240 1022V1045" />
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="155" y="917">Kidneys</text>
+    <text x="20" y="950">Ureters</text>
+    <text x="20" y="1000">Renal pelvis</text>
+    <text x="20" y="1026">via calyces</text>
+    <text x="285" y="1043">Bladder</text>
+    <text x="285" y="1095">Urethra</text>
+  </g>
+  <path d="M162 995L305 914M105 953L130 953" fill="none" stroke="var(--muted)" stroke-width="1.5" />
+  <path d="M157 247L111 237M373 552L380 489M190 1080H229" fill="none" stroke="var(--muted)" stroke-width="1.5" />
+</svg>
+<style>
+  /* Only halos dim; flow and exchange directions remain fully legible at every stop. */
+  .urinary-route :global([data-exchange]) { opacity:1; }
+  .urinary-route :global([data-exchange].is-active) { filter:drop-shadow(0 0 2px var(--accent-border)); }
+</style>

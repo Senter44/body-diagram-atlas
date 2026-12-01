@@ -45,7 +45,35 @@ export const digestiveVillusLocator: ScaleLocatorSpec = {
   ],
 };
 
-export const scaleLocators = { 'digestive-villus': digestiveVillusLocator };
+/** Corpuscles are in cortex; loops enter medulla, ducts drain toward the pelvis. */
+export const urinaryNephronLocator: ScaleLocatorSpec = {
+  label: 'Body → kidney → nephron',
+  currentView: 'nephron',
+  sourceUrl: 'https://www.ncbi.nlm.nih.gov/books/NBK554411/',
+  sourceLabel: 'Anatomy reference · Histology, Nephron (NCBI Bookshelf)',
+  steps: [
+    {
+      id:'body', label:'Body', note:'Kidneys beside spine',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M36 67Q28 64 29 75Q31 84 37 78M54 67Q62 64 61 75Q59 84 53 78',
+      mark:{x:45,y:74,r:20},
+    },
+    {
+      id:'kidney', label:'Kidney', note:'Magnified · nephron marked',
+      outline:'M45 12C12 10 8 55 12 83C15 120 32 141 53 132C76 122 74 105 58 98Q44 84 59 68C83 48 72 13 45 12Z M28 38L47 70L18 65M21 88L47 82L35 115M50 72Q65 81 55 91L72 106V143',
+      region:'M27 33C17 31 18 44 27 43Q39 37 35 49L35 76Q40 86 43 76V46Q46 38 51 49L51 99',
+      mark:{x:35,y:55,r:26},
+    },
+    {
+      id:'nephron', label:'Nephron', note:'Magnified · cortex to medulla',
+      outline:'M8 30C5 7 32 6 32 29Q22 45 8 30M31 28Q52 13 45 37L40 102Q40 126 55 102V40Q65 20 74 43V141',
+      region:'M16 23Q23 12 25 25L16 23M74 43V141',
+      mark:{x:20,y:25,r:17},
+    },
+  ],
+};
+
+export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator };
 
 export function validateScaleLocator(locator: ScaleLocatorSpec) {
   const error = (message: string) => { throw new Error(`[ScaleLocator ${locator.label}] ${message}`); };

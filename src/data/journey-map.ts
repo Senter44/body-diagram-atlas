@@ -35,6 +35,6 @@ export interface JourneyPlayback {
 export interface JourneyLegendItem {
   label: string;
   color: string;
-  style?: 'solid' | 'dashed';
+  style?: 'solid' | 'dashed' | 'dotted';
   width?: number;
 }

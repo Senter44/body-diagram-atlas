@@ -126,6 +126,22 @@ try {
   const routes = ['nervous','circulatory','respiratory','skeletal','muscular','endocrine','lymphatic-immune','urinary','reproductive','integumentary'];
   for (const route of routes) {
     await navigate(`/${route}/`);
+    // Batch 1 replaces urinary's sole SyncedDiagram. Keep a real interaction
+    // regression here; the dedicated urinary suite exercises its full contract.
+    if (route === 'urinary') {
+      await waitFor(`document.querySelector('#urinary-journey')?.dataset.stageReady==='true'`);
+      const r = '#urinary-journey';
+      check('urinary: replaced legacy diagram with one six-station JourneyMap', await evaluate(`document.querySelectorAll('[data-synced-config]').length===0 && document.querySelectorAll('${r} [data-segment]').length===6`));
+      await click(`${r} [data-segment="drain"]`);
+      await key('Home', 'Home', 36);
+      check('urinary: JourneyMap keyboard selection', await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='arrive'`));
+      await click(`${r} [data-action="play"]`);
+      await waitFor(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='filter'`, 5000);
+      check('urinary: JourneyMap Play advances', true);
+      await click(`${r} [data-action="reset"]`);
+      check('urinary: JourneyMap Reset', await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='arrive' && document.querySelector('${r} [data-action="play"]').getAttribute('aria-pressed')==='false'`));
+      continue;
+    }
     const diagrams = await evaluate(`[...document.querySelectorAll('[data-synced-config]')].map(r=>({id:r.id,ready:r.dataset.stageReady,config:JSON.parse(r.dataset.syncedConfig)}))`);
     assert.ok(diagrams.length > 0, `${route} has a SyncedDiagram`);
     for (const diagram of diagrams) {
