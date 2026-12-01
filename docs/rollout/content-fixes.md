@@ -377,11 +377,11 @@ Searched all of `src/` for the old phrases, immune-cell origin variants, dust wo
 
 ## Round 4: new issues found
 
-Recorded 2026-12-02; **not fixed** because this is outside the four approved claims.
+Recorded 2026-12-02; initially **not fixed** because it was outside the four approved claims. Resolved in Round 5 (below).
 
 | ID | Location / claim | Evidence and remaining question |
 |---|---|---|
-| R4-new-01 | `src/pages/reproductive.astro:202`: "perfect use" is "the theoretical max" | WHO Table 1.1 defines perfect use as consistent and correct use, with observed/estimated pregnancy rates. It is not a theoretical maximum. Review this separate introductory definition in a future content pass. [WHO 2025 introduction, section 1.7](https://www.ncbi.nlm.nih.gov/books/NBK619457/?report=printable) |
+| R4-new-01 **[Resolved 2026-12-02](#round5-r4-new-01)** | `src/pages/reproductive.astro:202`: "perfect use" is "the theoretical max" | WHO Table 1.1 defines perfect use as consistent and correct use, with observed/estimated pregnancy rates. It is not a theoretical maximum. Resolved in the approved Round 5 definition correction below. [WHO 2025 introduction, section 1.7](https://www.ncbi.nlm.nih.gov/books/NBK619457/?report=printable) |
 
 ### Round 4 validation (2026-12-02)
 
@@ -416,3 +416,44 @@ The main comparison contains **104 pixel-identical images, 8 images with content
 Initial concurrent runs failed digestive keyboard selection, urinary playback activation and a respiratory layout assertion; each passed unchanged when rerun separately. The first comparison lost its Edge DevTools connection; `--resume` completed the remaining pairs, and the subsequent six-pair repeat passed. These initial failures remain in the logs and are not counted as final passing runs.
 
 Evidence: `tests/ui-audit/out/round4-work/build.log`, `test-summary.json`, `comparison-summary.json`, `scope-report.json` and per-suite logs (the three `*-retry.log` files supersede their first runs); `round4-audit/report.json`; `round4-visual/report.json` and its six PNGs; `round4-compare/summary.json`; `round4-compare-repeat/summary.json`. All paths are under the ignored audit output directory.
+
+## Round 5: R4-new-01 (2026-12-02)
+
+Scope: only the approved contraception definition, on `fix/perfect-use` at base `master`/HEAD `fd637d0`. Searching all of `src/` for `perfect use` and `theoretical` found this single occurrence. Chart values and all other page content are unchanged.
+
+| ID | Page | Old wording (exact) | Verdict | New wording (exact) | File:line | Sources | Reason |
+|---|---|---|---|---|---|---|---|
+| <a id="round5-r4-new-01"></a>R4-new-01 | /reproductive/ | <code>Effectiveness varies widely. 'Typical use' includes real-world inconsistency; 'perfect use' is the theoretical max.</code> | **Imprecise** | <code>'Typical use' includes mistakes and missed use; 'perfect use' means consistent, correct use, but pregnancy can still happen.</code> | `src/pages/reproductive.astro:202` | [WHO (2025), Medical eligibility criteria, 6th ed., section 1.7](https://www.ncbi.nlm.nih.gov/sites/books/NBK619467/?report=printable), [Table 1.1 and footnote a](https://www.ncbi.nlm.nih.gov/sites/books/NBK619467/table/ch1.tab1/?report=objectonly); [CDC (2016), Contraceptive Method Choice](https://www.cdc.gov/mmwr/volumes/65/rr/rr6504a1.htm) | Typical use describes actual use, including lapses; perfect use describes consistent, correct use. WHO's perfect-use figures estimate first-year pregnancy rates, mostly from clinical data. Calling it a theoretical maximum misstates the definition. |
+
+Verification: read WHO's 2025 *Medical eligibility criteria* section 1.7 and Table 1.1 directly via NCBI Bookshelf, including the nonzero perfect-use rates and their clinical-data footnote; cross-checked both definitions in CDC's 2016 report. The earlier WHO link is to *Selected practice recommendations*, not the Family Planning Handbook; that page and Trussell's PMC full text returned browser challenges. The accessible WHO text/table and CDC supplied the evidence; blocked pages were not treated as full reads.
+
+### Round 5 validation (2026-12-02)
+
+Suites ran sequentially against the rebuilt preview on port 4323, with `ATLAS_EDGE_RESTRICTED=1` for local Edge checks. Baseline: `master` `fd637d0` on port 4325.
+
+| Check | Result |
+|---|---|
+| `npm run build` | **Pass**, exit 0; 12 pages built and diagram validation completed. The same nonfatal dependency-scan access/resolution diagnostics appear in the Round 4 build log; no tooling or dependency changes were made. |
+| `node tests/ui-audit/run.mjs --base http://127.0.0.1:4323 --routes /reproductive/ --out tests/ui-audit/out/round5-audit` | **0 issues** at both 1440 and 390 px. |
+| `ATLAS_EDGE_RESTRICTED=1 node tests/ui-audit/reproductive-batch.mjs http://127.0.0.1:4323` | **399/399 checks passed**, including 18 station audits. |
+| `node tests/ui-audit/compare.mjs --old http://127.0.0.1:4325 --new http://127.0.0.1:4323 --routes /reproductive/ --out tests/ui-audit/out/round5-compare` | **2 route/width pairs, 10 image comparisons**; reviewed every differing band. Only the approved sentence visibly differs. Page heights and initial interactive states are unchanged. Seven images are pixel-identical; the remaining differences are the sentence and 1-2 header pixels differing by one colour-channel level (including the phone's first diagram crop). |
+| Scope and wording | Served HTML is identical after replacing the approved sentence and normalizing only generated six-character component IDs. The first fix was 14 words / 109 characters (from 115); it was superseded in the review loop below, so this table validates the first wording only. Only one source line and the two requested audit documents changed; chart values, tests, layout and dependencies are unchanged. `git diff --check` passes; still on `fix/perfect-use`, with no commit or push. |
+
+Evidence: `tests/ui-audit/out/round5-work/{build,ui-audit,reproductive-batch,compare}.log`, `round5-work/scope-report.json`, `round5-work/comparison-review.json`, `round5-audit/report.json`, `reproductive-batch/report.json` and `round5-compare/summary.json` (all under `tests/ui-audit/out/`).
+
+### Round 5 review loop (2026-12-02)
+
+- **Review 1 — Claude:** the first fix ("'Typical use' reflects everyday use; … Pregnancy remains possible.") was accurate but lost that typical use includes mistakes, and "Pregnancy remains possible" didn't attach to perfect use.
+- **Review 1 — Codex (independent, read-only):** agreed with both points; confirmed that perfect use is still below 100% for every charted method (WHO first-year perfect-use pregnancy: implant 0.1%, vasectomy 0.1%, tubal 0.5%); verified the WHO table via the accessible MEC 2025 chapter and Trussell's definitions via an author manuscript. Proposed the final wording now on the page: "'Typical use' includes mistakes and missed use; 'perfect use' means consistent, correct use, but pregnancy can still happen."
+
+- **Review 2 — Claude:** final wording checked on the page at 1440 and 390 px (screenshot): reads cleanly above the chart, nothing clipped. No further issues.
+- **Review 2 — Codex (independent, read-only):** page sentence, Astro quoting, scope and resolution links correct; flagged that the validation table above still described the first wording (14 words / 109 characters) and pre-edit evidence. Fixed: the table is now labelled as validating the first wording, and the final wording is re-validated below.
+
+**Re-validation of the final wording** (18 words, 124 characters; old sentence 14 words, 115 characters), run by Claude after the review-loop edit, suites one at a time:
+
+| Check | Result |
+|---|---|
+| `npm run build` | **Pass**, exit 0. |
+| `node tests/ui-audit/run.mjs --base http://127.0.0.1:4323 --routes /reproductive/` | **0 issues** at 1440 and 390 px. |
+| `ATLAS_EDGE_RESTRICTED=1 node tests/ui-audit/reproductive-batch.mjs http://127.0.0.1:4323` | **399/399 checks passed**. |
+| `node tests/ui-audit/compare.mjs --old http://127.0.0.1:4325 --new http://127.0.0.1:4323 --routes /reproductive/ --out tests/ui-audit/out/round5-final-compare` | 1440 px: page height unchanged (15,199 px), all diagram crops identical; only the sentence differs. 390 px: the sentence wraps to one more line, so the page is 33 px taller (22,576 → 22,609) and everything below shifts; all diagram crops identical except 2 pixels of hero raster noise (channel delta 1). Visible words +4 (1,729 → 1,733 at 1440 px). |

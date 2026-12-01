@@ -138,3 +138,5 @@ The owner authorized content edits limited to the 39 recorded rollout/pilot prob
 
 
 - **2026-12-01 follow-up:** Rechecked and corrected only U6–U11 and N4–N7 (4 imprecise, 4 incorrect, 2 unsupported measurements replaced cautiously); proportional urinary chart is opt-in. Exact sources, ledger resolutions, N8–N10 deferred issues and validation are in [content-fixes.md](docs/rollout/content-fixes.md#u6). Full-system audit status is unchanged.
+
+- **2026-12-02 — Round 5:** Resolved [R4-new-01](docs/rollout/content-fixes.md#round5-r4-new-01): clarified typical/perfect use using WHO and CDC; chart values unchanged.
