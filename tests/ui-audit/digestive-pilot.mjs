@@ -161,6 +161,23 @@ try {
       check('urinary: JourneyMap Reset', await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='arrive' && document.querySelector('${r} [data-action="play"]').getAttribute('aria-pressed')==='false'`));
       continue;
     }
+    // Batch 3 replaces these two legacy diagrams; retain selection, focus and playback checks.
+    if (route === 'muscular' || route === 'endocrine') {
+      const r = `#${route}-journey`, order = route === 'muscular'
+        ? ['signal','junction','calcium','bridges','pull'] : ['release','relay','thyroid','tissues','inhibit'];
+      await waitFor(`document.querySelector('${r}')?.dataset.stageReady==='true'`);
+      check(`${route}: exactly one replacement JourneyMap`, await evaluate(`document.querySelectorAll('[data-journey-config]').length===1 && !document.querySelector('[data-synced-config]')`));
+      await click(`${r} [data-segment="${order.at(-1)}"]`);
+      check(`${route}: mouse selects final station and panel`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment===${JSON.stringify(order.at(-1))} && document.querySelector('${r} .jm-panel:not([hidden])').dataset.stationPanel===${JSON.stringify(order.at(-1))}`));
+      await key('Home','Home',36); await key(' ','Space',32);
+      check(`${route}: keyboard activates first station`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment===${JSON.stringify(order[0])}`));
+      await click(`${r} [data-action="play"]`);
+      await waitFor(`document.querySelector('${r} [aria-selected="true"]').dataset.segment===${JSON.stringify(order[1])}`, 5000);
+      check(`${route}: Play advances and retains focus`, await evaluate(`document.activeElement.dataset.action==='play'`));
+      await click(`${r} [data-action="reset"]`);
+      check(`${route}: Reset stops and restores first station`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment===${JSON.stringify(order[0])} && document.querySelector('${r} [data-action="play"]').getAttribute('aria-pressed')==='false'`));
+      continue;
+    }
     const diagrams = await evaluate(`[...document.querySelectorAll('[data-synced-config]')].map(r=>({id:r.id,ready:r.dataset.stageReady,config:JSON.parse(r.dataset.syncedConfig)}))`);
     assert.ok(diagrams.length > 0, `${route} has a SyncedDiagram`);
     for (const diagram of diagrams) {

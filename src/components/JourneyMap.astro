@@ -20,9 +20,15 @@ const { id, title, caption, stations, legend, viewDescription, playback, initial
 if (new Set(stations.map(s => s.id)).size !== stations.length) throw new Error('JourneyMap station IDs must be unique across tracks');
 const tracks = playback.tracks ?? [];
 const branches = playback.branches ?? [];
+const connectedScales = stations.some(s => s.scaleId !== undefined);
+if (connectedScales && (!locator || stations.some(s => !locator.steps.some(view => view.id === s.scaleId)))) {
+  throw new Error(`JourneyMap ${id}: every station needs a valid ScaleLocator view`);
+}
+const scale = (station: JourneyStation) => locator?.steps.find(view => view.id === station.scaleId);
 const config = {
   stages: stations.map(s => ({ id: s.id, stepIds: s.stepIds, mechanismId: s.mechanismId, regions: s.regions,
-    label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '' })),
+    scaleId: s.scaleId, label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '' })),
+  scaleViews: connectedScales ? locator!.steps.map(view => view.id) : undefined,
   cycleMs, initialStation, playback,
 };
 ---
@@ -32,7 +38,8 @@ const config = {
     <h3 id={`${id}-title`}>{title}</h3>
     <p class="jm-takeaway">{caption}</p>
   </figcaption>
-  {locator && <ScaleLocator locator={locator} />}
+  {locator && <ScaleLocator locator={connectedScales ? {...locator, currentView:stations.find(s => s.id === initialStation)?.scaleId} : locator}
+    idPrefix={connectedScales ? id : undefined} stations={connectedScales ? stations : undefined} />}
   <div class="jm-controls" hidden>
     {playback.mode !== 'select-only' && <button type="button" data-action="play" aria-label="Play journey" aria-pressed="false">
       <span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play journey</span>
@@ -57,6 +64,7 @@ const config = {
             <div class={`jm-station jm-label-${station.labelSide ?? 'right'}`} style={`--x:${station.x}%;--y:${station.y}%;--label-x:${station.labelX}%;--label-y:${station.labelY ?? station.y}%`}>
             <a id={`${id}-marker-${station.id}`} class="jm-marker"
               href={`#${id}-panel-${station.id}`} data-segment={station.id}
+              aria-describedby={station.scaleId ? `${id}-scale-${station.scaleId}` : undefined}
               aria-label={`${station.num}. ${station.name}: ${station.action}${station.track ? `, ${station.track}` : ''}`}>
               <span class="jm-number">{station.num}</span>
             </a>
@@ -66,7 +74,7 @@ const config = {
         </div>
       </div>
       <ul class="jm-key" aria-label="Arrow key">
-        {legend.map(item => <li><span class="jm-key-line" aria-hidden="true"
+        {legend.map(item => <li><span class="jm-key-line" data-end={item.end} aria-hidden="true"
           style={`border-color:${item.color};border-top-style:${item.style ?? 'solid'};border-top-width:${item.width ?? 3}px`}></span>{item.label}</li>)}
       </ul>
       <p class="jm-schematic">{viewDescription}</p>
@@ -74,6 +82,7 @@ const config = {
     <div class="jm-panels">
       {stations.map(station => (
         <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id} data-mechanism-id={station.mechanismId}>
+          {station.scaleId && <a class="jm-scale" href={`#${id}-scale-${station.scaleId}`}>Scale: {scale(station)!.label}</a>}
           {station.track && <p class="jm-track">{station.track}</p>}
           <div class="jm-panel-heading"><span class="jm-panel-num" aria-hidden="true">{station.num}</span><h4>{station.title}</h4></div>
           <p class="jm-mechanism">{station.mechanism}</p>
@@ -125,6 +134,9 @@ const config = {
   .jm-key { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem 1.25rem; list-style:none; margin:.75rem 0; padding:0; }
   .jm-key li { display:flex; align-items:center; gap:.4rem; font-size:.875rem; }
   .jm-key-line { width:24px; border-top:3px solid; }
+  .jm-key-line[data-end="inhibition"] { position:relative; }
+  .jm-key-line[data-end="inhibition"]::after { content:''; position:absolute; right:0; top:-8px; height:13px; border-left:3px solid; border-color:inherit; }
+  .jm-scale { display:inline-block; font-size:.875rem; color:var(--accent-text); margin-bottom:.75rem; text-underline-offset:3px; }
   .jm-schematic { text-align:center; color:var(--muted); font-size:.8rem; }
   .jm-panels { min-width:0; display:grid; gap:1rem; }
   .jm-panel { padding:1.4rem; border:1px solid var(--border); border-radius:16px; background:var(--cream); scroll-margin-top:100px; min-width:0; }

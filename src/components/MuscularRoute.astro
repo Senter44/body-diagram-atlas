@@ -1,0 +1,107 @@
+---
+/** One arm example. Frames change scale; their connecting arrows show event order. */
+const { id = 'muscular-route' } = Astro.props;
+---
+<svg class="muscular-route" viewBox="0 0 440 1060" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>From a motor neuron to a moving forearm</title>
+  <desc id={`${id}-desc`}>Body scale: a spinal motor neuron sends an action potential to an arm muscle. Magnified fibre: its nerve ending releases acetylcholine at the neuromuscular junction. The muscle action potential enters a T-tubule and triggers calcium release from the sarcoplasmic reticulum. Magnified sarcomere: calcium exposes actin binding sites; myosin pulls the thin filaments. Back at body scale, a shortening muscle pulls a tendon attached to a forearm bone. ATP detaches myosin and powers calcium return during relaxation. The separate comparison below shows equal-length filaments in relaxed and contracted sarcomeres.</desc>
+  <defs>
+    <marker id={`${id}-signal`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6d3f6b" /></marker>
+    <marker id={`${id}-force`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9b4c30" /></marker>
+  </defs>
+  <g fill="var(--cream)" stroke="var(--border)">
+    <rect x="2" y="3" width="436" height="222" rx="16" />
+    <rect x="2" y="246" width="436" height="337" rx="16" />
+    <rect x="2" y="605" width="436" height="206" rx="16" />
+    <rect x="2" y="833" width="436" height="224" rx="16" />
+  </g>
+  <!-- Body: a spinal soma and a continuous axon to the upper-arm muscle. -->
+  <g data-scale-frame="body" fill="var(--cream3)" stroke="var(--muted)" stroke-width="2">
+    <ellipse cx="292" cy="67" rx="24" ry="29" />
+    <path d="M281 96V107L252 115L233 190L248 196L263 151V214H326V151L341 196L355 190L335 115L304 107V96" />
+    <ellipse cx="250" cy="150" rx="9" ry="20" fill="#dbb2a0" />
+  </g>
+  <path d="M292 106V182" stroke="#92798b" stroke-width="8" />
+  <path data-region="motor-axon" d="M292 125Q259 111 250 150" fill="none" stroke="#d1b8d0" stroke-width="16" />
+  <path data-signal="motor-axon" d="M292 125Q259 111 250 150" fill="none" stroke="#6d3f6b" stroke-width="3" marker-end={`url(#${id}-signal)`} />
+  <circle cx="292" cy="125" r="5" fill="#6d3f6b" />
+  <path data-label-for="motor-axon" d="M176 117L274 120" fill="none" stroke="var(--muted)" />
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="32" font-weight="700">Body · nerve to muscle</text>
+    <text x="20" y="73">Motor neuron</text>
+    <text x="20" y="169">Signal along axon</text>
+    <text x="20" y="202">Spinal cord → arm</text>
+  </g>
+  <!-- The frame connector is an event arrow, not a physical duct between scales. -->
+  <path data-event-edge="signal junction" d="M220 226V243" fill="none" stroke="#6d3f6b" stroke-width="3" marker-end={`url(#${id}-signal)`} />
+
+  <!-- Fibre detail: the nerve terminal stays outside the sarcolemma. -->
+  <path d="M20 362H248V486H264V362H418V548H20Z" fill="#f0ddd1" stroke="#9b4c30" stroke-width="2" />
+  <path data-region="end-plate" d="M112 358H195" stroke="#d6b461" stroke-width="20" />
+  <path d="M114 291V311Q105 337 140 337H167Q195 337 185 311V291" fill="#ddc9db" stroke="#6d3f6b" stroke-width="2" />
+  <g fill="#795a20"><circle cx="132" cy="345" r="4" /><circle cx="151" cy="349" r="4" /><circle cx="172" cy="345" r="4" /></g>
+  <path d="M122 359V369M147 359V369M172 359V369" stroke="#795a20" stroke-width="5" />
+  <path data-signal="fibre-ap" d="M188 371H239V459" fill="none" stroke="#6d3f6b" stroke-width="3" marker-end={`url(#${id}-signal)`} />
+  <!-- SR surrounds myofibrils beside the T-tubule, a separate membrane store. -->
+  <path data-region="calcium-store" d="M282 397H388V467H282Z" fill="#cbd5e8" stroke="#3b4d8a" stroke-width="3" />
+  <g fill="#3b4d8a"><circle cx="306" cy="419" r="4" /><circle cx="334" cy="439" r="4" /><circle cx="367" cy="420" r="4" /></g>
+  <path data-calcium="release" d="M335 468V501" stroke="#3b4d8a" stroke-width="3" marker-end={`url(#${id}-signal)`} />
+  <path data-region="t-tubule" d="M256 369V483" fill="none" stroke="#bba1c4" stroke-width="7" />
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="276" font-weight="700">Fibre · magnified</text>
+    <text x="215" y="315">Nerve ending</text>
+    <text x="30" y="407" paint-order="stroke" stroke="#f0ddd1" stroke-width="7" stroke-linejoin="round">ACh → receptors</text>
+    <text x="30" y="453" paint-order="stroke" stroke="#f0ddd1" stroke-width="7" stroke-linejoin="round">T-tubule</text>
+    <text x="30" y="501" paint-order="stroke" stroke="#f0ddd1" stroke-width="7" stroke-linejoin="round">Sarcoplasmic</text><text x="30" y="534" paint-order="stroke" stroke="#f0ddd1" stroke-width="7" stroke-linejoin="round">reticulum (SR)</text>
+    <text x="306" y="542">Ca²⁺ out</text>
+    <text x="20" y="576">Muscle action potential → Ca²⁺</text>
+  </g>
+  <g fill="none" stroke="var(--muted)" stroke-width="1.5">
+    <path data-label-for="nerve-ending" d="M211 315H188" />
+    <path data-label-for="receptors" d="M147 386V371" />
+    <path data-label-for="t-tubule" d="M130 447H249" />
+    <path data-label-for="calcium-store" d="M186 511L282 456" />
+  </g>
+  <path data-event-edge="calcium bridges" d="M220 584V602" fill="none" stroke="#6d3f6b" stroke-width="3" marker-end={`url(#${id}-signal)`} />
+
+  <!-- Sarcomere: arrows run along intact actin, with myosin between Z-discs. -->
+  <g data-scale-frame="sarcomere">
+    <path data-region="cross-bridges" d="M112 713H378" stroke="#e2b997" stroke-width="25" />
+    <path d="M95 677V746M399 677V746" stroke="#7a6a5e" stroke-width="4" />
+    <path d="M95 690H226M268 690H399M95 732H226M268 732H399" stroke="#176b60" stroke-width="4" />
+    <rect x="171" y="708" width="152" height="8" rx="4" fill="#a13e47" />
+    <path d="M186 708L199 693M214 708L227 693M310 708L297 693M282 708L269 693" stroke="#9b4c30" stroke-width="3" />
+    <g fill="none" stroke="#9b4c30" stroke-width="3" marker-end={`url(#${id}-force)`}>
+      <path d="M121 753H169" /><path d="M373 753H325" />
+    </g>
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="635" font-weight="700">Sarcomere · magnified</text>
+    <text x="98" y="670">Actin slides →</text>
+    <text x="176" y="791">Myosin pulls</text>
+  </g>
+  <path data-label-for="myosin" d="M247 770V719" fill="none" stroke="var(--muted)" />
+  <path data-event-edge="bridges pull" d="M220 812V830" fill="none" stroke="#9b4c30" stroke-width="3" marker-end={`url(#${id}-force)`} />
+
+  <!-- Body-scale elbow: humerus meets forearm at the joint; tendon crosses it. -->
+  <g data-scale-frame="body-output" fill="none" stroke-linecap="round">
+    <path d="M227 886V989L359 929" stroke="#d4c4a8" stroke-width="12" />
+    <path d="M227 886V989L359 929" stroke="#7a6a5e" stroke-width="2" />
+    <circle cx="227" cy="989" r="8" fill="var(--cream)" stroke="#7a6a5e" stroke-width="2" />
+    <path data-region="whole-muscle" d="M247 893Q279 921 255 949Q237 927 247 893Z" fill="#dbb2a0" stroke="#9b4c30" stroke-width="3" />
+    <path d="M247 893Q244 882 227 884" stroke="#795a20" stroke-width="4" />
+    <path data-tendon="attachment" d="M255 949L264 973" stroke="#795a20" stroke-width="6" />
+    <path data-force="tendon-pull" d="M278 962L269 944" stroke="#9b4c30" stroke-width="3" marker-end={`url(#${id}-force)`} />
+    <path data-bone-motion="flexion" d="M369 984Q399 955 381 918" stroke="#9b4c30" stroke-width="3" marker-end={`url(#${id}-force)`} />
+    <path data-label-for="whole-muscle" d="M167 907H245" stroke="var(--muted)" stroke-width="1.5" />
+    <path data-label-for="tendon" d="M149 947L261 965" stroke="var(--muted)" stroke-width="1.5" />
+    <path data-label-for="forearm-bone" d="M140 989L310 951" stroke="var(--muted)" stroke-width="1.5" />
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="20" y="864" font-weight="700">Back to body scale</text>
+    <text x="20" y="912">Muscle shortens</text>
+    <text x="20" y="952">Tendon pulls</text>
+    <text x="20" y="994">Bone moves</text>
+    <text x="20" y="1039">Concentric shortening example</text>
+  </g>
+</svg>

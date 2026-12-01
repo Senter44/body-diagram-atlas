@@ -1,0 +1,74 @@
+---
+const parts = [
+  ['Z-disc','End of the sarcomere; thin filaments anchor here'],
+  ['Thin filament (actin)','Two intertwined strands of actin protein'],
+  ['Thick filament (myosin)','Bundles with heads that "row" along actin'],
+  ['M-line','Center of sarcomere; thick filaments anchor here'],
+  ['Myosin heads','ATP-powered "oars" that grab actin and pull'],
+  ['H-zone','Region with only thick filaments (in relaxed state)'],
+];
+const states = [{id:'relaxed',y:0,left:50,right:390},{id:'contracted',y:200,left:118,right:322}];
+---
+<figure class="sarcomere-comparison reveal" aria-labelledby="sarcomere-comparison-title">
+  <figcaption>
+    <h3 id="sarcomere-comparison-title">Relaxed vs contracted sarcomere</h3>
+    <p>The sarcomere is the smallest contractile unit: actin and myosin keep their length as sliding brings the Z-discs closer.</p>
+  </figcaption>
+  <div class="sarcomere-layout">
+    <svg viewBox="0 0 440 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sarcomere-art-title sarcomere-art-desc">
+      <title id="sarcomere-art-title">The same filaments in two sarcomere states</title>
+      <desc id="sarcomere-art-desc">Relaxed above, contracted below. Every actin filament is the same length in both drawings, as is the central myosin filament. The contracted Z-disc spacing is 60 percent of the relaxed spacing. Left and right actin filaments are offset slightly vertically so both ends can be seen when they overlap.</desc>
+      {states.map(state => <g data-sarcomere-state={state.id} transform={`translate(0 ${state.y})`}>
+        <g stroke="#7a6a5e" stroke-width="4">
+          <line data-structure="z-disc" x1={state.left} y1="130" x2={state.left} y2="205" />
+          <line data-structure="z-disc" x1={state.right} y1="130" x2={state.right} y2="205" />
+        </g>
+        {[147,193].map(y => <g stroke="#176b60" stroke-width="4">
+          <line data-filament="actin" data-side="left" x1={state.left} y1={y} x2={state.left+150} y2={y} />
+          <line data-filament="actin" data-side="right" x1={state.right-150} y1={y+4} x2={state.right} y2={y+4} />
+        </g>)}
+        <rect data-filament="myosin" x="135" y="171" width="170" height="8" rx="4" fill="#a13e47" />
+        <g stroke="#9b4c30" stroke-width="2" fill="#9b4c30">
+          {[145,163,181,259,277,295].map(x => <g>
+            <path d={`M${x} 171L${x+5} 157M${x} 179L${x+5} 190`} />
+            <circle cx={x+5} cy="157" r="3" /><circle cx={x+5} cy="190" r="3" />
+          </g>)}
+        </g>
+        <line data-structure="m-line" x1="220" y1="145" x2="220" y2="200" stroke="#7a6a5e" stroke-width="2" stroke-dasharray="3 3" />
+      </g>)}
+      <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+        <path data-label-for="z-disc" d="M50 116V128" />
+        <path data-label-for="actin" d="M178 116V145" />
+        <path data-label-for="h-zone" d="M318 116L220 137M200 140V134H240V140" />
+        <path data-label-for="myosin" d="M90 218L135 176" />
+        <path data-label-for="m-line" d="M220 218V202" />
+        <path data-label-for="myosin-heads" d="M359 218L300 191" />
+      </g>
+      <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+        <text x="20" y="53" font-weight="700">Relaxed · ~2.5 µm</text>
+        <text x="20" y="108">Z-disc</text><text x="144" y="108">Actin</text><text x="282" y="108">H-zone</text>
+        <text x="20" y="245">Myosin</text><text x="187" y="245">M-line</text><text x="305" y="245">Heads</text>
+        <text x="20" y="294" font-weight="700">Contracted · ~1.5 µm</text>
+        <text x="20" y="459">Z-discs closer · same filaments</text>
+      </g>
+      <g stroke="#9b4c30" stroke-width="3" fill="none">
+        <path d="M50 424H115L105 417M115 424L105 431M390 424H325L335 417M325 424L335 431" />
+      </g>
+    </svg>
+    <dl>{parts.map(([name,description]) => <div><dt>{name}</dt><dd>{description}</dd></div>)}</dl>
+  </div>
+  <p class="sarcomere-note">Schematic, not to scale: left and right actin are offset to reveal their overlapping ends.</p>
+</figure>
+<style>
+  .sarcomere-comparison { border:1px solid var(--border); border-radius:20px; background:var(--cream2); padding:1.5rem; margin-top:1.5rem; }
+  h3 { font:700 1.4rem/1.25 var(--serif); }
+  figcaption p { margin:.5rem 0 1.2rem; color:var(--muted); }
+  .sarcomere-layout { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1.5rem; align-items:center; }
+  svg { width:100%; max-width:440px; height:auto; display:block; margin:auto; }
+  dl { display:grid; gap:.9rem; }
+  dt { font-weight:600; font-size:.95rem; }
+  dd { margin:.25rem 0 0; font-size:.9rem; color:var(--muted); }
+  .sarcomere-note { font-size:.875rem; color:var(--muted); margin-top:1rem; }
+  @media(max-width:800px) { .sarcomere-layout { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:480px) { .sarcomere-comparison { padding:1rem .6rem; } }
+</style>

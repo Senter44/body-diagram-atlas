@@ -1,14 +1,14 @@
 ---
-import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import EndocrineRoute from '../components/EndocrineRoute.astro';
+import EndocrineRhythm from '../components/EndocrineRhythm.astro';
+import type { JourneyStation } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
+import FactTiles from '../components/FactTiles.astro';
 import TipCard from '../components/TipCard.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
-import StepTrace from '../components/StepTrace.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
@@ -19,13 +19,31 @@ const entry = await getEntry('systems', 'endocrine');
 if (!entry) throw new Error('Missing content: systems/endocrine');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-const feedbackSegments = [
-  { id:'hypo', label:'1. Hypothalamus sends releasing hormone', description:'e.g., TRH (thyrotropin-releasing hormone).', color:'#6d3f6b' },
-  { id:'pit', label:'2. Pituitary responds', description:'Releases TSH (thyroid-stimulating hormone) into the bloodstream.', color:'#c49a3a' },
-  { id:'target', label:'3. Target gland activated', description:'Thyroid produces T3 + T4 hormones.', color:'#3b4d8a' },
-  { id:'effect', label:'4. Tissue effect', description:'T3/T4 boost cellular metabolism throughout the body.', color:'#1a6b5a' },
-  { id:'feedback', label:'5. Negative feedback', description:'T3/T4 inhibits upstream drive, reducing TRH and TSH release. The return arrow means regulation, not returning material.', color:'#c24e4e' },
-];
+const editorial: Record<string, Pick<JourneyStation, 'id' | 'regions' | 'name' | 'action' | 'mechanism' | 'labels' | 'x' | 'y' | 'labelX'>> = {
+  hypothalamus:{id:'release',regions:['hypothalamic-drive'],name:'Hypothalamus',action:'Release TRH',x:45/440*100,y:139/730*100,labelX:0,
+    mechanism:'TRH (thyrotropin-releasing hormone) reaches the anterior pituitary through portal blood.',
+    labels:['Base of brain · monitors temperature, salt and hunger.']},
+  pituitary:{id:'relay',regions:['pituitary-drive'],name:'Anterior pituitary',action:'Release TSH',x:175/440*100,y:190/730*100,labelX:0,
+    mechanism:'The anterior pituitary releases TSH (thyroid-stimulating hormone) into the bloodstream.',
+    labels:['Anterior: 6 hormones — GH, TSH, ACTH, FSH, LH, prolactin.', 'Posterior: ADH + oxytocin.']},
+  'target-gland':{id:'thyroid',regions:['thyroid-output'],name:'Thyroid',action:'Respond to TSH',x:45/440*100,y:359/730*100,labelX:0,
+    mechanism:'In this example, TSH stimulates the thyroid in the neck to produce T3 and T4.',
+    labels:['Other cascades: ACTH → adrenal cortex; FSH/LH → gonads.']},
+  'hormone-released':{id:'tissues',regions:['tissue-response'],name:'Target tissues',action:'Respond to T3/T4',x:45/440*100,y:512/730*100,labelX:0,
+    mechanism:'T3/T4 travel in blood and increase cellular metabolism in responsive tissues.',
+    labels:['Target cells need the right receptor.', 'Other gland outputs: cortisol, oestrogen, testosterone.', 'T4 = thyroxine.']},
+  'negative-feedback':{id:'inhibit',regions:['feedback-regulation'],name:'Negative feedback',action:'Reduce upstream drive',x:382/440*100,y:336/730*100,labelX:0,
+    mechanism:'Rising T3/T4 reduces hormone synthesis and release at both the hypothalamus and pituitary.',
+    labels:['Dashed, flat-ended lines: inhibition, not returning material.', 'Cortisol has a similar feedback pattern.']},
+};
+const stations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
+  ...step,...editorial[step.id],stepIds:[step.id],
+})));
+const fact = (label: string) => {
+  const match = facts.find(item => item.label === label);
+  if (!match) throw new Error('Missing endocrine fact: ' + label);
+  return match;
+};
 ---
 
 <BaseLayout title="The Human Endocrine System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
@@ -41,22 +59,23 @@ const feedbackSegments = [
     stats={hero.stats}
   />
 
+  <noscript><style is:inline>.system-endocrine .reveal { opacity:1; transform:none; }</style></noscript>
+
   <div class="hr"></div>
 
   <section id="journey">
+    <span id="loop" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
-      <SectionHeader chapter="01" tagline="How Hormones Work" title="From Brain to Body" highlight="Brain to Body"
-        body="Explore a pituitary-led cascade, such as the thyroid axis below. Other hormones respond to blood chemistry (insulin to glucose) or nerve signals." />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title">{g.track}</h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
+      <SectionHeader chapter="01" tagline="Negative Feedback in Action" title="From Brain to Body" highlight="Brain to Body" />
+      <JourneyMap id="endocrine-journey" title="One example: thyroid axis (HPT)" stations={stations} labelMode="artwork" cycleMs={12500}
+        playback={{mode:'play-once',order:['release','relay','thyroid','tissues','inhibit']}}
+        legend={[{label:'Hormones travel in blood →',color:'#795a20'}, {label:'Inhibition: reduced upstream drive',color:'#6d3f6b',style:'dashed',end:'inhibition'}]}
+        caption="TRH → TSH → T3/T4 drives tissue effects; rising thyroid hormones inhibit the hypothalamus and pituitary."
+        viewDescription="One pituitary-led axis, not every gland’s wiring. Insulin responds to blood glucose; other hormones respond to nerve signals. Play shows one illustrative cycle, then stops.">
+        <EndocrineRoute />
+      </JourneyMap>
+      <p class="figure-reference"><a href="https://www.ncbi.nlm.nih.gov/books/NBK278958/" target="_blank" rel="noopener noreferrer">Thyroid-axis physiology · Endotext</a></p>
+      <FactTiles layout="stack" facts={[fact('Sensitivity'),fact('Cells affected')]} />
     </div>
   </section>
 
@@ -67,6 +86,7 @@ const feedbackSegments = [
       <SectionHeader chapter="02" tagline="The Glands" title="Major Endocrine Glands" highlight="Glands"
         body="Nine major glands plus several minor ones. Each releases hormones with specific targets and effects." />
       <div class="organ-grid">{organs.map(o => <OrganCard {...o} />)}</div>
+      <FactTiles layout="stack" facts={[fact('Major glands')]} />
     </div>
   </section>
 
@@ -119,79 +139,10 @@ const feedbackSegments = [
     </div>
   </section>
 
-  <!-- FEEDBACK LOOP SYNCED -->
-  <section id="loop">
-    <div class="wrap">
-      <SectionHeader chapter="04" tagline="The Master Pattern" title="Negative Feedback in Action" highlight="Feedback"
-        body="In the thyroid axis, rising T3/T4 reduces upstream TRH and TSH release. Negative feedback adjusts the drive rather than switching the glands off." />
-      <SyncedDiagram mode="regions"
-        title="Example: thyroid axis (HPT)"
-        caption="Thyroid-axis example: hormones travel downstream in blood; T3/T4 inhibits hypothalamus and pituitary. Cortisol has a similar feedback pattern."
-        segments={feedbackSegments}
-        cycleMs={5000}
-        traceLabel="THE HORMONE CASCADE AND FEEDBACK"
-        anatomyLabel="THE AXIS"
-      >
-        <StepTrace slot="trace" note="inhibition: hypothalamus + pituitary" feedback
-          steps={[
-            { id:'hypo', color:'#6d3f6b', label:'Hypothalamus', sub:'TRH' },
-            { id:'pit', color:'#c49a3a', label:'Pituitary', sub:'TSH' },
-            { id:'target', color:'#3b4d8a', label:'Thyroid', sub:'T3 T4' },
-            { id:'effect', color:'#1a6b5a', label:'Tissues', sub:'metabolism ↑' },
-            { id:'feedback', color:'#c24e4e', label:'Feedback', sub:'reduce drive' },
-          ]}
-        />
-
-        <DiagramViewport slot="anatomy" width={280} height={320} anatomy><svg viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Brain (top) -->
-          <ellipse cx="140" cy="55" rx="60" ry="45" fill="rgba(109,63,107,.18)" stroke="#6d3f6b" stroke-width="1.5"/>
-          <g data-segment="hypo">
-            <circle cx="120" cy="55" r="9" fill="#6d3f6b"/>
-            <text x="120" y="38" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">hypothalamus</text>
-          </g>
-          <g data-segment="pit">
-            <circle cx="155" cy="65" r="7" fill="#c49a3a"/>
-            <text x="171" y="88" font-size="12" font-family="monospace" fill="var(--text)">pituitary</text>
-          </g>
-
-          <!-- Thyroid -->
-          <g data-segment="target">
-            <ellipse cx="140" cy="155" rx="34" ry="16" fill="rgba(59,77,138,.3)" stroke="#3b4d8a" stroke-width="1.5"/>
-            <text x="140" y="158" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">thyroid</text>
-          </g>
-
-          <!-- Tissues -->
-          <g data-segment="effect">
-            <ellipse cx="140" cy="240" rx="60" ry="22" fill="rgba(26,107,90,.22)" stroke="#1a6b5a" stroke-width="1.5"/>
-            <text x="140" y="244" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">body tissues</text>
-          </g>
-
-          <!-- Arrows down -->
-          <line x1="140" y1="105" x2="140" y2="135" stroke="#c49a3a" stroke-width="2" marker-end="url(#arrd1)"/>
-          <line x1="140" y1="175" x2="140" y2="215" stroke="#3b4d8a" stroke-width="2" marker-end="url(#arrd2)"/>
-          <text x="155" y="125" font-size="12" font-family="monospace" fill="var(--text)">TSH</text>
-          <text x="155" y="200" font-size="12" font-family="monospace" fill="var(--text)">T3/T4</text>
-
-          <!-- Feedback arrow up -->
-          <g data-segment="feedback">
-            <path d="M200,240 Q260,200 250,90 Q230,55 200,55" stroke="#c24e4e" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#arrd-fb)"/>
-            <text x="265" y="155" font-size="12" font-family="monospace" fill="var(--text)" transform="rotate(90 265 155)">inhibition</text>
-          </g>
-
-          <defs>
-            <marker id="arrd1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c49a3a"/></marker>
-            <marker id="arrd2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3b4d8a"/></marker>
-            <marker id="arrd-fb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#c24e4e"/></marker>
-          </defs>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
-    </div>
-  </section>
-
   <!-- HORMONE TABLE -->
   <section>
     <div class="wrap">
-      <SectionHeader chapter="05" tagline="Hormone Reference" title="Who Makes What" highlight="Who Makes What"
+      <SectionHeader chapter="04" tagline="Hormone Reference" title="Who Makes What" highlight="Who Makes What"
         body="A simplified hormone reference card. Each row: gland → key hormone(s) → main action." />
       <ComparisonGrid
         attributes={[
@@ -209,55 +160,23 @@ const feedbackSegments = [
           { name:'Pineal', emoji:'🌙', color:'#6d3f6b', values:{ hormone:'Melatonin', action:'Sleep onset; circadian rhythm' }},
         ]}
       />
+      <FactTiles layout="stack" facts={[fact('Hormones'),fact('Adrenaline burst')]} />
     </div>
   </section>
 
-  <!-- DIURNAL RHYTHM -->
+  <!-- Retained as a separate rhythm figure, fully visible on a phone. -->
   <section id="rhythm">
     <div class="wrap">
-      <SectionHeader chapter="06" tagline="The 24-Hour Clock" title="Hormones Across a Day" highlight="Across a Day"
-        body="Hormones are not static. Each runs its own daily curve — cortisol peaks around 08:00 after waking, melatonin at night, growth hormone during deep sleep." />
-      <div class="diurnal-chart reveal">
-        <DiagramViewport width={700} height={280}><svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Axes -->
-          <line x1="50" y1="40" x2="50" y2="240" stroke="#7a6a5e" stroke-width="1"/>
-          <line x1="50" y1="240" x2="660" y2="240" stroke="#7a6a5e" stroke-width="1"/>
-          <!-- Time markers -->
-          {[0,6,12,18,24].map(h => (
-            <g>
-              <line x1={50 + h * 25} y1="240" x2={50 + h * 25} y2="245" stroke="#7a6a5e" stroke-width="1"/>
-              <text x={50 + h * 25} y="260" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">{h}:00</text>
-            </g>
-          ))}
-          <text x="350" y="278" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)">hour of day</text>
-
-          <!-- Cortisol curve (peaks at 6-8am) -->
-          <path d="M50,215 Q125,210 175,150 Q220,70 250,65 Q280,70 315,135 Q390,193 470,205 Q555,215 650,215" stroke="#c24e4e" stroke-width="2.5" fill="none"/>
-          <text x="260" y="54" font-size="12" font-family="monospace" fill="var(--text)">cortisol · ~08:00</text>
-
-          <!-- Melatonin curve (peaks at night) -->
-          <path d="M50,115 Q90,58 125,55 Q160,58 200,180 Q240,230 300,230 L470,230 Q570,225 650,115" stroke="#3b4d8a" stroke-width="2.5" fill="none"/>
-          <text x="75" y="42" font-size="12" font-family="monospace" fill="var(--text)">melatonin</text>
-
-          <!-- Growth hormone (peak during deep sleep ~2am) -->
-          <path d="M50,180 Q75,90 100,105 Q145,180 200,225 Q400,225 550,220 Q600,210 650,180" stroke="#c49a3a" stroke-width="2.5" fill="none" stroke-dasharray="3,2"/>
-          <text x="58" y="88" font-size="12" font-family="monospace" fill="var(--text)">growth hormone</text>
-
-          <!-- Testosterone (peak morning, lower evening) -->
-          <path d="M50,165 Q120,120 180,135 Q300,180 450,200 Q580,210 650,205" stroke="#1a6b5a" stroke-width="2" fill="none" stroke-dasharray="5,3"/>
-          <text x="455" y="170" font-size="12" font-family="monospace" fill="var(--text)">testosterone</text>
-
-          <!-- Title -->
-          <text x="350" y="25" font-size="12" font-family="serif" text-anchor="middle" fill="var(--text)" font-style="italic">Relative hormone levels through a 24-hour day</text>
-        </svg></DiagramViewport>
-      </div>
+      <SectionHeader chapter="05" tagline="The 24-Hour Clock" title="Hormones Across a Day" highlight="Across a Day" />
+      <EndocrineRhythm />
+      <FactTiles layout="stack" facts={[fact('Cortisol peak'),fact('Melatonin peak')]} />
     </div>
   </section>
 
   <!-- GLUCOSE CYCLE -->
   <section>
     <div class="wrap">
-      <SectionHeader chapter="07" tagline="The Sugar Tightrope" title="Insulin × Glucagon" highlight="Insulin × Glucagon"
+      <SectionHeader chapter="06" tagline="The Sugar Tightrope" title="Insulin × Glucagon" highlight="Insulin × Glucagon"
         body="Two pancreatic hormones with opposite jobs keep blood sugar in a narrow safe range. Eating, fasting, exercising — they pass the baton dozens of times a day." />
       <CycleDiagram
         title="Blood glucose homeostasis"
@@ -272,21 +191,13 @@ const feedbackSegments = [
           { label:'Back to baseline', description:'Glucose stable. Loop continues.', color:'#6d3f6b' },
         ]}
       />
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <SectionHeader chapter="08" tagline="By the Numbers" title="Endocrine System, Measured" highlight="Measured" />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
-      </div>
+      <FactTiles layout="stack" facts={[fact('Insulin half-life')]} />
     </div>
   </section>
 
   <section id="tips">
     <div class="wrap">
-      <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Hormones" highlight="Your Hormones"
+      <SectionHeader chapter="07" tagline="Care & Curiosities" title="Caring for Your Hormones" highlight="Your Hormones"
         body="Hormonal health responds dramatically to a few daily habits — sleep, light, food, stress. Most disruptions trace back to these." />
       <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
     </div>
@@ -316,15 +227,14 @@ const feedbackSegments = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  .anchor-alias { display:block; position:relative; top:-90px; visibility:hidden; }
+  :global(#endocrine-journey .jm-map) { max-width:440px; }
+  .figure-reference { font-size:.875rem; margin:.8rem 0; }
+  .figure-reference a { color:var(--accent-text); text-underline-offset:3px; }
+  /* These existing teaching labels remain readable without horizontal scrolling. */
+  :global(.system-endocrine .cd-svg text) { font-size:20px; }
+  @media(max-width:480px) { :global(.system-endocrine .cycle-diagram) { padding:1rem .6rem; } }
   .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem; }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
-  .diurnal-chart {
-    background:var(--cream2); border:1px solid var(--border);
-    border-radius:20px; padding:1.8rem; margin-top:2rem;
-  }
-  .diurnal-chart svg { width:100%; height:auto; max-width:800px; display:block; margin:0 auto; }
 </style>

@@ -9,6 +9,8 @@ export interface JourneyStation {
   mechanismId?: string;
   /** Several stations may highlight one region; one station may highlight several. */
   regions: string[];
+  /** Checked ScaleLocator view; process order is independent of magnification order. */
+  scaleId?: string;
   num: string;
   title: string;
   body: string;
@@ -43,4 +45,5 @@ export interface JourneyLegendItem {
   color: string;
   style?: 'solid' | 'dashed' | 'dotted';
   width?: number;
+  end?: 'inhibition';
 }

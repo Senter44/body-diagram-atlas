@@ -78,3 +78,22 @@ The dedicated nervous suite and both nervous comparison captures agree on these 
 Evidence: `tests/ui-audit/out/nervous-batch/report.json`, `compare/summary.json`, `nervous-compare-final/summary.json` and `nervous-compare-repeat/summary.json` (ignored local artifacts). Nervous is the intended large visual difference and was re-captured at both widths. Page height changes from 15,449 to 13,616 px on desktop and 22,744 to 19,277 px on phone. Paired route, neuron and action-potential screenshots at both widths were inspected; route and action-potential labels are at least 14 px at phone width, the voltage axis is proportional, and the static branches, fork/rejoin and arrow directions remain readable.
 
 The final full comparison covers all 24 route/width pairs. The other 22 cases retain identical word counts and page heights; their full pages differ by at most five pixels with maximum channel delta 1. The reproductive phone offscreen anatomy crop showed the previously recorded capture anomaly during the full run, but all its anatomy crops match exactly on repeat (`nervous-reproductive-repeat/summary.json`). A direct visible-viewport check independently finds only two nav-icon pixels at delta 1, identical anatomy DOM/computed styles and no browser errors (`nervous-reproductive-investigation/viewport-diff.json`). No substantive change outside nervous remains in the repeated captures.
+
+## Batch 3 — muscular and endocrine, 2026-12-01
+
+Baseline: **`11a090f`** at `http://127.0.0.1:4325`; current working-tree `dist/` at `http://127.0.0.1:4323`. The baseline worktree HEAD was verified as `11a090facd3ce706bd855da4f2ac925fb9872d4f`. The historical Step 0 and earlier batch tables above are preserved, including their different reference commits.
+
+The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, initial station, settled fonts/images/reveals and decorative loops pinned to t=0. Initial new stations are muscular **signal** and endocrine **release**. Legacy baseline diagrams use the same helper's original initial-state rules.
+
+| Page | Width | Baseline 11a090f | Batch 3 | Visible words saved |
+|---|---:|---:|---:|---:|
+| Muscular | 1440 px | 1,580 | **1,351** | **229 (14.49%)** |
+| Muscular | 390 px | 1,587 | **1,344** | **243 (15.31%)** |
+| Endocrine | 1440 px | 1,470 | **1,230** | **240 (16.33%)** |
+| Endocrine | 390 px | 1,470 | **1,222** | **248 (16.87%)** |
+
+All five complete source paragraphs per page remain verbatim in native Read more disclosures, including without JavaScript. All tags, numeric stats and eight fact tiles per page retain their source wording and citations. The current f5723f2 content corrections are preserved. No percentage target or replacement of numbers with words was used.
+
+The dedicated suites agree with the comparison counts. Evidence: `tests/ui-audit/out/{muscular-batch,endocrine-batch}/report.json` and `batch3-compare/summary.json` (ignored local artifacts). Page heights change from 14,065 → 11,826 px (muscular desktop), 20,725 → 18,082 px (muscular phone), 14,237 → 11,814 px (endocrine desktop) and 21,166 → 17,632 px (endocrine phone).
+
+The full comparison covers all 24 route/width pairs. Only muscular and endocrine have substantive differences. The other 20 retain identical word counts and page heights; full-page and diagram captures differ by at most two pixels with maximum channel delta 1. The prior reproductive offscreen-crop anomaly did not recur. Large intended differences are recaptured separately in `batch3-compare-repeat/summary.json`; final verification is in [batch3-verification.md](batch3-verification.md).
