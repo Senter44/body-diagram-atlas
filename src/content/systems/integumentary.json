@@ -42,7 +42,7 @@
           "tags": ["No blood vessels", "28-day turnover", "Keratinocytes"],
           "info": [
             { "label": "Thickness", "value": "0.05–1.5 mm" },
-            { "label": "Sub-layers", "value": "5" },
+            { "label": "Sub-layers", "value": "4 thin / 5 thick" },
             { "label": "Renewal", "value": "~28 days" }
           ]
         },

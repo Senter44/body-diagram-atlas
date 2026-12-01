@@ -17,10 +17,10 @@
     "titleMain": "The Human",
     "titleEm": "Circulatory",
     "titleSuffix": "System",
-    "subtitle": "A muscular fist-sized pump moves 5 litres of blood every minute through 100,000 km of vessels — delivering oxygen, fuel, hormones, and immunity to every one of your 37 trillion cells.",
+    "subtitle": "A muscular fist-sized pump moves 5 litres of blood every minute through a vast network of vessels — delivering oxygen, fuel, hormones, and immunity to every one of your 37 trillion cells.",
     "stats": [
       { "value": "5 L", "label": "Blood Volume" },
-      { "value": "100k km", "label": "Total Vessels" },
+      { "value": "Debated", "label": "Vessel Length" },
       { "value": "~100k", "label": "Beats / Day" }
     ],
     "anatomy": {
@@ -29,7 +29,7 @@
       "maxWidth": "300px",
       "credit": "Illustration: Mariana Ruiz (LadyofHats) · public domain · Wikimedia Commons · hover/tap a dot",
       "hotspots": [
-        { "x": "47%", "y": "30%", "label": "Heart", "desc": "Pumps 5 L/min through 100,000 km of vessels" },
+        { "x": "47%", "y": "30%", "label": "Heart", "desc": "Pumps 5 L/min through a vast vessel network" },
         { "x": "52%", "y": "17%", "label": "Carotid Arteries", "desc": "Carry blood up to the brain" },
         { "x": "62%", "y": "50%", "label": "Arteries", "desc": "Oxygen-rich blood away from the heart" },
         { "x": "38%", "y": "50%", "label": "Veins", "desc": "Return blood to the heart" }
@@ -62,7 +62,7 @@
           "info": [
             { "label": "Pumps to", "value": "Pulmonary artery" },
             { "label": "Output", "value": "~70 mL/beat" },
-            { "label": "Pressure", "value": "15–25 mmHg" }
+            { "label": "Systolic pressure", "value": "~25 mmHg" }
           ]
         },
         {
@@ -101,7 +101,7 @@
           "info": [
             { "label": "Pumps to", "value": "Aorta" },
             { "label": "Output", "value": "5 L/min at rest" },
-            { "label": "Pressure", "value": "120/80 mmHg" }
+            { "label": "Systolic pressure", "value": "~120 mmHg" }
           ]
         },
         {
@@ -110,9 +110,9 @@
           "emoji": "🌐",
           "title": "Systemic Circulation — Every Cell",
           "body": "From the aorta, blood branches through arteries → arterioles → capillaries. Here it delivers O₂ and nutrients, collects CO₂ and waste, then returns through venules → veins → back to the right atrium.",
-          "tags": ["100,000 km vessels", "Capillaries 1 cell thick", "Closes the loop"],
+          "tags": ["Vessel length debated", "Capillaries 1 cell thick", "Closes the loop"],
           "info": [
-            { "label": "Total vessels", "value": "100,000 km" },
+            { "label": "Total length", "value": "Debated" },
             { "label": "Capillary count", "value": "~10 billion" },
             { "label": "Loop time", "value": "~60 sec at rest" }
           ]
@@ -193,7 +193,7 @@
     { "label": "Stroke volume", "value": "~70 mL", "description": "Blood ejected per beat from the left ventricle." },
     { "label": "Cardiac output", "value": "5 L/min", "description": "At rest. Can quadruple during intense exercise.", "tone": "rose" },
     { "label": "BP (normal)", "value": "120/80", "description": "Systolic / diastolic in mmHg. The 2017 ACC/AHA guideline calls sustained ≥130/80 hypertension (older / European threshold: ≥140/90).", "tone": "amber", "source": "2017 ACC/AHA Hypertension Guideline", "sourceUrl": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6120944/" },
-    { "label": "Vessel length", "value": "100,000 km", "description": "The century-old textbook figure (Krogh, 1922) — but it assumed an inflated capillary density, so the true total is likely much lower and remains debated.", "tone": "accent2", "source": "Poole et al., 2021 (capillary-length re-analysis)", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867635/" },
+    { "label": "Vessel length", "value": "Debated", "description": "The often-quoted 100,000 km comes from a historic muscle-capillary estimate using excessive muscle mass and capillary density. It is not a measured whole-body total.", "tone": "accent2", "source": "Poole et al., August Krogh: Muscle capillary function and oxygen delivery (2021)", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7867635/" },
     { "label": "RBC lifespan", "value": "~120 days", "description": "Then they're recycled in the spleen. The body makes 2 million new ones every second." },
     { "label": "Capillary count", "value": "~10 B", "description": "Each only 1 cell thick. Their combined exchange surface is often cited near ~600 m², but published estimates vary widely (~350–7,000 m²).", "tone": "gold", "source": "Endothelial surface-area review, 2022 (PMC8863270)", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8863270/" },
     { "label": "Heart weight", "value": "~300 g", "description": "Roughly the size of your closed fist.", "tone": "rose" }

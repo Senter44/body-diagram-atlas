@@ -126,3 +126,8 @@ grep -c "NEW VALUE" dist/<id>/index.html   # expect > 0
   5.5→~6–7, transit "24 h" is the low end (~23–37 h), serotonin 90%→~90–95%; nervous "60% fat"
   should say *dry weight* + glymphatic sleep-clearance is under active 2024–25 debate.
 ```
+
+
+## 2026-12-01 — Step 0 known-problem corrections
+
+The owner authorized content edits limited to the 39 recorded rollout/pilot problems. All 39 were rechecked against authoritative sources: 38 received scoped wording corrections; S3 retained an accepted rib-classification convention. Exact old/new wording, verdicts, changed file:line references, sources, out-of-scope discoveries and build/UI evidence are in [docs/rollout/content-fixes.md](docs/rollout/content-fixes.md). Earlier audit entries and rollout inventories remain historical records.

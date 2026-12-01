@@ -44,7 +44,7 @@
           "num": "01",
           "emoji": "👂",
           "title": "Stimulus — A Signal in the World",
-          "body": "Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors.",
+          "body": "Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors. This route follows sensation from the hand; other senses take different paths.",
           "tags": ["5 receptor classes", "Specialised cells", "Threshold-based"],
           "info": [
             { "label": "Detection time", "value": "1–100 ms" },
@@ -57,7 +57,7 @@
           "num": "02",
           "emoji": "⚡",
           "title": "Sensory Neuron — Encoding to Voltage",
-          "body": "The receptor depolarises, triggering an <strong>action potential</strong> — a self-propagating voltage spike that races toward the spinal cord at up to <strong>120 m/s</strong> in myelinated fibres.",
+          "body": "In this hand-sensation example, the receptor depolarises, triggering an <strong>action potential</strong> — a self-propagating voltage spike that races toward the spinal cord at up to <strong>120 m/s</strong> in myelinated fibres.",
           "tags": ["Action potential", "Saltatory conduction", "All-or-nothing"],
           "info": [
             { "label": "Signal speed", "value": "1–120 m/s" },
@@ -70,7 +70,7 @@
           "num": "03",
           "emoji": "🧬",
           "title": "Spinal Cord — The Junction Box",
-          "body": "Signals enter the spinal cord through the <em>dorsal root</em>. Some trigger an immediate <strong>reflex</strong> via interneurons + motor neurons (no brain required). Most ascend toward the brain via the spinothalamic or dorsal column tracts.",
+          "body": "Signals from the hand enter the spinal cord through the <em>dorsal root</em>. Some activate a <strong>reflex</strong> via interneurons + motor neurons without a conscious decision. Sensory information also ascends through pathways such as the spinothalamic and dorsal column tracts.",
           "tags": ["Dorsal root entry", "Reflex arc", "Ascending tracts"],
           "info": [
             { "label": "Length", "value": "~45 cm" },
@@ -83,7 +83,7 @@
           "num": "04",
           "emoji": "🧠",
           "title": "Brain — Perception & Decision",
-          "body": "Signals reach the thalamus (the brain's switchboard), are routed to the relevant cortex (somatosensory, visual, auditory), become conscious perception, and integrate with memory and emotion before triggering a motor response.",
+          "body": "In this somatic sensory route, signals relay through the thalamus to somatosensory cortex. Perception integrates with memory and emotion and can guide a motor response. Smell reaches primary olfactory cortex without this initial thalamic relay.",
           "tags": ["Thalamus relay", "Cortical processing", "Conscious experience"],
           "info": [
             { "label": "Brain weight", "value": "~1.4 kg" },
@@ -183,7 +183,7 @@
     { "label": "Spinal cord length", "value": "~45 cm", "description": "Ends around the L1–L2 vertebra in adults — below that is the cauda equina.", "tone": "amber" },
     { "label": "Cranial nerves", "value": "12 pairs", "description": "From olfactory (smell) to hypoglossal (tongue) — each with a specific role.", "tone": "rose" },
     { "label": "Spinal nerves", "value": "31 pairs", "description": "Each pair innervates a specific dermatome (skin region) and myotome (muscle group)." },
-    { "label": "Reaction time", "value": "150–250 ms", "description": "From stimulus to voluntary response. Reflexes are much faster (~20 ms).", "tone": "accent2" }
+    { "label": "Reaction time", "value": "150–250 ms", "description": "From stimulus to voluntary response. Reflex timing varies with the stimulus and pathway.", "tone": "accent2" }
   ],
   "tips": [
     { "emoji": "😴", "title": "Protect Sleep", "body": "During deep sleep, the glymphatic system flushes metabolic waste (including amyloid-β) from your brain. Chronic sleep loss accelerates neurodegeneration." },

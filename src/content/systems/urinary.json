@@ -17,9 +17,9 @@
     "titleMain": "The Human",
     "titleEm": "Urinary",
     "titleSuffix": "System",
-    "subtitle": "Two kidneys filter 180 litres of blood every day, distilling waste into urine while keeping water, salt, and pH in delicate balance. The body's water-treatment plant.",
+    "subtitle": "Two kidneys produce about 180 litres of filtrate every day, returning most to blood while balancing water, salt, and pH. The body's water-treatment plant.",
     "stats": [
-      { "value": "180 L", "label": "Filtered / Day" },
+      { "value": "~180 L", "label": "Filtrate / Day" },
       { "value": "1.5 L", "label": "Urine / Day" },
       { "value": "~1 M", "label": "Nephrons / Kidney" }
     ],
@@ -29,7 +29,7 @@
       "maxWidth": "280px",
       "credit": "US National Cancer Institute (SEER) · public domain · hover/tap a dot",
       "hotspots": [
-        { "x": "38%", "y": "30%", "label": "Kidneys", "desc": "Filter 180 L of blood per day" },
+        { "x": "38%", "y": "30%", "label": "Kidneys", "desc": "Together form ~180 L of filtrate per day" },
         { "x": "50%", "y": "52%", "label": "Ureters", "desc": "Carry urine to the bladder" },
         { "x": "50%", "y": "76%", "label": "Bladder", "desc": "Stores 400–600 mL of urine" }
       ]
@@ -43,11 +43,11 @@
           "num": "01",
           "emoji": "🩸",
           "title": "Renal Artery — Blood Arrives",
-          "body": "Each kidney receives ~25% of cardiac output through the renal artery. That's ~1.2 L of blood per minute, just for filtering.",
-          "tags": ["25% of cardiac output", "Renal artery"],
+          "body": "Both kidneys together receive ~20–25% of cardiac output through the renal arteries — about 1 L of blood per minute. Only part of its plasma becomes filtrate.",
+          "tags": ["20–25% to both kidneys", "Renal artery"],
           "info": [
-            { "label": "Flow/min", "value": "~1.2 L" },
-            { "label": "Daily", "value": "~1700 L blood" }
+            { "label": "Both kidneys/min", "value": "~1 L blood" },
+            { "label": "Both kidneys/day", "value": "~1,500 L blood" }
           ]
         },
         {
@@ -55,10 +55,10 @@
           "num": "02",
           "emoji": "🔬",
           "title": "Glomerulus — Coarse Filter",
-          "body": "In Bowman's capsule, the glomerulus (a knot of capillaries) leaks ~180 L of plasma per day under pressure — water, salts, glucose, urea, amino acids all pass through. Cells and proteins stay in blood.",
-          "tags": ["Pressure-driven", "180 L/day"],
+          "body": "Glomeruli (knots of capillaries) in both kidneys produce ~180 L of filtrate per day into Bowman's capsules — water, salts, glucose, urea and amino acids pass through. Blood cells and most proteins stay in the vessels.",
+          "tags": ["Pressure-driven", "~180 L/day, both kidneys"],
           "info": [
-            { "label": "GFR", "value": "~125 mL/min" },
+            { "label": "GFR (both kidneys)", "value": "~125 mL/min" },
             { "label": "Pore size", "value": "~3 nm" }
           ]
         },
@@ -67,10 +67,10 @@
           "num": "03",
           "emoji": "⬇️",
           "title": "Proximal Tubule — Reabsorb the Good",
-          "body": "~65% of the filtrate is reclaimed here. Glucose, amino acids, most water, sodium — all actively transported back into blood. Without this, you'd urinate sugar.",
-          "tags": ["Active transport", "Glucose reabsorbed", "99% of useful stuff"],
+          "body": "About two-thirds of filtered water is reclaimed here. Sodium transport helps drive glucose and amino acid uptake; water follows by osmosis. Normally, nearly all filtered glucose is recovered.",
+          "tags": ["Solute transport", "Glucose reabsorbed", "Water follows by osmosis"],
           "info": [
-            { "label": "% reabsorbed", "value": "~65%" },
+            { "label": "Water reabsorbed", "value": "~65%" },
             { "label": "Glucose", "value": "100% (normally)" }
           ]
         },
@@ -182,12 +182,12 @@
     }
   ],
   "facts": [
-    { "label": "Filtered / day", "value": "180 L", "description": "That's ~36× your blood volume passed through kidneys daily." },
+    { "label": "Filtrate / day", "value": "~180 L", "description": "Approximate adult filtrate production by both kidneys; most returns to blood." },
     { "label": "Urine / day", "value": "1–2 L", "description": "99% of filtrate is reabsorbed. Only ~1% exits as urine.", "tone": "amber" },
     { "label": "Nephrons / kidney", "value": "~1 M", "description": "Each microscopic, working in parallel.", "tone": "gold" },
-    { "label": "Kidney blood flow", "value": "25 %", "description": "Of total cardiac output goes to the kidneys at rest.", "tone": "rose" },
+    { "label": "Kidney blood flow", "value": "20–25%", "description": "Approximate share of cardiac output reaching both kidneys at rest.", "tone": "rose" },
     { "label": "Bladder capacity", "value": "400–600 mL", "description": "Initial urge to void around 150 mL.", "tone": "accent2" },
-    { "label": "GFR (normal)", "value": "~125 mL/min", "description": "Glomerular filtration rate — the key kidney function metric." },
+    { "label": "GFR (normal)", "value": "~125 mL/min", "description": "Glomerular filtration rate for both kidneys — the key kidney function metric." },
     { "label": "Urine pH", "value": "4.5–8.0", "description": "Varies with diet. Vegetarian diet → more alkaline.", "tone": "accent2" },
     { "label": "Yellow color from", "value": "Urobilin", "description": "A breakdown product of haemoglobin. Pale = hydrated; dark = concentrated.", "tone": "amber" }
   ],

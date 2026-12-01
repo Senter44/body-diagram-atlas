@@ -21,11 +21,11 @@ if (!entry) throw new Error('Missing content: systems/muscular');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const contractionSegments = [
-  { id:'signal', label:'1. Nerve signal arrives', description:'A motor neuron fires; the action potential reaches the axon terminal at the neuromuscular junction (NMJ).', duration:'~0 ms', color:'#6d3f6b' },
-  { id:'ach', label:'2. ACh crosses the cleft', description:'Acetylcholine (ACh) floods the synaptic cleft and binds nicotinic receptors on the muscle fibre, triggering its own action potential.', duration:'~0.5 ms', color:'#c49a3a' },
-  { id:'ca', label:'3. Ca²⁺ released', description:'The muscle AP travels down the T-tubules and triggers RyR receptors on the sarcoplasmic reticulum to release a flood of Ca²⁺ into the cytoplasm.', duration:'~2 ms', color:'#3b4d8a' },
-  { id:'bridge', label:'4. Cross-bridges form', description:'Ca²⁺ binds Troponin C, shifting Tropomyosin off actin\'s binding sites. Myosin heads (powered by ATP → ADP + Pi) attach to actin.', duration:'~5 ms', color:'#c8681a' },
-  { id:'contract', label:'5. Power stroke → shorten', description:'Myosin heads pivot — the power stroke — dragging thin filaments inward and pulling the Z-discs together. The sarcomere (and whole muscle) shortens.', duration:'~50 ms', color:'#b25c3d' },
+  { id:'signal', label:'1. Nerve signal arrives', description:'A motor neuron fires; the action potential reaches the axon terminal at the neuromuscular junction (NMJ).', color:'#6d3f6b' },
+  { id:'ach', label:'2. ACh crosses the cleft', description:'Acetylcholine (ACh) floods the synaptic cleft and binds nicotinic receptors on the muscle fibre, triggering its own action potential.', color:'#c49a3a' },
+  { id:'ca', label:'3. Ca²⁺ released', description:'The muscle AP travels down the T-tubules and triggers RyR receptors on the sarcoplasmic reticulum to release a flood of Ca²⁺ into the cytoplasm.', color:'#3b4d8a' },
+  { id:'bridge', label:'4. Cross-bridges form', description:'Ca²⁺ binds Troponin C, shifting Tropomyosin off actin\'s binding sites. Myosin heads (powered by ATP → ADP + Pi) attach to actin.', color:'#c8681a' },
+  { id:'contract', label:'5. Power stroke → shorten', description:'Myosin heads pivot — the power stroke — dragging thin filaments inward and pulling the Z-discs together. In this concentric example, the sarcomere and whole muscle shorten.', color:'#b25c3d' },
 ];
 
 const muscularDisruptions = [
@@ -53,7 +53,7 @@ const muscularDisruptions = [
   <section id="journey">
     <div class="wrap">
       <SectionHeader chapter="01" tagline="How a Muscle Fires" title="From Thought to Movement" highlight="Thought to Movement"
-        body="It takes ~50 ms from the brain's command to a visible twitch. Here's the molecular cascade in between." />
+        body="A nerve signal triggers a molecular cascade in muscle. The delay and twitch duration vary with the muscle and conditions." />
       {journeys.map(g => (
         <>
           {g.track && <h3 class="path-title">{g.track}</h3>}
@@ -158,7 +158,7 @@ const muscularDisruptions = [
   <section id="sarcomere">
     <div class="wrap">
       <SectionHeader chapter="05" tagline="The Engine" title="Inside a Sarcomere" highlight="Sarcomere"
-        body="The sarcomere is the smallest contractile unit — actin and myosin filaments that slide past each other to shorten the muscle." />
+        body="The sarcomere is the smallest contractile unit — actin and myosin filaments that slide past each other during the shortening shown here." />
       <CrossSection
         title="Relaxed vs contracted sarcomere"
         caption="Top: relaxed (~2.5 µm). Bottom: contracted (~1.5 µm). Z-discs pull closer; thin filaments slide over thick."
@@ -244,16 +244,16 @@ const muscularDisruptions = [
   <section>
     <div class="wrap">
       <SectionHeader tagline="★ How It Works" title="Action Potential × Contraction" highlight="Action Potential"
-        body="The electrical signal arrives first; the mechanical contraction follows ~5 ms later. Press Play to walk through the cascade." />
+        body="The electrical signal arrives before force develops. Timing varies by muscle; playback shows the sequence, not a measured clock." />
       <SyncedDiagram mode="regions"
         title="Excitation–contraction coupling"
         caption="Each event triggers the next — a precisely choreographed cascade from synapse to sarcomere."
         segments={contractionSegments}
         cycleMs={4500}
-        traceLabel="EVENT TIMELINE"
+        traceLabel="EVENT SEQUENCE"
         anatomyLabel="MUSCLE FIBRE"
       >
-        <StepTrace slot="trace" note="time → (total ~55 ms)"
+        <StepTrace slot="trace" note="sequence → (timing varies)"
           steps={[
             { id:'signal', color:'#6d3f6b', label:'Nerve' },
             { id:'ach', color:'#c49a3a', label:'ACh' },
@@ -314,7 +314,7 @@ const muscularDisruptions = [
             <line x1="60" y1="270" x2="100" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
             <line x1="260" y1="270" x2="300" y2="270" stroke="#b25c3d" stroke-width="6" stroke-linecap="round"/>
             <path d="M100,270 L260,270" stroke="#b25c3d" stroke-width="3" stroke-dasharray="4,3"/>
-            <text x="180" y="295" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)" font-weight="700">muscle shortens</text>
+            <text x="180" y="295" font-size="12" font-family="serif" font-style="italic" text-anchor="middle" fill="var(--text)" font-weight="700">shortening example</text>
           </g>
         </svg></DiagramViewport>
       </SyncedDiagram>

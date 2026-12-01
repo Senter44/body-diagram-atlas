@@ -38,7 +38,7 @@
           "num": "01",
           "emoji": "👃",
           "title": "Nose & Sinuses — Filter, Warm, Humidify",
-          "body": "Air enters through nostrils lined with hair and mucus that filter dust and microbes. Sinuses warm the air to body temperature and humidify it. Olfactory receptors here also give you smell.",
+          "body": "Air enters through nostrils lined with hair and mucus that filter dust and microbes. The nasal cavity, including its turbinates, warms and humidifies air; sinuses drain into it. Smell receptors sit high in the nasal cavity.",
           "tags": ["Filter", "Warm", "Humidify"],
           "info": [
             { "label": "Sinus cavities", "value": "4 pairs" },
@@ -76,10 +76,10 @@
           "num": "04",
           "emoji": "🌳",
           "title": "Bronchi & Bronchioles — Branching Tree",
-          "body": "Each main bronchus splits into smaller bronchi, then bronchioles — over <strong>23 generations of branching</strong>. The smallest bronchioles are under 1 mm wide and lined with smooth muscle that can constrict (asthma) or dilate.",
-          "tags": ["23 branches", "Smooth muscle", "Bronchodilation"],
+          "body": "Each main bronchus splits into smaller bronchi, then bronchioles. A common <strong>23-generation model</strong> spans trachea to alveolar sacs; real paths vary. The smallest bronchioles are under 1 mm wide and lined with smooth muscle that can constrict (asthma) or dilate.",
+          "tags": ["23-generation model", "Smooth muscle", "Bronchodilation"],
           "info": [
-            { "label": "Branching levels", "value": "~23" },
+            { "label": "Model generations", "value": "23" },
             { "label": "Smallest diameter", "value": "<1 mm" }
           ]
         },
