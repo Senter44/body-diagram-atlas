@@ -1,0 +1,160 @@
+---
+/** Static route + progressive station panels. Anatomy uses matching data-region IDs. */
+export interface JourneyStation {
+  id: string;
+  num: string;
+  title: string;
+  body: string;
+  tags: string[];
+  info: { label: string; value: string }[];
+  /** Independent tracks remain visible; keys and playback follow the selected track. */
+  track?: string;
+  name: string;
+  action: string;
+  mechanism: string;
+  labels: string[];
+  /** Marker coordinates are percentages of the anatomy slot's viewBox. */
+  x: number;
+  y: number;
+  labelX: number;
+  labelY?: number;
+  labelSide?: 'left' | 'right';
+}
+interface Props {
+  id: string;
+  title: string;
+  caption: string;
+  stations: JourneyStation[];
+  cycleMs?: number;
+}
+const { id, title, caption, stations, cycleMs = 18000 } = Astro.props;
+if (new Set(stations.map(s => s.id)).size !== stations.length) throw new Error('JourneyMap station IDs must be unique across tracks');
+const tracks = [...new Set(stations.map(s => s.track ?? ''))];
+const config = {
+  stages: stations.map(s => ({ id: s.id, label: `${s.num}. ${s.name}: ${s.action}`, description: s.mechanism, track: s.track ?? '' })),
+  cycleMs,
+};
+---
+
+<figure id={id} class="journey-map" data-journey-config={JSON.stringify(config)} aria-labelledby={`${id}-title`}>
+  <figcaption>
+    <h3 id={`${id}-title`}>{title}</h3>
+    <p class="jm-takeaway">{caption}</p>
+  </figcaption>
+  <div class="jm-controls" hidden>
+    <button type="button" data-action="play" aria-label="Play journey" aria-pressed="false">
+      <span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play journey</span>
+    </button>
+    <button type="button" data-action="reset">↺ Reset</button>
+    <span class="jm-hint"><span aria-hidden="true">⌨</span> Select a station · arrow keys to move</span>
+    {tracks.length > 1 && <div class="jm-tracks" role="group" aria-label="Journey tracks">
+      {tracks.map(track => <button type="button" data-track-select={track} aria-pressed="false">{track || 'Main route'}</button>)}
+    </div>}
+  </div>
+  <p class="jm-status" data-stage-status role="status" aria-live="polite" aria-atomic="true"></p>
+  <div class="jm-layout">
+    <div class="jm-anatomy">
+      <div class="jm-map">
+        <slot />
+        <div class="jm-stations" aria-label="Journey stations">
+          {stations.map(station => (
+            <div class={`jm-station jm-label-${station.labelSide ?? 'right'}`} style={`--x:${station.x}%;--y:${station.y}%;--label-x:${station.labelX}%;--label-y:${station.labelY ?? station.y}%`}>
+            <a id={`${id}-marker-${station.id}`} class="jm-marker"
+              href={`#${id}-panel-${station.id}`} data-segment={station.id}
+              aria-label={`${station.num}. ${station.name}: ${station.action}${station.track ? `, ${station.track}` : ''}`}>
+              <span class="jm-number">{station.num}</span>
+            </a>
+            <span class="jm-marker-label"><span>{station.name}</span><strong>{station.action}</strong></span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <ul class="jm-key" aria-label="Arrow key">
+        <li><span class="jm-key-line food" aria-hidden="true"></span>Food route</li>
+        <li><span class="jm-key-line secretion" aria-hidden="true"></span>Secretions in</li>
+        <li><span class="jm-key-line absorption" aria-hidden="true"></span>Nutrients out</li>
+      </ul>
+      <p class="jm-schematic">Front view · schematic, not to scale</p>
+    </div>
+    <div class="jm-panels">
+      {stations.map(station => (
+        <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id}>
+          {station.track && <p class="jm-track">{station.track}</p>}
+          <div class="jm-panel-heading"><span class="jm-panel-num" aria-hidden="true">{station.num}</span><h4>{station.title}</h4></div>
+          <p class="jm-mechanism">{station.mechanism}</p>
+          <dl class="jm-stats">
+            {station.info.map(stat => <div><dt>{stat.label}</dt><dd class:list={{ 'jm-stat-words': stat.value.length > 13 }}>{stat.value}</dd></div>)}
+          </dl>
+          <ul class="jm-tags" aria-label="Key terms">{station.tags.map(tag => <li>{tag}</li>)}</ul>
+          <ul class="jm-facts">{station.labels.map(label => <li>{label}</li>)}</ul>
+          <details><summary>Read more</summary><p set:html={station.body}></p></details>
+        </article>
+      ))}
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { initJourneyMaps } from '../scripts/journey-map';
+  initJourneyMaps();
+</script>
+
+<style>
+  .journey-map { border:1px solid var(--border); border-radius:20px; background:var(--cream2); padding:1.75rem; margin-top:1.5rem; min-width:0; }
+  figcaption h3 { font:700 1.5rem/1.2 var(--serif); }
+  .jm-takeaway { color:var(--muted); font-size:1rem; max-width:68ch; margin:.5rem 0 1.25rem; }
+  .jm-controls { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; padding-bottom:1.2rem; }
+  .jm-controls[hidden] { display:none; }
+  .jm-controls button { font:500 .875rem/1.3 var(--sans); color:var(--accent-text); background:var(--cream); border:1px solid var(--accent-border); border-radius:24px; padding:.6rem .9rem; min-height:44px; cursor:pointer; display:inline-flex; gap:.5rem; align-items:center; }
+  .jm-controls button:hover, .jm-controls button[aria-pressed="true"] { background:var(--cream3); border-color:var(--accent-text); }
+  .jm-hint { font-size:.875rem; color:var(--muted); margin-left:.2rem; }
+  .jm-tracks { display:flex; gap:.5rem; flex-wrap:wrap; width:100%; }
+  .jm-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:1.5rem; align-items:start; }
+  .jm-anatomy { min-width:0; }
+  .jm-map { position:relative; width:100%; max-width:500px; margin-inline:auto; }
+  .jm-map :global(svg) { display:block; width:100%; height:auto; }
+  .jm-marker { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); display:flex; align-items:center; justify-content:center; width:44px; height:44px; color:var(--text); text-decoration:none; border-radius:50%; z-index:1; }
+  .jm-number { border:2px solid var(--accent-text); background:var(--cream); border-radius:50%; width:34px; height:34px; display:grid; place-items:center; font:600 .875rem/1 var(--mono); }
+  .jm-marker-label { position:absolute; left:var(--label-x); top:var(--label-y); transform:translateY(-50%); width:max-content; max-width:100px; background:var(--cream2); border-radius:5px; padding:3px 5px; font:400 .875rem/1.25 var(--sans); }
+  .jm-marker-label strong { display:block; font-weight:700; color:var(--accent-text); }
+  .jm-label-left .jm-marker-label { transform:translate(-100%,-50%); text-align:right; }
+  .jm-marker.is-active .jm-number { background:var(--accent-text); color:var(--cream); }
+  .jm-marker.is-active + .jm-marker-label { outline:1px solid var(--accent-border); }
+  .jm-marker:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+  .journey-map :global([data-region]) { opacity:.48; transition:opacity .2s; }
+  .journey-map :global([data-region].is-active) { opacity:1; }
+  .jm-key { display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem 1.25rem; list-style:none; margin:.75rem 0; padding:0; }
+  .jm-key li { display:flex; align-items:center; gap:.4rem; font-size:.875rem; }
+  .jm-key-line { width:24px; border-top:3px solid #9c4915; }
+  .jm-key-line.secretion { border-color:#795a20; border-top-style:dashed; }
+  .jm-key-line.absorption { border-color:#176b69; border-top-width:5px; }
+  .jm-schematic { text-align:center; color:var(--muted); font-size:.8rem; }
+  .jm-panels { min-width:0; display:grid; gap:1rem; }
+  .jm-panel { padding:1.4rem; border:1px solid var(--border); border-radius:16px; background:var(--cream); scroll-margin-top:100px; min-width:0; }
+  .jm-panel[hidden] { display:none; }
+  .jm-panel-heading { display:flex; gap:.8rem; align-items:center; }
+  .jm-panel-num { font:500 1.75rem/1 var(--mono); color:var(--accent-text); }
+  .jm-panel h4 { font:700 1.4rem/1.25 var(--serif); }
+  .jm-mechanism { font-size:1rem; line-height:1.65; margin:1rem 0; }
+  .jm-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; padding:1rem 0; border-block:1px solid var(--border); }
+  .jm-stats dt { font-size:.8rem; color:var(--muted); }
+  .jm-stats dd { font:700 1.65rem/1.2 var(--serif); margin:.35rem 0 0; overflow-wrap:anywhere; }
+  .jm-stats dd.jm-stat-words { font-size:1.25rem; }
+  .jm-tags { display:flex; gap:.4rem; flex-wrap:wrap; list-style:none; margin:1rem 0; padding:0; }
+  .jm-tags li { font-size:.8rem; color:var(--accent-text); border:1px solid var(--accent-border); border-radius:20px; padding:.3rem .6rem; }
+  .jm-facts { padding-left:1.2rem; font-size:.9rem; display:grid; gap:.35rem; margin-bottom:1rem; }
+  .jm-panel details { border-top:1px solid var(--border); padding-top:.5rem; }
+  .jm-panel summary { cursor:pointer; padding:.5rem 0; color:var(--accent-text); font-size:.9rem; min-height:44px; }
+  .jm-panel details p { font-size:1rem; line-height:1.7; margin:.5rem 0; }
+  .jm-track { font-size:.875rem; color:var(--muted); margin-bottom:.5rem; }
+  .jm-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media(max-width:800px) { .jm-layout { grid-template-columns:minmax(0,1fr); } }
+  @media(max-width:480px) {
+    .journey-map { padding:1rem .6rem; }
+    .jm-panel { padding:1rem; }
+    .jm-marker-label { max-width:80px; padding:2px; }
+    .jm-hint { width:100%; margin:.25rem 0 0; }
+    .jm-key { justify-content:flex-start; gap:.55rem .8rem; }
+  }
+  @media(prefers-reduced-motion:reduce) { .journey-map :global(*) { transition:none !important; } }
+</style>

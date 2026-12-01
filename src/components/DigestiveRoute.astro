@@ -1,0 +1,74 @@
+---
+/** Front-view schematic: the liver is on the person's right (viewer's left). */
+const { id = 'digestive-route' } = Astro.props;
+---
+<svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>The six stations of digestion</title>
+  <desc id={`${id}-desc`}>Food travels from mouth through esophagus, stomach, small intestine, large intestine and rectum to the anus. Dashed side arrows carry saliva, bile and pancreatic enzymes into the tract. Teal arrows carry absorbed nutrients out to blood and lymph.</desc>
+  <defs>
+    <marker id={`${id}-food`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#9c4915" /></marker>
+    <marker id={`${id}-secretion`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#795a20" stroke-width="2" /></marker>
+    <marker id={`${id}-absorption`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="#176b69" /></marker>
+  </defs>
+
+  <!-- Head and torso establish location; the intestine is deliberately enlarged. -->
+  <g fill="var(--cream3)" stroke="var(--border)" stroke-width="1.5">
+    <path d="M250 12C207 12 199 47 207 79Q212 100 231 111L230 132Q162 140 142 190L128 515Q155 589 225 610H275Q345 589 372 515L358 190Q338 140 270 132L269 111Q288 100 293 79C301 47 293 12 250 12Z" />
+  </g>
+
+  <!-- Accessory organs are beside the tract, never on the food route. -->
+  <g fill="#dfbd75" stroke="#795a20" stroke-width="2">
+    <ellipse cx="213" cy="81" rx="12" ry="17" /><ellipse cx="287" cy="81" rx="12" ry="17" />
+    <path d="M143 254Q184 235 242 263L222 302Q173 319 141 294Z" />
+    <path d="M179 305Q162 319 174 333Q190 328 187 310Z" fill="#a8b67b" />
+    <path d="M245 330Q277 322 320 335Q329 344 313 350L250 345Z" />
+  </g>
+  <g class="accessory-labels" fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="28" y="94">Salivary</text><text x="28" y="119">glands</text>
+    <text x="150" y="282">Liver</text>
+    <text x="23" y="335">Gallbladder</text>
+    <text x="345" y="342">Pancreas</text>
+  </g>
+  <g stroke="#795a20" fill="none" stroke-width="1.5"><path d="M112 98L201 84M128 330L168 322M344 338H320" /></g>
+
+  <!-- Highlight halos do not remove any part of the full route. -->
+  <g fill="none" stroke="#cf6c27" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse data-region="mouth" cx="250" cy="70" rx="24" ry="13" fill="#cf6c27" stroke-width="7" />
+    <path data-region="esophagus" d="M250 85V245" stroke-width="17" />
+    <path data-region="stomach" d="M250 245Q270 235 284 250Q325 238 333 276Q341 317 305 326Q277 331 267 309Q254 293 239 311" stroke-width="28" />
+    <path data-region="small-intestine" d="M239 311Q219 323 221 351Q223 379 275 400Q310 415 276 426H204Q180 438 207 450H293Q319 463 288 475H203Q179 486 197 501Q180 511 160 510" stroke-width="14" />
+    <path data-region="large-intestine" d="M160 510V403Q160 385 184 385H323Q344 385 344 408V518Q343 542 307 548Q271 550 250 569" stroke-width="23" />
+    <path data-region="rectum" d="M250 569V608" stroke-width="20" />
+  </g>
+
+  <!-- One continuous solid path through hollow organs; arrowheads show travel. -->
+  <path d="M250 70V245Q270 235 284 250Q325 238 333 276Q341 317 305 326Q277 331 267 309Q254 293 239 311Q219 323 221 351Q223 379 275 400Q310 415 276 426H204Q180 438 207 450H293Q319 463 288 475H203Q179 486 197 501Q180 511 160 510V403Q160 385 184 385H323Q344 385 344 408V518Q343 542 307 548Q271 550 250 569V608"
+    fill="none" stroke="#9c4915" stroke-width="3.5" stroke-linejoin="round" />
+  <g fill="none" stroke="#9c4915" stroke-width="3.5" marker-end={`url(#${id}-food)`}>
+    <path d="M250 112V140" /><path d="M250 206V229" />
+    <path d="M333 277Q338 302 320 317" /><path d="M222 347Q227 373 250 384" />
+    <path d="M264 426H233" /><path d="M240 450H269" /><path d="M269 475H241" />
+    <path d="M160 478V457" /><path d="M234 385H271" /><path d="M344 464V492" />
+    <path d="M307 548Q279 550 266 560" /><path d="M250 608V629" />
+  </g>
+
+  <!-- Dashed incoming ducts; no food route is drawn through these glands. -->
+  <g fill="none" stroke="#795a20" stroke-width="3" stroke-dasharray="5 5" marker-end={`url(#${id}-secretion)`}>
+    <path d="M216 81L236 76" /><path d="M284 81L265 76" />
+    <path d="M194 296L202 324Q210 345 220 351" />
+    <path d="M180 327L204 337" /><path d="M273 344L225 356" />
+  </g>
+
+  <!-- Outgoing absorption is a separate direction and line style. -->
+  <g fill="none" stroke="#176b69" stroke-width="4" marker-end={`url(#${id}-absorption)`}>
+    <path d="M287 475Q332 508 397 514" /><path d="M267 475Q324 538 398 546" />
+  </g>
+  <g fill="var(--text)" font-size="22" font-family="var(--sans)">
+    <text x="405" y="520">Blood</text><text x="405" y="552">Lymph</text>
+    <text x="274" y="635">Anus</text>
+  </g>
+  <!-- Leaders end at HTML action labels, which stay readable at phone size. -->
+  <g stroke="var(--muted)" stroke-width="1.4" fill="none">
+    <path d="M272 70H332M230 170H185M321 275H370M265 450H368M138 430H121M230 585H185" />
+  </g>
+</svg>

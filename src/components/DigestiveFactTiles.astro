@@ -1,0 +1,23 @@
+---
+import type { Props as Fact } from './FactCard.astro';
+interface Props { facts: Fact[] }
+const { facts } = Astro.props;
+---
+<div class="digestive-fact-tiles">
+  {facts.map(fact => <article class="df-tile">
+    <div class="df-number"><h3>{fact.label}</h3><strong>{fact.value}</strong></div>
+    <div><p>{fact.description}</p>{fact.source && <p class="df-source">{fact.sourceUrl
+      ? <a href={fact.sourceUrl} target="_blank" rel="noopener noreferrer">{fact.source}</a> : fact.source}</p>}</div>
+  </article>)}
+</div>
+<style>
+  .digestive-fact-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:1rem; margin-top:1rem; }
+  .df-tile { display:flex; gap:1.25rem; align-items:center; padding:1.2rem; background:var(--cream2); border:1px solid var(--border); border-radius:14px; min-width:0; }
+  .df-number { min-width:105px; }
+  .df-number h3 { font:500 .8rem/1.4 var(--sans); color:var(--muted); margin-bottom:.35rem; }
+  .df-number strong { font:700 2.2rem/1 var(--serif); color:var(--accent-text); white-space:nowrap; }
+  .df-tile p { font-size:.9rem; line-height:1.6; }
+  .df-source { margin-top:.5rem; }
+  .df-source a { color:var(--accent-text); text-underline-offset:3px; }
+  @media(max-width:480px) { .df-tile { align-items:flex-start; gap:1rem; padding:1rem; } .df-number { min-width:80px; } .df-source { overflow-wrap:anywhere; } }
+</style>

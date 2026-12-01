@@ -35,7 +35,7 @@ const segments = rawSegments.map(segment => {
 });
 ---
 
-<div class="synced-diagram reveal" id={id} data-cycle-ms={cycleMs} data-mode={mode} style={`--steps:${segments.length}`}>
+<div class="synced-diagram reveal" id={id} data-synced-config={JSON.stringify({ segments, cycleMs, playLabel, mode, stateTrace })} data-cycle-ms={cycleMs} data-mode={mode} style={`--steps:${segments.length}`}>
   {title && <h3 class="sd-title">{title}</h3>}
   {caption && <p class="sd-caption">{caption}</p>}
   <div class="sd-controls">
@@ -53,7 +53,7 @@ const segments = rawSegments.map(segment => {
       <div class="sd-readout-desc">{hint}</div>
     </div>
   </div>
-  <p class="sd-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <p data-stage-status class="sd-status" role="status" aria-live="polite" aria-atomic="true"></p>
 
   <div class="sd-canvas">
     <div class="sd-panel sd-trace">
@@ -87,154 +87,9 @@ const segments = rawSegments.map(segment => {
   </ol>
 </div>
 
-<script is:inline define:vars={{ id, segments, cycleMs, playLabel, mode, stateTrace }}>
-  (() => {
-    const root = document.getElementById(id);
-    if (!root) return;
-    const elements = [...root.querySelectorAll('[data-segment]')];
-    root.querySelectorAll('.sd-svg-host [data-segment] :is(path,rect,circle,ellipse,line,polyline,polygon)').forEach(shape => {
-      shape.style.setProperty('--base-opacity', getComputedStyle(shape).opacity);
-    });
-    const byId = new Map(segments.map((segment, index) => [segment.id, { ...segment, index }]));
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const readout = root.querySelector('.sd-readout');
-    const badge = root.querySelector('.sd-readout-badge');
-    const label = root.querySelector('.sd-readout-label');
-    const description = root.querySelector('.sd-readout-desc');
-    const status = root.querySelector('.sd-status');
-    const playButton = root.querySelector('[data-action="play"]');
-    const playText = playButton.querySelector('.play-label');
-    const playIcon = playButton.querySelector('.play-icon');
-    const initialId = mode === "states" ? segments[0]?.id : null;
-    let selectedId = initialId;
-    let playTimer = null;
-    let playIndex = 0;
-
-    const render = (segmentId) => {
-      segmentId = segmentId || initialId;
-      const segment = byId.get(segmentId);
-      root.classList.toggle('has-active', Boolean(segment));
-      elements.forEach(element => {
-        element.classList.toggle('is-active', element.dataset.segment === segmentId);
-        element.setAttribute('aria-pressed', String(element.dataset.segment === selectedId));
-        if (mode === 'states' && (element.closest('.sd-anatomy') || (stateTrace && element.closest('.sd-trace')))) {
-          const hidden = element.dataset.segment !== segmentId;
-          element.style.display = hidden ? 'none' : '';
-          element.setAttribute('aria-hidden', String(hidden));
-          element.setAttribute('tabindex', hidden ? '-1' : '0');
-        }
-      });
-      readout.classList.toggle('is-filled', Boolean(segment));
-      if (segment) {
-        readout.style.setProperty('--seg-color', segment.color || 'var(--accent)');
-        badge.textContent = String(segment.index + 1);
-        label.textContent = segment.readoutLabel;
-        description.textContent = segment.description;
-      } else {
-        readout.style.removeProperty('--seg-color');
-        badge.textContent = '?';
-        label.textContent = "What's happening";
-        description.textContent = readout.dataset.defaultHint;
-      }
-    };
-
-    const stopPlayback = () => {
-      window.clearInterval(playTimer);
-      playTimer = null;
-      playIcon.textContent = '▶';
-      playText.textContent = playLabel;
-      playButton.setAttribute('aria-label', playLabel);
-      playButton.setAttribute('aria-pressed', 'false');
-      playButton.classList.remove('is-playing');
-    };
-
-    const select = (segmentId, announce = false) => {
-      if (!byId.has(segmentId)) return;
-      stopPlayback();
-      selectedId = segmentId;
-      render(selectedId);
-      if (announce) {
-        const segment = byId.get(segmentId);
-        status.textContent = `${segment.label}. ${segment.description}`;
-      }
-    };
-
-    root.querySelectorAll('.sd-svg-host svg').forEach(svg => {
-      svg.setAttribute('role', 'group');
-      if (!svg.hasAttribute('aria-label') && !svg.hasAttribute('aria-labelledby')) {
-        svg.setAttribute('aria-label', `${svg.closest('.sd-panel').querySelector('.sd-panel-label').textContent} segments`);
-      }
-    });
-
-    elements.forEach(element => {
-      const segmentId = element.dataset.segment;
-      const segment = byId.get(segmentId);
-      if (!segment) return;
-      element.setAttribute('aria-label', `${segment.index + 1}. ${segment.readoutLabel}`);
-      element.setAttribute('aria-describedby', `${id}-segment-${segment.index}`);
-      if (element.tagName.toLowerCase() !== 'button') {
-        element.setAttribute('tabindex', '0');
-        element.setAttribute('role', 'button');
-        element.setAttribute('aria-pressed', 'false');
-        element.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            select(segmentId, true);
-          }
-        });
-      }
-      if (segment.color) element.style.setProperty('--seg-color', segment.color);
-      // Touch synthesizes mouse events before click; changing the readout then can move the tap target.
-      element.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse' && playTimer === null) render(segmentId); });
-      element.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && playTimer === null) render(selectedId); });
-      // Click covers touch, mouse and native button keyboard activation without acting on pointer-down.
-      element.addEventListener('click', () => select(segmentId, true));
-      element.addEventListener('focus', () => select(segmentId));
-    });
-
-    playButton.disabled = segments.length === 0;
-    playButton.addEventListener('click', () => {
-      if (playTimer !== null) {
-        stopPlayback();
-        render(selectedId);
-        return;
-      }
-      if (!segments.length) return;
-      if (motion.matches) {
-        select(segments[0].id, true);
-        return;
-      }
-      playIndex = 0;
-      selectedId = null;
-      status.textContent = '';
-      playIcon.textContent = '■';
-      playText.textContent = 'Stop';
-      playButton.setAttribute('aria-label', 'Stop animation');
-      playButton.setAttribute('aria-pressed', 'true');
-      playButton.classList.add('is-playing');
-      render(segments[playIndex].id);
-      playTimer = window.setInterval(() => {
-        playIndex = (playIndex + 1) % segments.length;
-        render(segments[playIndex].id);
-      }, cycleMs / segments.length);
-    });
-
-    root.querySelector('[data-action="reset"]').addEventListener('click', () => {
-      stopPlayback();
-      selectedId = initialId;
-      render(initialId);
-      status.textContent = 'Highlight reset.';
-    });
-    motion.addEventListener('change', () => {
-      if (motion.matches && playTimer !== null) {
-        const currentId = segments[playIndex].id;
-        select(currentId);
-        status.textContent = 'Animation stopped because reduced motion is enabled.';
-      }
-    });
-    render(initialId);
-    window.addEventListener('pagehide', stopPlayback);
-  })();
+<script>
+  import { initSyncedDiagrams } from '../scripts/synced-diagram';
+  initSyncedDiagrams();
 </script>
 
 <style>
