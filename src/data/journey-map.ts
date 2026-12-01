@@ -5,6 +5,8 @@ export interface JourneyStation {
   id: string;
   /** Immutable JSON step IDs represented by this station. */
   stepIds: string[];
+  /** Page-local teaching step, required when no JSON step is represented. */
+  mechanismId?: string;
   /** Several stations may highlight one region; one station may highlight several. */
   regions: string[];
   num: string;
@@ -17,6 +19,7 @@ export interface JourneyStation {
   action: string;
   mechanism: string;
   labels: string[];
+  references?: { label: string; url?: string; note?: string }[];
   /** Marker coordinates are percentages of the artwork viewBox. */
   x: number;
   y: number;
@@ -30,6 +33,9 @@ export interface JourneyPlayback {
   mode: PlaybackMode;
   order: string[];
   tracks?: { id: string; label: string; order: string[] }[];
+  /** Complete paths may share stations at a fork/rejoin; unlike independent tracks. */
+  branches?: { id: string; label: string; order: string[] }[];
+  initialBranch?: string;
 }
 
 export interface JourneyLegendItem {

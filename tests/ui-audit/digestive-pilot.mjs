@@ -126,6 +126,25 @@ try {
   const routes = ['nervous','circulatory','respiratory','skeletal','muscular','endocrine','lymphatic-immune','urinary','reproductive','integumentary'];
   for (const route of routes) {
     await navigate(`/${route}/`);
+    // Batch 2 replaces nervous's reflex diagram with a branching JourneyMap.
+    if (route === 'nervous') {
+      const r = '#nervous-journey';
+      await waitFor(`document.querySelector('${r}')?.dataset.stageReady==='true'`);
+      check('nervous: one eight-station JourneyMap replaces the legacy reflex diagram', await evaluate(`document.querySelectorAll('[data-synced-config]').length===0 && document.querySelectorAll('${r} [data-segment]').length===8`));
+      for (const branch of ['reflex','conscious']) {
+        await click(`${r} [data-branch-select="${branch}"]`);
+        await click(`${r} [data-segment="muscle"]`);
+        check(`nervous/${branch}: mouse selects output`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='muscle'`));
+        await key('Home','Home',36);
+        check(`nervous/${branch}: keyboard returns to shared start`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='stimulus'`));
+        await click(`${r} [data-action="play"]`);
+        await waitFor(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='sensory'`, 5000);
+        check(`nervous/${branch}: branch Play advances`, await evaluate(`document.querySelector('${r}').dataset.activeBranch===${JSON.stringify(branch)}`));
+        await click(`${r} [data-action="reset"]`);
+        check(`nervous/${branch}: Reset stops playback and retains selected branch`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment==='stimulus' && document.querySelector('${r} [data-action="play"]').getAttribute('aria-pressed')==='false' && document.querySelector('${r}').dataset.activeBranch===${JSON.stringify(branch)}`));
+      }
+      continue;
+    }
     // Batch 1 replaces urinary's sole SyncedDiagram. Keep a real interaction
     // regression here; the dedicated urinary suite exercises its full contract.
     if (route === 'urinary') {

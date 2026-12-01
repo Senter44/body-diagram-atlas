@@ -51,6 +51,53 @@ test('select-only permits empty playback order; invalid modes and duration fail'
   value.playback.mode = 'loop'; assert.throws(() => validate(value), /playback mode must be/);
   value.playback.mode = 'repeat'; value.cycleMs = 0; assert.throws(() => validate(value), /cycleMs must be positive/);
 });
+const branchConfig = () => {
+  const value = config();
+  value.stages.push({id:'fork', stepIds:[], mechanismId:'local-reflex', regions:['duct']});
+  value.playback = {mode:'play-once', order:['station-a','fork','station-b'], initialBranch:'reflex', branches:[
+    {id:'reflex', label:'Reflex', order:['station-a','fork','station-b']},
+    {id:'conscious', label:'Conscious path', order:['station-a','station-b','fork','end']},
+  ]};
+  value.stages.push({id:'end', stepIds:[], mechanismId:'local-end', regions:['duct']});
+  value.playback.order.push('end');
+  value.playback.branches[0].order.push('end');
+  return value;
+};
+const validateBranch = value => prepareDiagramHtml(html(value).replace('</figure>',
+  '<article data-mechanism-id="local-reflex">Reflex mechanism</article><article data-mechanism-id="local-end">Shared end</article></figure>'), 'fixture/index.html', ['json-a','json-b']);
+test('forks and rejoins support shared stations and explicitly mapped page-local mechanisms', () => {
+  assert.doesNotThrow(() => validateBranch(branchConfig()));
+});
+test('unknown branch stations and orphan stations fail', () => {
+  const value = branchConfig(); value.playback.branches[1].order[1] = 'missing';
+  assert.throws(() => validateBranch(value), /branch "conscious".*unknown station "missing"/);
+  const orphan = branchConfig(); orphan.stages.push({id:'orphan',stepIds:[],mechanismId:'extra',regions:['duct']});
+  assert.throws(() => prepareDiagramHtml(html(orphan).replace('</figure>', '<article data-mechanism-id="local-reflex"></article><article data-mechanism-id="local-end"></article><article data-mechanism-id="extra"></article></figure>'), 'fixture', ['json-a','json-b']), /orphan station "orphan"/);
+});
+test('branches require unique labelled identities, shared endpoints and distinct paths', () => {
+  const duplicate = branchConfig(); duplicate.playback.branches[1].id = 'reflex';
+  assert.throws(() => validateBranch(duplicate), /branch IDs must be unique/);
+  const end = branchConfig(); end.playback.branches[1].order.pop();
+  assert.throws(() => validateBranch(end), /must share the start and end/);
+  const same = branchConfig(); same.playback.branches[1].order = [...same.playback.order];
+  assert.throws(() => validateBranch(same), /branch paths must differ/);
+});
+test('branch playback cannot repeat stations, orphan its initial state or mix tracks', () => {
+  const repeat = branchConfig(); repeat.playback.branches[1].order.splice(1,0,'station-a');
+  assert.throws(() => validateBranch(repeat), /nonrepeating path/);
+  const initial = branchConfig(); initial.playback.initialBranch = 'absent';
+  assert.throws(() => validateBranch(initial), /unknown initial branch/);
+  const order = branchConfig(); order.playback.order = ['station-a'];
+  assert.throws(() => validateBranch(order), /default playback order/);
+  const track = branchConfig(); track.playback.tracks = [{id:'one',label:'One',order:[]}];
+  assert.throws(() => validateBranch(track), /requires an explicit station order|cannot be combined/);
+});
+test('page-local stations cannot silently bypass content mapping', () => {
+  const value = branchConfig(); delete value.stages[2].mechanismId;
+  assert.throws(() => validateBranch(value), /no JSON step mapping or page mechanism/);
+  value.stages[2].mechanismId = 'absent';
+  assert.throws(() => validateBranch(value), /missing page mechanism/);
+});
 test('SVG IDs are namespaced per figure and local URL/href/ARIA references follow', () => {
   const svg = '<svg aria-labelledby="title"><title id="title">Example</title><defs><marker id="arrow"></marker></defs><path marker-end="url(#arrow)"></path><use href="#arrow"></use></svg>';
   const output = prepareDiagramHtml(svg + svg, 'test');

@@ -1,0 +1,41 @@
+---
+/** Schematic shape only: no measured time scale is implied. */
+---
+<figure class="ap-chart reveal" aria-labelledby="ap-title">
+  <figcaption id="ap-title">Voltage changes along the neuron's axon.</figcaption>
+  <svg viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Action potential: resting, depolarisation, peak, repolarisation, hyperpolarisation, restored">
+    <path d="M55 45V285H345" fill="none" stroke="var(--muted)" stroke-width="1.5" />
+    <g font-size="20" font-family="var(--sans)" fill="var(--text)">
+      <text x="10" y="25">Membrane voltage (mV)</text>
+      <text x="345" y="318" text-anchor="end">Time → (schematic)</text>
+      <g text-anchor="end"><text data-voltage="30" x="47" y="77">+30</text><text data-voltage="-55" x="47" y="204.5">−55</text><text data-voltage="-70" x="47" y="227">−70</text><text data-voltage="-90" x="47" y="257">−90</text></g>
+      <text x="242" y="186">Threshold</text>
+    </g>
+    <path d="M55 197.5H345M55 220H345" stroke="var(--muted)" stroke-dasharray="4 4" fill="none" />
+    <path d="M55 220H99Q117 220 129 197.5Q152 70 173 70C190 70 189 197.5 207 220Q219 250 239 250Q263 250 281 230Q292 220 309 220H345" fill="none" stroke="#6d3f6b" stroke-width="3" />
+    <g fill="var(--cream)" stroke="#6d3f6b" stroke-width="1.5">
+      <circle cx="84" cy="220" r="13"/><circle cx="130" cy="197.5" r="13"/><circle cx="173" cy="70" r="13"/>
+      <circle cx="196" cy="197.5" r="13"/><circle cx="239" cy="250" r="13"/><circle cx="315" cy="220" r="13"/>
+    </g>
+    <g font-size="20" font-family="var(--sans)" text-anchor="middle" dominant-baseline="central" fill="var(--text)">
+      <text x="84" y="220">1</text><text x="130" y="197.5">2</text><text x="173" y="70">3</text>
+      <text x="196" y="197.5">4</text><text x="239" y="250">5</text><text x="315" y="220">6</text>
+    </g>
+  </svg>
+  <ol>
+    <li><strong>Resting</strong> · −70 mV</li>
+    <li><strong>Depolarisation</strong> · Na⁺ channels open; influx</li>
+    <li><strong>Peak</strong> · +30 mV; Na⁺ channels close</li>
+    <li><strong>Repolarisation</strong> · K⁺ channels open; efflux</li>
+    <li><strong>Hyperpolarisation</strong> · overshoot</li>
+    <li><strong>Restored</strong> · return to rest</li>
+  </ol>
+</figure>
+<style>
+  .ap-chart { background:var(--cream2); border:1px solid var(--border); border-radius:20px; padding:1.4rem; margin-top:1.5rem; }
+  figcaption { font-size:1rem; color:var(--muted); margin-bottom:1rem; }
+  svg { display:block; width:100%; max-width:500px; height:auto; margin-inline:auto; }
+  ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem 2rem; padding-left:1.5rem; margin-top:1rem; font-size:1rem; }
+  li::marker { color:var(--accent-text); font-weight:700; }
+  @media(max-width:600px) { .ap-chart { padding:1rem .6rem; } ol { grid-template-columns:minmax(0,1fr); } }
+</style>

@@ -73,7 +73,31 @@ export const urinaryNephronLocator: ScaleLocatorSpec = {
   ],
 };
 
-export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator };
+/** A peripheral nerve bundles axons; a motor neuron's soma remains in the spinal cord. */
+export const nervousNeuronLocator: ScaleLocatorSpec = {
+  label:'Body → nerve → neuron', currentView:'neuron',
+  sourceUrl:'https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system',
+  sourceLabel:'Nerve / axon mapping · OpenStax Anatomy & Physiology',
+  steps:[
+    {
+      id:'body', label:'Body', note:'Arm nerve marked',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M45 44L27 52L23 83', mark:{x:25,y:66,r:17},
+    },
+    {
+      id:'nerve', label:'Nerve', note:'Magnified · axon bundle',
+      outline:'M20 15Q45 2 70 15V135Q45 148 20 135ZM20 15Q45 28 70 15M30 26V132M42 27V136M54 27V136M64 25V132',
+      region:'M42 28V134', mark:{x:42,y:78,r:24},
+    },
+    {
+      id:'neuron', label:'Neuron', note:'Magnified · whole cell',
+      outline:'M45 43L22 15M45 43L68 15M45 43V8M32 40Q45 28 58 40L55 58L45 65L35 58ZM45 65V123L22 142M45 123L68 142M45 123V146',
+      region:'M45 68V120', mark:{x:45,y:92,r:23},
+    },
+  ],
+};
+
+export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator };
 
 export function validateScaleLocator(locator: ScaleLocatorSpec) {
   const error = (message: string) => { throw new Error(`[ScaleLocator ${locator.label}] ${message}`); };

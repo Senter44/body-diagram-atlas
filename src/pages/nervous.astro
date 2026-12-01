@@ -1,15 +1,18 @@
 ---
 import DiagramViewport from '../components/DiagramViewport.astro';
-import LineIcon from "../components/LineIcon.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
-import JourneyStep from '../components/JourneyStep.astro';
+import JourneyMap from '../components/JourneyMap.astro';
+import NervousBrain from '../components/NervousBrain.astro';
+import NervousNeuron from '../components/NervousNeuron.astro';
+import NervousRoute from '../components/NervousRoute.astro';
+import NervousActionPotential from '../components/NervousActionPotential.astro';
+import type { JourneyStation } from '../data/journey-map';
+import { nervousNeuronLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
-import FactCard from '../components/FactCard.astro';
+import FactTiles from '../components/FactTiles.astro';
 import TipCard from '../components/TipCard.astro';
-import SyncedDiagram from '../components/SyncedDiagram.astro';
-import StepTrace from '../components/StepTrace.astro';
 import CrossSection from '../components/CrossSection.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -20,13 +23,68 @@ const entry = await getEntry('systems', 'nervous');
 if (!entry) throw new Error('Missing content: systems/nervous');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
-const reflexSegments = [
-  { id:'stim', label:'1. Stimulus', description:'Skin contacts hot surface — nociceptors fire.', color:'#c24e4e' },
-  { id:'sensory', label:'2. Sensory neuron', description:'Action potential races along sensory fibre toward spinal cord.', color:'#e07a25' },
-  { id:'spine', label:'3. Spinal interneuron', description:'Spinal interneurons activate motor neurons; sensory signals also ascend to the brain.', color:'#6d3f6b' },
-  { id:'motor', label:'4. Motor neuron', description:'Command travels back down to flexor muscle.', color:'#1a6b5a' },
-  { id:'muscle', label:'5. Muscle contracts', description:'Flexor muscles pull the arm away. Timing depends on the stimulus and pathway; no conscious decision is needed.', color:'#c8681a' },
+// All five source paragraphs, tags and stats are carried intact into their stations.
+const editorial: Record<string, Pick<JourneyStation, 'id' | 'regions' | 'name' | 'action' | 'mechanism' | 'labels' | 'x' | 'y' | 'labelX'>> = {
+  stimulus:{ id:'stimulus', regions:['stimulus'], name:'Hand', action:'Detect heat', x:64/440*100,y:850/930*100,labelX:0,
+    mechanism:'Skin contacts a hot surface — nociceptors fire.',
+    labels:['Mechanoreceptors · thermoreceptors · chemoreceptors · photoreceptors · nociceptors.'] },
+  'sensory-neuron':{ id:'sensory', regions:['sensory'], name:'Sensory neuron', action:'Carry input', x:65/440*100,y:660/930*100,labelX:0,
+    mechanism:'An action potential travels along a sensory fibre toward the spinal cord.',
+    labels:['Receptor depolarisation starts a self-propagating voltage spike.', 'Fastest speeds refer to thick myelinated fibres, not every sensory signal.'] },
+  'spinal-cord':{ id:'spinal', regions:['spinal-entry'], name:'Spinal cord', action:'Fork the signal', x:335/440*100,y:390/930*100,labelX:0,
+    mechanism:'Dorsal-root entry: spinal circuits can activate a reflex while sensory information also ascends.',
+    labels:['Ascending examples: spinothalamic + dorsal column pathways.', 'The brain can modulate the response.'] },
+  brain:{ id:'brain', regions:['brain'], name:'Brain', action:'Perceive + decide', x:125/440*100,y:100/930*100,labelX:0,
+    mechanism:'Thalamus → somatosensory cortex: perception integrates memory and emotion to guide a response.',
+    labels:['This is the conscious branch.', 'Smell reaches primary olfactory cortex without this initial thalamic relay.'] },
+  'motor-output':{ id:'command', regions:['descending'], name:'Motor command', action:'Descend from brain', x:335/440*100,y:260/930*100,labelX:0,
+    mechanism:'The motor cortex sends a voluntary command down the corticospinal tract.',
+    labels:['Conscious path only: this command is not required for the spinal reflex.', 'Ventral-root exit → neuromuscular junction → contraction.'] },
+};
+const sourceStations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
+  ...step, ...editorial[step.id], stepIds:[step.id],
+})));
+const timingReferences: Record<string, JourneyStation['references']> = {
+  stimulus:[{label:'Source review pending: no citation was supplied for this detection interval.', note:'Existing atlas estimate; not a measured hot-pan response.'}],
+  sensory:[{label:'Action-potential duration reference',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4611155/',note:'Approximate spike duration; varies across neurons.'}],
+  command:[
+    {label:'Reaction-time study',url:'https://doi.org/10.1016/j.compbiomed.2007.04.008',note:'Simple reaction tasks vary with stimulus and method; this range is not reflex timing.'},
+    {label:'NMJ timing review',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9332499/',note:'Approximate synaptic delay; measurement endpoint and temperature matter.'},
+  ],
+};
+sourceStations.forEach(station => { station.references = timingReferences[station.id]; });
+const localStations: JourneyStation[] = [
+  {id:'interneuron', mechanismId:'withdrawal-interneuron', stepIds:[], regions:['interneuron'], num:'R',
+    title:'Spinal Interneuron — The Reflex Arc', name:'Interneuron',action:'Take the shortcut',
+    x:335/440*100,y:490/930*100,labelX:0,
+    mechanism:'Spinal interneurons activate motor neurons; no conscious decision is needed.',
+    body:'Spinal interneurons activate motor neurons; sensory signals also ascend to the brain.',
+    tags:['Spinal shortcut'],info:[],labels:['Sensory input also travels upward in parallel.']},
+  {id:'motor', mechanismId:'withdrawal-motor', stepIds:[], regions:['motor-neuron'], num:'06',
+    title:'Motor Neuron — The Shared Output', name:'Motor neuron',action:'Carry output',
+    x:335/440*100,y:590/930*100,labelX:0,
+    mechanism:'Both pathways can recruit a motor neuron that carries output to the arm muscle.',
+    body:'Command travels back down to flexor muscle.',
+    tags:['Ventral root','Neuromuscular junction'],info:[],labels:['The paths rejoin at the motor output; neither must wait for the other.']},
+  {id:'muscle', mechanismId:'withdrawal-muscle', stepIds:[], regions:['muscle'], num:'07',
+    title:'Arm Muscle — Withdraw the Hand', name:'Arm muscle',action:'Contract',
+    x:65/440*100,y:490/930*100,labelX:0,
+    mechanism:'Flexor muscles pull the arm away from the hot surface.',
+    body:'Flexor muscles pull the arm away. Timing depends on the stimulus and pathway; no conscious decision is needed.',
+    tags:['Muscle contraction'],info:[],labels:['Reflex timing depends on the stimulus and pathway.']},
 ];
+const stations = [...sourceStations.slice(0,3), localStations[0], ...sourceStations.slice(3), ...localStations.slice(1)];
+const branches = [
+  {id:'reflex', label:'Reflex', order:['stimulus','sensory','spinal','interneuron','motor','muscle']},
+  {id:'conscious', label:'Conscious path', order:['stimulus','sensory','spinal','brain','command','motor','muscle']},
+];
+const fact = (label: string) => {
+  const match = facts.find(item => item.label === label);
+  if (!match) throw new Error('Missing nervous fact: ' + label);
+  if (label === 'Reaction time') return {...match,source:'Simple reaction tasks · method-dependent; Zajdel & Nowak, 2007',sourceUrl:'https://doi.org/10.1016/j.compbiomed.2007.04.008'};
+  if (label === 'Spinal cord length') return {...match,source:'Spinal cord morphology · NCBI Bookshelf',sourceUrl:'https://www.ncbi.nlm.nih.gov/books/NBK545206/'};
+  return {...match,source:match.source ?? 'Source not supplied in atlas content.'};
+};
 ---
 
 <BaseLayout title="The Human Nervous System — A Visual Guide" systemClass={meta.systemClass} navLabel={meta.navLabel} navAnchors={navAnchors}>
@@ -44,29 +102,27 @@ const reflexSegments = [
 
   <div class="hr"></div>
 
-  <!-- JOURNEY -->
+  <noscript><style is:inline>.system-nervous .reveal { opacity:1; transform:none; }</style></noscript>
   <section id="journey">
+    <span id="reflex" class="anchor-alias" aria-hidden="true"></span>
     <div class="wrap">
-      <SectionHeader
-        chapter="01"
-        tagline="The Signal Path"
-        title="From Stimulus to Movement"
-        highlight="Stimulus to Movement"
-        body="Follow a somatic sensory example from the hand to the brain, then a voluntary command to muscle. Other senses use different routes."
-      />
-      {journeys.map(g => (
-        <>
-          {g.track && <h3 class="path-title">{g.track}</h3>}
-          <div class="journey-list">
-            {g.steps.map((step, i) => (
-              <JourneyStep {...step} isLast={i === g.steps.length - 1} />
-            ))}
-          </div>
-        </>
-      ))}
+      <SectionHeader chapter="01" tagline="Conscious path · spinal reflex"
+        title="From Stimulus to Movement" highlight="Stimulus to Movement" />
+      <JourneyMap id="nervous-journey" title="The reflex arc and conscious route" stations={stations} labelMode="artwork"
+        playback={{mode:'play-once',order:branches[0].order,branches,initialBranch:'reflex'}} cycleMs={12000}
+        legend={[
+          {label:'Sensory input · shared',color:'#9b4e13'},
+          {label:'Conscious path · via brain',color:'#6d3f6b',style:'dashed'},
+          {label:'Spinal reflex · bypasses brain',color:'#176b60'},
+        ]}
+        caption="A spinal reflex can withdraw the arm without a conscious decision; sensory signals ascend to the brain in parallel."
+        viewDescription="Somatic hand example; other senses take different routes. Tracts are separated and enlarged for clarity, not to scale. The brain can modulate the response.">
+        <NervousRoute />
+      </JourneyMap>
+      <p class="deeper-views">Deeper views: <a href="#neuron">Nerve → neuron</a> · <a href="#action-potential">Action potential</a></p>
+      <FactTiles layout="stack" facts={[fact('Spinal cord length'),fact('Reaction time')]} />
     </div>
   </section>
-
   <div class="hr"></div>
 
   <!-- ORGANS -->
@@ -95,7 +151,7 @@ const reflexSegments = [
         tagline="A Map of the Brain"
         title="What Each Lobe Does"
         highlight="Each Lobe"
-        body="The brain is not a single processor — it's a federation of specialised regions. Hover any hotspot to see which thoughts, senses, or behaviours live where."
+        body="Specialised regions coordinate thought, sensation and behaviour."
       />
       <HotspotImage
         hotspots={[
@@ -107,33 +163,9 @@ const reflexSegments = [
           { id:'brainstem', x:178, y:290, label:'Brainstem', description:'Breathing, heartbeat, sleep-wake, swallowing, basic reflexes. Damage here is rapidly fatal.', color:'#c24e4e' },
         ]}
       >
-        <svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Brain lateral view -->
-          <path d="M70,160 Q60,90 130,55 Q200,30 280,70 Q320,100 320,170 Q318,210 290,225 Q260,235 230,225 L220,250 Q200,280 170,275 Q140,270 130,250 L120,235 Q90,225 75,205 Q65,185 70,160Z"
-            fill="rgba(109,63,107,.18)" stroke="#6d3f6b" stroke-width="2"/>
-
-          <!-- Lobe divisions -->
-          <path d="M120,75 Q140,95 175,90 Q200,80 200,55" stroke="#6d3f6b" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="3,3"/>
-          <path d="M190,55 Q210,95 220,150" stroke="#6d3f6b" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="3,3"/>
-          <path d="M170,180 Q200,180 240,180" stroke="#6d3f6b" stroke-width="1" fill="none" opacity=".4" stroke-dasharray="3,3"/>
-
-          <!-- Brain folds -->
-          <path d="M100,140 Q120,135 140,140 M150,110 Q170,105 190,110 M220,90 Q240,85 260,95 M250,140 Q270,135 290,150" stroke="#6d3f6b" stroke-width="1" fill="none" opacity=".5"/>
-
-          <!-- Cerebellum (back/lower) -->
-          <ellipse cx="275" cy="245" rx="35" ry="22" fill="rgba(196,154,58,.25)" stroke="#c49a3a" stroke-width="1.5"/>
-          <path d="M250,243 Q275,235 300,243 M250,250 Q275,243 300,250" stroke="#c49a3a" stroke-width="1" fill="none" opacity=".7"/>
-
-          <!-- Brainstem -->
-          <path d="M180,265 Q175,285 178,305" stroke="#c24e4e" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
-
-          <!-- Labels overlay (decorative — hotspots provide details) -->
-
-
-
-
-        </svg>
+        <NervousBrain />
       </HotspotImage>
+      <FactTiles layout="stack" facts={[fact('Neurons'),fact('Brain weight')]} />
     </div>
   </section>
 
@@ -145,11 +177,11 @@ const reflexSegments = [
         tagline="The Unit of Thought"
         title="Anatomy of a Single Neuron"
         highlight="Single Neuron"
-        body="Each neuron is a one-way electrical relay. Dendrites listen; the cell body integrates; the axon broadcasts. Multiply by 86 billion."
       />
       <CrossSection
         title="The neuron, labelled"
-        caption="A typical motor neuron — myelinated, with thousands of dendrites and one branching axon."
+        locator={nervousNeuronLocator}
+        caption="A typical motor neuron: dendrites receive, the cell body integrates, and one branching axon carries output. The axon runs inside a nerve; its cell body is in the spinal cord."
         callouts={[
           { side:'left', x:95, y:60, label:'Dendrites', description:'Tree-like extensions that receive signals from other neurons', color:'#6d3f6b' },
           { side:'left', x:120, y:150, label:'Cell body (soma)', description:'Contains the nucleus and integrates incoming signals', color:'#c24e4e' },
@@ -159,191 +191,20 @@ const reflexSegments = [
           { side:'right', x:151, y:220, markerX:180, markerY:220, label:'Myelin sheath', description:'Fatty insulation from Schwann cells — makes signals 100× faster', color:'#c49a3a' },
         ]}
       >
-        <svg viewBox="0 0 280 460" xmlns="http://www.w3.org/2000/svg">
-          <!-- Dendrites (top) -->
-          <g stroke="#6d3f6b" stroke-width="2.5" fill="none">
-            <path d="M140,122 Q120,55 90,60 Q70,65 70,40"/>
-            <path d="M140,122 Q160,55 190,60 Q210,65 210,40"/>
-            <path d="M140,122 Q130,55 110,40 Q100,30 80,28"/>
-            <path d="M140,122 Q150,55 170,40 Q180,30 200,28"/>
-            <path d="M140,122 Q140,50 140,30"/>
-          </g>
-          <!-- Branching dendrites -->
-          <g stroke="#6d3f6b" stroke-width="1.5" fill="none" opacity=".7">
-            <path d="M90,60 Q75,50 60,45"/>
-            <path d="M190,60 Q205,50 220,45"/>
-            <path d="M110,40 Q95,30 88,22"/>
-            <path d="M170,40 Q185,30 192,22"/>
-          </g>
-
-          <!-- Cell body (soma) -->
-          <ellipse cx="140" cy="155" rx="42" ry="38" fill="rgba(194,78,78,.4)" stroke="#c24e4e" stroke-width="2"/>
-          <circle cx="140" cy="155" r="14" fill="rgba(194,78,78,.7)" stroke="#a83838" stroke-width="1.5"/>
-
-
-          <!-- Axon (down) -->
-          <path d="M140,191 L140,380" stroke="#e07a25" stroke-width="5"/>
-          <!-- Myelin sheaths -->
-          <g fill="rgba(196,154,58,.5)" stroke="#c49a3a" stroke-width="1">
-            <ellipse cx="140" cy="220" rx="14" ry="18"/>
-            <ellipse cx="140" cy="265" rx="14" ry="18"/>
-            <ellipse cx="140" cy="310" rx="14" ry="18"/>
-            <ellipse cx="140" cy="355" rx="14" ry="18"/>
-          </g>
-          <!-- Nodes of Ranvier (small gaps between myelin) -->
-          <line x1="135" y1="242" x2="145" y2="242" stroke="#e07a25" stroke-width="3"/>
-          <line x1="135" y1="287" x2="145" y2="287" stroke="#e07a25" stroke-width="3"/>
-          <line x1="135" y1="332" x2="145" y2="332" stroke="#e07a25" stroke-width="3"/>
-
-          <!-- Axon terminals -->
-          <g stroke="#1a6b5a" stroke-width="2.5" fill="none">
-            <path d="M140,380 Q120,395 100,420"/>
-            <path d="M140,380 Q160,395 180,420"/>
-            <path d="M140,380 L140,425"/>
-            <path d="M140,380 Q105,405 75,415"/>
-            <path d="M140,380 Q175,405 205,415"/>
-          </g>
-          <!-- Terminal boutons -->
-          <g fill="#1a6b5a" opacity=".8">
-            <circle cx="100" cy="420" r="5"/>
-            <circle cx="180" cy="420" r="5"/>
-            <circle cx="140" cy="425" r="5"/>
-            <circle cx="75" cy="415" r="5"/>
-            <circle cx="205" cy="415" r="5"/>
-          </g>
-
-          <!-- A terminal bouton faces the next cell across a synaptic cleft. -->
-          <path d="M192,435 Q205,428 218,435 L218,449 Q205,442 192,449Z" fill="rgba(200,104,26,.2)" stroke="#c8681a" stroke-width="1.5"/>
-          <circle cx="201" cy="426" r="1.5" fill="#c8681a"/><circle cx="209" cy="427" r="1.5" fill="#c8681a"/>
-          <!-- Signal direction arrow -->
-          <path d="M225,150 L225,355" stroke="#7a6a5e" stroke-width="1" stroke-dasharray="3,3"/>
-          <path d="M222,355 L225,365 L228,355" stroke="#7a6a5e" stroke-width="1" fill="none"/>
-
-        </svg>
+        <NervousNeuron />
       </CrossSection>
+      <p class="figure-note">Myelinated motor neuron · thousands of dendrites. <a href="#action-potential">Follow its voltage spike</a>.</p>
+      <FactTiles layout="stack" facts={[fact('Synapses')]} />
     </div>
   </section>
 
   <!-- ACTION POTENTIAL -->
-  <section>
+  <section id="action-potential">
     <div class="wrap">
-      <SectionHeader
-        chapter="05"
-        tagline="The Voltage Spike"
-        title="How a Neuron Fires"
-        highlight="Fires"
-        body="An action potential is the same shape in every neuron in your body. Read it from left to right — a single millisecond of cellular drama."
-      />
-      <div class="ap-chart reveal">
-<DiagramViewport width={660} height={340}><svg viewBox="0 0 660 340" xmlns="http://www.w3.org/2000/svg" aria-label="Action potential from resting potential through depolarisation, repolarisation, hyperpolarisation and return to rest">
-  <path d="M80,40V300H635" fill="none" stroke="#66574b" stroke-width="1.5"/>
-  <g font-size="12" font-family="var(--mono)" fill="var(--muted)" text-anchor="end">
-    <text x="70" y="74">+30</text><text x="70" y="194">−55</text><text x="70" y="234">−70</text><text x="70" y="284">−90</text>
-  </g>
-  <text x="80" y="22" font-size="12" fill="var(--text)">Membrane voltage (mV)</text>
-  <text x="625" y="327" text-anchor="end" font-size="12" fill="var(--text)">Time (ms) →</text>
-  <path d="M80,190H635M80,230H635" stroke="#a89880" stroke-dasharray="4,4" fill="none"/>
-  <text x="630" y="180" text-anchor="end" font-size="12" fill="var(--text)">Threshold (−55 mV)</text>
-  <text x="630" y="220" text-anchor="end" font-size="12" fill="var(--text)">Resting (−70 mV)</text>
-  <path d="M80,230H170Q203,230 225,210Q240,194 250,160Q270,65 295,65C315,65 325,180 350,230Q370,280 390,280Q430,280 460,238Q480,230 510,230H635" fill="none" stroke="#6d3f6b" stroke-width="3"/>
-  <g font-size="12" font-family="var(--mono)" fill="#6d3f6b">
-    <text x="107" y="257">Resting</text>
-    <text x="105" y="110">Depolarisation</text>
-    <text x="295" y="44" text-anchor="middle">Peak +30 mV</text>
-    <text x="385" y="105">Repolarisation</text>
-    <text x="389" y="325" text-anchor="middle">Hyperpolarisation</text>
-    <text x="540" y="257">Restored</text>
-  </g>
-  <g stroke="#6d3f6b" fill="none" stroke-width="1"><path d="M208,114L250,160"/><path d="M385,110L331,171"/><path d="M390,310V285"/></g>
-  <circle cx="225" cy="210" r="4" fill="#934609"/><text x="112" y="180" font-size="12" fill="var(--text)">Na⁺ opens</text><path d="M184,183L222,207" stroke="#934609"/>
-  <circle cx="295" cy="65" r="4" fill="#a33438"/>
-  <circle cx="350" cy="230" r="4" fill="#176551"/><text x="366" y="210" font-size="12" fill="var(--text)">K⁺ efflux</text><path d="M365,214L353,227" stroke="#176551"/>
-</svg></DiagramViewport>
-        <div class="ap-legend">
-          <span><span class="dot" style="background:#c8681a"></span> Na⁺ channels open → influx → depolarisation</span>
-          <span><span class="dot" style="background:#c24e4e"></span> Peak at +30 mV — Na⁺ channels close</span>
-          <span><span class="dot" style="background:#1a6b5a"></span> K⁺ channels open → efflux → repolarisation</span>
-          <span><span class="dot" style="background:#3b4d8a"></span> Hyperpolarisation overshoot → return to rest</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REFLEX ARC SYNCED -->
-  <section id="reflex">
-    <div class="wrap">
-      <SectionHeader
-        chapter="06"
-        tagline="A Spinal Shortcut"
-        title="The Reflex Arc"
-        highlight="Reflex Arc"
-        body="A withdrawal reflex can be organised in the spinal cord without a conscious decision. Sensory signals also reach the brain, which can modulate the response."
-      />
-      <SyncedDiagram mode="regions"
-        title="A withdrawal reflex, step by step"
-        caption="Hover any step to see the matching location light up. Playback shows the sequence, not measured timing."
-        segments={reflexSegments}
-        cycleMs={3500}
-        traceLabel="REFLEX SEQUENCE"
-        anatomyLabel="ANATOMY"
-      >
-        <StepTrace slot="trace" note="sequence (timing varies)"
-          steps={[
-            { id:'stim', color:'#c24e4e', label:'Stimulus' },
-            { id:'sensory', color:'#e07a25', label:'Sensory neuron' },
-            { id:'spine', color:'#6d3f6b', label:'Spinal IN' },
-            { id:'motor', color:'#1a6b5a', label:'Motor neuron' },
-            { id:'muscle', color:'#c8681a', label:'Muscle contracts' },
-          ]}
-        />
-
-        <!-- Anatomy SVG: hand + spinal cord + arm muscle -->
-        <DiagramViewport slot="anatomy" width={360} height={320} anatomy><svg viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
-          <!-- Spinal cord vertical column -->
-          <rect x="220" y="40" width="40" height="240" rx="14" fill="rgba(109,63,107,.18)" stroke="#6d3f6b" stroke-width="1.5"/>
-          <line x1="240" y1="50" x2="240" y2="270" stroke="#6d3f6b" stroke-width="3"/>
-          <text x="270" y="160" font-size="12" font-family="monospace" fill="var(--text)">spinal cord</text>
-
-          <!-- Spinal interneuron (segment 'spine') -->
-          <g data-segment="spine">
-            <circle cx="240" cy="160" r="14" fill="#6d3f6b" opacity=".5"/>
-            <circle cx="240" cy="160" r="7" fill="#6d3f6b"/>
-            <text x="267" y="195" font-size="12" font-family="monospace" fill="var(--text)">interneuron</text>
-          </g>
-
-          <!-- Hand (stimulus) — left -->
-          <g data-segment="stim">
-            <ellipse cx="50" cy="80" rx="22" ry="16" fill="rgba(194,78,78,.35)" stroke="#c24e4e" stroke-width="1.5"/>
-            <LineIcon name="Heat stimulus" symbol="⚠️" x={38} y={66} size={24} />
-            <text x="50" y="115" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">hot pan</text>
-          </g>
-
-          <!-- Sensory neuron path: hand → spinal cord (dorsal root) -->
-          <g data-segment="sensory">
-            <path d="M72,80 Q140,80 220,150" stroke="#e07a25" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
-            <text x="120" y="100" font-size="12" font-family="monospace" fill="var(--text)">sensory →</text>
-            <circle cx="220" cy="150" r="5" fill="#e07a25"/>
-          </g>
-
-          <!-- Motor neuron path: spinal cord (ventral) → arm muscle -->
-          <g data-segment="motor">
-            <path d="M260,170 Q200,220 100,240" stroke="#1a6b5a" stroke-width="2.5" fill="none" stroke-dasharray="4,3"/>
-            <text x="180" y="225" font-size="12" font-family="monospace" fill="var(--text)">← motor</text>
-            <circle cx="260" cy="170" r="5" fill="#1a6b5a"/>
-          </g>
-
-          <!-- Arm muscle -->
-          <g data-segment="muscle">
-            <ellipse cx="75" cy="240" rx="30" ry="14" fill="rgba(200,104,26,.35)" stroke="#c8681a" stroke-width="1.5"/>
-            <path d="M50,240 Q75,236 100,240 M50,245 Q75,241 100,245" stroke="#c8681a" stroke-width="1" fill="none" opacity=".7"/>
-            <text x="75" y="270" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">arm muscle</text>
-          </g>
-
-          <!-- Ascending sensory signal; brain can modulate the reflex -->
-          <path d="M240,60 Q260,30 280,30" stroke="#a89880" stroke-width="1.5" fill="none" stroke-dasharray="2,3" opacity=".5"/>
-          <text x="180" y="18" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--text)">Signals also reach brain</text>
-        </svg></DiagramViewport>
-      </SyncedDiagram>
+      <SectionHeader chapter="05" tagline="The Voltage Spike" title="How a Neuron Fires" highlight="Fires" />
+      <NervousActionPotential />
+      <details class="figure-note"><summary>Original waveform note · source review pending</summary><p>An action potential is the same shape in every neuron in your body. Read it from left to right — a single millisecond of cellular drama.</p><p>The uniform-shape claim is unverified; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1193364/">neuron recordings show variation</a>. The approximate duration is retained in the sensory station with its reference.</p></details>
+      <FactTiles layout="stack" facts={[fact('Top signal speed')]} />
     </div>
   </section>
 
@@ -351,7 +212,7 @@ const reflexSegments = [
   <section>
     <div class="wrap">
       <SectionHeader
-        chapter="07"
+        chapter="06"
         tagline="Two Subsystems"
         title="Central vs Peripheral"
         highlight="Central"
@@ -392,7 +253,7 @@ const reflexSegments = [
   <section id="deepdive">
     <div class="wrap">
       <SectionHeader
-        chapter="08"
+        chapter="07"
         tagline="Companion Page"
         title="Deep Dive · Brain × AI"
         highlight="Brain × AI"
@@ -432,14 +293,12 @@ const reflexSegments = [
   <section>
     <div class="wrap">
       <SectionHeader
-        chapter="09"
+        chapter="08"
         tagline="By the Numbers"
         title="Nervous System, Measured"
         highlight="Measured"
       />
-      <div class="facts-row">
-        {facts.map(f => <FactCard label={f.label} value={f.value} description={f.description} tone={f.tone} source={f.source} sourceUrl={f.sourceUrl} />)}
-      </div>
+      <FactTiles layout="stack" facts={[fact('Cranial nerves'),fact('Spinal nerves')]} />
     </div>
   </section>
 
@@ -447,7 +306,7 @@ const reflexSegments = [
   <section>
     <div class="wrap">
       <SectionHeader
-        chapter="10"
+        chapter="09"
         tagline="Care & Curiosities"
         title="Caring for Your Mind"
         highlight="Your Mind"
@@ -483,35 +342,21 @@ const reflexSegments = [
 </BaseLayout>
 
 <style>
-  .journey-list { margin-top:1rem; }
+  #journey { position:relative; scroll-margin-top:80px; }
+  .anchor-alias { position:absolute; top:0; scroll-margin-top:80px; }
+  #journey :global(.jm-map) { max-width:350px; }
+  #journey :global(.jm-stats dt), #journey :global(.jm-tags li), #journey :global(.jm-schematic) { font-size:.875rem; }
+  .deeper-views, .figure-note { margin-top:1rem; font-size:1rem; color:var(--muted); }
+  .deeper-views a, .figure-note a { color:var(--accent-text); text-underline-offset:3px; }
+  .figure-note summary { cursor:pointer; min-height:44px; padding:.5rem 0; }
+  #neuron :global(.sl-source), #neuron :global(.scale-locator li span) { font-size:.875rem; }
+  #neuron :global(.xs-leaders text) { font-size:14px; }
   .organ-grid, .tips-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem;
     margin-top:1rem;
   }
   @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
   @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
-  .facts-row {
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem;
-  }
-  @media(max-width:800px) { .facts-row { grid-template-columns:repeat(2, 1fr); } }
-
-  /* Action potential chart */
-  .ap-chart {
-    background:var(--cream2); border:1px solid var(--border);
-    border-radius:20px; padding:1.8rem; margin-top:2rem;
-  }
-  .ap-chart svg { width:100%; height:auto; max-width:800px; display:block; margin:0 auto; }
-  .ap-legend {
-    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
-    gap:.5rem .9rem;
-    margin-top:1rem;
-    font-size:.8rem; color:var(--muted);
-  }
-  .ap-legend .dot {
-    display:inline-block; width:10px; height:10px; border-radius:3px;
-    margin-right:.4rem; vertical-align:middle;
-  }
-
   /* Deep-dive card */
   .deepdive-card {
     display:grid; grid-template-columns:1fr 200px; gap:2rem; align-items:center;
