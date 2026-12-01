@@ -1,0 +1,68 @@
+---
+/** Text-free echoes of the system route artwork, not additional teaching diagrams. */
+interface Props { system: string }
+const { system } = Astro.props;
+---
+<svg class="system-thumbnail" data-system-thumbnail={system} viewBox="0 0 160 100" width="160" height="100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    {system === 'digestive' && <>
+      <path d="M76 8V32Q93 22 104 35Q120 56 97 62Q79 65 78 49Q58 51 64 65H97Q108 70 95 74H64Q52 79 65 83H91" />
+      <path d="M53 84V57Q53 51 60 51H109Q116 51 116 58V84Q115 91 81 91V97" />
+      <path d="M42 34Q58 26 74 35L67 45H44Z" opacity=".45" />
+    </>}
+    {system === 'nervous' && <>
+      <path d="M96 11C82 2 66 10 68 23Q60 35 75 40Q92 48 105 35Q117 30 108 21Q113 10 96 11Z" />
+      <path d="M88 42V79M28 82Q45 50 88 55Q116 61 128 83" />
+      <path d="M88 55Q106 47 101 31M96 41V69L128 83" stroke-dasharray="4 5" />
+      <circle cx="28" cy="82" r="5" /><circle cx="128" cy="83" r="5" />
+    </>}
+    {system === 'circulatory' && <>
+      <path d="M72 49C18 28 41 3 79 8C124 4 139 35 87 49C23 66 28 96 79 93C133 98 140 67 72 49Z" />
+      <rect x="64" y="36" width="33" height="28" rx="8" fill="#f6efdf" />
+      <path d="M80 38V62M66 50H95M43 19L39 26M116 78L111 85" />
+    </>}
+    {system === 'respiratory' && <>
+      <path d="M80 6V39L52 60M80 39L108 60M52 60L33 81M52 60L64 83M108 60L96 83M108 60L127 81" />
+      <path d="M66 32Q37 30 25 80Q23 92 65 89M94 32Q123 30 135 80Q137 92 95 89" opacity=".4" />
+      {[33,64,96,127].map(x=><g><circle cx={x-4} cy="85" r="4" /><circle cx={x+3} cy="90" r="4" /></g>)}
+    </>}
+    {system === 'skeletal' && <>
+      <ellipse cx="80" cy="16" rx="12" ry="13" /><path d="M80 30V62M62 36H98M64 43Q80 56 96 43M64 50Q80 63 96 50M66 60Q80 72 94 60" />
+      <path d="M61 37L47 66M99 37L113 66M69 68L63 94M91 68L97 94" stroke-dasharray="4 3" />
+    </>}
+    {system === 'muscular' && <>
+      <path d="M21 30Q9 50 21 70L42 62Q51 50 42 38Z" /><path d="M21 30L14 19M21 70L14 81M31 37L27 63" />
+      <path d="M61 22V78M142 22V78M61 34H97M106 34H142M61 66H97M106 66H142" />
+      <path d="M83 50H121M88 50L95 38M115 50L108 62M47 50H55" stroke-width="4" />
+    </>}
+    {system === 'endocrine' && <>
+      <circle cx="65" cy="13" r="8" /><circle cx="65" cy="39" r="6" />
+      <path d="M65 21V33M65 45V56M61 61Q47 50 48 66Q50 78 63 68H67Q80 78 82 66Q83 50 69 61M65 72V83" />
+      <ellipse cx="65" cy="90" rx="21" ry="6" />
+      <path d="M78 77H113V13H78M113 39H78" stroke-dasharray="4 4" /><path d="M78 8V18M78 34V44" />
+    </>}
+    {system === 'lymphatic-immune' && <>
+      <path d="M14 12H146M14 12V90M146 12V90" opacity=".2" />
+      <path d="M15 24H62M24 37H94M47 50H116M64 63H135M78 76H143M94 89H146" stroke-width="9" opacity=".65" />
+    </>}
+    {system === 'urinary' && <>
+      <path d="M35 10V82H23M35 26C12 10 16 54 37 43C55 35 25 14 29 38" stroke-dasharray="4 3" />
+      <path d="M68 23Q54 46 79 46Q106 43 92 23M79 46Q95 53 80 60V81Q80 95 95 95Q110 95 110 81V59H128V93" />
+      <path d="M47 34H61M75 67H43M45 77H73" /><path d="M55 30L61 34L55 38M49 63L43 67L49 71M67 73L73 77L67 81" />
+    </>}
+    {system === 'reproductive' && <>
+      <path d="M46 32Q31 8 18 28M52 32Q67 8 76 28M36 31Q49 24 62 31L55 58H44Z" /><circle cx="19" cy="36" r="5" /><circle cx="76" cy="36" r="5" /><path d="M49 58V79" />
+      <path d="M121 78Q143 62 141 25Q140 10 124 12Q108 16 118 30L126 47V61H109" /><ellipse cx="120" cy="83" rx="10" ry="12" />
+      <path d="M89 10V95" stroke-dasharray="2 6" opacity=".3" />
+    </>}
+    {system === 'integumentary' && <>
+      <path d="M15 26H145V89H15ZM15 38H145M15 69H145" />
+      <path d="M106 9V64Q97 75 94 61V26M114 26V62Q113 78 105 76" />
+      <path d="M49 26V57Q28 54 31 68Q49 82 57 65Q57 55 44 63Q38 75 50 70M94 48Q75 36 80 52Q82 61 94 55" />
+      {[27,64,128].map(x=><ellipse cx={x} cy="80" rx="7" ry="5" opacity=".4" />)}
+    </>}
+  </g>
+</svg>
+<style>
+  .system-thumbnail { display:block; width:100%; height:100px; color:var(--card-accent, var(--accent-text)); }
+</style>

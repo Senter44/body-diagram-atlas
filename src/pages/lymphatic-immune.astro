@@ -9,7 +9,7 @@ import ImmuneAntibody from '../components/ImmuneAntibody.astro';
 import type { JourneyStation, JourneyTimeAxis } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import ImmuneLymphFlow from '../components/ImmuneLymphFlow.astro';
@@ -249,7 +249,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
     <div class="wrap">
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Supporting Your Immunity" highlight="Your Immunity"
         body="There's no immune-system 'booster' supplement worth its label. What works: sleep, food, movement, hygiene, vaccines." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="lymphatic-immune" tips={tips} />
     </div>
   </section>
 
@@ -281,9 +281,9 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
   .figure-link, .figure-note { font-size:.9rem; line-height:1.7; margin-top:1rem; }
   .figure-link a { color:var(--accent-text); }
   .figure-note summary { cursor:pointer; min-height:44px; padding:.6rem 0; }
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .organ-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 
   /* Cell type grid */
   .cell-grid {

@@ -7,7 +7,7 @@ import ReproductiveRoute from '../components/ReproductiveRoute.astro';
 import type { JourneyStation } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
 import Timeline from '../components/Timeline.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
@@ -256,7 +256,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
     <div class="wrap">
       <SectionHeader chapter="11" tagline="Care & Curiosities" title="Caring for Reproductive Health" highlight="Reproductive Health"
         body="Reproductive health is whole-body health — sleep, food, weight, stress, screenings, and informed contraception choices all play a part." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="reproductive" tips={tips} />
     </div>
   </section>
 
@@ -289,9 +289,9 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
   :global(.system-reproductive .cd-svg text) { font-size:20px; fill:var(--text); }
   .figure-note { margin-top:1rem; font-size:.9rem; line-height:1.7; }
   .figure-note summary { cursor:pointer; min-height:44px; padding:.6rem 0; }
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .organ-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
   .contraception-types {
     background:var(--cream2); border:1px solid var(--border);
     border-radius:18px; padding:1.6rem; margin-top:1.5rem;

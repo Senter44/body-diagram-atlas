@@ -156,3 +156,41 @@ All 13 source journey paragraphs remain verbatim in native Read more disclosures
 Final dedicated suites agree with the repeated comparison counts. Evidence: `tests/ui-audit/out/{lymphatic-immune-batch,reproductive-batch}/report.json`, `batch6-compare-final/summary.json` and `batch6-compare-repeat/summary.json`. Early pre-final reproductive counts (1,656 / 1,659) preceded the reference-label key and are superseded by this table. See [Batch 6 verification](batch6-verification.md) for comparison details, audit totals and source concerns.
 
 The final 24-case comparison changes only the two intended pages. The other 20 full-page captures and every corresponding diagram crop are pixel-identical, with unchanged words and heights. Both intended pages were recaptured at both widths. An early skeletal phone crop anomaly cleared on repeat and in the final full comparison.
+
+
+## Batch 7 — all tips and hub, 2026-12-01
+
+Baseline: **6c741b5** (full HEAD `6c741b519fcddfd1ed0d308207a178fe44db068a`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables keep their original baselines.
+
+The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers use 1440 × 900 desktop and 390 × 844 touch, device scale 1, empty storage, source-first front flashcard, initial stopped stations, closed native disclosures, settled fonts/images/reveals, and decorative loops pinned to t=0. The hub starts at depth 2 with all systems and no selected organ.
+
+| Route | Width | Baseline 6c741b5 | Batch 7 | Visible words saved |
+|---|---:|---:|---:|---:|
+| Hub (`/`) | 1440 px | 791 | **637** | **154 (19.47%)** |
+| Hub (`/`) | 390 px | 786 | **632** | **154 (19.59%)** |
+| Digestive (`/digestive/`) | 1440 px | 1,339 | **1,318** | **21 (1.57%)** |
+| Digestive (`/digestive/`) | 390 px | 1,340 | **1,319** | **21 (1.57%)** |
+| Nervous (`/nervous/`) | 1440 px | 1,502 | **1,484** | **18 (1.20%)** |
+| Nervous (`/nervous/`) | 390 px | 1,499 | **1,481** | **18 (1.20%)** |
+| Circulatory (`/circulatory/`) | 1440 px | 1,476 | **1,452** | **24 (1.63%)** |
+| Circulatory (`/circulatory/`) | 390 px | 1,482 | **1,458** | **24 (1.62%)** |
+| Respiratory (`/respiratory/`) | 1440 px | 1,532 | **1,517** | **15 (0.98%)** |
+| Respiratory (`/respiratory/`) | 390 px | 1,539 | **1,524** | **15 (0.97%)** |
+| Skeletal (`/skeletal/`) | 1440 px | 1,422 | **1,391** | **31 (2.18%)** |
+| Skeletal (`/skeletal/`) | 390 px | 1,420 | **1,389** | **31 (2.18%)** |
+| Muscular (`/muscular/`) | 1440 px | 1,351 | **1,345** | **6 (0.44%)** |
+| Muscular (`/muscular/`) | 390 px | 1,344 | **1,338** | **6 (0.45%)** |
+| Endocrine (`/endocrine/`) | 1440 px | 1,230 | **1,221** | **9 (0.73%)** |
+| Endocrine (`/endocrine/`) | 390 px | 1,222 | **1,213** | **9 (0.74%)** |
+| Lymphatic–immune (`/lymphatic-immune/`) | 1440 px | 1,419 | **1,406** | **13 (0.92%)** |
+| Lymphatic–immune (`/lymphatic-immune/`) | 390 px | 1,410 | **1,397** | **13 (0.92%)** |
+| Urinary (`/urinary/`) | 1440 px | 1,100 | **1,096** | **4 (0.36%)** |
+| Urinary (`/urinary/`) | 390 px | 1,098 | **1,094** | **4 (0.36%)** |
+| Reproductive (`/reproductive/`) | 1440 px | 1,687 | **1,681** | **6 (0.36%)** |
+| Reproductive (`/reproductive/`) | 390 px | 1,682 | **1,676** | **6 (0.36%)** |
+| Integumentary (`/integumentary/`) | 1440 px | 1,431 | **1,429** | **2 (0.14%)** |
+| Integumentary (`/integumentary/`) | 390 px | 1,432 | **1,430** | **2 (0.14%)** |
+
+All 66 original tip bodies remain verbatim in native Why disclosures, including without JavaScript. Source numbers and conditions remain visible beside the action, part/process and outcome. All eight hub facts retain their exact original values, labels, full descriptions and existing citation. No source JSON or citation changed. The reduction is deliberately modest on pages with detailed qualifications; sourced numbers were not replaced with words to lower the count.
+
+Evidence: `tests/ui-audit/out/batch7-tips-hub/report.json`, `batch7-compare-final/summary.json` and `batch7-compare-repeat/summary.json`. The dedicated suite and final comparison agree on every count. Early measurements before the final muscle “most repair” and reproductive “hormonal balance” labels are superseded. See [Batch 7 verification](batch7-verification.md) and the [per-tip mapping](batch7-tips-mapping.md).

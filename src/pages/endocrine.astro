@@ -8,7 +8,7 @@ import EndocrineRhythm from '../components/EndocrineRhythm.astro';
 import type { JourneyStation } from '../data/journey-map';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import HotspotImage from '../components/HotspotImage.astro';
 import ComparisonGrid from '../components/ComparisonGrid.astro';
 import CycleDiagram from '../components/CycleDiagram.astro';
@@ -199,7 +199,7 @@ const fact = (label: string) => {
     <div class="wrap">
       <SectionHeader chapter="07" tagline="Care & Curiosities" title="Caring for Your Hormones" highlight="Your Hormones"
         body="Hormonal health responds dramatically to a few daily habits — sleep, light, food, stress. Most disruptions trace back to these." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="endocrine" tips={tips} />
     </div>
   </section>
 
@@ -234,7 +234,7 @@ const fact = (label: string) => {
   /* These existing teaching labels remain readable without horizontal scrolling. */
   :global(.system-endocrine .cd-svg text) { font-size:20px; }
   @media(max-width:480px) { :global(.system-endocrine .cycle-diagram) { padding:1rem .6rem; } }
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .organ-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 </style>

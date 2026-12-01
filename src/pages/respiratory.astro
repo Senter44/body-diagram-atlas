@@ -10,7 +10,7 @@ import type { JourneyStation } from '../data/journey-map';
 import { respiratoryAlveolusLocator } from '../data/scale-locators';
 import OrganCard from '../components/OrganCard.astro';
 import FactTiles from '../components/FactTiles.astro';
-import TipCard from '../components/TipCard.astro';
+import HabitList from '../components/HabitList.astro';
 import CrossSection from '../components/CrossSection.astro';
 import BarChart from '../components/BarChart.astro';
 import DisruptionCard from '../components/DisruptionCard.astro';
@@ -233,7 +233,7 @@ const respiratoryDisruptions = [
     <div class="wrap">
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Lungs" highlight="Your Lungs"
         body="The lungs heal slowly. Prevention dominates treatment for nearly every respiratory disease." />
-      <div class="tips-grid">{tips.map(t => <TipCard {...t} />)}</div>
+      <HabitList system="respiratory" tips={tips} />
     </div>
   </section>
 
@@ -273,9 +273,9 @@ const respiratoryDisruptions = [
   .branch-guide dd { margin:.3rem 0 0; }
   .deeper-views a { color:var(--accent-text); text-underline-offset:3px; }
 
-  .organ-grid, .tips-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
-  @media(max-width:900px) { .organ-grid, .tips-grid { grid-template-columns:repeat(2, 1fr); } }
-  @media(max-width:600px) { .organ-grid, .tips-grid { grid-template-columns:1fr; } }
+  .organ-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1.5rem; margin-top:1rem; }
+  @media(max-width:900px) { .organ-grid { grid-template-columns:repeat(2, 1fr); } }
+  @media(max-width:600px) { .organ-grid { grid-template-columns:1fr; } }
 
   .transport-grid {
     display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem;
