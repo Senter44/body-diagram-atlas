@@ -97,3 +97,23 @@ All five complete source paragraphs per page remain verbatim in native Read more
 The dedicated suites agree with the comparison counts. Evidence: `tests/ui-audit/out/{muscular-batch,endocrine-batch}/report.json` and `batch3-compare/summary.json` (ignored local artifacts). Page heights change from 14,065 → 11,826 px (muscular desktop), 20,725 → 18,082 px (muscular phone), 14,237 → 11,814 px (endocrine desktop) and 21,166 → 17,632 px (endocrine phone).
 
 The full comparison covers all 24 route/width pairs. Only muscular and endocrine have substantive differences. The other 20 retain identical word counts and page heights; full-page and diagram captures differ by at most two pixels with maximum channel delta 1. The prior reproductive offscreen-crop anomaly did not recur. Large intended differences are recaptured separately in `batch3-compare-repeat/summary.json`; final verification is in [batch3-verification.md](batch3-verification.md).
+
+
+## Batch 4 — circulatory and respiratory, 2026-12-01
+
+Baseline: **381caa8** (full HEAD 381caa82ada8404730d56c38952efe1e66068b5d) at http://127.0.0.1:4325. Current working-tree dist at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
+
+The unchanged Step 0 visible-words.js counter and installInitialState / prepareCapture helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, initial station, settled fonts/images/reveals and decorative loops pinned to t=0. New initial stations are circulatory **receive-right** and respiratory **condition**. Baseline legacy figures use the same helper's original initial-state rules.
+
+| Page | Width | Baseline 381caa8 | Batch 4 | Visible words saved |
+|---|---:|---:|---:|---:|
+| Circulatory | 1440 px | 1,819 | **1,476** | **343 (18.86%)** |
+| Circulatory | 390 px | 1,849 | **1,482** | **367 (19.85%)** |
+| Respiratory | 1440 px | 1,874 | **1,538** | **336 (17.93%)** |
+| Respiratory | 390 px | 1,897 | **1,545** | **352 (18.56%)** |
+
+All six circulatory and five respiratory source paragraphs remain verbatim in native Read more disclosures, including with JavaScript disabled. Every original stat, tag, fact value, qualification and existing citation survives. Page-local branch descriptions and unique mechanism prose remain in labelled native notes. No numbers were replaced by words and no percentage target was imposed.
+
+Dedicated suites agree with the comparison counts. Evidence: tests/ui-audit/out/{circulatory-batch,respiratory-batch}/report.json, batch4-compare-final/summary.json and batch4-compare-repeat/summary.json (ignored local artifacts). See [Batch 4 verification](batch4-verification.md) for the final comparison, audit results and the retained respiratory reference-plate scrolling exception. Counts describe the fixed visible state, not removal of disclosed content.
+
+The final comparison covers all 24 cases. Both intended pages reproduce their counts and large visual differences on repeat. The other 20 full-page captures are pixel-identical with unchanged counts/heights. The isolated reproductive offscreen crop discrepancy persists in raw comparison output, but its visible-viewport capture, DOM and computed styles match exactly; the report records this separately from the retained respiratory reference-plate scrolling exception.

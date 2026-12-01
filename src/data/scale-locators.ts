@@ -118,7 +118,25 @@ export const muscularSarcomereLocator: ScaleLocatorSpec = {
   ],
 };
 
-export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator, 'muscular-sarcomere': muscularSarcomereLocator };
+/** Alveoli open from respiratory airways and meet a separate pulmonary capillary. */
+export const respiratoryAlveolusLocator: ScaleLocatorSpec = {
+  label:'Body → lungs → alveolus', currentView:'alveolus',
+  sourceUrl:'https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system',
+  sourceLabel:'Scale mapping · OpenStax Respiratory System',
+  steps:[
+    {id:'body',label:'Body',note:'Lungs in the chest',
+      outline:'M45 5C25 5 25 30 36 33L35 40L22 46L18 85L27 88L32 62L32 100L30 141H40L45 108L50 141H60L58 100L58 62L63 88L72 85L68 46L55 40L54 33C65 30 65 5 45 5Z',
+      region:'M41 47Q27 49 32 73H41ZM49 47Q63 49 58 73H49Z',mark:{x:45,y:60,r:19}},
+    {id:'lungs',label:'Lungs',note:'Magnified · airway ends marked',
+      outline:'M45 7V45L25 65M45 45L65 65M38 40Q7 47 10 120Q25 132 39 115ZM52 40Q83 47 80 120Q65 132 51 115ZM25 65L17 90M25 65L30 93M65 65L60 95M65 65L73 88',
+      region:'M30 93L23 110M30 93L35 112M23 110L19 119M23 110L27 120',mark:{x:27,y:111,r:16}},
+    {id:'alveolus',label:'Alveolus',note:'Magnified · blood–air barrier',
+      outline:'M35 5V30Q10 38 13 72Q17 103 45 106Q73 103 77 72Q80 38 55 30V5M9 115Q45 137 81 115M10 124Q45 146 80 124',
+      region:'M25 99Q45 112 65 99M25 113Q45 125 65 113',mark:{x:45,y:109,r:24}},
+  ],
+};
+
+export const scaleLocators = { 'digestive-villus': digestiveVillusLocator, 'urinary-nephron': urinaryNephronLocator, 'nervous-neuron': nervousNeuronLocator, 'muscular-sarcomere': muscularSarcomereLocator, 'respiratory-alveolus':respiratoryAlveolusLocator };
 
 export function validateScaleLocator(locator: ScaleLocatorSpec) {
   const error = (message: string) => { throw new Error(`[ScaleLocator ${locator.label}] ${message}`); };
