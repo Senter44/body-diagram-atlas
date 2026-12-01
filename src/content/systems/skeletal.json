@@ -31,7 +31,7 @@
       "hotspots": [
         { "x": "50%", "y": "6%", "label": "Skull", "desc": "22 bones protecting the brain" },
         { "x": "50%", "y": "30%", "label": "Ribcage", "desc": "12 pairs shielding heart & lungs" },
-        { "x": "50%", "y": "34%", "label": "Spine", "desc": "33 stacked vertebrae" },
+        { "x": "50%", "y": "34%", "label": "Spine", "desc": "24 vertebrae + sacrum + coccyx" },
         { "x": "50%", "y": "52%", "label": "Pelvis", "desc": "Transfers weight to the legs" },
         { "x": "44%", "y": "68%", "label": "Femur", "desc": "Longest, strongest bone" }
       ]
@@ -45,7 +45,7 @@
           "num": "01",
           "emoji": "💀",
           "title": "Skull — The Brain's Helmet",
-          "body": "22 fused bones (8 cranial + 14 facial). The cranium protects the brain; sutures fuse in infancy. The mandible is the only movable skull bone.",
+          "body": "22 bones (8 cranial + 14 facial), mostly joined by fibrous sutures. Infant soft spots (fontanelles) close while many sutures persist for years. The cranium protects the brain; the mandible moves.",
           "tags": ["22 bones", "Sutures", "Mandible movable"],
           "info": [
             { "label": "Cranial bones", "value": "8" },
@@ -57,9 +57,9 @@
           "id": "spine",
           "num": "02",
           "emoji": "🦴",
-          "title": "Spine — 33 Stacked Vertebrae",
-          "body": "Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility.",
-          "tags": ["33 vertebrae", "5 regions", "Disks absorb shock"],
+          "title": "Spine — Separate & Fused Bones",
+          "body": "Adults have 24 separate vertebrae plus sacrum and coccyx. Regional origins: Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility.",
+          "tags": ["33 segments, some fused", "5 regions", "Disks absorb shock"],
           "info": [
             { "label": "Length", "value": "~70 cm" },
             { "label": "Curves", "value": "4 natural" },
@@ -85,7 +85,7 @@
           "emoji": "🦵",
           "title": "Pelvis — The Bowl",
           "body": "Three fused bones each side (ilium, ischium, pubis) form the pelvic girdle. Transfers weight from spine to legs; differs significantly between sexes for childbirth.",
-          "tags": ["3 fused bones", "Weight transfer", "Sex differences"],
+          "tags": ["3 fused bones per side", "Weight transfer", "Sex differences"],
           "info": [
             { "label": "Diameter", "value": "~25–35 cm" },
             { "label": "Articulates with", "value": "Spine + femur" }
@@ -97,7 +97,7 @@
           "emoji": "🏃",
           "title": "Limbs — Movers & Reachers",
           "body": "Each leg = femur + patella + tibia/fibula + 26 foot bones. Each arm = humerus + radius/ulna + 27 hand bones. The femur is the body's longest and strongest bone.",
-          "tags": ["Long bones", "Humerus + femur", "120+ small bones"],
+          "tags": ["Long bones", "Humerus + femur", "120 limb bones"],
           "info": [
             { "label": "Hand bones", "value": "27 each" },
             { "label": "Foot bones", "value": "26 each" },
@@ -124,9 +124,9 @@
       "icon": "🦴",
       "name": "Vertebral Column",
       "latin": "columna vertebralis",
-      "description": "33 stacked vertebrae with cartilage discs. Houses and protects the spinal cord.",
+      "description": "24 separate vertebrae plus the sacrum and coccyx in adults. Cartilage discs cushion the mobile column, which houses and protects the spinal cord.",
       "stats": [
-        { "label": "Vertebrae", "value": "33" },
+        { "label": "Adult bones", "value": "26" },
         { "label": "Length", "value": "~70 cm" }
       ]
     },

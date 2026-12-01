@@ -21,7 +21,7 @@ const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const thermoSegments = [
   { id:'t-hot-dilate', label:'Too hot — vasodilation', description:'Skin blood vessels widen, bringing warm blood close to the surface so heat radiates away. Skin flushes red.', duration:'Hot', color:'#c24e4e' },
-  { id:'t-hot-sweat', label:'Too hot — sweating', description:'Sweat glands pump water onto the skin. As it evaporates it carries heat away — 1 mL of sweat removes ~580 calories.', duration:'Hot', color:'#c8681a' },
+  { id:'t-hot-sweat', label:'Too hot — sweating', description:'Sweat glands pump water onto the skin. Evaporation carries heat away — about 0.58 kcal per gram evaporated from bare skin near 30°C.', duration:'Hot', color:'#c8681a' },
   { id:'t-neutral', label:'Just right — 37°C', description:'Vessels and glands sit at baseline. Core temperature held within 0.5°C of 37°C.', duration:'Neutral', color:'#2a8a72' },
   { id:'t-cold-constrict', label:'Too cold — vasoconstriction', description:'Skin vessels narrow, keeping warm blood deep in the core. Skin pales and cools to reduce heat loss.', duration:'Cold', color:'#3b4d8a' },
   { id:'t-cold-shiver', label:'Too cold — shiver + goosebumps', description:'Muscles shiver to generate heat (up to 5× resting metabolism). Tiny muscles raise hairs (goosebumps) — a leftover from furrier ancestors.', duration:'Cold', color:'#6d3f6b' },
@@ -163,8 +163,8 @@ const thermoSegments = [
   <!-- SKIN LAYER STACK -->
   <section>
     <div class="wrap">
-      <SectionHeader chapter="03" tagline="The Five Epidermis Layers" title="From Surface to Base" highlight="Surface to Base"
-        body="The epidermis itself is five micro-layers. Skin cells are born at the bottom and migrate up, dying and flattening as they reach the surface." />
+      <SectionHeader chapter="03" tagline="Layers of Thick Skin" title="From Surface to Base" highlight="Surface to Base"
+        body="Thick skin has five epidermal layers; thin skin has four. Skin cells are born at the bottom and migrate up, dying and flattening as they reach the surface." />
       <LayerStack
         title="Epidermal layers (thick skin)"
         caption="In thin skin (most of body) the stratum lucidum is absent. Total epidermal thickness varies from 0.05 mm (eyelids) to 1.5 mm (soles)."
@@ -188,9 +188,9 @@ const thermoSegments = [
         body="Zoom out from the epidermis and you see the full skin organ — dermis with all its inhabitants, plus the fatty hypodermis below." />
       <CrossSection
         title="A patch of skin, top to bottom"
-        caption="Multiple organs in one — epidermis (barrier), dermis (vessels + nerves + glands + follicles), hypodermis (insulation)."
+        caption="Hair-bearing thin skin — epidermis (barrier), dermis (vessels + nerves + glands + follicles), hypodermis (insulation)."
         callouts={[
-          { side:'left', x:65, y:44, label:'Epidermis', description:'5-layer barrier, no blood vessels', color:'#5b7a3a' },
+          { side:'left', x:65, y:44, label:'Epidermis', description:'4-layer barrier, no blood vessels', color:'#5b7a3a' },
           { side:'left', x:180, y:110, markerX:150, markerY:100, label:'Sebaceous gland', description:'Oils the hair shaft and surface', color:'#c8681a' },
           { side:'left', x:65, y:229, markerX:35, markerY:225, label:'Sweat gland (eccrine)', description:'Coiled tube — secretes watery sweat for cooling', color:'#3b4d8a' },
           { side:'left', x:100, y:320, label:'Hypodermis (fat)', description:'Insulation, padding, energy storage', color:'#c49a3a' },
@@ -270,7 +270,7 @@ const thermoSegments = [
           <h4>Too Hot</h4>
           <ul>
             <li><strong>Vasodilation</strong> — blood vessels widen, more heat radiates from skin (red flush)</li>
-            <li><strong>Sweat</strong> — evaporative cooling: 1 mL of sweat = ~580 cal of heat removed</li>
+            <li><strong>Sweat</strong> — evaporative cooling: 1 g evaporated ≈ 0.58 kcal removed (bare skin, ~30°C)</li>
             <li><strong>Behavioural</strong> — seek shade, remove clothing, drink cool water</li>
           </ul>
         </div>

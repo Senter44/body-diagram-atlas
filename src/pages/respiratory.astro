@@ -89,16 +89,16 @@ const respiratoryDisruptions = [
       <SectionHeader chapter="03" tagline="A Fractal Inside You"
         title="The Bronchial Tree"
         highlight="Bronchial Tree"
-        body="The airway branches like an inverted tree — 23 generations from trachea to alveolus. Hover any branch to see what lives there." />
+        body="The airway branches like an inverted tree. This Weibel-style model runs from trachea (G0) to sacs (G23); real paths vary." />
       <HotspotImage
         hotspots={[
           { id:'trachea', x:162, y:55, label:'Trachea (G0)', description:'~12 cm windpipe with cartilage rings. Splits at the carina into left & right main bronchi.', color:'#3b4d8a' },
           { id:'mainbronchi', x:130, y:120, label:'Main bronchi (G1)', description:'Right bronchus is wider and more vertical — why aspirated objects usually end up on the right.', color:'#5b6db0' },
           { id:'lobar', x:85, y:160, label:'Lobar bronchi (G2)', description:'One per lung lobe: 3 on the right, 2 on the left.', color:'#6d3f6b' },
-          { id:'segmental', x:245, y:213, label:'Segmental bronchi (G3–4)', description:'Supply individual bronchopulmonary segments — surgically resectable units.', color:'#c8681a' },
-          { id:'bronchioles', x:76, y:245, label:'Bronchioles (G5–16)', description:'No cartilage; smooth muscle controls airway diameter (bronchodilation/constriction).', color:'#1a6b5a' },
-          { id:'terminal', x:258, y:345, label:'Terminal bronchioles (G17–19)', description:'Last conducting airways — past this, gas exchange begins.', color:'#2a8a72' },
-          { id:'alveolarsac', x:145, y:436, markerX:145, markerY:395, label:'Alveolar sacs (G20–23)', description:'Clusters of 480 M alveoli — the actual respiratory surface.', color:'#c49a3a' },
+          { id:'segmental', x:245, y:213, label:'Segmental branches (G3–4)', description:'Segmental (G3) and subsegmental (G4) bronchi supply parts of each lung.', color:'#c8681a' },
+          { id:'bronchioles', x:76, y:245, label:'Conducting airways (G5–16)', description:'Bronchi branch into bronchioles, ending at terminal bronchioles (G16) in this model.', color:'#1a6b5a' },
+          { id:'terminal', x:258, y:345, label:'Resp. bronchioles (G17–19)', description:'Respiratory bronchioles — alveoli appear; gas exchange begins.', color:'#2a8a72' },
+          { id:'alveolarsac', x:145, y:436, markerX:145, markerY:395, label:'Alveolar ducts + sacs', description:'Alveolar ducts (G20–22) lead to sacs (G23) in this model; alveoli form the gas-exchange surface.', color:'#c49a3a' },
         ]}
       >
         <svg viewBox="0 0 320 460" xmlns="http://www.w3.org/2000/svg">
@@ -170,15 +170,15 @@ const respiratoryDisruptions = [
       <SectionHeader chapter="04" tagline="Where Air Meets Blood"
         title="Inside a Single Alveolus"
         highlight="Single Alveolus"
-        body="At 0.2 mm across, each alveolus is wrapped in pulmonary capillaries. The total gas-exchange membrane is only 1 µm thin — thinner than a sheet of paper." />
+        body="At 0.2 mm across, each alveolus is wrapped in pulmonary capillaries. The thin gas-exchange regions are less than 1 µm thick — far thinner than a sheet of paper." />
       <CrossSection
         title="The blood–air barrier"
-        caption="Gas crosses a membrane just 0.5 µm thick — three fused layers. Diffusion follows Fick's Law: rate ∝ (surface area × pressure difference) ÷ membrane thickness. Huge area (70 m²) and a wafer-thin barrier make exchange near-instant."
+        caption="Gas crosses thin barrier regions less than 1 µm thick — epithelium, basal laminae and endothelium. Diffusion follows Fick's Law: rate ∝ (surface area × pressure difference) ÷ membrane thickness. Huge area (70 m²) and a wafer-thin barrier make exchange near-instant."
         callouts={[
           { side:'left', x:105, y:100, label:'Alveolar air', description:'After inhale: high O₂, low CO₂', color:'#3b4d8a' },
           { side:'left', x:95, y:216, markerX:45, markerY:205, label:'Type I epithelium', description:'Flat alveolar cells — the air-side layer. (Type II cells nearby make surfactant.)', color:'#c49a3a' },
           { side:'left', x:95, y:232, markerX:45, markerY:238, label:'Fused basement membrane', description:'Shared basement membrane of epithelium + endothelium — the middle layer', color:'#6d3f6b' },
-          { side:'left', x:95, y:246, markerX:45, markerY:275, label:'Capillary endothelium', description:'Single-cell blood-side layer — total barrier ≈ 0.5 µm', color:'#c24e4e' },
+          { side:'left', x:95, y:246, markerX:45, markerY:275, label:'Capillary endothelium', description:'Single-cell blood-side layer — thin barrier regions <1 µm', color:'#c24e4e' },
           { side:'right', x:120, y:190, markerX:100, markerY:165, label:'O₂ diffusion', description:'O₂ moves air → plasma → red cell → haemoglobin (75% → 98% saturated)', color:'#1a6b5a' },
           { side:'right', x:225, y:206, markerX:275, markerY:188, label:'Surfactant', description:'Thin lipid film lowers surface tension — without it alveoli collapse', color:'#c87a5d' },
           { side:'right', x:205, y:240, markerX:270, markerY:290, label:'CO₂ diffusion', description:'CO₂ moves blood → air, ready to be exhaled', color:'#c8681a' },
@@ -194,7 +194,7 @@ const respiratoryDisruptions = [
   <g fill="rgba(194,78,78,.45)" stroke="#a33438"><ellipse cx="100" cy="268" rx="12" ry="7"/><ellipse cx="145" cy="268" rx="12" ry="7"/><ellipse cx="190" cy="268" rx="12" ry="7"/><ellipse cx="225" cy="268" rx="12" ry="7"/></g>
   <path d="M120,168V257M115,250L120,257L125,250" fill="none" stroke="#176551" stroke-width="2.5"/>
   <path d="M205,260V170M200,177L205,170L210,177" fill="none" stroke="#934609" stroke-width="2.5"/>
-  <text x="160" y="323" text-anchor="middle" font-size="16" fill="var(--text)">Barrier ≈ 0.5 µm</text>
+  <text x="160" y="323" text-anchor="middle" font-size="16" fill="var(--text)">Thin barrier &lt;1 µm</text>
   <text x="160" y="346" text-anchor="middle" font-size="14" fill="var(--text)">Layers enlarged for clarity</text>
 </svg>
       </CrossSection>

@@ -83,9 +83,9 @@
           "num": "05",
           "emoji": "💪",
           "title": "Contraction",
-          "body": "Millions of sarcomeres shorten in parallel. The muscle pulls on its tendon, which pulls on bone. Motion happens. To relax, calcium is pumped back into storage — also ATP-powered.",
-          "tags": ["Sarcomere shortens", "Motion"],
-          "info": [{ "label": "Contraction time", "value": "~50 ms" }]
+          "body": "Sarcomeres repeat end to end in myofibrils, with many myofibrils side by side. In this shortening example, the muscle pulls its tendon and moves bone. Contraction can also hold still or resist lengthening. To relax, calcium is pumped back into storage — also ATP-powered.",
+          "tags": ["Shortening example", "Motion"],
+          "info": [{ "label": "Contraction time", "value": "Varies by muscle" }]
         }
       ]
     }
@@ -164,7 +164,7 @@
     { "label": "Strongest muscle", "value": "Masseter", "description": "Strongest by force per area — the jaw closer reaches up to ~90 kg (200 lb) on the molars. \"Strongest\" is definition-dependent: the soleus pulls with the greatest absolute force.", "tone": "rose", "source": "Library of Congress — Everyday Mysteries", "sourceUrl": "https://www.loc.gov/everyday-mysteries/categories/biology-and-human-anatomy/item/what-is-the-strongest-muscle-in-the-human-body/" },
     { "label": "Largest muscle", "value": "Gluteus maximus", "description": "Single biggest by mass. Smallest? The stapedius — ~5 mm long in the middle ear (the \"1 mm\" often quoted is a myth).", "source": "Stapedius morphometry review (cadaveric)", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6942563/" },
     { "label": "Cardiac beats", "value": "~3 B", "description": "Total heartbeats in an average lifetime — cardiac muscle never tires.", "tone": "rose" },
-    { "label": "Twitch speed", "value": "~20 ms", "description": "Fast-twitch fibre — a single contraction. Slow-twitch is ~100 ms.", "tone": "accent2" },
+    { "label": "Twitch duration", "value": "Varies", "description": "Depends on muscle type and conditions; a twitch includes a delay, force development and relaxation.", "tone": "accent2" },
     { "label": "Sarcomere length", "value": "2.5 µm", "description": "Relaxed length. Contracts to ~1.5 µm — a 40% shortening per unit.", "tone": "gold" },
     { "label": "Energy at rest", "value": "~20 %", "description": "Of basal metabolic rate goes to muscle, even at rest.", "tone": "accent2" }
   ],

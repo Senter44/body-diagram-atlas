@@ -21,11 +21,11 @@ if (!entry) throw new Error('Missing content: systems/nervous');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const reflexSegments = [
-  { id:'stim', label:'1. Stimulus', description:'Skin contacts hot surface — nociceptors fire.', duration:'0 ms', color:'#c24e4e' },
-  { id:'sensory', label:'2. Sensory neuron', description:'Action potential races along sensory fibre toward spinal cord.', duration:'~5 ms', color:'#e07a25' },
-  { id:'spine', label:'3. Spinal interneuron', description:'Signal crosses to motor neuron WITHOUT going to brain — fast loop.', duration:'~1 ms', color:'#6d3f6b' },
-  { id:'motor', label:'4. Motor neuron', description:'Command travels back down to flexor muscle.', duration:'~5 ms', color:'#1a6b5a' },
-  { id:'muscle', label:'5. Muscle contracts', description:'Arm jerks away from heat — only ~20 ms after contact, faster than conscious thought.', duration:'~3 ms', color:'#c8681a' },
+  { id:'stim', label:'1. Stimulus', description:'Skin contacts hot surface — nociceptors fire.', color:'#c24e4e' },
+  { id:'sensory', label:'2. Sensory neuron', description:'Action potential races along sensory fibre toward spinal cord.', color:'#e07a25' },
+  { id:'spine', label:'3. Spinal interneuron', description:'Spinal interneurons activate motor neurons; sensory signals also ascend to the brain.', color:'#6d3f6b' },
+  { id:'motor', label:'4. Motor neuron', description:'Command travels back down to flexor muscle.', color:'#1a6b5a' },
+  { id:'muscle', label:'5. Muscle contracts', description:'Flexor muscles pull the arm away. Timing depends on the stimulus and pathway; no conscious decision is needed.', color:'#c8681a' },
 ];
 ---
 
@@ -52,7 +52,7 @@ const reflexSegments = [
         tagline="The Signal Path"
         title="From Stimulus to Movement"
         highlight="Stimulus to Movement"
-        body="A single sensory signal travels from skin to brain to muscle in under 200 ms. Here's the journey it takes."
+        body="Follow a somatic sensory example from the hand to the brain, then a voluntary command to muscle. Other senses use different routes."
       />
       {journeys.map(g => (
         <>
@@ -274,20 +274,20 @@ const reflexSegments = [
     <div class="wrap">
       <SectionHeader
         chapter="06"
-        tagline="No Brain Required"
+        tagline="A Spinal Shortcut"
         title="The Reflex Arc"
         highlight="Reflex Arc"
-        body="When you touch a hot pan, your arm jerks back before you consciously feel pain. The reflex arc bypasses the brain entirely — a 5-step shortcut handled by the spinal cord."
+        body="A withdrawal reflex can be organised in the spinal cord without a conscious decision. Sensory signals also reach the brain, which can modulate the response."
       />
       <SyncedDiagram mode="regions"
         title="A withdrawal reflex, step by step"
-        caption="Hover any step to see the matching location light up. Press Play to watch the full ~15 ms loop."
+        caption="Hover any step to see the matching location light up. Playback shows the sequence, not measured timing."
         segments={reflexSegments}
         cycleMs={3500}
-        traceLabel="REFLEX TIMELINE"
+        traceLabel="REFLEX SEQUENCE"
         anatomyLabel="ANATOMY"
       >
-        <StepTrace slot="trace" note="time (~14 ms total)"
+        <StepTrace slot="trace" note="sequence (timing varies)"
           steps={[
             { id:'stim', color:'#c24e4e', label:'Stimulus' },
             { id:'sensory', color:'#e07a25', label:'Sensory neuron' },
@@ -339,9 +339,9 @@ const reflexSegments = [
             <text x="75" y="270" font-size="12" font-family="monospace" text-anchor="middle" fill="var(--text)">arm muscle</text>
           </g>
 
-          <!-- Optional: signal to brain (not used in reflex) -->
+          <!-- Ascending sensory signal; brain can modulate the reflex -->
           <path d="M240,60 Q260,30 280,30" stroke="#a89880" stroke-width="1.5" fill="none" stroke-dasharray="2,3" opacity=".5"/>
-          <text x="180" y="18" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--text)">Pain reaches brain later</text>
+          <text x="180" y="18" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--text)">Signals also reach brain</text>
         </svg></DiagramViewport>
       </SyncedDiagram>
     </div>

@@ -47,7 +47,7 @@ const lymphSegments = [
   <section id="journey">
     <div class="wrap">
       <SectionHeader chapter="01" tagline="Defense in Depth" title="The Five-Stage Defense" highlight="Five-Stage Defense"
-        body="Your immune system doesn't have one strategy — it has five overlapping layers, from passive barriers to lifelong memory." />
+        body="Your immune system doesn't have one strategy — it has five overlapping layers, from passive barriers to long-lived memory." />
       {journeys.map(g => (
         <>
           {g.track && <h3 class="path-title">{g.track}</h3>}
@@ -233,7 +233,7 @@ const lymphSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="05" tagline="Two Strategies" title="Innate vs Adaptive" highlight="Two Strategies"
-        body="Innate is fast, broad, and forgetful. Adaptive is slow, specific, and remembers forever." />
+        body="Innate is fast and broad; it can be trained. Adaptive is antigen-specific and can form long-lived memory." />
       <ComparisonGrid
         attributes={[
           { key:'speed', label:'Speed' },
@@ -247,15 +247,15 @@ const lymphSegments = [
           { name:'Innate (built-in)', emoji:'🚨', color:'#c8681a', values:{
             speed:'Minutes to hours',
             specificity:'Broad — recognises generic pathogen patterns',
-            memory:'No — same response every time',
+            memory:'Training can alter later responses',
             cells:'Neutrophils, macrophages, dendritic, NK cells',
             molecules:'Complement, cytokines, defensins',
             examples:'Inflammation, fever, pus',
           }},
           { name:'Adaptive (learned)', emoji:'🎯', color:'#1a6b5a', values:{
-            speed:'Days (first time); hours (next time)',
+            speed:'Days initially; often faster later',
             specificity:'Precise — matches one antigen',
-            memory:'Yes — lifelong for many pathogens',
+            memory:'Can persist; protection varies',
             cells:'T cells, B cells, plasma cells',
             molecules:'Antibodies, T-cell receptors',
             examples:'Vaccine response, post-infection immunity',
@@ -268,24 +268,24 @@ const lymphSegments = [
   <!-- IMMUNE RESPONSE TIMELINE -->
   <section id="timeline">
     <div class="wrap">
-      <SectionHeader chapter="06" tagline="Day by Day" title="Immune Response Timeline" highlight="Timeline"
-        body="A typical primary infection — say flu. Innate peaks first; adaptive takes ~7 days to ramp up; memory persists for years." />
+      <SectionHeader chapter="06" tagline="Overlapping Responses" title="Immune Response Timeline" highlight="Timeline"
+        body="A primary response begins with innate defence while antigen presentation starts adaptive responses. These processes overlap; their timing varies by infection and person." />
       <Timeline
-        title="Primary infection — 21 days"
-        caption="Innate response is immediate but capped. Adaptive arrives late but precisely. Memory forms in the final week."
-        startLabel="Day 0 — exposure"
-        totalLabel="Day 21 — recovery"
+        title="Primary response — schematic"
+        caption="These bands show interacting processes, not fixed durations. Adaptive responses build over days; memory develops during the response and can persist afterward."
+        startLabel="Exposure"
+        totalLabel="Outcome varies"
         phases={[
-          { label:'Innate Response', weight:5, color:'#c8681a', anchor:'Day 0–5', detail:'Fast, generic — neutrophils + macrophages + inflammation. Symptoms peak.' },
-          { label:'Antigen Presentation', weight:2, color:'#c49a3a', anchor:'Day 3–5', detail:'Dendritic cells travel to lymph nodes, display antigens to T cells.' },
-          { label:'Adaptive Activation', weight:5, color:'#2a8a72', anchor:'Day 5–10', detail:'T and B cells specific to this antigen clone and arm. First antibodies appear ~Day 7.' },
-          { label:'Adaptive Peak', weight:5, color:'#1a6b5a', anchor:'Day 10–14', detail:'Antibody flood, infected cells killed by cytotoxic T cells. Pathogen cleared.' },
-          { label:'Memory Formation', weight:4, color:'#3b4d8a', anchor:'Day 14–21+', detail:'Most cells die. A small fraction become memory T/B cells — protection for years.' },
+          { label:'Innate Response', weight:5, color:'#c8681a', anchor:'Early', detail:'Fast, broad — neutrophils + macrophages + inflammation. Symptoms and their timing vary.' },
+          { label:'Antigen Presentation', weight:2, color:'#c49a3a', anchor:'During response', detail:'Dendritic cells travel to lymph nodes, display antigens to T cells.' },
+          { label:'Adaptive Activation', weight:5, color:'#2a8a72', anchor:'Over days', detail:'T and B cells specific to this antigen multiply and specialise. Antibody timing varies.' },
+          { label:'Adaptive Peak', weight:5, color:'#1a6b5a', anchor:'Timing varies', detail:'Antibodies and cytotoxic T cells help control the pathogen. Clearance and recovery are not guaranteed on a fixed day.' },
+          { label:'Memory Formation', weight:4, color:'#3b4d8a', anchor:'During + after', detail:'Some activated T/B cells become memory cells. Persistence and protection vary by pathogen and person.' },
         ]}
         overlays={[
           { name:'Fever', color:'#c24e4e', description:'Peaks early; clears with infection' },
-          { name:'Antibodies', color:'#1a6b5a', description:'Detectable ~Day 7' },
-          { name:'Memory cells', color:'#6d3f6b', description:'Persist for years' },
+          { name:'Antibodies', color:'#1a6b5a', description:'Timing varies' },
+          { name:'Memory cells', color:'#6d3f6b', description:'Can persist for years' },
         ]}
       />
     </div>

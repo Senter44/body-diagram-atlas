@@ -24,7 +24,7 @@ const feedbackSegments = [
   { id:'pit', label:'2. Pituitary responds', description:'Releases TSH (thyroid-stimulating hormone) into the bloodstream.', color:'#c49a3a' },
   { id:'target', label:'3. Target gland activated', description:'Thyroid produces T3 + T4 hormones.', color:'#3b4d8a' },
   { id:'effect', label:'4. Tissue effect', description:'T3/T4 boost cellular metabolism throughout the body.', color:'#1a6b5a' },
-  { id:'feedback', label:'5. Negative feedback', description:'High T3/T4 signals back: shut down hypothalamus + pituitary. Loop closes.', color:'#c24e4e' },
+  { id:'feedback', label:'5. Negative feedback', description:'T3/T4 inhibits upstream drive, reducing TRH and TSH release. The return arrow means regulation, not returning material.', color:'#c24e4e' },
 ];
 ---
 
@@ -46,7 +46,7 @@ const feedbackSegments = [
   <section id="journey">
     <div class="wrap">
       <SectionHeader chapter="01" tagline="How Hormones Work" title="From Brain to Body" highlight="Brain to Body"
-        body="The endocrine system runs on cascades. The brain instructs glands; glands instruct tissues; tissues report back. Here's a typical loop." />
+        body="Explore a pituitary-led cascade, such as the thyroid axis below. Other hormones respond to blood chemistry (insulin to glucose) or nerve signals." />
       {journeys.map(g => (
         <>
           {g.track && <h3 class="path-title">{g.track}</h3>}
@@ -123,22 +123,22 @@ const feedbackSegments = [
   <section id="loop">
     <div class="wrap">
       <SectionHeader chapter="04" tagline="The Master Pattern" title="Negative Feedback in Action" highlight="Feedback"
-        body="Almost every hormone runs on negative feedback. The body senses 'too much' and shuts off the upstream signal. Press Play to watch the cascade." />
+        body="In the thyroid axis, rising T3/T4 reduces upstream TRH and TSH release. Negative feedback adjusts the drive rather than switching the glands off." />
       <SyncedDiagram mode="regions"
         title="Example: thyroid axis (HPT)"
-        caption="Hypothalamus → Pituitary → Thyroid → Tissues → back to Hypothalamus. The same pattern governs cortisol, sex hormones, growth, and more."
+        caption="Thyroid-axis example: hormones travel downstream in blood; T3/T4 inhibits hypothalamus and pituitary. Cortisol has a similar feedback pattern."
         segments={feedbackSegments}
         cycleMs={5000}
         traceLabel="THE HORMONE CASCADE AND FEEDBACK"
         anatomyLabel="THE AXIS"
       >
-        <StepTrace slot="trace" note="negative feedback: back to hypothalamus + pituitary" feedback
+        <StepTrace slot="trace" note="inhibition: hypothalamus + pituitary" feedback
           steps={[
             { id:'hypo', color:'#6d3f6b', label:'Hypothalamus', sub:'TRH' },
             { id:'pit', color:'#c49a3a', label:'Pituitary', sub:'TSH' },
             { id:'target', color:'#3b4d8a', label:'Thyroid', sub:'T3 T4' },
             { id:'effect', color:'#1a6b5a', label:'Tissues', sub:'metabolism ↑' },
-            { id:'feedback', color:'#c24e4e', label:'Feedback', sub:'shut down' },
+            { id:'feedback', color:'#c24e4e', label:'Feedback', sub:'reduce drive' },
           ]}
         />
 
@@ -175,7 +175,7 @@ const feedbackSegments = [
           <!-- Feedback arrow up -->
           <g data-segment="feedback">
             <path d="M200,240 Q260,200 250,90 Q230,55 200,55" stroke="#c24e4e" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#arrd-fb)"/>
-            <text x="265" y="155" font-size="12" font-family="monospace" fill="var(--text)" transform="rotate(90 265 155)">feedback ↩</text>
+            <text x="265" y="155" font-size="12" font-family="monospace" fill="var(--text)" transform="rotate(90 265 155)">inhibition</text>
           </g>
 
           <defs>

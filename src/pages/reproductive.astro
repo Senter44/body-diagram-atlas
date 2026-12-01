@@ -21,9 +21,9 @@ if (!entry) throw new Error('Missing content: systems/reproductive');
 const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 
 const cycleSegments = [
-  { id:'c-menses', label:'Menstruation (days 1–5)', description:'With no pregnancy, progesterone falls and the thickened uterine lining sheds as the period. A new follicle begins to grow in the ovary.', duration:'Days 1–5', color:'#c24e4e' },
-  { id:'c-follicular', label:'Follicular phase (days 6–13)', description:'FSH matures a follicle; rising oestrogen rebuilds and thickens the uterine lining, preparing a nest.', duration:'Days 6–13', color:'#c49a3a' },
-  { id:'c-ovulation', label:'Ovulation (day ~14)', description:'A surge of LH bursts the follicle and releases the egg into the fallopian tube. The ~24-hour fertile window.', duration:'~Day 14', color:'#e07a25' },
+  { id:'c-menses', label:'Menstruation (days 1–5)', description:'With no pregnancy, progesterone falls and the thickened uterine lining sheds as the period. This overlaps the early ovarian follicular phase, which starts on day 1.', duration:'Days 1–5', color:'#c24e4e' },
+  { id:'c-follicular', label:'Late follicular (days 6–13)', description:'FSH matures a follicle; rising oestrogen rebuilds and thickens the uterine lining, preparing a nest.', duration:'Days 6–13', color:'#c49a3a' },
+  { id:'c-ovulation', label:'Ovulation (day ~14)', description:'Sustained high oestrogen drives an LH surge that bursts the follicle and releases the egg into the fallopian tube. The egg lives about 24 hours; sperm survival extends the fertile window to days before ovulation.', duration:'~Day 14', color:'#e07a25' },
   { id:'c-luteal', label:'Luteal phase (days 15–28)', description:'The emptied follicle becomes the corpus luteum, pumping out progesterone to maintain the lining in case of pregnancy.', duration:'Days 15–28', color:'#1a6b5a' },
 ];
 ---
@@ -134,7 +134,7 @@ const cycleSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="02" tagline="Two Paths" title="The Female + Male Reproductive Paths" highlight="Paths"
-        body="The egg's monthly journey and the sperm's ~74-day journey — each system runs in parallel." />
+        body="Explore female reproductive organs and the sperm pathway. Testicular sperm production takes about 74 days; epididymal maturation follows." />
       {journeys.map(g => (
         <>
           {g.track && <h3 class="path-title" set:html={g.track}></h3>}
@@ -168,14 +168,14 @@ const cycleSegments = [
         body="The menstrual cycle is two coordinated cycles: a follicle ripening and bursting in the ovary, and the uterine lining thickening then shedding. Hover a phase — or press Play — to see both change together."
       />
       <SyncedDiagram mode="states" stateTrace
-        title="One menstrual cycle (~28 days)"
-        caption="Watch the follicle grow → ovulate → become the corpus luteum on the left, while the uterine lining builds then sheds on the right."
+        title="Example: 28-day ovulatory cycle"
+        caption="An illustrative ovulatory cycle: the follicle grows → ovulates → becomes the corpus luteum as the uterine lining changes. Actual timing varies."
         segments={cycleSegments}
         cycleMs={6000}
         traceLabel="OVARY — FOLLICLE STAGE"
         anatomyLabel="UTERUS — LINING THICKNESS"
         playLabel="Play cycle"
-        hint="Hover a phase (menstruation → follicular → ovulation → luteal) or press Play cycle. The ovary and the uterine lining both respond at each stage."
+        hint="Hover a phase (early follicular → late follicular → ovulation → luteal) or press Play cycle. The ovary and the uterine lining both respond at each stage."
       >
         <!-- Trace: ovary with follicle stages -->
         <DiagramViewport slot="trace" width={400} height={220}><svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
@@ -249,14 +249,14 @@ const cycleSegments = [
       <SectionHeader chapter="04" tagline="A 28-Day Symphony" title="The Menstrual Cycle — Hormones" highlight="Hormones"
         body="The same cycle, viewed through its four hormones. The chart above shows the anatomy; this shows the chemistry driving it." />
       <Timeline
-        title="The 28-day cycle (typical)"
-        caption="Hormones rise and fall in coordinated waves. Ovulation around day 14 — but normal cycles range 21–35 days."
+        title="A 28-day cycle (example)"
+        caption="Hormones rise and fall in coordinated waves. Day 14 illustrates ovulation here; timing varies. Bands are schematic, not exact durations."
         startLabel="Day 1 (period)"
         totalLabel="Day 28"
         phases={[
-          { label:'Menstrual phase', weight:5, color:'#c24e4e', anchor:'Days 1–5', detail:'Endometrium sheds — bleeding. Oestrogen low.' },
-          { label:'Follicular phase', weight:9, color:'#c49a3a', anchor:'Days 6–13', detail:'FSH stimulates follicle growth. Oestrogen rises, rebuilding endometrium.' },
-          { label:'Ovulation', weight:2, color:'#e07a25', anchor:'~Day 14', detail:'LH surge releases egg from dominant follicle. ~24h window of fertility.' },
+          { label:'Menstrual phase', weight:5, color:'#c24e4e', anchor:'Days 1–5', detail:'Endometrium sheds during the early follicular phase. Oestrogen is low.' },
+          { label:'Late follicular', weight:9, color:'#c49a3a', anchor:'Days 6–13', detail:'FSH stimulates follicle growth. Oestrogen rises, rebuilding endometrium.' },
+          { label:'Ovulation', weight:2, color:'#e07a25', anchor:'~Day 14', detail:'LH surge releases egg from dominant follicle. Egg viable ~24 h; sperm can survive for days beforehand.' },
           { label:'Luteal phase', weight:12, color:'#1a6b5a', anchor:'Days 15–28', detail:'Corpus luteum makes progesterone. Endometrium prepares for implantation. If no pregnancy, hormones drop → next cycle.' },
         ]}
         overlays={[
@@ -273,17 +273,17 @@ const cycleSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="05" tagline="The Conductor" title="The HPG Axis" highlight="HPG Axis"
-        body="Hypothalamus → Pituitary → Gonads — the same control loop as other endocrine axes. Self-regulating via negative feedback." />
+        body="Hypothalamus → Pituitary → Gonads usually uses negative feedback. Before ovulation, sustained high oestrogen switches to positive feedback, driving the LH surge." />
       <CycleDiagram
         title="Hormonal control of reproduction"
-        caption="In both sexes, the hypothalamus releases GnRH, the pituitary responds with FSH + LH, and the gonads release sex hormones — which feed back to dampen the upstream signal."
+        caption="GnRH drives FSH + LH, then gonadal hormones. Feedback usually reduces upstream drive; sustained high oestrogen before ovulation instead stimulates the LH surge."
         centerLabel="HPG axis"
         steps={[
           { label:'Hypothalamus', description:'Releases GnRH (gonadotropin-releasing hormone)', color:'#6d3f6b' },
           { label:'Pituitary', description:'GnRH triggers FSH + LH release', color:'#c49a3a' },
           { label:'Gonads', description:'Ovaries → oestrogen/progesterone. Testes → testosterone', color:'#d9605f' },
           { label:'Tissues', description:'Hormones drive gametogenesis + secondary sex characteristics', color:'#1a6b5a' },
-          { label:'Feedback', description:'High sex-hormone levels signal upstream to shut down', color:'#c24e4e' },
+          { label:'Feedback', description:'Usually reduces drive; preovulatory oestrogen boosts LH', color:'#c24e4e' },
         ]}
       />
     </div>
@@ -293,7 +293,7 @@ const cycleSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="06" tagline="The Sperm Factory" title="Spermatogenesis" highlight="Spermatogenesis"
-        body="Sperm production from stem cell to mature gamete takes ~74 days. ~100 million per day." />
+        body="Sperm production in the testes takes about 74 days; further maturation follows. ~100 million per day." />
       <ComparisonGrid
         attributes={[
           { key:'chr', label:'Chromosomes' },
@@ -305,7 +305,7 @@ const cycleSegments = [
           { name:'Spermatocyte I', emoji:'🟪', color:'#6d3f6b', values:{ chr:'46 (2n)', time:'~22 days', process:'Enters meiosis I' }},
           { name:'Spermatocyte II', emoji:'🟫', color:'#c8681a', values:{ chr:'23 (n)', time:'Hours', process:'Meiosis II' }},
           { name:'Spermatid', emoji:'🟧', color:'#e07a25', values:{ chr:'23 (n)', time:'~24 days', process:'Reshape — grow tail, lose cytoplasm' }},
-          { name:'Sperm', emoji:'🌊', color:'#c49a3a', values:{ chr:'23 (n)', time:'+~14 days in epididymis', process:'Mature, motile, ready' }},
+          { name:'Sperm', emoji:'🌊', color:'#c49a3a', values:{ chr:'23 (n)', time:'Variable epididymal transit', process:'Further maturation + storage' }},
         ]}
       />
     </div>

@@ -29,7 +29,7 @@
       "maxWidth": "300px",
       "credit": "US National Cancer Institute (SEER) · public domain · hover/tap a dot",
       "hotspots": [
-        { "x": "50%", "y": "10%", "label": "Pituitary", "desc": "Master gland — directs the others" },
+        { "x": "50%", "y": "10%", "label": "Pituitary", "desc": "Master gland — directs many glands" },
         { "x": "50%", "y": "22%", "label": "Thyroid", "desc": "Sets metabolic rate (T3, T4)" },
         { "x": "45%", "y": "48%", "label": "Adrenals", "desc": "Cortisol + adrenaline" },
         { "x": "53%", "y": "53%", "label": "Pancreas", "desc": "Insulin + glucagon" },
@@ -69,7 +69,7 @@
           "num": "03",
           "emoji": "🎯",
           "title": "Target Gland Receives",
-          "body": "Pituitary hormones travel through the blood to specific target glands (thyroid, adrenals, gonads), which then make their own hormones.",
+          "body": "Some pituitary hormones stimulate other glands: TSH stimulates the thyroid, ACTH the adrenal cortex, and FSH/LH the gonads. This route illustrates that kind of cascade.",
           "tags": ["Blood transport", "Specific receptors"],
           "info": [
             { "label": "Travel time", "value": "<1 minute" }
@@ -81,7 +81,7 @@
           "emoji": "⚗️",
           "title": "Hormone Released to Tissues",
           "body": "The target gland releases its hormone (thyroxine, cortisol, oestrogen, testosterone) into the bloodstream, where it reaches every cell with the right receptor.",
-          "tags": ["Lipid/peptide messengers", "Cell-specific"],
+          "tags": ["Steroid / peptide / amine", "Cell-specific"],
           "info": [
             { "label": "Concentration", "value": "part-per-trillion" }
           ]
@@ -91,7 +91,7 @@
           "num": "05",
           "emoji": "🔁",
           "title": "Negative Feedback",
-          "body": "High hormone levels signal back to hypothalamus + pituitary to stop releasing more. This <strong>negative feedback loop</strong> keeps everything in balance.",
+          "body": "In this type of axis, rising hormone levels reduce upstream hormone synthesis and release by the hypothalamus + pituitary. This <strong>negative feedback loop</strong> helps keep levels balanced.",
           "tags": ["Self-regulating", "Homeostasis"],
           "info": [
             { "label": "Stability", "value": "Tightly held" }
@@ -117,7 +117,7 @@
       "icon": "🌰",
       "name": "Pituitary",
       "latin": "glandula pituitaria",
-      "description": "The master gland. Two lobes (anterior + posterior) releasing 8 hormones that direct most other endocrine glands.",
+      "description": "The master gland. Two lobes (anterior + posterior) release 8 hormones; some direct other endocrine glands, while others act on tissues directly.",
       "stats": [
         { "label": "Weight", "value": "~500 mg" },
         { "label": "Hormones", "value": "8" }

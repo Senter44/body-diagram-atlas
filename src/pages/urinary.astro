@@ -22,8 +22,8 @@ const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 const filtrationSegments = [
   { id:'arrive', label:'1. Blood arrives at glomerulus', description:'Renal artery → afferent arteriole → glomerular capillaries. High pressure.', color:'#c24e4e' },
   { id:'filter', label:'2. Filtration into Bowman\'s capsule', description:'Water + small solutes (urea, glucose, salts) cross. Cells + proteins stay.', color:'#c8681a' },
-  { id:'reabsorb', label:'3. Reabsorption in tubules', description:'Glucose, amino acids, most water + Na⁺ pulled back into blood. ~99% of filtrate reclaimed.', color:'#1a6b5a' },
-  { id:'secrete', label:'4. Secretion', description:'Additional waste (K⁺, H⁺, some drugs) actively dumped from blood INTO the tubule.', color:'#3b4d8a' },
+  { id:'reabsorb', label:'3. Reabsorption in tubules', description:'Tubule → blood: useful solutes and water return. Across the nephron, ~99% of filtrate is reclaimed; secretion also occurs.', color:'#1a6b5a' },
+  { id:'secrete', label:'4. Secretion', description:'Blood → tubule: K⁺, H⁺ and some drugs are secreted at sites that also reabsorb substances.', color:'#3b4d8a' },
   { id:'concentrate', label:'5. Concentration in collecting duct', description:'ADH controls water reabsorption — concentrated urine when dehydrated.', color:'#6d3f6b' },
 ];
 ---
@@ -45,8 +45,8 @@ const filtrationSegments = [
 
   <section id="journey">
     <div class="wrap">
-      <SectionHeader chapter="01" tagline="From Blood to Urine" title="A Drop's Journey Through the Kidney" highlight="Drop's Journey"
-        body="A single drop of blood entering the kidney is filtered, reabsorbed, secreted, and concentrated — emerging minutes later as a few drops of urine." />
+      <SectionHeader chapter="01" tagline="From Blood to Urine" title="Filtrate's Journey Through the Kidney" highlight="Filtrate's Journey"
+        body="Blood stays in vessels while water and small solutes filter into the nephron. This filtrate is then modified to form urine." />
       {journeys.map(g => (
         <>
           {g.track && <h3 class="path-title">{g.track}</h3>}
@@ -79,12 +79,12 @@ const filtrationSegments = [
         body="A kidney has three layers — outer cortex, inner medulla (with pyramids), and central pelvis where urine collects before draining to the ureter." />
       <CrossSection
         title="Anatomy of a kidney"
-        caption="Each kidney filters ~90 L of blood per day. Nephrons span cortex + medulla."
+        caption="Both kidneys together form ~180 L of filtrate per day. Nephrons span cortex + medulla."
         callouts={[
           { side:'left', x:151, y:29, label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
           { side:'left', x:66, y:175, label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
           { side:'left', x:124, y:100, label:'Medullary pyramids', description:'Cone-shaped inner structures; tips drain into calyces', color:'#e07a25' },
-          { side:'right', x:237, y:140, label:'Renal artery', description:'Brings blood in (~25% of cardiac output)', color:'#c24e4e' },
+          { side:'right', x:237, y:140, label:'Renal artery', description:'Brings blood in (20–25% goes to both kidneys)', color:'#c24e4e' },
           { side:'right', x:180, y:175, label:'Renal pelvis', description:'Funnel that collects urine before the ureter', color:'#c49a3a' },
           { side:'right', x:226, y:280, label:'Ureter', description:'Carries urine downward to the bladder', color:'#a45614' },
         ]}
@@ -121,7 +121,7 @@ const filtrationSegments = [
         caption="The filtrate's journey: glomerulus → Bowman's capsule → PCT → Loop of Henle → DCT → collecting duct → urine."
         callouts={[
           { side:'left', x:55, y:55, label:'Glomerulus', description:'Capillary tuft — coarse filter under pressure', color:'#c24e4e' },
-          { side:'left', x:128, y:110, label:'PCT (proximal)', description:'65% reabsorption — glucose, amino acids, water', color:'#c8681a' },
+          { side:'left', x:128, y:110, label:'PCT (proximal)', description:'~65% of filtered water; glucose + amino acids recovered', color:'#c8681a' },
           { side:'left', x:108, y:225, markerX:65, markerY:220, label:'Descending limb', description:'Water exits — concentrates the filtrate', color:'#1a6b5a' },
           { side:'right', x:60, y:25, markerX:105, markerY:30, label:'Bowman\'s capsule', description:'Catches the filtrate as it leaks out', color:'#c49a3a' },
           { side:'right', x:148, y:225, markerX:165, markerY:255, label:'Ascending limb', description:'Na⁺ pumps out, water stays — dilutes filtrate', color:'#2a8a72' },
@@ -138,13 +138,13 @@ const filtrationSegments = [
   <section>
     <div class="wrap">
       <SectionHeader chapter="05" tagline="Three Processes" title="Filtration · Reabsorption · Secretion" highlight="Three Processes"
-        body="The kidney does three jobs in sequence. Watch each step light up on the nephron as it happens." />
+        body="Filtration starts the process; reabsorption and secretion overlap along the tubules. Explore five teaching stops on the nephron." />
       <SyncedDiagram mode="regions"
-        title="What happens at each nephron stage"
-        caption="180 L of plasma enters as filtrate. ~178.5 L is reabsorbed. 1.5 L exits as urine — concentrated waste."
+        title="Five views of urine formation"
+        caption="Both kidneys form roughly 180 L of filtrate per day. Most returns to blood; around 1–2 L leaves as urine."
         segments={filtrationSegments}
         cycleMs={5500}
-        traceLabel="STAGES OF URINE FORMATION"
+        traceLabel="PROCESSES OF URINE FORMATION"
         anatomyLabel="NEPHRON LOCATIONS"
       >
         <StepTrace slot="trace"
