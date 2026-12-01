@@ -1,0 +1,91 @@
+---
+const id = 'skeletal-route';
+---
+<svg class="skeletal-route" viewBox="0 0 400 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby={`${id}-title ${id}-desc`}>
+  <title id={`${id}-title`}>A selectable skeleton: axial and appendicular divisions</title>
+  <desc id={`${id}-desc`}>Front view. Solid outlines identify the axial skull, vertebral column, ribs and sternum. Hatched, dashed outlines identify the appendicular shoulder girdles, upper limbs, hip bones and lower limbs. The sacrum and coccyx remain axial between the hip bones. Numbers select five regions in a tour, not a flow. Small bones and ribs are schematic, not a counting diagram.</desc>
+  <defs>
+    <pattern id={`${id}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-2 2L2-2M0 7L7 0M5 9L9 5" stroke="#6879a0" stroke-width="1" /></pattern>
+  </defs>
+  <!-- Regions are anatomy, not an inferred route. All remain visible without selection. -->
+  <g class="axial" data-division="axial">
+    <g data-region="cranium">
+      <path d="M244 104Q231 90 233 70Q234 40 268 40Q302 40 303 70Q305 91 292 104L290 122Q268 138 246 122Z" />
+      <ellipse cx="252" cy="87" rx="8" ry="7" /><ellipse cx="284" cy="87" rx="8" ry="7" />
+      <path d="M266 94L262 104H273ZM246 113Q268 127 290 113M252 116V123M260 119V126M268 120V128M276 119V126M284 116V123" fill="none" />
+    </g>
+    <g data-region="vertebral-column">
+      {[140,156,172,188,204,220,236,252,268,284,300,316,332,348,364,380,396,412].map(y=><rect x="262" y={y} width="13" height="11" rx="3" />)}
+      <path data-bone="sacrum" d="M253 425H284L270 464Z" /><path data-bone="coccyx" d="M270 466Q278 475 270 484" fill="none" />
+    </g>
+    <g data-region="thoracic-cage">
+      <rect x="266" y="201" width="6" height="87" rx="3" />
+      {[205,221,237,253,269,285].map((y,i)=><path d={`M263 ${y}Q${211-i*2} ${y-15} ${214-i*2} ${y+10}Q231 ${y+30} 265 ${y+12}M275 ${y}Q${327+i*2} ${y-15} ${324+i*2} ${y+10}Q307 ${y+30} 273 ${y+12}`} fill="none" />)}
+      <path d="M260 307Q230 313 226 322M278 307Q307 313 311 322" fill="none" />
+    </g>
+  </g>
+  <g class="appendicular" data-division="appendicular" fill={`url(#${id}-hatch)`}>
+    <g data-region="pectoral-girdle">
+      <path d="M266 179Q237 163 214 178L216 186Q240 174 265 185ZM273 179Q300 163 325 178L323 186Q300 174 274 185Z" />
+      <path d="M214 183L237 190L218 226L207 204ZM325 183L302 190L322 226L332 204Z" />
+    </g>
+    <g data-region="upper-limbs">
+      <path d="M205 190Q217 188 216 201L202 294Q198 308 189 299L195 287L203 207Q195 202 205 190ZM332 190Q320 188 321 201L335 294Q339 308 348 299L342 287L334 207Q342 202 332 190Z" />
+      <path d="M190 311L183 381L188 383L198 312ZM202 312L195 385L200 386L208 313ZM347 311L354 381L349 383L339 312ZM335 312L342 385L337 386L329 313Z" />
+      <path d="M183 390L201 392L205 415L180 414ZM354 390L336 392L332 415L357 414Z" />
+      {[181,187,193,199].map(x=><path d={`M${x} 416L${x-2} 440M${537-x} 416L${539-x} 440`} fill="none" />)}
+      <path d="M181 400L172 416M356 400L365 416" fill="none" />
+    </g>
+    <g data-region="hip-bones">
+      <path d="M251 418Q216 400 214 435Q212 465 239 478L252 454L244 444ZM286 418Q321 400 323 435Q325 465 298 478L285 454L293 444Z" />
+      <path d="M239 465Q238 497 264 487L267 474L252 459ZM298 465Q299 497 273 487L270 474L285 459Z" />
+    </g>
+    <g data-region="lower-limbs">
+      <path data-bone="femur" d="M243 476Q258 468 259 482L247 499L250 652Q260 665 249 669Q240 677 233 666L239 653L235 505Q223 493 231 484Z" />
+      <path d="M294 476Q279 468 278 482L290 499L287 652Q277 665 288 669Q297 677 304 666L298 653L302 505Q314 493 306 484Z" />
+      <ellipse cx="243" cy="677" rx="9" ry="10" /><ellipse cx="294" cy="677" rx="9" ry="10" />
+      <path d="M239 691L233 827L242 829L249 692ZM227 693L221 827L225 827L233 692ZM298 691L304 827L295 829L288 692ZM310 693L316 827L312 827L304 692Z" />
+      <path d="M222 835L241 836L245 851L218 866L205 861ZM315 835L296 836L292 851L319 866L332 861Z" />
+      <path d="M209 853L226 858M215 847L233 853M328 853L311 858M322 847L304 853" fill="none" />
+    </g>
+  </g>
+  <!-- Label leaders end outside text boxes; no arrows or halo-dependent placement. -->
+  <g class="leaders">
+    <path data-label-for="cranium" d="M139 79H228" />
+    <path data-label-for="pectoral-girdle" d="M160 153L213 177" />
+    <path data-label-for="vertebral-column" d="M145 211H258" />
+    <path data-label-for="thoracic-cage" d="M166 278H207" />
+    <path data-label-for="upper-limbs" d="M140 345H188" />
+    <path data-label-for="hands" d="M161 397H179" />
+    <path data-label-for="hip-bones" d="M152 453H211" />
+    <path data-label-for="sacrum" d="M195 509L263 450" />
+    <path data-label-for="lower-limbs" d="M148 570H233" />
+    <path data-label-for="femur" d="M93 626H236" />
+    <path data-label-for="lower-leg" d="M162 745H220" />
+    <path data-label-for="feet" d="M155 857H200" />
+  </g>
+  <g class="labels">
+    <text x="12" y="25" font-weight="700">Front view · whole skeleton</text>
+    <text x="76" y="86">Skull</text>
+    <text x="12" y="135">Shoulder girdle</text><text x="12" y="162">(pectoral)</text>
+    <text x="76" y="218">Spine</text>
+    <text x="76" y="285">Ribcage</text>
+    <text x="12" y="342">Upper limbs</text><text x="12" y="369">Arms + hands</text>
+    <text x="12" y="405">27 / hand</text>
+    <text x="76" y="460">Pelvis</text>
+    <text x="12" y="514">Sacrum + coccyx</text><text x="12" y="541">Axial, between hips</text>
+    <text x="76" y="577">Limbs</text>
+    <text x="12" y="632">Femur</text>
+    <text x="12" y="716">Lower limbs</text><text x="12" y="746">Tibia + fibula</text>
+    <text x="12" y="836">Feet</text><text x="12" y="864">26 / foot</text>
+  </g>
+</svg>
+<style>
+  .axial { fill:#e5dbcc; stroke:#6e5c4c; stroke-width:2; }
+  .appendicular { stroke:#3b4d8a; stroke-width:2; stroke-dasharray:5 3; }
+  .skeletal-route [data-region] { opacity:1; }
+  .skeletal-route [data-region].is-active { stroke-width:4; }
+  .skeletal-route [data-region]:not(.is-active) { opacity:.72; }
+  .leaders { fill:none; stroke:#706a62; stroke-width:1.3; }
+  .labels { fill:var(--text); font:20px var(--sans); }
+</style>

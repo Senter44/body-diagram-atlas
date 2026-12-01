@@ -1,0 +1,29 @@
+<figure class="melanin-diagram">
+  <figcaption>Melanocytes make melanin; keratinocytes receive it as caps that shield nuclear DNA from UV.</figcaption>
+  <svg viewBox="0 0 360 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UV stimulates melanocytes in the basal layer to transfer melanin to keratinocytes above">
+    <g stroke="#a47e1e" stroke-width="2"><path d="M230 35L247 90M260 35L277 90M290 35L307 90" /></g>
+    <rect x="210" y="100" width="140" height="38" fill="#dfd2ba" />
+    <rect x="210" y="138" width="140" height="110" fill="#b7a686" />
+    <rect x="210" y="248" width="140" height="40" fill="#789c5c" />
+    <g stroke="#654735" stroke-width="3" fill="none"><path d="M240 264L225 235M240 264L262 228M240 264L245 215" /></g>
+    <circle cx="240" cy="264" r="12" fill="#654735" />
+    {[285,325].map(x=><g><ellipse cx={x} cy="183" rx="19" ry="23" fill="#efe0cf" stroke="#725849" /><circle cx={x} cy="190" r="6" fill="#96744b" /><path d={`M${x-10} 179Q${x} 161 ${x+10} 179Z`} fill="#654735" /></g>)}
+    <g stroke="#654735" stroke-width="2" stroke-dasharray="4 3" fill="none"><path d="M253 251L282 212M262 254L323 212" /></g>
+    <g stroke="#706a62" fill="none"><path d="M147 117H205M185 207H205M151 270H205M178 324L229 276M183 385H325V210" /></g>
+    <g class="labels">
+      <text x="12" y="56">1. UV-A / UV-B</text>
+      <text x="12" y="108">Stratum</text><text x="12" y="140">corneum</text>
+      <text x="12" y="190">Spinosum +</text><text x="12" y="222">granulosum</text>
+      <text x="12" y="263">Stratum</text><text x="12" y="295">basale</text>
+      <text x="12" y="335">2. Melanocyte</text><text x="12" y="367">Makes melanin</text>
+      <text x="12" y="410">3. Keratinocytes</text><text x="12" y="442">Melanin caps over nuclei</text>
+      <text x="12" y="498">Tanning: DNA shielded</text><text x="12" y="530">from further UV damage</text>
+    </g>
+  </svg>
+</figure>
+<style>
+  .melanin-diagram { padding:1.2rem; background:var(--cream2); border:1px solid var(--border); border-radius:20px; }
+  figcaption { font-size:1rem; line-height:1.6; margin-bottom:1rem; }
+  svg { display:block; width:100%; max-width:500px; margin:auto; }
+  .labels { font:21px var(--sans); fill:var(--text); }
+</style>

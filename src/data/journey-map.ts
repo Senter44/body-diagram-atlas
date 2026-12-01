@@ -21,6 +21,9 @@ export interface JourneyStation {
   action: string;
   mechanism: string;
   labels: string[];
+  /** Spatial tours can distinguish depth layers from structures within them. */
+  kind?: 'layer' | 'structure';
+  links?: { href: string; label: string }[];
   references?: { label: string; url?: string; note?: string }[];
   /** Marker coordinates are percentages of the artwork viewBox. */
   x: number;

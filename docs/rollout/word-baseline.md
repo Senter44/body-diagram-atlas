@@ -117,3 +117,22 @@ All six circulatory and five respiratory source paragraphs remain verbatim in na
 Dedicated suites agree with the comparison counts. Evidence: tests/ui-audit/out/{circulatory-batch,respiratory-batch}/report.json, batch4-compare-final/summary.json and batch4-compare-repeat/summary.json (ignored local artifacts). See [Batch 4 verification](batch4-verification.md) for the final comparison, audit results and the retained respiratory reference-plate scrolling exception. Counts describe the fixed visible state, not removal of disclosed content.
 
 The final comparison covers all 24 cases. Both intended pages reproduce their counts and large visual differences on repeat. The other 20 full-page captures are pixel-identical with unchanged counts/heights. The isolated reproductive offscreen crop discrepancy persists in raw comparison output, but its visible-viewport capture, DOM and computed styles match exactly; the report records this separately from the retained respiratory reference-plate scrolling exception.
+
+## Batch 5 — skeletal and integumentary, 2026-12-01
+
+Baseline: **58b1f78** (full HEAD `58b1f78deaf1ed0613ff98c7c348d8e3e1cbe756`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
+
+The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, settled fonts/images/reveals and decorative loops pinned to t=0. Initial stations are skeletal **head** and integumentary **barrier**. Retained fracture/thermoregulation figures use the same original initial-state rules on both builds. No forced content expansion is counted.
+
+| Page | Width | Baseline 58b1f78 | Batch 5 | Visible words saved |
+|---|---:|---:|---:|---:|
+| Skeletal | 1440 px | 1,710 | **1,422** | **288 (16.84%)** |
+| Skeletal | 390 px | 1,708 | **1,420** | **288 (16.86%)** |
+| Integumentary | 1440 px | 1,695 | **1,431** | **264 (15.58%)** |
+| Integumentary | 390 px | 1,728 | **1,432** | **296 (17.13%)** |
+
+All five full JSON paragraphs per page remain verbatim in native Read more disclosures, including without JavaScript. Stats, tags, all eight facts per page and citations remain unchanged. Page-local unique details have destinations in the ledgers; thermoregulation retains all hot/cold mechanisms and qualifications. Counts describe the fixed visible state, not removal of disclosed content. No sourced number was replaced by words to reduce the count.
+
+The final dedicated suites agree with the comparison counts. Evidence: `tests/ui-audit/out/{skeletal-batch,integumentary-batch}/report.json`, `batch5-compare/summary.json` and `batch5-compare-repeat/summary.json`. The first skeletal desktop capture preceded the final consolidation of the remodelling caption and was superseded by a fresh capture; its earlier 1,428 count is not the delivered result.
+
+The full comparison covers all 24 route/width pairs. Only these two pages have substantive differences. All 20 other full-page captures keep identical words/heights and differ by at most two pixels with maximum channel delta 1; their diagram crops have no significant differences. No large offscreen-crop anomaly recurred. Both intended pages' large differences are captured again separately. See [Batch 5 verification](batch5-verification.md) for final results and source concerns.
