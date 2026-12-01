@@ -9,6 +9,8 @@ corrections, and adding citations. Pattern proven on digestive + nervous; repeat
 
 ## Status
 
+- 2026-12-02 - Round 4: resolved R3-new-01-R3-new-04; build and 12 suites pass (3,530 checks), 24 UI views have 0 issues. [Changes, sources and comparison details](docs/rollout/content-fixes.md#round-4-round-3-new-issues-2026-12-02). Whole-system statuses unchanged.
+
 - 2026-12-01 — Round 3: resolved the 52 approved rollout IDs (27 imprecise, 25 incorrect); build and 12 suites pass (3,528 checks), 24 route/width audits have 0 issues. Sources, visual checks and 4 new unfixed issues: [content-fixes.md](docs/rollout/content-fixes.md#round-3-rollout-issues-2026-12-01). Remaining whole-system audit statuses are unchanged.
 
 - [x] **Digestive (01)** — full audit · 3 corrections · citations rendering

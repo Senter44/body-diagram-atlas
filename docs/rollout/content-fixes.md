@@ -295,14 +295,14 @@ Only expected text in `tests/ui-audit/batch7-contracts.mjs` changes. Assertions,
 
 ## Round 3: new issues found
 
-Recorded 2026-12-01; **not fixed** because they are outside the 52 approved claims.
+Recorded 2026-12-01; initially **not fixed** because they were outside the 52 approved claims. All 4 were separately approved and resolved on 2026-12-02; see the linked Round 4 rows.
 
 | ID | Location / claim | Evidence and remaining question |
 |---|---|---|
-| R3-new-01 | `lymphatic-immune.json`, Bone Marrow description: “Where all immune cells are born.” | Embryonically seeded tissue-resident macrophages can persist independently of adult marrow production. The L10 neutrophil-rate fix does not authorize rewriting this separate origin claim. [Nature review 2023](https://www.nature.com/articles/s41586-023-06002-x), [human tissue-resident immune-cell review](https://doi.org/10.1146/annurev-immunol-093019-112809). |
-| R3-new-02 | `integumentary.json`, Sheds/year description: dead skin makes up a “major share” of household dust | Measuring shed skin does not establish its mass fraction in mixed household dust. The [Paslin & Krug collection paper](https://onlinelibrary.wiley.com/doi/10.1111/j.1365-4632.2006.02431.x) supports a collection estimate, not this household-composition claim. A representative dust-composition source is still needed; the sentence is retained. |
-| R3-new-03 | `reproductive.astro`, implant duration: “3-year contraceptive implant” | Product and jurisdiction need identification: the [FDA’s 2026 Nexplanon label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021529s028lbl.pdf) now permits up to 5 years. The approved repro-R7 issue names effectiveness rates; duration has not been silently changed. |
-| R3-new-04 | `reproductive.astro`, other contraception rows: pooled tubal/vasectomy 99.5%, withdrawal 78%, fertility awareness 76% | These separate rates were not named in repro-R7. [WHO 2025 Table 1.1](https://www.ncbi.nlm.nih.gov/books/NBK619467/table/ch1.tab1/) distinguishes sterilisation methods, estimates US withdrawal failure at 20%, and separates fertility-awareness methods. They need their own dated product/method review; retained unchanged. The new chart source note explicitly identifies only the four corrected method groups. |
+| R3-new-01 **[Resolved 2026-12-02](#round4-r3-new-01)** | `lymphatic-immune.json`, Bone Marrow description: “Where all immune cells are born.” | Embryonically seeded tissue-resident macrophages can persist independently of adult marrow production. The L10 neutrophil-rate fix does not authorize rewriting this separate origin claim. [Nature review 2023](https://www.nature.com/articles/s41586-023-06002-x), [human tissue-resident immune-cell review](https://doi.org/10.1146/annurev-immunol-093019-112809). |
+| R3-new-02 **[Resolved 2026-12-02](#round4-r3-new-02)** | `integumentary.json`, Sheds/year description: dead skin makes up a “major share” of household dust | Measuring shed skin does not establish its mass fraction in mixed household dust. The [Paslin & Krug collection paper](https://onlinelibrary.wiley.com/doi/10.1111/j.1365-4632.2006.02431.x) supports a collection estimate, not this household-composition claim. A representative dust-composition source is still needed; the sentence is retained. |
+| R3-new-03 **[Resolved 2026-12-02](#round4-r3-new-03)** | `reproductive.astro`, implant duration: “3-year contraceptive implant” | Product and jurisdiction need identification: the [FDA’s 2026 Nexplanon label](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021529s028lbl.pdf) now permits up to 5 years. The approved repro-R7 issue names effectiveness rates; duration has not been silently changed. |
+| R3-new-04 **[Resolved 2026-12-02](#round4-r3-new-04)** | `reproductive.astro`, other contraception rows: pooled tubal/vasectomy 99.5%, withdrawal 78%, fertility awareness 76% | These separate rates were not named in repro-R7. [WHO 2025 Table 1.1](https://www.ncbi.nlm.nih.gov/books/NBK619467/table/ch1.tab1/) distinguishes sterilisation methods, estimates US withdrawal failure at 20%, and separates fertility-awareness methods. They need their own dated product/method review; retained unchanged. The new chart source note explicitly identifies only the four corrected method groups. |
 
 ## Round 3: validation (2026-12-01)
 
@@ -352,3 +352,67 @@ Round 3 added caveats that raised visible words by ~478 across the site. Claude 
 - `tests/ui-audit/batch7-contracts.mjs`: the expected condition phrases and hub-fact texts were updated to the trimmed wording (same checks, nothing removed).
 
 The full corrected sentences remain under "Why?" / "Read more".
+
+## Round 4: Round-3 new issues (2026-12-02)
+
+Scope: only R3-new-01 through R3-new-04, on `fix/round3-new-issues`, base `master`/HEAD `6db0a2f`. **4 resolved: 2 Incorrect, 1 Imprecise, 1 Unresolvable.** Short wording and existing supported numbers are retained, following "Numbers restored by Claude" and "Round 3 trim by Claude". No layout, styling, component, schema or dependency changes.
+
+| ID | Page | Old wording (exact source) | Verdict | New wording (exact source) | Every file:line changed | Sources used | Reason |
+|---|---|---|---|---|---|---|---|
+| <a id="round4-r3-new-01"></a>R3-new-01 | lymphatic-immune | 1. <code>Where all immune cells are born.</code> | **Incorrect** | 1. <code>Produces many immune cells.</code> | `src/content/systems/lymphatic-immune.json:138` | [Gray & Farber, Tissue-Resident Immune Cells in Humans (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11194112/)<br>[Developmental programming of tissue-resident macrophages (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11578957/)<br>[NLM MeSH: Leukopoiesis](https://www.ncbi.nlm.nih.gov/mesh/68019891) | Adult marrow generates many immune cells, but some resident macrophages originate before birth and self-renew locally. Mouse lineage tracing and human tissue/transplant observations support removing the absolute; no extra caveat is needed in the card. |
+| <a id="round4-r3-new-02"></a>R3-new-02 | integumentary | 1. <code>Dead skin cells make up a major share of household dust.</code> | **Unresolvable** | 1. <code>Dead skin cells contribute to household dust.</code> | `src/content/systems/integumentary.json:172` | [NIH/NIEHS: What is in Dust?](https://www.niehs.nih.gov/health/kids/topics/pollution/air/dust)<br>[Ten questions concerning indoor dust (2026 review)](https://doi.org/10.1016/j.buildenv.2025.113988) | Skin flakes are a dust constituent; a general household mass fraction cannot be established from skin-shedding measurements. NIH supports the narrower wording. The review describes heterogeneous dust and challenges the major-contributor claim; its publisher blocked full reading, so indexed review text was used only as corroboration. Retain ~0.5 kg/year, ~1.5 g/day and the existing measured-amount qualifier; do not replace the unsupported share with another percentage. |
+| <a id="round4-r3-new-03"></a>R3-new-03 | reproductive | 1. <code>3-year contraceptive implant — most effective reversible</code> | **Imprecise** | 1. <code>Lasts 3–5 years depending on product/label</code> | `src/pages/reproductive.astro:206` | [FDA Nexplanon label, revised May 2026, pp. 1 and 3](https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021529s028lbl.pdf)<br>[WHO: Progestogen-only implants](https://postpartumfp.srhr.org/methods/progestogen-only-implants/) | The unqualified 3-year description does not cover current products/labels. WHO gives a product-dependent 3-5-year span; the FDA label directly confirms up to 5 years for Nexplanon. Product-neutral wording avoids treating one label as universal. The 99.9% effectiveness value is unchanged. |
+| <a id="round4-r3-new-04"></a>R3-new-04 | reproductive | 1. <code>{ label:'Sterilisation (tubal/vas)', value:99.5, display:'99.5%', where:'Permanent', color:'#3b4d8a' },</code><br>2. <code>{ label:'Withdrawal', value:78, display:'78%', where:'Not recommended as primary method', color:'#a89880' },</code><br>3. <code>{ label:'Fertility awareness', value:76, display:'76%', where:'Requires consistent tracking', color:'#d9605f' },</code><br>4. <code>Higher = fewer unintended pregnancies per 100 users / year. Implant, IUD, pill/patch/ring and condom: CDC (2024) / WHO (2025), checked Dec 2026. IUD bar shows the lower end; rates vary by product and population.</code> | **Incorrect** | 1. <code>{ label:'Tubal surgery', value:99.5, display:'99.5%', where:'Permanent', color:'#3b4d8a' },<br>          { label:'Vasectomy', value:99.85, display:'99.85%', where:'Permanent', color:'#3b4d8a' },</code><br>2. <code>{ label:'Withdrawal', value:80, display:'80%', where:'Withdrawal before ejaculation', color:'#a89880' },</code><br>3. <code>{ label:'Fertility awareness', value:77, display:'77–98%', where:'Varies by method: Billings 77%; Sensiplan 98%', color:'#d9605f' },</code><br>4. <code>US first-year typical use: WHO (2025), Table 1.1; IUD range: CDC (2024). Range bars show lower ends.</code> | `src/pages/reproductive.astro:208`<br>`src/pages/reproductive.astro:209`<br>`src/pages/reproductive.astro:212`<br>`src/pages/reproductive.astro:213`<br>`src/pages/reproductive.astro:215` | [WHO Selected practice recommendations, 4th ed. (2025), Table 1.1](https://www.ncbi.nlm.nih.gov/books/NBK619457/table/ch1.tab1/)<br>[CDC methods (6 Aug 2024)](https://www.cdc.gov/contraception/about/)<br>[Sundaram et al. (2017), NSFG failure estimates](https://pmc.ncbi.nlm.nih.gov/articles/PMC5363251/)<br>[Peragallo Urrutia et al. (2018), FAB systematic review](https://pubmed.ncbi.nlm.nih.gov/30095777/) | Use only the WHO 2025 USA typical-use column for changed rates: effectiveness = 100 minus first-year pregnancy percentage. Separate tubal surgery (0.5% failure) from vasectomy (0.15%); withdrawal is 20%. FAB methods span 2-23% failure in this table; label its Billings/Sensiplan endpoints, rather than pool them at 76%. Numeric bar values are 99.5, 99.85, 80 and 77; the range bar explicitly shows its lower end. Replace the withdrawal advice with a neutral mechanism description. Existing IUD values remain unchanged and retain explicit CDC attribution. |
+
+### Round 4 source verification
+
+- WHO source: *Selected practice recommendations for contraceptive use*, 4th edition (3 November 2025), Table 1.1. The original Round 3 link points to the matching table in *Medical eligibility criteria*, 6th edition, rather than the Family Planning Handbook. NCBI direct reads returned a browser challenge and WHO PDF access returned 403. The indexed NCBI table, column headings and footnotes were readable and were checked against CDC and the studies below. No blocked page was treated as a full read.
+- All changed chart rates come from that one WHO table. CDC independently publishes the same sterilisation rates and 2-23% FAB failure range, but cites the same 2023 *Contraceptive Technology* source as WHO; this is agreement, not independent replication. Sundaram reports 19.9% withdrawal failure in the underlying 2006-2010 NSFG data. The independent 2018 FAB systematic review reports substantial method/study variation, including 1.8% for Sensiplan and 10.5-33.6% for Billings; the chart uses WHO estimates, not universal bounds across all studies.
+- FDA label and WHO implant page were read directly. The Nature macrophage review redirected to an inaccessible identity page; accessible PMC reviews, including the human review, supplied the marrow evidence. NIH supplied the dust-constituent evidence; no dust percentage was invented.
+- Changed JSON records have no existing `source`/`sourceUrl` fields; no fields were added. Their citations are recorded above. The chart source note now covers the changed rates and explicitly preserves the CDC source for its unchanged IUD product range.
+
+### Round 4 occurrence and test scope
+
+Searched all of `src/` for the old phrases, immune-cell origin variants, dust wording, implant duration and the affected chart rows. The three source files above contain every occurrence of the four claims; no independent quiz, hub or component repeat required an edit. Old claim wording is absent from `src/`. No test expected string matched the changed text; no tracked test file changed.
+
+## Round 4: new issues found
+
+Recorded 2026-12-02; **not fixed** because this is outside the four approved claims.
+
+| ID | Location / claim | Evidence and remaining question |
+|---|---|---|
+| R4-new-01 | `src/pages/reproductive.astro:202`: "perfect use" is "the theoretical max" | WHO Table 1.1 defines perfect use as consistent and correct use, with observed/estimated pregnancy rates. It is not a theoretical maximum. Review this separate introductory definition in a future content pass. [WHO 2025 introduction, section 1.7](https://www.ncbi.nlm.nih.gov/books/NBK619457/?report=printable) |
+
+### Round 4 validation (2026-12-02)
+
+| Check | Final result |
+|---|---|
+| Build | `npm run build` passes; 12 pages built and journey/SVG validation passed. |
+| General UI audit | **0 issues**, all 12 routes at 1440 and 390 px (**24 route/width pairs**), using `run.mjs --base http://127.0.0.1:4323`. |
+| Interaction suites | **12/12 pass, 3,530 checks** with `ATLAS_EDGE_RESTRICTED=1`, against port 4323. Final counts are below. |
+| Visual review | Reviewed all **6** changed chart/description screenshots at both widths. No clipping or label/value overlap. All **16** rendered bars match the declared percentages within 0.02 percentage points (pixel rounding); IUD and FAB range bars show their lower ends. Visible words across the three pages decreased by **20 at each width**. |
+| Baseline comparison | Master `6db0a2f` on port 4325 versus current build on port 4323: **24 route/width pairs, 132 image comparisons**. Repeated all three changed routes at both widths (**6 pairs, 34 comparisons**), including every large difference. Only the three approved routes have meaningful differences; raw pixel-noise details are below. |
+| Scope and encoding | Only the three authorized content files and these two audit documents changed. Both JSON files parse as UTF-8 without BOM, retaining formatting. Old target claims have no remaining source occurrence. Unrelated `78%` air-composition and `76%` hotspot-coordinate matches are unchanged. No test strings changed; no assertions or thresholds changed. |
+| Working tree | `git diff --check` passes. Still on `fix/round3-new-issues` at `6db0a2f`; no commit, push, layout/style change, schema edit or dependency installation. |
+
+| Suite | Passed checks |
+|---|---:|
+| digestive-pilot | 88 |
+| urinary-batch | 106 |
+| nervous-batch | 173 |
+| muscular-batch | 154 |
+| endocrine-batch | 141 |
+| circulatory-batch | 152 |
+| respiratory-batch | 147 |
+| skeletal-batch | 172 |
+| integumentary-batch | 200 |
+| lymphatic-immune-batch | 522 |
+| reproductive-batch | 399 |
+| batch7-tips-hub | 1,276 |
+| **Total** | **3,530** |
+
+The main comparison contains **104 pixel-identical images, 8 images with content/reflow differences, 19 images with only 1-2 header pixels differing by one colour-channel level, and 1 melanin-diagram crop with 118 pixels differing by at most 6 levels**. The latter 20 images have zero significant pixels under the comparator's unchanged metric. The melanin figure has identical HTML and dimensions; its small edge differences repeat after the preceding text reflow. The raw report is not described as wholly pixel-identical. All nine other routes have identical HTML after normalizing only the six-character random IDs generated by `HotspotImage`, `QuizDeck` and `SyncedDiagram`. Initial interactive states match for all 24 pairs. The repeat reproduces the large diffs within 2 pixels: the added sterilisation row shifts later content, while shorter skin text reduces page height. No unrelated content or design change was identified.
+
+Initial concurrent runs failed digestive keyboard selection, urinary playback activation and a respiratory layout assertion; each passed unchanged when rerun separately. The first comparison lost its Edge DevTools connection; `--resume` completed the remaining pairs, and the subsequent six-pair repeat passed. These initial failures remain in the logs and are not counted as final passing runs.
+
+Evidence: `tests/ui-audit/out/round4-work/build.log`, `test-summary.json`, `comparison-summary.json`, `scope-report.json` and per-suite logs (the three `*-retry.log` files supersede their first runs); `round4-audit/report.json`; `round4-visual/report.json` and its six PNGs; `round4-compare/summary.json`; `round4-compare-repeat/summary.json`. All paths are under the ignored audit output directory.
