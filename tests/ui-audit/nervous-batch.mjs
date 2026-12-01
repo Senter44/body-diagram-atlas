@@ -101,7 +101,7 @@ try {
       originalCorrections:source.journeys[0].steps[0].body.includes('other senses take different paths') && r.textContent.includes('without this initial thalamic relay') && r.textContent.includes('Timing depends on the stimulus and pathway'),
       explicitBranchOrder:c.playback.mode==='play-once' && c.playback.branches.every(b=>JSON.stringify(b.order)===JSON.stringify(${JSON.stringify(paths)}[b.id])),
       timingProvenance:[...r.querySelectorAll('.jm-stats > div')].filter(e=>/\\bms\\b/.test(e.textContent)).every(e=>!!e.closest('.jm-panel').querySelector('.jm-reference')),
-      unresolvedTimingExplicit:r.querySelector('[data-station-panel="stimulus"] .jm-reference').textContent.includes('Source review pending'),
+      unresolvedTimingExplicit:r.querySelector('[data-station-panel="stimulus"] .jm-reference').textContent.includes('Sensory transduction · OpenStax'),
       reactionQualification:document.querySelector('#journey .df-tile:last-child').textContent.includes('Reflex timing varies with the stimulus and pathway.'),
     };
   })()`);

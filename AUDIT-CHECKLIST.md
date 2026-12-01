@@ -131,3 +131,6 @@ grep -c "NEW VALUE" dist/<id>/index.html   # expect > 0
 ## 2026-12-01 — Step 0 known-problem corrections
 
 The owner authorized content edits limited to the 39 recorded rollout/pilot problems. All 39 were rechecked against authoritative sources: 38 received scoped wording corrections; S3 retained an accepted rib-classification convention. Exact old/new wording, verdicts, changed file:line references, sources, out-of-scope discoveries and build/UI evidence are in [docs/rollout/content-fixes.md](docs/rollout/content-fixes.md). Earlier audit entries and rollout inventories remain historical records.
+
+
+- **2026-12-01 follow-up:** Rechecked and corrected only U6–U11 and N4–N7 (4 imprecise, 4 incorrect, 2 unsupported measurements replaced cautiously); proportional urinary chart is opt-in. Exact sources, ledger resolutions, N8–N10 deferred issues and validation are in [content-fixes.md](docs/rollout/content-fixes.md#u6). Full-system audit status is unchanged.

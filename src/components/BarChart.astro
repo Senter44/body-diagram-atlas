@@ -5,7 +5,7 @@
 
 export interface Bar {
   label: string;
-  /** Numeric value 0–100 (will be clamped); used as bar width % */
+  /** Width percentage by default; raw value when scaleToMax is enabled. */
   value: number;
   /** Display string for the value (e.g., "85%" or "1.2 L") */
   display?: string;
@@ -19,9 +19,12 @@ export interface Props {
   caption?: string;
   bars: Bar[];
   scaleNote?: string;
+  /** Opt in to a linear, zero-based scale whose maximum comes from the data. */
+  scaleToMax?: boolean;
 }
 
-const { title, caption, bars, scaleNote } = Astro.props;
+const { title, caption, bars, scaleNote, scaleToMax = false } = Astro.props;
+const maximum = Math.max(0, ...bars.map(b => b.value)) || 1;
 ---
 
 <figure class="bar-chart reveal">
@@ -29,7 +32,7 @@ const { title, caption, bars, scaleNote } = Astro.props;
   {caption && <p class="bc-caption">{caption}</p>}
   <div class="bc-bars">
     {bars.map(b => {
-      const w = Math.max(0, Math.min(100, b.value));
+      const w = Math.max(0, Math.min(100, scaleToMax ? b.value / maximum * 100 : b.value));
       const color = b.color || 'var(--accent)';
       return (
         <div class="bc-row">

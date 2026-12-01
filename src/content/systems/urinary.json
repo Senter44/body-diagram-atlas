@@ -59,7 +59,7 @@
           "tags": ["Pressure-driven", "~180 L/day, both kidneys"],
           "info": [
             { "label": "GFR (both kidneys)", "value": "~125 mL/min" },
-            { "label": "Pore size", "value": "~3 nm" }
+            { "label": "Filter", "value": "Layered barrier" }
           ]
         },
         {
@@ -71,7 +71,7 @@
           "tags": ["Solute transport", "Glucose reabsorbed", "Water follows by osmosis"],
           "info": [
             { "label": "Water reabsorbed", "value": "~65%" },
-            { "label": "Glucose", "value": "100% (normally)" }
+            { "label": "Glucose", "value": "Nearly all (normally)" }
           ]
         },
         {
@@ -79,10 +79,10 @@
           "num": "04",
           "emoji": "🔁",
           "title": "Loop of Henle — Concentrate",
-          "body": "A counter-current system that builds a salt gradient in the medulla. Water exits in the descending limb; sodium pumps out in the ascending. Lets the body produce concentrated urine when dehydrated.",
+          "body": "A counter-current system builds a salt gradient in the medulla. Water leaves the descending limb. Salt leaves the thin ascending limb passively and the thick limb by active transport; water stays inside. This helps concentrate urine when needed.",
           "tags": ["Counter-current", "Concentration gradient"],
           "info": [
-            { "label": "Length", "value": "~10–14 mm" },
+            { "label": "Loop length", "value": "Short or long" },
             { "label": "Concentration", "value": "up to 4× plasma" }
           ]
         },
@@ -130,7 +130,7 @@
       "icon": "🔬",
       "name": "Nephron",
       "latin": "nephron",
-      "description": "The functional unit of the kidney. ~1 million per kidney. Includes glomerulus, Bowman's capsule, tubules, collecting duct.",
+      "description": "The functional unit of the kidney. ~1 million per kidney. Here, a nephron includes the glomerulus, Bowman's capsule and tubules; it drains into a shared collecting duct.",
       "stats": [
         { "label": "Length", "value": "~30 mm" },
         { "label": "Function", "value": "Filter + reabsorb + secrete" }
