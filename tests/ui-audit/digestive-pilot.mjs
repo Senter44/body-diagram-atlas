@@ -28,6 +28,7 @@ const selected = async id => {
   for (const field of ['selected', 'panels', 'regions', 'tabs']) assert.deepEqual(current[field], [id], `${field} agrees for ${id}`);
 };
 
+let browserError;
 try {
   // Keep the initially shuffled quiz card reproducible for the visible-word measure.
   await send('Page.addScriptToEvaluateOnNewDocument', { source:'Math.random = () => 0.5;' });
@@ -178,6 +179,34 @@ try {
       check(`${route}: Reset stops and restores first station`, await evaluate(`document.querySelector('${r} [aria-selected="true"]').dataset.segment===${JSON.stringify(order[0])} && document.querySelector('${r} [data-action="play"]').getAttribute('aria-pressed')==='false'`));
       continue;
     }
+    // ECG now uses a physiological timeline. Retain selection, hover preview,
+    // keyboard, playback, Reset and touch coverage for the replacement figure.
+    if (route === 'circulatory') {
+      const r='#cardiac-monitor';
+      await waitFor(`document.querySelector('${r}')?.dataset.ready==='true'`);
+      check('circulatory: exactly one cardiac monitor replaces SyncedDiagram',await evaluate(`document.querySelectorAll('${r}').length===1 && !document.querySelector('[data-synced-config]') && document.querySelectorAll('${r} .cm-card').length===6`));
+      await click(`${r} [data-phase-select="p"]`);
+      const hover=await browser.point(`${r} [data-phase-select="tp"]`);
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',...hover});
+      check('circulatory: hover previews TP heart and narration while preserving P selection',await evaluate(`document.querySelector('${r}').dataset.phase==='tp' && document.querySelector('${r} [data-heart]').dataset.phase==='tp' && document.querySelector('${r} [data-phase-title]').textContent==='TP interval' && document.querySelector('${r} [data-phase-select="p"]').getAttribute('aria-pressed')==='true'`));
+      await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:0,y:0});
+      check('circulatory: hover exit restores P heart and narration',await evaluate(`document.querySelector('${r}').dataset.phase==='p' && document.querySelector('${r} [data-heart]').dataset.phase==='p' && document.querySelector('${r} [data-phase-title]').textContent==='P wave'`));
+      await key('ArrowLeft','ArrowLeft',37);
+      check('circulatory: keyboard focuses unselected TP without selecting it',await evaluate(`document.activeElement.dataset.phaseSelect==='tp' && document.querySelector('${r}').dataset.phase==='p' && document.activeElement.getAttribute('aria-pressed')==='false'`));
+      await key(' ','Space',32);
+      check('circulatory: keyboard activation selects TP filling',await evaluate(`document.querySelector('${r}').dataset.phase==='tp' && document.querySelector('${r}').dataset.av==='open' && document.querySelector('${r}').dataset.semilunar==='closed'`));
+      await click(`${r} [data-action="reset"]`);await click(`${r} [data-action="play"]`);
+      await waitFor(`document.querySelector('${r}').dataset.phase==='st'`,4000);
+      check('circulatory: Play advances ECG and ventricular ejection together',await evaluate(`document.querySelector('${r} [data-heart]').dataset.phase==='st' && document.querySelector('${r}').dataset.av==='closed' && document.querySelector('${r}').dataset.semilunar==='open'`));
+      await click(`${r} [data-action="reset"]`);
+      check('circulatory: Reset pauses at first phase with control focus',await evaluate(`document.querySelector('${r}').dataset.phase==='p' && document.querySelector('${r}').dataset.playing==='false' && document.activeElement.dataset.action==='reset'`));
+      await send('Emulation.setTouchEmulationEnabled',{enabled:true});
+      await tap(`${r} [data-phase-select="st"]`);
+      check('circulatory: touch selects matching heart state',await evaluate(`document.querySelector('${r}').dataset.phase==='st' && document.querySelector('${r} [data-heart]').dataset.phase==='st'`));
+      await send('Emulation.setTouchEmulationEnabled',{enabled:false});
+      result.syncedRoutes.push(route);
+      continue;
+    }
     const diagrams = await evaluate(`[...document.querySelectorAll('[data-synced-config]')].map(r=>({id:r.id,ready:r.dataset.stageReady,config:JSON.parse(r.dataset.syncedConfig)}))`);
     assert.ok(diagrams.length > 0, `${route} has a SyncedDiagram`);
     for (const diagram of diagrams) {
@@ -244,4 +273,5 @@ try {
   mkdirSync(new URL('./out/', import.meta.url), { recursive:true });
   writeFileSync(new URL('./out/digestive-pilot.json', import.meta.url), JSON.stringify(result, null, 2));
   console.log(JSON.stringify({ passed: result.checks.length, visibleWords: result.visibleWords, syncedRoutes: result.syncedRoutes.length }));
-} finally { browser.close(); }
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

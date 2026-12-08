@@ -1,8 +1,6 @@
 // Small dependency-free Edge/CDP harness shared by interaction checks.
-import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { launchBrowser, closeBrowser } from './browser-process.mjs';
 
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function openBrowser(base) {
@@ -12,22 +10,14 @@ export async function openBrowser(base) {
   }
   const executable = [process.env.EDGE_PATH, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', 'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'].find(p => p && existsSync(p));
   if (!executable) throw new Error('Microsoft Edge not found');
-  const port = 9800 + Math.floor(Math.random() * 500);
-  const edge = spawn(executable, ['--headless=new', '--disable-gpu',
+  const edge = await launchBrowser(executable, ['--headless=new', '--disable-gpu',
     ...(restricted ? ['--in-process-gpu', '--no-sandbox'] : []),
-    '--hide-scrollbars', `--remote-debugging-port=${port}`,
-    `--user-data-dir=${join(tmpdir(), 'atlas-interactions-' + port)}`, 'about:blank'],
-    { stdio: 'ignore', windowsHide: true });
+    '--hide-scrollbars'], { prefix: 'atlas-interactions-' });
   let ws;
   try {
-    let target;
-    for (let i = 0; i < 80 && !target; i++) {
-      try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'); }
-      catch { /* Edge may still be opening its debugging port. */ }
-      if (!target) await sleep(200);
-    }
-    if (!target) throw new Error('Edge DevTools did not start');
+    const target = await edge.pageTarget();
     ws = new WebSocket(target.webSocketDebuggerUrl);
+    edge.attachSocket(ws);
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('Edge connection timed out')), 15000);
       ws.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once:true });
@@ -100,6 +90,6 @@ export async function openBrowser(base) {
       return Buffer.from(result.data,'base64');
     };
     await send('Page.enable'); await send('Runtime.enable');
-    return {send,evaluate,goto,resize,motion,key,click,screenshot,errors,close(){ws.close();edge.kill();}};
-  } catch (error) { ws?.close(); edge.kill(); throw error; }
+    return {send,evaluate,goto,resize,motion,key,click,screenshot,errors,close: originalError => closeBrowser(edge, originalError)};
+  } catch (error) { await closeBrowser(edge, error); throw error; }
 }

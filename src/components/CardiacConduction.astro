@@ -1,0 +1,27 @@
+<div class="cm-conduction">
+  <h4>Electrical pathway</h4>
+  <svg viewBox="0 0 360 245" role="img" aria-labelledby="cm-conduction-title" xmlns="http://www.w3.org/2000/svg">
+    <title id="cm-conduction-title">Conduction detail: SA node, AV delay, His bundle, right and left bundle branches, Purkinje fibres</title>
+    <g fill="none" stroke="#ffd175" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5">
+      <path d="M30 35Q110 0 250 35M30 35Q30 90 120 90"/>
+      <path d="M120 97V133M120 133L94 182M120 133L220 182"/>
+      <path d="M94 182L40 212M94 182L90 212M94 182L128 212M220 182L188 212M220 182L230 212M220 182L272 212"/>
+    </g>
+    <circle cx="30" cy="35" r="5" fill="#ffd175"/><circle cx="120" cy="90" r="5" fill="#ffd175"/>
+    <circle data-node="sa" cx="30" cy="35" r="11" fill="#ffd175" opacity="0"/>
+    <circle data-node="av" cx="120" cy="90" r="11" fill="#ffd175" opacity="0"/>
+    <text x="50" y="48">SA node</text><text x="140" y="96">AV node</text>
+    <text x="140" y="127">His bundle</text>
+    <text x="0" y="155">Right bundle<tspan x="0" dy="20">branch</tspan></text>
+    <text x="245" y="155">Left bundle<tspan x="245" dy="20">branch</tspan></text>
+    <text x="100" y="237">Purkinje fibres</text>
+  </svg>
+  <p>Amber = depolarisation · lavender = repolarisation</p>
+</div>
+<style>
+  .cm-conduction { padding-top:1.5rem; border-top:1px solid #3c5053; }
+  h4 { color:#ffe0a0; font:500 16px var(--sans); margin:0 0 .5rem; }
+  svg { display:block; width:100%; max-width:390px; margin:auto; }
+  text { fill:#f1e9e0; font:18px var(--sans); }
+  p { font-size:14px; color:#bfcfce; line-height:1.6; margin:.75rem 0 0; }
+</style>

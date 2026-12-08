@@ -4,6 +4,7 @@ import { stripTypeScriptTypes } from 'node:module';
 import { openBrowser } from './browser-session.mjs';
 const browser=await openBrowser(process.argv[2]??'http://127.0.0.1:4323');
 const script=['stage-controller','journey-map'].map(name=>stripTypeScriptTypes(readFileSync(new URL(`../../src/scripts/${name}.ts`,import.meta.url),'utf8')).replace(/^import .*?;\s*$/gm,'').replace(/export function /g,'function ')).join('\n');
+let browserError;
 try {
   await browser.navigate('/digestive/');
   await browser.evaluate(`(()=>{${script}
@@ -20,4 +21,5 @@ try {
   assert.equal(await browser.evaluate(`document.querySelector('[data-track-select="male"]').getAttribute('aria-pressed')`),'true','Arrow keys switch independent tracks');
   assert.equal(await browser.evaluate(`document.querySelector('.journey-map [data-action="play"]').getAttribute('aria-label')`),'Play male','Play names the active track');
   console.log('3 independent-track fixture checks passed');
-} finally {browser.close();}
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

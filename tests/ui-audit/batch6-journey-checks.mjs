@@ -48,6 +48,7 @@ export async function runBatch({system,groups,figures=[],extraAnchors=[],staticC
     const clip=await evaluate(`(()=>{const b=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:b.left,y:b.top+scrollY,width:b.width,height:b.height,scale:1};})()`);
     const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});writeFileSync(new URL(name,out),Buffer.from(data,'base64'));result.screenshots.push(name);
   };
+  let browserError;
   try {
     await installInitialState(browser);
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
@@ -114,5 +115,6 @@ export async function runBatch({system,groups,figures=[],extraAnchors=[],staticC
     for(const id of ids){await click(marker(id));check(`No JS link: ${id}`,await evaluate(`location.hash==='#${system}-journey-panel-${id}'`));await click(`${root} [data-station-panel="${id}"] summary`);check(`No JS paragraph: ${id}`,await evaluate(`document.querySelector('${root} [data-station-panel="${id}"] details').open`));}
     check('No JS: headings visible and no overflow',await evaluate(`[...document.querySelectorAll('.sec-title')].every(e=>getComputedStyle(e).opacity==='1')&&document.documentElement.scrollWidth===390`));
     assert.deepEqual(browser.errors,[]);writeFileSync(new URL('report.json',out),JSON.stringify(result,null,2));console.log(JSON.stringify({system,passed:result.checks.length,stationAudits:result.stationAudits.length,visibleWords:result.visibleWords}));
-  }finally{browser.close();}
+  } catch (error) { browserError = error; throw error; }
+  finally { await browser.close(browserError); }
 }

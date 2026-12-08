@@ -36,6 +36,7 @@ async function screenshot(selector,name) {
   const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
   writeFileSync(new URL(name,out),Buffer.from(data,'base64'));report.screenshots.push(name);
 }
+let browserError;
 try {
   await installInitialState(browser);
   for(const width of [1440,390]) {
@@ -167,4 +168,5 @@ try {
   assert.deepEqual(browser.errors,[],'No browser exceptions');
   writeFileSync(new URL('report.json',out),JSON.stringify(report,null,2));
   console.log(JSON.stringify({passed:report.checks.length,words:report.words,screenshots:report.screenshots.length}));
-} finally {browser.close();}
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

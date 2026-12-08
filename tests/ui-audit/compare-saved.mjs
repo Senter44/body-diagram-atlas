@@ -15,6 +15,7 @@ const browser = await openBrowser(after.new);
 const source = readFileSync(new URL('./pixel-diff.js', import.meta.url), 'utf8');
 const report = [];
 const png = (name, data) => writeFileSync(join(out, name), Buffer.from(data, 'base64'));
+let browserError;
 try {
   for (const page of after.pages.filter(page => routes.includes(page.route))) {
     const previous = before.pages.find(item => item.route === page.route && item.width === page.width);
@@ -45,4 +46,5 @@ try {
     writeFileSync(join(out,'summary.json'),JSON.stringify(report,null,2));
     console.log(`${name}: ${comparisons.reduce((sum,c)=>sum+c.changedPixels,0)} changed pixels across ${files.length} saved screenshots`);
   }
-} finally {browser.close();}
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }
