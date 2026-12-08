@@ -1,37 +1,24 @@
 // Dependency-free CDP support for local pilot interaction checks; the UI audit is unchanged.
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { launchBrowser, closeBrowser } from './browser-process.mjs';
 
 export const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-export async function openBrowser(base) {
+export async function openBrowser(base, { hideScrollbars = true } = {}) {
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname)) throw new Error('Local preview only');
   const executable = [process.env.EDGE_PATH, 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
     'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'].find(path => path && existsSync(path));
   if (!executable) throw new Error('Microsoft Edge not found');
-  const port = 9800 + Math.floor(Math.random() * 500);
-  const edge = spawn(executable, ['--headless=new', '--disable-gpu', '--hide-scrollbars',
-    ...(process.env.ATLAS_EDGE_RESTRICTED === '1' ? ['--in-process-gpu', '--no-sandbox'] : []),
-    `--remote-debugging-port=${port}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'atlas-pilot-'))}`, 'about:blank'],
-  { stdio: 'ignore', windowsHide: true });
+  const edge = await launchBrowser(executable, ['--headless=new', '--disable-gpu', ...(hideScrollbars ? ['--hide-scrollbars'] : []),
+    ...(process.env.ATLAS_EDGE_RESTRICTED === '1' ? ['--in-process-gpu', '--no-sandbox'] : [])]);
   let ws;
   const pending = new Map();
   const events = new Map();
   const errors = [];
-  const close = () => { ws?.close(); edge.kill(); };
+  const close = originalError => closeBrowser(edge, originalError);
   try {
-    let targets;
-    for (let attempt = 0; attempt < 60; attempt++) {
-      try {
-        targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
-        if (targets.some(target => target.type === 'page')) break;
-      } catch { /* Edge is starting. */ }
-      await delay(250);
-    }
-    const target = targets?.find(item => item.type === 'page');
-    if (!target) throw new Error('Edge DevTools did not start');
+    const target = await edge.pageTarget();
     ws = new WebSocket(target.webSocketDebuggerUrl);
+    edge.attachSocket(ws);
     await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error('DevTools connection timed out')), 10000);
       ws.addEventListener('open', () => { clearTimeout(timer); resolve(); }, { once: true });
@@ -74,12 +61,16 @@ export async function openBrowser(base) {
     const navigate = async route => {
       const destination = new URL(route, base);
       if (!['127.0.0.1', 'localhost', '[::1]'].includes(destination.hostname)) throw new Error('Local preview only');
+      let cancelLoad;
       const loaded = new Promise((resolve, reject) => {
         const timer = setTimeout(() => { events.delete('Page.loadEventFired'); reject(new Error('Page load timed out')); }, 20000);
+        cancelLoad = () => { clearTimeout(timer); events.delete('Page.loadEventFired'); };
         events.set('Page.loadEventFired', () => { clearTimeout(timer); events.delete('Page.loadEventFired'); resolve(); });
       });
-      await send('Page.navigate', { url: destination.href });
-      await loaded;
+      // A navigation command can fail before its load-event promise is awaited.
+      loaded.catch(() => {});
+      try { await send('Page.navigate', { url: destination.href }); await loaded; }
+      finally { cancelLoad(); }
       await evaluate('document.fonts.ready.then(() => true)');
     };
     const point = async selector => {
@@ -111,5 +102,5 @@ export async function openBrowser(base) {
     await send('Page.enable');
     await send('Runtime.enable');
     return { send, evaluate, waitFor, navigate, point, click, tap, key, close, errors };
-  } catch (error) { close(); throw error; }
+  } catch (error) { await closeBrowser(edge, error); throw error; }
 }

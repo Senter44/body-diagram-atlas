@@ -1,0 +1,11 @@
+---
+interface Props { name: string; kind: 'av' | 'semilunar'; x: number; y: number; }
+const { name, kind, x, y } = Astro.props;
+const opened = kind === 'av';
+---
+<g transform={`translate(${x} ${y})`} data-valve={name} data-kind={kind} data-state={opened?'open':'closed'}>
+  <title>{name} valve</title>
+  <circle cx="-14" r="2.5" fill="#fff0cf"/><circle cx="14" r="2.5" fill="#fff0cf"/>
+  <path data-leaf="left" d="M-14 0L0 2" fill="none" stroke="#fff0cf" stroke-width="3" stroke-linecap="round" style={`transform-origin:-14px 0;transform:rotate(${opened?65:0}deg)`}/>
+  <path data-leaf="right" d="M14 0L0 2" fill="none" stroke="#fff0cf" stroke-width="3" stroke-linecap="round" style={`transform-origin:14px 0;transform:rotate(${opened?-65:0}deg)`}/>
+</g>

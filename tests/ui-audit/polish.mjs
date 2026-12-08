@@ -13,6 +13,7 @@ const systems = ['digestive', 'nervous', 'circulatory', 'respiratory', 'skeletal
 const steps = new Set(['digestive', 'nervous', 'skeletal', 'muscular', 'endocrine', 'lymphatic-immune', 'urinary']);
 const browser = await openBrowser(base);
 const results = [];
+let browserError;
 try {
   await browser.motion('reduce');
   for (const width of [1440, 390]) {
@@ -117,6 +118,5 @@ try {
   assert.equal(browser.errors.length, 0);
   writeFileSync(join(out, 'checks.json'), JSON.stringify(results, null, 2));
   console.log('All targeted polish checks passed.');
-} finally {
-  browser.close();
-}
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

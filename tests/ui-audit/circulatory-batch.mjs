@@ -1,5 +1,5 @@
 import { runBatch } from './batch4-journey-checks.mjs';
-await runBatch({system:'circulatory',ids:['receive-right','pump-lungs','exchange-lungs','receive-left','pump-body','exchange-body'],closedCircuit:true,
+await runBatch({system:'circulatory',ids:['receive-right','pump-lungs','exchange-lungs','receive-left','pump-body','exchange-body'],closedCircuit:true,teachingFigure:'#cardiac-monitor',
   extraAnchors:['heart-cross-section','vessels'],figures:['#ecg','#heart-cross-section','#composition','#vessels'],staticChecks:()=>{
     const root=document.querySelector('#circulatory-journey'),svg=root.querySelector('.circulatory-route');
     const blood=id=>svg.querySelector('[data-blood="'+id+'"]');
@@ -24,7 +24,7 @@ await runBatch({system:'circulatory',ids:['receive-right','pump-lungs','exchange
       gasArrowsMeetBeds:gas.every(e=>e.dataset.gas.startsWith('lung') ? [point(e).y,point(e,true).y].includes(165) : [point(e).y,point(e,true).y].includes(840)),
       staticPathsVisible:[...svg.querySelectorAll('[data-blood],[data-gas]')].every(e=>getComputedStyle(e).opacity==='1' && !e.closest('[data-region]')),
       noElectricalPath:!svg.querySelector('[data-signal],[data-segment]') && !svg.textContent.match(/SA node|AV node|Purkinje|His/),
-      separateElectricalTeaching:document.querySelector('#ecg .sd-title').textContent==='The cardiac cycle, decoded' && !!document.querySelector('#ecg [data-segment="qrs"]'),
+      separateElectricalTeaching:document.querySelector('#ecg #cm-title').textContent==='The cardiac cycle, decoded' && document.querySelectorAll('#cardiac-monitor .cm-card').length===6 && !!document.querySelector('#ecg [data-phase-select="qrs"]') && document.querySelectorAll('#ecg [data-valve]').length===4 && !!document.querySelector('#ecg [data-signal-path="purkinje"]') && !document.querySelector('#ecg [data-synced-config]'),
       retainedFigures:document.querySelector('#heart-cross-section .xs-title').textContent==='The four-chamber heart' && !!document.querySelector('#composition .donut-chart') && document.querySelectorAll('#vessels .vessel-row').length===7,
       factsAtMechanisms:document.querySelectorAll('#journey .df-tile').length===2 && document.querySelectorAll('#ecg .df-tile').length===1 && document.querySelectorAll('#vessels .df-tile').length===3,
       approximationKept:document.querySelector('#journey').textContent.includes('A drop of blood completes the full loop in about 60 seconds at rest.'),

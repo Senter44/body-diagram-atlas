@@ -37,6 +37,7 @@ const fixture = async (mode, tracks = false) => {
     document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));
   })()`);
 };
+let browserError;
 try {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, mobile: true, deviceScaleFactor: 1 });
   await fixture('select-only');
@@ -106,4 +107,5 @@ try {
   mkdirSync('tests/ui-audit/out', { recursive: true });
   writeFileSync('tests/ui-audit/out/step0-prep.json', JSON.stringify({ checks }, null, 2));
   console.log(`${checks.length} shared-preparation checks passed`);
-} finally { browser.close(); }
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

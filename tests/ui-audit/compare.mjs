@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { openBrowser } from './browser-session.mjs';
+import { closeBrowsers } from './browser-process.mjs';
 import { routes as allRoutes, installInitialState, prepareCapture, diagramBoxes } from './capture-state.mjs';
 
 const arg = (key, fallback) => { const i = process.argv.indexOf('--' + key); return i < 0 ? fallback : process.argv[i + 1]; };
@@ -20,6 +21,7 @@ const report = process.argv.includes('--resume') && existsSync(reportFile) ? JSO
 if (report.old !== oldBase || report.new !== newBase) throw new Error('Cannot resume a comparison with different preview URLs');
 const savePng = (file, data) => writeFileSync(join(out, file), Buffer.from(data, 'base64'));
 
+let comparisonError;
 try {
   for (const width of widths) for (const route of routes) {
     if (report.pages.some(page => page.route === route && page.width === width)) continue;
@@ -77,10 +79,11 @@ try {
     console.log(`${name}: ${comparisons[0].status}, ${comparisons[0].changedPixels} changed pixels; words ${old.words} -> ${current.words}`);
     for (const browser of browsers) {
       if (browser.errors.length) throw new Error('Browser exceptions: ' + JSON.stringify(browser.errors));
-      browser.close();
+      await browser.close();
     }
     browsers.length = 0;
   }
   for (const browser of browsers) if (browser.errors.length) throw new Error('Browser exceptions: ' + JSON.stringify(browser.errors));
   console.log(`Saved ${report.pages.length} route/width pairs to ${out}`);
-} finally { browsers.forEach(browser => browser.close()); }
+} catch (error) { comparisonError = error; throw error; }
+finally { await closeBrowsers(browsers, comparisonError); }

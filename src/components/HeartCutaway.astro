@@ -1,0 +1,138 @@
+---
+import CardiacValve from './CardiacValve.astro';
+const ra = 'M58 242C78 221 129 227 151 254L163 300Q150 321 112 314C64 310 48 283 58 242Z';
+const la = 'M216 252C238 228 275 235 289 260Q303 295 277 313L223 312Q206 290 216 252Z';
+const rv = 'M76 365Q113 359 165 365L181 450Q147 466 118 443C87 418 70 393 76 365Z';
+const lv = 'M221 383Q251 375 274 383C296 412 275 463 227 489Q207 443 209 401Z';
+const pulmonaryTrunk = 'M145 420Q169 385 169 300Q169 270 210 245Q244 225 244 195V70';
+const pulmonaryRight = 'M244 70Q224 55 198 55H112';
+const pulmonaryLeft = 'M244 70Q270 55 300 55H335';
+const archCurve = 'C198 -30 290 -31 294 24V67';
+const arch = `M198 32${archCurve}`;
+const flows = [
+  {id:'svc',blood:'poor',gate:'',d:'M35 -17L35 223Q35 249 65 263'},
+  {id:'ivc',blood:'poor',gate:'',d:'M20 455L20 306Q20 277 65 263'},
+  {id:'veins-upper',blood:'rich',gate:'',d:'M305 235L303 235Q281 235 278 265'},
+  {id:'veins-lower',blood:'rich',gate:'',d:'M305 282Q285 282 278 265'},
+  {id:'tricuspid',blood:'poor',gate:'av',d:'M65 263Q65 303 140 322L145 420'},
+  {id:'mitral',blood:'rich',gate:'av',d:'M278 265Q280 300 251 322Q280 341 278 365L247 419'},
+  {id:'pulmonary',blood:'poor',gate:'semilunar',d:pulmonaryTrunk},
+  {id:'pulmonary-right',blood:'poor',gate:'semilunar',d:pulmonaryRight},
+  {id:'pulmonary-left',blood:'poor',gate:'semilunar',d:pulmonaryLeft},
+  {id:'aorta',blood:'rich',gate:'semilunar',d:`M247 419Q211 398 198 358L198 32${archCurve}`},
+];
+---
+<div class="cm-heart-wrap">
+  <p class="cm-view-label">FRONTAL CUTAWAY <span>anatomical right is on your left</span></p>
+  <svg data-heart data-phase="tp" class="cm-heart" viewBox="0 -80 420 650" role="img" aria-labelledby="cm-heart-title cm-heart-desc" xmlns="http://www.w3.org/2000/svg">
+    <title id="cm-heart-title">Four-chamber heart, valves, great vessels and electrical conduction</title>
+    <desc id="cm-heart-desc">Venae cavae enter the right atrium (RA), tricuspid leads to right ventricle (RV). The pulmonary trunk leaves the RV anteriorly, crosses in front of the aortic root toward the viewer's right, and divides beneath the aortic arch into right and left pulmonary arteries. Pulmonary veins enter left atrium (LA), mitral leads to left ventricle (LV), aortic valve leads to body. The septum separates the blood streams; the left ventricular wall is thicker. Amber dotted fibres carry the electrical signal.</desc>
+    <defs>
+      <linearGradient id="cm-wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c36c69"/><stop offset=".35" stop-color="#74353f"/><stop offset=".75" stop-color="#a44952"/><stop offset="1" stop-color="#482737"/></linearGradient>
+      <radialGradient id="cm-poor"><stop stop-color="#285e80"/><stop offset=".7" stop-color="#183c5a"/><stop offset="1" stop-color="#0b233a"/></radialGradient>
+      <radialGradient id="cm-rich"><stop stop-color="#8b3947"/><stop offset=".7" stop-color="#582b3c"/><stop offset="1" stop-color="#301f31"/></radialGradient>
+      <linearGradient id="cm-blue-vessel"><stop stop-color="#13374f"/><stop offset=".45" stop-color="#437b9b"/><stop offset="1" stop-color="#13334e"/></linearGradient>
+      <linearGradient id="cm-red-vessel"><stop stop-color="#612e40"/><stop offset=".45" stop-color="#be626b"/><stop offset="1" stop-color="#58283b"/></linearGradient>
+      <filter id="cm-soft-glow"><feGaussianBlur stdDeviation="5"/></filter>
+      <!-- Occlude moving blood at the same crossings as its parent vessels. -->
+      <mask id="cm-flow-mask-aorta" maskUnits="userSpaceOnUse" x="0" y="-80" width="360" height="650"><rect x="0" y="-80" width="360" height="650" fill="white"/><path d={pulmonaryTrunk} fill="none" stroke="black" stroke-width="28"/></mask>
+      <mask id="cm-flow-mask-pulmonary-right" maskUnits="userSpaceOnUse" x="0" y="-80" width="360" height="650"><rect x="0" y="-80" width="360" height="650" fill="white"/><path d="M198 32V100" stroke="black" stroke-width="28"/></mask>
+      <mask id="cm-flow-mask-pulmonary-left" maskUnits="userSpaceOnUse" x="0" y="-80" width="360" height="650"><rect x="0" y="-80" width="360" height="650" fill="white"/><path d={arch} fill="none" stroke="black" stroke-width="28"/></mask>
+      {['atria','his','branches','purkinje'].map(id=><clipPath id={`cm-signal-${id}`} clipPathUnits="objectBoundingBox">
+        <rect data-signal-mask={id} width="1" height="1" style={`transform-origin:0 ${id==='purkinje'?1:0}px`}/>
+      </clipPath>)}
+    </defs>
+    <!-- Right PA is posterior to the ascending aorta. The arch is painted last. -->
+    <g fill="none" stroke-linejoin="round">
+      <path d="M35 -17L35 223Q35 249 65 263M20 455L20 306Q20 277 65 263" stroke="#5c9bb8" stroke-width="27"/>
+      <path d="M35 -17L35 223Q35 249 65 263M20 455L20 306Q20 277 65 263" stroke="url(#cm-blue-vessel)" stroke-width="23"/>
+      <path d={pulmonaryRight} stroke="#74acc1" stroke-width="28"/>
+      <path data-vessel="right-pa" d={pulmonaryRight} stroke="url(#cm-blue-vessel)" stroke-width="23"/>
+      <path d="M198 258V32" stroke="#da8a8a" stroke-width="28"/>
+      <path data-vessel="ascending-aorta" d="M198 258V32" stroke="url(#cm-red-vessel)" stroke-width="23"/>
+      <path d={pulmonaryLeft} stroke="#74acc1" stroke-width="28"/>
+      <path data-vessel="left-pa" d={pulmonaryLeft} stroke="url(#cm-blue-vessel)" stroke-width="23"/>
+      <path d="M305 235H303Q281 235 278 265M305 282Q285 282 278 265" stroke="#d98790" stroke-width="20"/>
+      <path d="M305 235H303Q281 235 278 265M305 282Q285 282 278 265" stroke="url(#cm-red-vessel)" stroke-width="16"/>
+    </g>
+    <!-- Asymmetric muscular cut surface: thin RV wall, thick LV wall and septum. -->
+    <path data-heart-outline d="M177 244C136 201 60 201 42 251C5 357 80 476 215 533C289 507 326 413 312 321C308 260 280 226 246 228C215 226 192 233 177 244Z" fill="url(#cm-wall)" stroke="#db9091" stroke-width="2"/>
+    <path d="M35 223Q35 249 65 263M20 306Q20 277 65 263" fill="none" stroke="url(#cm-blue-vessel)" stroke-width="23"/>
+    <path d="M185 319Q187 408 215 509" fill="none" stroke="#e6a09b" stroke-width="15" opacity=".6"/>
+    <g data-chamber="ra" class="cm-atrial-cavity" style="transform-origin:112px 279px"><path d={ra} fill="url(#cm-poor)" stroke="#6492a5" stroke-width="2"/></g>
+    <g data-chamber="la" class="cm-atrial-cavity" style="transform-origin:253px 278px"><path d={la} fill="url(#cm-rich)" stroke="#d78e98" stroke-width="2"/></g>
+    <g data-chamber="rv" class="cm-ventricular-cavity" style="transform-origin:153px 339px"><path d={rv} fill="url(#cm-poor)" stroke="#6492a5" stroke-width="2"/></g>
+    <g data-chamber="lv" class="cm-ventricular-cavity" style="transform-origin:245px 340px"><path d={lv} fill="url(#cm-rich)" stroke="#d78e98" stroke-width="2"/></g>
+    <g fill="none" stroke="#f7aaa3" stroke-width="5" opacity="0" data-wall="atria"><path d={ra}/><path d={la}/></g>
+    <g fill="none" stroke="#f7aaa3" stroke-width="7" opacity="0" data-wall="ventricles"><path d={rv}/><path d={lv}/></g>
+    <!-- Open outflow tracts visibly connect ventricle cavities to their own vessels. -->
+    <path d="M140 305L145 385" fill="none" stroke="url(#cm-poor)" stroke-width="28"/>
+    <path d="M251 305V322Q280 341 278 365L247 419" fill="none" stroke="url(#cm-rich)" stroke-width="24"/>
+    <path data-vessel="aortic-root" d="M221 389Q198 377 198 358V210" fill="none" stroke="url(#cm-red-vessel)" stroke-width="20"/>
+    <path d={pulmonaryTrunk} fill="none" stroke="#74acc1" stroke-width="28"/>
+    <path data-vessel="pulmonary-trunk" d={pulmonaryTrunk} fill="none" stroke="url(#cm-blue-vessel)" stroke-width="23"/>
+    <g fill="none" stroke-linejoin="round">
+      <path d={`${arch}M220 -10L219 -40M245 -16V-46M269 -9L280 -34`} stroke="#da8a8a" stroke-width="28"/>
+      <path data-vessel="aortic-arch" d={`${arch}M220 -10L219 -40M245 -16V-46M269 -9L280 -34`} stroke="url(#cm-red-vessel)" stroke-width="23"/>
+    </g>
+    <!-- Electrical activity: dotted amber fibres, never a blood-flow path. -->
+    <g fill="none" stroke="#ffd175" stroke-linecap="round">
+      <path data-signal-path="atria" d="M75 240Q62 287 140 300M75 240Q152 210 236 239Q286 239 289 295M140 300L178 306" stroke-width="1.5" stroke-dasharray="2 5" opacity=".5"/>
+      <path data-signal-path="his" d="M178 312L185 351" stroke-width="2" opacity=".55"/>
+      <path data-signal-path="branches" d="M185 351L175 437Q157 460 134 438M185 351L206 453Q217 487 248 457" stroke-width="1.8" stroke-dasharray="2 4" opacity=".55"/>
+      <path data-signal-path="purkinje" d="M134 438Q100 443 84 382M134 438L103 413M248 457Q280 429 280 380M248 457L264 413" stroke-width="1.5" stroke-dasharray="2 4" opacity=".55"/>
+      <path data-signal-glow="atria" clip-path="url(#cm-signal-atria)" d="M75 240Q62 287 140 300M75 240Q152 210 236 239Q286 239 289 295M140 300L178 306" stroke-width="5" opacity="0"/>
+      <path data-signal-glow="his" clip-path="url(#cm-signal-his)" d="M178 312L185 351" stroke-width="5" opacity="0"/>
+      <path data-signal-glow="branches" clip-path="url(#cm-signal-branches)" d="M185 351L175 437Q157 460 134 438M185 351L206 453Q217 487 248 457" stroke-width="4" opacity="0"/>
+      <path data-signal-glow="purkinje" clip-path="url(#cm-signal-purkinje)" d="M134 438Q100 443 84 382M134 438L103 413M248 457Q280 429 280 380M248 457L264 413" stroke-width="4" opacity="0"/>
+    </g>
+    <g fill="#ffd175"><circle cx="75" cy="240" r="4"/><circle cx="178" cy="306" r="4"/></g>
+    <circle data-node="sa" cx="75" cy="240" r="12" fill="#ffe2a0" opacity="0" filter="url(#cm-soft-glow)"/>
+    <circle data-node="av" cx="178" cy="306" r="12" fill="#ffe2a0" opacity="0" filter="url(#cm-soft-glow)"/>
+    <g data-repolarisation opacity="0" fill="none" stroke="#d0bcff" stroke-width="4"><path d={rv}/><path d={lv}/></g>
+    <!-- Particle travel is sampled once from these forward-only routes. -->
+    <g aria-hidden="true">
+      {flows.map(f=><g mask={['aorta','pulmonary-right','pulmonary-left'].includes(f.id)?`url(#cm-flow-mask-${f.id})`:undefined}>
+        <path id={`cm-flow-${f.id}`} data-flow-route={f.id} d={f.d} fill="none" stroke="none"/>
+        {[0,1,2,3].map(i=><g data-flow-particle={f.id} data-blood={f.blood} data-gate={f.gate} data-offset={i/4} style="opacity:0">
+          {f.blood==='poor' ? <path d="M-6 0H2M0-2L3 0 0 2" fill="none" stroke="#70d6ff" stroke-width="2" stroke-linecap="round"/> : <path d="M-6 0H2M0-2L3 0 0 2" fill="none" stroke="#ff8994" stroke-width="3" stroke-linecap="round"/>}
+        </g>)}
+      </g>)}
+    </g>
+    <CardiacValve name="tricuspid" kind="av" x={140} y={322}/>
+    <CardiacValve name="mitral" kind="av" x={251} y={322}/>
+    <CardiacValve name="pulmonary" kind="semilunar" x={244} y={210}/>
+    <CardiacValve name="aortic" kind="semilunar" x={198} y={215}/>
+    <path d="M205 489L207 536M286 452L318 468" fill="none" stroke="#9eb3b4" stroke-width="1"/>
+    <path d="M124 185L183 215" fill="none" stroke="#9eb3b4" stroke-width="1"/>
+    <!-- Text sits in reserved spaces; it is never painted over an outline. -->
+    <g class="cm-anatomy-labels">
+      <text x="4" y="-60">Superior<tspan x="4" dy="20">vena cava</tspan></text>
+      <text x="206" y="-60">Aortic arch</text>
+      <text x="62" y="5">Pulmonary<tspan x="62" dy="22">arteries</tspan></text>
+      <text x="65" y="94">Ascending<tspan x="65" dy="22">aorta</tspan></text>
+      <text x="263" y="132">Pulmonary<tspan x="263" dy="22">trunk</tspan></text>
+      <text x="263" y="190">Pulmonary<tspan x="263" dy="22">valve</tspan></text>
+      <text x="65" y="166">Aortic<tspan x="65" dy="22">valve</tspan></text>
+      <text x="320" y="242">Pulmonary<tspan x="320" dy="22">veins</tspan></text>
+      <text x="99" y="278" class="cm-chamber-label">RA</text><text x="233" y="278" class="cm-chamber-label">LA</text>
+      <text x="49" y="347">Tricuspid</text><text x="213" y="365">Mitral</text>
+      <text x="101" y="396" class="cm-chamber-label">RV</text><text x="235" y="443" class="cm-chamber-label">LV</text>
+      <text x="4" y="492">Inferior<tspan x="4" dy="20">vena cava</tspan></text>
+      <text x="294" y="491">Thick<tspan x="294" dy="22">LV wall</tspan></text>
+      <text x="177" y="558">Septum</text>
+    </g>
+  </svg>
+  <div class="cm-chamber-key"><span><b>RA</b> Right atrium</span><span><b>LA</b> Left atrium</span><span><b>RV</b> Right ventricle</span><span><b>LV</b> Left ventricle</span></div>
+</div>
+<style>
+  .cm-heart-wrap { min-width:0; }
+  .cm-view-label { margin:0 0 1.5rem; font:14px var(--mono); color:#bfd0cf; }
+  .cm-view-label span { display:block; font:14px/1.6 var(--sans); color:#a9bdbc; }
+  .cm-heart { display:block; width:100%; max-width:480px; height:auto; margin:auto; }
+  .cm-anatomy-labels text { font:18.5px var(--sans); fill:#f1e9e0; }
+  .cm-anatomy-labels .cm-chamber-label { font:700 20px var(--mono); fill:#fff4e9; }
+  .cm-chamber-key { display:grid; grid-template-columns:1fr 1fr; gap:.5rem 1rem; margin:1rem auto 0; max-width:480px; font-size:14px; color:#d4dfdf; }
+  .cm-chamber-key b { color:#fff4df; margin-right:.3rem; }
+  @media(max-width:390px) { .cm-anatomy-labels text { font-size:20px; } }
+</style>

@@ -1,10 +1,10 @@
-// Batch 4 checks retain the independent SyncedDiagram and exercise circuit closure. Page-specific geometry assertions live in each suite.
+// Batch 4 retains exactly one independent teaching figure and exercises circuit closure.
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { openBrowser, delay } from './browser-session.mjs';
 import { installInitialState, prepareCapture } from './capture-state.mjs';
 
-export async function runBatch({system,ids,extraAnchors=[],figures=[],closedCircuit=false,staticChecks}) {
+export async function runBatch({system,ids,extraAnchors=[],figures=[],closedCircuit=false,teachingFigure='[data-synced-config]',staticChecks}) {
   const playbackIds=closedCircuit ? [...ids,ids[0]] : ids;
   const finalStation=playbackIds.at(-1);
   const base=process.argv[2] || 'http://127.0.0.1:4323', root=`#${system}-journey`;
@@ -58,6 +58,7 @@ export async function runBatch({system,ids,extraAnchors=[],figures=[],closedCirc
     const {data}=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
     writeFileSync(new URL(name,out),Buffer.from(data,'base64'));result.screenshots.push(name);
   };
+  let browserError;
   try {
     await installInitialState(browser);
     await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
@@ -87,7 +88,7 @@ export async function runBatch({system,ids,extraAnchors=[],figures=[],closedCirc
         stats:steps.every(s=>JSON.stringify([...panel(s).querySelectorAll('.jm-stats > div')].map(e=>({label:e.querySelector('dt').textContent,value:e.querySelector('dd').textContent})))===JSON.stringify(s.info)),
         tags:steps.every(s=>JSON.stringify([...panel(s).querySelectorAll('.jm-tags li')].map(e=>e.textContent))===JSON.stringify(s.tags)),
         facts:document.querySelectorAll('.df-tile').length===source.facts.length && source.facts.every(f=>[...document.querySelectorAll('.df-tile')].some(e=>e.querySelector('h3').textContent===f.label && e.querySelector('strong').textContent===f.value && e.querySelector('p').textContent===f.description && (!f.source || (e.querySelector('a')?.textContent===f.source && e.querySelector('a')?.href===f.sourceUrl)))),
-        oneUnifiedFigure:document.querySelectorAll('[data-journey-config]').length===1 && document.querySelectorAll('[data-synced-config]').length===1 && !document.querySelector('.journey-list'),
+        oneUnifiedFigure:document.querySelectorAll('[data-journey-config]').length===1 && document.querySelectorAll(${JSON.stringify(teachingFigure)}).length===1 && document.querySelectorAll('[data-synced-config]').length===${teachingFigure==='[data-synced-config]'?1:0} && !document.querySelector('.journey-list'),
         playOnce:c.playback.mode==='play-once' && JSON.stringify(c.playback.order)===JSON.stringify(${JSON.stringify(ids)}),
         retainedMaps:document.querySelectorAll('.cross-section').length===1 && !!document.querySelector('.hero .body-map') && !!document.querySelector('.nav-locator .body-map')
       };
@@ -144,5 +145,6 @@ export async function runBatch({system,ids,extraAnchors=[],figures=[],closedCirc
     assert.deepEqual(browser.errors,[],'No browser exceptions');
     writeFileSync(new URL('report.json',out),JSON.stringify(result,null,2));
     console.log(JSON.stringify({system,passed:result.checks.length,stationAudits:result.stationAudits.length,visibleWords:result.visibleWords}));
-  } finally {browser.close();}
+  } catch (error) { browserError = error; throw error; }
+  finally { await browser.close(browserError); }
 }

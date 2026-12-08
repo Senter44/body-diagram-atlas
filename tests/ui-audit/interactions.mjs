@@ -12,6 +12,7 @@ const audit = readFileSync(join(here,'audit-in-page.js'),'utf8');
 const systems = ['digestive','nervous','circulatory','respiratory','skeletal','muscular','endocrine','lymphatic-immune','urinary','reproductive','integumentary'];
 const browser = await openBrowser(base);
 const results = [];
+let browserError;
 try {
   await browser.motion('reduce');
   for (const width of [1440,390]) {
@@ -130,4 +131,5 @@ try {
   writeFileSync(join(out,'report.json'),JSON.stringify(results,null,2));
   assert.equal(results.reduce((n,r)=>n+r.stateIssues.length,0),0,'Every state must pass SVG layout checks');
   console.log('Playback and live reduced-motion change passed. All interaction checks passed.');
-} finally { browser.close(); }
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }

@@ -34,6 +34,7 @@ const snapshot=`(() => {
 try {
  for(const width of [1440,390])for(const route of routes){
   const b=await openBrowser(oldBase);
+  let browserError;
   try{
    await installInitialState(b);const captures=[];
    for(const base of [oldBase,newBase]){await prepareCapture(b,new URL(route,base).href,width);captures.push(await b.evaluate(snapshot));}
@@ -50,7 +51,8 @@ try {
    writeFileSync(new URL('report.json',out),JSON.stringify(results,null,2));
    console.log(`${route}/${width}: ${before.length} untouched sections match`);
    assert.deepEqual(b.errors,[]);
-  }finally{b.close();}
+  } catch (error) { browserError = error; throw error; }
+  finally { await b.close(browserError); }
  }
  console.log(`Passed ${results.length} route/width scope comparisons`);
-}catch(error){console.error(error.message.slice(0,1200));process.exitCode=1;}
+}catch(error){console.error(error);process.exitCode=1;}

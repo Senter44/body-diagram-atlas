@@ -1,0 +1,57 @@
+---
+import { cardiacPhases, ecgBeat, traceX } from '../data/cardiac-cycle';
+const trace = [0,400].map(ecgBeat).join(' ');
+const leaders = {p:158,qrs:99,t:140,tp:170};
+---
+<div class="cm-screen">
+  <div class="cm-screen-heading"><span>LEAD II</span><strong data-rate>~60 bpm · slowed</strong></div>
+  <svg class="cm-trace" viewBox="0 0 800 270" xmlns="http://www.w3.org/2000/svg" aria-labelledby="cm-trace-title">
+    <title id="cm-trace-title">ECG monitor: two continuous lead-II-style beats with labeled waves and intervals.</title>
+    <defs>
+      <pattern id="cm-grid-small" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#254137" stroke-width=".5" /></pattern>
+      <pattern id="cm-grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="url(#cm-grid-small)"/><path d="M40 0H0V40" fill="none" stroke="#36594b" stroke-width=".7" /></pattern>
+      <filter id="cm-ecg-glow" x="-10%" y="-100%" width="120%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+      <clipPath id="cm-strip-bounds"><rect width="800" height="270"/></clipPath>
+    </defs>
+    <rect width="800" height="270" fill="url(#cm-grid)"/>
+    <g clip-path="url(#cm-strip-bounds)" fill="none" stroke="#7ef9ad" stroke-linecap="round" stroke-linejoin="round">
+      <g data-trace-history opacity=".35" style="display:none"><path d={trace} stroke-width="2.5"/></g>
+      <g data-trace-current><path d={trace} stroke-width="8" opacity=".3" filter="url(#cm-ecg-glow)"/><path d={trace} stroke-width="2.5" data-ecg-path/></g>
+      <g data-write-head style="display:none"><circle r="8" fill="#7ef9ad" stroke="none" opacity=".25"/><circle r="3" fill="#effff3" stroke="none"/></g>
+    </g>
+    {cardiacPhases.map(p => {
+      const lower=p.id==='pr'||p.id==='st';
+      // The PR interval includes P; only the selectable AV-delay phase starts later.
+      const start=400+traceX(p.id==='pr'?cardiacPhases[0].start:p.start),end=400+traceX(p.end);
+      const x=(start+end)/2;
+      return <g data-phase-label={p.id} data-label-row={lower?'lower':'upper'}>
+        <path data-label-leader d={lower ? `M${start} 184V190H${end}V184M${x} 190V195` : `M${x} 94V${leaders[p.id as keyof typeof leaders]}`} fill="none" stroke="#82b99a" stroke-width="1.5"/>
+        <text x={x} y={lower?228:78} text-anchor="middle">{p.short}</text>
+      </g>;
+    })}
+  </svg>
+  <ol class="cm-phase-rail" aria-label="ECG phases">
+    {cardiacPhases.map(p=><li><span data-phase-select={p.id}>{p.short}<span class="cm-phase-marker" aria-hidden="true">▲</span></span></li>)}
+  </ol>
+</div>
+<style>
+  .cm-screen { background:#071a16; border:1px solid #355248; border-radius:14px; overflow:hidden; }
+  .cm-screen-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem; padding:1rem 1.1rem 0; color:#b8d7c9; font:14px var(--mono); }
+  .cm-screen-heading strong { color:#a1ffc2; font-weight:500; }
+  .cm-trace { display:block; width:100%; height:auto; }
+  .cm-trace text { fill:#d2f8df; font:24px var(--mono); }
+  .cm-trace [data-active="true"] text { fill:#ffffff; font-weight:700; }
+  .cm-phase-rail { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); border-top:1px solid #2a493e; list-style:none; margin:0; padding:0; }
+  .cm-phase-rail [data-phase-select] { display:block; padding:.65rem .1rem .35rem; text-align:center; color:#c0d8cb; font:15px var(--mono); }
+  .cm-phase-rail [role="button"] { cursor:pointer; }
+  .cm-phase-marker { display:block; font-size:14px; opacity:0; }
+  .cm-phase-rail [aria-pressed="true"] { background:#183c2c; color:#adffc6; }
+  .cm-phase-rail [data-active="true"] .cm-phase-marker { opacity:1; }
+  .cm-phase-rail [role="button"]:focus-visible { outline:3px solid #ffe4a2; outline-offset:-3px; }
+  @media(max-width:900px) { .cm-trace text { font-size:30px; } }
+  @media(max-width:600px) { .cm-trace text { font-size:46px; } .cm-screen-heading { padding:.8rem .6rem 0; } .cm-screen-sub { display:none; } }
+  @media(max-width:600px) {
+    .cm-trace [data-label-row="lower"] text { transform:translateY(20px); }
+    .cm-trace [data-label-row="upper"] [data-label-leader] { transform:translateY(2px); }
+  }
+</style>

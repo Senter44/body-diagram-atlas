@@ -1,0 +1,111 @@
+---
+import { cardiacPhases } from '../data/cardiac-cycle';
+import CardiacTrace from './CardiacTrace.astro';
+import HeartCutaway from './HeartCutaway.astro';
+import CardiacConduction from './CardiacConduction.astro';
+---
+<figure id="cardiac-monitor" class="cardiac-monitor" aria-labelledby="cm-title" aria-describedby="cm-caption" data-phase="tp" data-av="open" data-semilunar="closed">
+  <header class="cm-header">
+    <div><p class="cm-eyebrow">ELECTRICITY → CONTRACTION → FLOW</p><h3 id="cm-title">The cardiac cycle, decoded</h3></div>
+    <span class="cm-status" data-status>Static overview</span>
+  </header>
+  <CardiacTrace />
+  <div class="cm-controls" hidden>
+    <button type="button" data-action="play" aria-pressed="false">Play</button>
+    <button type="button" data-action="reset">Reset</button>
+    <label>Speed <select data-speed aria-label="Animation speed"><option value="1">1×</option><option value="0.5" selected>0.5×</option><option value="0.25">0.25×</option></select></label>
+    <div class="cm-step-controls"><button type="button" data-action="previous" aria-label="Previous phase">← Previous</button><button type="button" data-action="next" aria-label="Next phase">Next →</button></div>
+  </div>
+  <p id="cm-help" class="cm-help" hidden>Hover to preview. In the strip, arrows move focus; Enter/Space selects. With the figure focused, ←/→ steps.</p>
+  <p class="cm-announcement" data-announcement aria-live="polite" aria-atomic="true"></p>
+  <div class="cm-legend" aria-label="Signal and blood legend"><span class="cm-electric">electrical signal</span><span class="cm-poor">oxygen-poor blood</span><span class="cm-rich">oxygen-rich blood</span></div>
+  <div class="cm-stage">
+    <HeartCutaway />
+    <div class="cm-explainer">
+      <div class="cm-readout">
+        
+        <h4 data-phase-title>TP interval</h4>
+        <p data-phase-description hidden>{cardiacPhases[5].description}</p>
+        <p data-phase-action>{cardiacPhases[5].action}</p>
+      </div>
+      <div class="cm-mechanics">
+        <p data-mechanics>Passive filling</p>
+        <dl><div><dt>AV valves</dt><dd data-av-label>Open</dd></div><div><dt>Semilunar valves</dt><dd data-sl-label>Closed</dd></div></dl>
+        <p class="cm-sound" data-sound aria-label="Valve closure sound">&nbsp;</p>
+      </div>
+      <CardiacConduction />
+    </div>
+  </div>
+  <ol class="cm-cards" aria-label="The six ECG phases">
+    {cardiacPhases.map((p,i)=><li id={`cardiac-phase-${p.id}`} class="cm-card" data-phase-card={p.id} data-active={p.id==='tp'?'true':'false'}>
+      <span class="cm-card-top"><span>0{i+1}</span><span>{p.duration}</span></span>
+      <strong>{p.label}</strong><span class="cm-card-description">{p.description}</span>
+    </li>)}
+  </ol>
+  <figcaption id="cm-caption">Schematic, not to scale. <span>The ECG records electrical activity, not blood flow; depolarisation precedes contraction.</span></figcaption>
+  <noscript><p class="cm-help">Static overview: read the six phase cards to follow the cycle.</p></noscript>
+</figure>
+<script>
+  import { initCardiacMonitor } from '../scripts/cardiac-cycle';
+  document.querySelectorAll<HTMLElement>('.cardiac-monitor').forEach(initCardiacMonitor);
+</script>
+<style>
+  .cardiac-monitor { --cm-text:#ebf3ef; --cm-muted:#b6c9c6; margin:0; padding:2rem; color:var(--cm-text); background:#101f26; border:1px solid #344d50; border-radius:22px; box-shadow:0 18px 50px #182e2b24; }
+  .cardiac-monitor:focus-visible { outline:3px solid #805018; outline-offset:5px; }
+  .cm-header { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:1.6rem; }
+  .cm-eyebrow { margin:0 0 .65rem; font:14px/1.5 var(--mono); letter-spacing:.08em; color:#b5d6ca; }
+  h3 { font:400 clamp(1.65rem,3vw,2.5rem)/1.15 var(--serif); color:#f4f3e9; margin:0; }
+  .cm-status { flex-shrink:0; padding:.35rem .7rem; border:1px solid #506762; border-radius:20px; color:#d0e8db; font-size:14px; }
+  .cm-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; margin:1.1rem 0 .5rem; }
+  .cm-controls[hidden] { display:none; }
+  .cm-controls button,.cm-controls select { border:1px solid #59706e; border-radius:7px; background:#20363b; color:#f1f6f0; padding:.6rem .8rem; min-height:44px; font:500 15px var(--sans); cursor:pointer; }
+  .cm-controls [data-action="play"] { background:#baf6d1; border-color:#baf6d1; color:#10271b; min-width:78px; }
+  .cm-controls button:disabled { background:#2d3a3c; border-color:#6d7b7d; color:#c6d1cf; cursor:default; }
+  .cm-controls label { display:flex; align-items:center; gap:.5rem; margin-left:.35rem; font-size:14px; }
+  .cm-step-controls { display:flex; gap:.6rem; margin-left:auto; }
+  .cm-controls :is(button,select):focus-visible { outline:3px solid #ffe3a1; outline-offset:3px; }
+  .cm-announcement { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .cm-help { margin:.5rem 0 1rem; font-size:14px; line-height:1.6; color:var(--cm-muted); }
+  .cm-legend { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; padding:1rem 0 1.4rem; font-size:14px; color:#dce6e3; }
+  .cm-legend span { display:flex; align-items:center; gap:.5rem; }
+  .cm-legend span::before { content:''; display:block; width:22px; border-top:3px solid; }
+  .cm-legend .cm-electric::before { border-color:#ffd175; border-top-style:dotted; }
+  .cm-legend .cm-poor::before { border-color:#70d6ff; border-top-style:dashed; }
+  .cm-legend .cm-rich::before { border-color:#ff8994; }
+  .cm-stage { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:2.5rem; border-top:1px solid #344c50; padding-top:1.8rem; }
+  .cm-explainer { min-width:0; padding-top:.2rem; }
+  .cm-readout { min-height:290px; }
+  .cm-readout h4 { font:400 2rem/1.2 var(--serif); margin:0 0 .85rem; color:#fff2d6; }
+  .cm-readout p:not(.cm-eyebrow) { font-size:16px; line-height:1.65; margin:0 0 .8rem; }
+  [data-phase-action] { color:var(--cm-muted); }
+  .cm-mechanics { margin:1rem 0 1.2rem; padding:1rem; background:#192e34; border:1px solid #395358; border-radius:10px; }
+  [data-mechanics] { margin:0 0 .9rem; color:#fff1cf; font-size:16px; }
+  .cm-mechanics dl { margin:0; display:grid; gap:.55rem; font-size:14px; }
+  .cm-mechanics dl div { display:flex; justify-content:space-between; gap:1rem; }
+  .cm-mechanics dt { color:#c4d5d3; } .cm-mechanics dd { margin:0; color:#f5e6be; }
+  .cm-sound { min-height:1.5em; margin:1rem 0 0; color:#ffe1a0; font-size:14px; }
+  .cm-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin:2rem 0 0; padding:0; list-style:none; }
+  .cm-card { display:block; text-decoration:none; color:#c6d5d2; border:1px solid #425c60; padding:1.1rem; border-radius:10px; background:#172c32; scroll-margin-top:110px; }
+  .cm-card[data-active="true"] { border-color:#9de9b9; background:#203d36; box-shadow:inset 0 3px #9de9b9; }
+  .cm-card-top { display:flex; justify-content:space-between; gap:.5rem; margin-bottom:.7rem; color:#bbceca; font:14px var(--mono); }
+  .cm-card strong { display:block; color:#f1f4e9; font-size:17px; margin-bottom:.5rem; }
+  .cm-card-description { display:block; font-size:14px; line-height:1.6; }
+  figcaption { margin:1.5rem 0 0; padding-top:1.2rem; border-top:1px solid #344c50; font-size:14px; line-height:1.7; color:#d3dfd8; }
+  figcaption span { display:block; color:#b6c9c6; }
+  @media(max-width:900px) {
+    .cm-stage { grid-template-columns:minmax(0,1fr); gap:2rem; }
+    .cardiac-monitor { padding:1.5rem; }
+    .cm-readout { min-height:0; }
+  }
+  @media(max-width:700px) {
+    .cardiac-monitor { padding:1rem .8rem; border-radius:15px; }
+    .cm-header { flex-direction:column; gap:.75rem; }
+    .cm-stage { grid-template-columns:minmax(0,1fr); gap:2rem; }
+    .cm-step-controls { margin-left:0; } .cm-controls { gap:.5rem; }
+    .cm-cards { grid-template-columns:minmax(0,1fr); } .cm-readout { min-height:0; }
+  }
+  @media(max-width:390px) {
+    /* Use the section gutters so both anatomy SVGs retain readable labels. */
+    .cardiac-monitor { margin-inline:calc(4px - 1rem); padding-inline:.3rem; }
+  }
+</style>

@@ -65,6 +65,7 @@ const screenshot = async (name, selector=root) => {
   writeFileSync(new URL(name, out), Buffer.from(data,'base64')); result.screenshots.push(name);
 };
 
+let browserError;
 try {
   await send('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   await installInitialState(browser);
@@ -165,4 +166,5 @@ try {
   assert.deepEqual(browser.errors, [], 'No browser exceptions');
   writeFileSync(new URL('report.json', out), JSON.stringify(result,null,2));
   console.log(JSON.stringify({ passed:result.checks.length, visibleWords:result.visibleWords }));
-} finally { browser.close(); }
+} catch (error) { browserError = error; throw error; }
+finally { await browser.close(browserError); }
