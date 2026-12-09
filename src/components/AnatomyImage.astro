@@ -23,20 +23,21 @@ export interface Props {
   maxWidth?: string;
 }
 const { src, alt, credit, hotspots = [] } = Astro.props;
-const labelSizes: Record<string, [number, number]> = {
-  '/anatomy/respiratory.svg':[760,810],
-  '/anatomy/reproductive.jpg':[600,350],
-  '/anatomy/integumentary.jpg':[520,520],
+/** Readable width (px) of illustrations whose labels are baked into the image. */
+const labelWidths: Record<string, number> = {
+  '/anatomy/respiratory.svg':760,
+  '/anatomy/reproductive.jpg':600,
+  '/anatomy/integumentary.jpg':520,
 };
-const labelSize = labelSizes[src];
+const labelWidth = labelWidths[src];
 const positioned = hotspots.map(h => {
   const point = anatomyHotspots[src]?.[h.label];
   return { ...h, shown:point !== null, x:point ? point[0] + '%' : h.x, y:point ? point[1] + '%' : h.y };
 });
 ---
 
-<figure class:list={["anatomy-image", {"has-labels":labelSize}]}>
-  <AnatomyImageFrame labelWidth={labelSize?.[0]} labelHeight={labelSize?.[1]}>
+<figure class:list={["anatomy-image", {"has-labels":labelWidth}]}>
+  <AnatomyImageFrame labelWidth={labelWidth}>
     <div class="ai-art"><img src={withBase(src)} alt={alt} loading="lazy" decoding="async" />
     {positioned.filter(h => h.shown).map(h => (
       <button
@@ -51,6 +52,7 @@ const positioned = hotspots.map(h => {
   {positioned.some(h => !h.shown) && <div class="ai-related">
     {positioned.filter(h => !h.shown).map(h => <button class="ai-related-button" data-organ={h.label} data-desc={h.desc}>{h.label} <span>(not shown in this illustration)</span></button>)}
   </div>}
+  {labelWidth && <a class="ai-full" href={withBase(src)} target="_blank" rel="noopener">Open full size ↗</a>}
   {credit && <figcaption set:html={credit}></figcaption>}
 </figure>
 
@@ -61,6 +63,11 @@ const positioned = hotspots.map(h => {
 
   .has-labels .ai-art { width:100%; max-width:none; }
   .has-labels .ai-art img { width:100%; max-height:none; }
+  /* Labels are baked into these images; once they shrink on phones, offer the zoomable file. */
+  .ai-full { display:none; }
+  @media (max-width:800px) {
+    .ai-full { display:inline-flex; align-items:center; min-height:44px; margin-top:.4rem; font-size:.875rem; color:var(--accent-text); text-underline-offset:3px; }
+  }
 
   .ai-related-button { font:inherit; font-size:.85rem; color:var(--accent-text); background:var(--cream); border:1px solid var(--border); border-radius:8px; padding:.65rem 1rem; margin-top:1rem; cursor:pointer; }
   .ai-related-button span { display:block; font-size:.75rem; color:var(--muted); }

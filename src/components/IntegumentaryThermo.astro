@@ -12,15 +12,17 @@ const thermoSegments = [
   caption="Shed heat when hot (widen vessels, sweat); conserve and generate heat when cold (narrow vessels, shiver)."
   segments={thermoSegments} cycleMs={6000} traceLabel="BODY STATE" anatomyLabel="WHAT THE SKIN DOES"
   playLabel="Play hot → cold" hint="Select a state · Play / Reset. States are examples, not a timed biological sequence.">
-  <svg slot="trace" viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg" aria-label="Hot, 37°C baseline, and cold states on a schematic thermometer">
-    <rect x="210" y="20" width="20" height="220" rx="10" fill="#fff" stroke="#7a6a5e" stroke-width="2" />
-    <circle cx="220" cy="250" r="24" fill="#fff" stroke="#7a6a5e" stroke-width="2" />
+  <!-- Horizontal so the state strip and the skin drawing fit on one phone screen. -->
+  <svg slot="trace" viewBox="0 0 340 122" xmlns="http://www.w3.org/2000/svg" aria-label="Hot, 37°C baseline, and cold states on a schematic thermometer">
+    <rect x="44" y="24" width="276" height="20" rx="10" fill="#fff" stroke="#7a6a5e" stroke-width="2" />
+    <circle cx="30" cy="34" r="24" fill="#fff" stroke="#7a6a5e" stroke-width="2" />
     {thermoSegments.map((s,i)=><g data-segment={s.id}>
-      <rect x="214" y={[45,60,125,175,195][i]} width="12" height={250-[45,60,125,175,195][i]} fill={s.color} />
-      <circle cx="220" cy="250" r="18" fill={s.color} />
+      <rect x="40" y="28" width={[246,228,150,90,66][i]} height="12" fill={s.color} />
+      <circle cx="30" cy="34" r="18" fill={s.color} />
     </g>)}
-    <g stroke="#7a6a5e"><path d="M231 50H245M231 125H245M231 195H245" /></g>
-    <g class="labels"><text x="15" y="58">HOT</text><text x="15" y="133">~37°C</text><text x="15" y="203">COLD</text><text x="15" y="289">Illustrative states</text></g>
+    <g stroke="#7a6a5e"><path d="M106 46V57M190 46V57M280 46V57" /></g>
+    <g class="labels" text-anchor="middle"><text x="106" y="84">COLD</text><text x="190" y="84">~37°C</text><text x="280" y="84">HOT</text></g>
+    <text class="labels" x="8" y="114">Illustrative states</text>
   </svg>
   <svg slot="anatomy" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" aria-label="Skin changes with heat and cold: vessels, sweat and raised hair">
     <rect x="15" y="85" width="290" height="40" fill="#dfd2ba" />
