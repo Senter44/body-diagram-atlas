@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import LineIcon from './LineIcon.astro';
 import type { Props as Fact } from './FactCard.astro';
 interface HubFact extends Fact { home: string; href?: string; icon: string }
@@ -10,7 +11,7 @@ const { facts } = Astro.props;
     <div class="hub-fact-number"><h3>{fact.label}</h3><strong class:list={{ 'fact-word': !/\d/.test(fact.value) }}>{fact.value}</strong></div>
     <div class="hub-fact-copy">
       {fact.href
-        ? <a class="fact-home" href={fact.href}><LineIcon name={fact.icon} size={20} />{fact.home}<span aria-hidden="true"> ↗</span></a>
+        ? <a class="fact-home" href={withBase(fact.href)}><LineIcon name={fact.icon} size={20} />{fact.home}<span aria-hidden="true"> ↗</span></a>
         : <span class="fact-home"><LineIcon name={fact.icon} size={20} />{fact.home}</span>}
       <p class="hub-fact-description">{fact.description}</p>
       {fact.source && <p class="hub-fact-source">{fact.sourceUrl

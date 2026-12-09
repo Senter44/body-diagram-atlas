@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import BodyMap from './BodyMap.astro';
 import { bodyOrgans, bodySystems, depths } from '../data/body-map';
 ---
@@ -41,7 +42,7 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
       <h2 id="selected-organ-name" tabindex="-1"></h2>
       <p class="organ-depth"></p>
       <p class="organ-description"></p>
-      <a class="organ-link" href="/">Explore this system →</a>
+      <a class="organ-link" href={withBase("/")}>Explore this system →</a>
     </aside>
   </div>
   <p class="explorer-help">Select a structure on the body or use the picker. Press Escape to close its details.</p>
@@ -120,7 +121,7 @@ import { bodyOrgans, bodySystems, depths } from '../data/body-map';
       card.querySelector<HTMLElement>('.organ-system')!.textContent = `${info.label} system`;
       card.querySelector<HTMLElement>('.organ-depth')!.textContent = `Layer: ${organ.depth}`;
       card.querySelector<HTMLElement>('.organ-description')!.textContent = organ.desc;
-      link.href = `/${organ.system}/`;
+      link.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${organ.system}/`;
       link.textContent = `Explore the ${info.label.toLowerCase()} system →`;
       organs.forEach(node => {
         const active = node.dataset.organId === id;
