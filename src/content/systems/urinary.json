@@ -20,7 +20,7 @@
     "subtitle": "Two kidneys produce about 180 litres of filtrate every day, returning most to blood while balancing water, salt, and pH. The body's water-treatment plant.",
     "stats": [
       { "value": "~180 L", "label": "Filtrate / Day" },
-      { "value": "1.5 L", "label": "Urine / Day" },
+      { "value": "~1.5 L", "label": "Urine / Day" },
       { "value": "~1 M", "label": "Nephrons / Kidney" }
     ],
     "anatomy": {
@@ -83,7 +83,7 @@
           "tags": ["Counter-current", "Concentration gradient"],
           "info": [
             { "label": "Loop length", "value": "Short or long" },
-            { "label": "Concentration", "value": "up to 4× plasma" }
+            { "label": "Max urine concentration", "value": "~4× plasma" }
           ]
         },
         {
@@ -103,11 +103,11 @@
           "num": "06",
           "emoji": "💧",
           "title": "Ureter → Bladder → Urethra",
-          "body": "Urine drains through 25 cm ureters (peristalsis pushes it) to the bladder (holds 400–600 mL), then out via the urethra during voluntary voiding.",
+          "body": "Urine drains through ~25 cm ureters (peristalsis pushes it) to the bladder (holds 400–600 mL), then out via the urethra during voluntary voiding.",
           "tags": ["Ureters", "Bladder", "Urethra"],
           "info": [
             { "label": "Bladder capacity", "value": "400–600 mL" },
-            { "label": "Urge at", "value": "~150 mL" }
+            { "label": "First sensation", "value": "~150–250 mL" }
           ]
         }
       ]
@@ -141,7 +141,7 @@
       "icon": "📡",
       "name": "Ureters",
       "latin": "ureteres",
-      "description": "25 cm muscular tubes carrying urine from kidneys to bladder. Peristaltic contractions push urine downward.",
+      "description": "~25 cm muscular tubes carrying urine from kidneys to bladder. Peristaltic contractions push urine downward.",
       "stats": [
         { "label": "Length", "value": "~25 cm" },
         { "label": "Diameter", "value": "3–4 mm" }
@@ -163,7 +163,7 @@
       "icon": "➡️",
       "name": "Urethra",
       "latin": "urethra",
-      "description": "The exit tube. Shorter in females (4 cm) than males (~20 cm) — why UTIs are more common in females.",
+      "description": "The exit tube. Shorter in females (4 cm) than males (~20 cm) — one reason UTIs are more common in females.",
       "stats": [
         { "label": "Female", "value": "~4 cm" },
         { "label": "Male", "value": "~20 cm" }
@@ -177,24 +177,24 @@
       "description": "A tuft of capillaries in each nephron where filtration happens. Holds blood pressure high to drive water + solutes across.",
       "stats": [
         { "label": "Per nephron", "value": "1" },
-        { "label": "Pressure", "value": "~50 mmHg" }
+        { "label": "Capillary pressure", "value": "~50–55 mmHg" }
       ]
     }
   ],
   "facts": [
-    { "label": "Filtrate / day", "value": "~180 L", "description": "Approximate adult filtrate production by both kidneys; most returns to blood." },
-    { "label": "Urine / day", "value": "1–2 L", "description": "99% of filtrate is reabsorbed. Only ~1% exits as urine.", "tone": "amber" },
-    { "label": "Nephrons / kidney", "value": "~1 M", "description": "Each microscopic, working in parallel.", "tone": "gold" },
-    { "label": "Kidney blood flow", "value": "20–25%", "description": "Approximate share of cardiac output reaching both kidneys at rest.", "tone": "rose" },
-    { "label": "Bladder capacity", "value": "400–600 mL", "description": "Initial urge to void around 150 mL.", "tone": "accent2" },
-    { "label": "GFR (normal)", "value": "~125 mL/min", "description": "Glomerular filtration rate for both kidneys — the key kidney function metric." },
-    { "label": "Urine pH", "value": "4.5–8.0", "description": "Varies with diet. Vegetarian diet → more alkaline.", "tone": "accent2" },
-    { "label": "Yellow color from", "value": "Urobilin", "description": "A breakdown product of haemoglobin. Pale = hydrated; dark = concentrated.", "tone": "amber" }
+    { "label": "Filtrate / day", "value": "~180 L", "description": "Approximate adult filtrate production by both kidneys; most returns to blood.", "source": "OpenStax · filtration", "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-5-physiology-of-urine-formation" },
+    { "label": "Urine / day", "value": "1–2 L", "description": "About 99% of filtrate is reabsorbed. Only ~1% exits as urine.", "tone": "amber", "source": "OpenStax · reabsorption", "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption" },
+    { "label": "Nephrons / kidney", "value": "~1 M", "description": "Microscopic units working in parallel; counts vary and generally fall with age.", "tone": "gold", "source": "Denic et al. · nephron study (2017)", "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28614683/" },
+    { "label": "Kidney blood flow", "value": "20–25%", "description": "Approximate share of cardiac output reaching both kidneys at rest.", "tone": "rose", "source": "StatPearls · renal blood flow", "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK538339/" },
+    { "label": "Bladder capacity", "value": "400–600 mL", "description": "First filling sensation at ~150–250 mL; stronger urges come later.", "tone": "accent2", "source": "StatPearls · urination", "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK562181/" },
+    { "label": "GFR (young adult)", "value": "~125 mL/min", "description": "Approximate young-adult filtration rate for both kidneys; varies with age and body size.", "source": "StatPearls · kidney filtration", "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK500032/" },
+    { "label": "Urine pH", "value": "4.5–8.0", "description": "Varies with diet. Vegetarian diet → more alkaline.", "tone": "accent2", "source": "OpenStax · urine characteristics", "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-1-physical-characteristics-of-urine" },
+    { "label": "Yellow color from", "value": "Urobilin", "description": "A breakdown product of haemoglobin. Pale urine is usually dilute; darker yellow is often concentrated.", "tone": "amber", "source": "Hall et al. · Nature Microbiology 2024", "sourceUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10769871/" }
   ],
   "tips": [
-    { "emoji": "💧", "title": "Hydrate", "body": "About 2–2.5 L of fluids per day is a rough baseline for healthy adults without a prescribed fluid limit. Pale-yellow urine = well hydrated. Concentrated dark urine stresses the kidneys and raises stone risk." },
-    { "emoji": "🧂", "title": "Low Salt", "body": "High sodium raises blood pressure → strains kidneys long-term. <2,300 mg/day. Watch for hidden sodium in processed foods." },
-    { "emoji": "📊", "title": "BP & Blood Sugar", "body": "High BP and diabetes are the two leading causes of kidney failure. Annual screening, treat early." },
+    { "emoji": "💧", "title": "Hydrate", "body": "About 2–2.5 L of fluids per day is a rough baseline for healthy adults without a prescribed fluid limit. Pale-yellow urine often reflects dilution. Low urine volume concentrates stone-forming salts." },
+    { "emoji": "🧂", "title": "Low Salt", "body": "High sodium raises blood pressure → strains kidneys long-term. US guidance: <2,300 mg/day. Watch for hidden sodium in processed foods." },
+    { "emoji": "📊", "title": "BP & Blood Sugar", "body": "High BP and diabetes are the two leading causes of kidney failure. Screening intervals depend on diabetes, BP and other risks." },
     { "emoji": "💊", "title": "NSAID Caution", "body": "Long-term NSAIDs (ibuprofen, naproxen) can damage kidneys, especially when dehydrated. Use sparingly; ask about alternatives." },
     { "emoji": "🚽", "title": "UTI Prevention", "body": "For females: wipe front to back, urinate after sex, stay hydrated, don't hold urine. Cranberry can help prevent recurrent UTIs in some groups; extra water helped women with recurrent UTIs who drank little. Neither is a treatment for an existing infection." },
     { "emoji": "🏃", "title": "Move", "body": "Exercise improves blood pressure, blood sugar, weight — all kidney-protective. Avoid extreme dehydration during long endurance events." }

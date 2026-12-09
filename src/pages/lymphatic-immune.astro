@@ -73,7 +73,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         <ImmuneRoute id="lymphatic-immune-journey" {stations} {timeAxis} />
       </JourneyMap>
       <p class="figure-link"><a href="#how">Follow lymph fluid separately: tissue → node → bloodstream</a></p>
-      <details class="figure-note"><summary>Response signals</summary><p>Fever: peaks early; clears with infection. Antibodies: timing varies. Memory cells: can persist for years.</p></details>
+      <details class="figure-note"><summary>Response signals</summary><p>Fever: onset and duration vary. Antibodies: timing varies. Memory cells: can persist for years.</p></details>
       <FactTiles layout="stack" facts={[fact('Vaccine response'),fact('Memory')]} />
     </div>
   </section>
@@ -113,7 +113,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
       <HotspotImage
         hotspots={[
           { id:'cervical', x:125, y:68, label:'Cervical (neck)', description:'~300 nodes in the neck; counts vary. Drain head and neck; can swell with throat infections.', color:'#2a8a72' },
-          { id:'axillary', x:80, y:125, label:'Axillary (armpit)', description:'~30 nodes drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
+          { id:'axillary', x:80, y:125, label:'Axillary (armpit)', description:'~20–30 nodes per armpit drain arm, chest wall, breast. Checked in breast cancer staging.', color:'#3eac8f' },
           { id:'mediastinal', x:140, y:190, label:'Mediastinal (chest)', description:'Around heart and great vessels. Drain lungs and chest organs.', color:'#1a6b5a' },
           { id:'mesenteric', x:140, y:250, label:'Mesenteric (abdomen)', description:'Embedded in mesentery of small intestine. Filter gut-derived antigens.', color:'#2a8a72' },
           { id:'inguinal', x:118, y:320, label:'Inguinal (groin)', description:'Drain legs, lower abdomen, external genitalia.', color:'#3eac8f' },
@@ -179,10 +179,10 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
       <FactTiles layout="stack" facts={[fact('Immune cells'),fact('WBC count'),fact('Pus')]} />
       <div class="cell-grid reveal">
         {[
-          { name:'Neutrophil', emoji:'⚪', count:'40–70%', life:'~6 hours', role:'First responder. Phagocytoses bacteria. Pus is mostly dead neutrophils.', color:'#1a6b5a' },
+          { name:'Neutrophil', emoji:'⚪', count:'40–70%', life:'~6–19 h blood half-life', role:'First responder. Phagocytoses bacteria. Pus is mostly dead neutrophils.', color:'#1a6b5a' },
           { name:'Lymphocyte', emoji:'🎯', count:'20–40%', life:'days–years', role:'T and B cells drive adaptive immunity: T cells coordinate, B cells make antibodies. NK cells are innate and kill virus-infected cells.', color:'#2a8a72' },
-          { name:'Monocyte', emoji:'🦠', count:'2–8%', life:'days', role:'Becomes macrophage in tissue — engulfs debris, presents antigens, lives for months.', color:'#3eac8f' },
-          { name:'Eosinophil', emoji:'🪱', count:'1–4%', life:'8–12 days', role:'Targets parasites. Active in allergic reactions. Elevated in asthma and parasitic infection.', color:'#c8681a' },
+          { name:'Monocyte', emoji:'🦠', count:'2–8%', life:'days', role:'Can become a tissue macrophage — engulfs debris, presents antigens, may live for months.', color:'#3eac8f' },
+          { name:'Eosinophil', emoji:'🪱', count:'1–4%', life:'~8–12 days in tissue', role:'Targets parasites. Active in allergic reactions. Elevated in asthma and parasitic infection.', color:'#c8681a' },
           { name:'Basophil', emoji:'🌶️', count:'<1%', life:'days', role:'Releases histamine in allergies and inflammation. Rarest white cell type.', color:'#c24e4e' },
         ].map(c => (
           <div class="cell-card" style={`--c:${c.color}`}>
@@ -190,7 +190,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
             <h4>{c.name}</h4>
             <div class="cell-meta">
               <div><span class="m-lbl">% of WBCs</span><span class="m-val">{c.count}</span></div>
-              <div><span class="m-lbl">Lifespan</span><span class="m-val">{c.life}</span></div>
+              <div><span class="m-lbl">Time estimate</span><span class="m-val">{c.life}</span></div>
             </div>
             <p>{c.role}</p>
           </div>
@@ -224,7 +224,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
           }},
           { name:'Adaptive (learned)', emoji:'🎯', color:'#1a6b5a', values:{
             speed:'Days initially; often faster later',
-            specificity:'Precise — matches one antigen',
+            specificity:'Specific — cross-reactions possible',
             memory:'Can persist; protection varies',
             cells:'T cells, B cells, plasma cells',
             molecules:'Antibodies, T-cell receptors',
@@ -248,7 +248,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
   <section id="tips">
     <div class="wrap">
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Supporting Your Immunity" highlight="Your Immunity"
-        body="There's no immune-system 'booster' supplement worth its label. What works: sleep, food, movement, hygiene, vaccines." />
+        body="Supplements can help correct deficiencies; general immune-boosting claims lack evidence. Sleep, nutrition, hygiene and vaccines support immunity." />
       <HabitList system="lymphatic-immune" tips={tips} />
     </div>
   </section>
@@ -262,7 +262,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         tagline="Test Yourself"
         title="Active Recall — Quiz & Flashcards"
         highlight="Active Recall"
-        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+        body="Retrieval practice and spaced review help retain anatomy. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
       />
       <QuizDeck
         systemName={meta.navLabel}

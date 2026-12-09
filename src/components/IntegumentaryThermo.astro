@@ -1,9 +1,9 @@
 ---
 import SyncedDiagram from './SyncedDiagram.astro';
 const thermoSegments = [
-  { id:'t-hot-dilate', label:'Too hot — vasodilation', description:'Skin blood vessels widen, bringing warm blood close to the surface so heat radiates away. Skin flushes red.', duration:'Hot', color:'#c24e4e' },
+  { id:'t-hot-dilate', label:'Too hot — vasodilation', description:'Skin vessels widen, bringing warm blood near the surface; heat loss increases when the surroundings are cooler. Skin may flush.', duration:'Hot', color:'#c24e4e' },
   { id:'t-hot-sweat', label:'Too hot — sweating', description:'Sweat glands pump water onto the skin. Evaporation carries heat away — about 0.58 kcal per gram evaporated from bare skin near 30°C. Seek shade, remove clothing, drink cool water.', duration:'Hot', color:'#c8681a' },
-  { id:'t-neutral', label:'Just right — 37°C', description:'Vessels and glands sit at baseline. Core temperature held within 0.5°C of 37°C.', duration:'Neutral', color:'#2a8a72' },
+  { id:'t-neutral', label:'Just right — ~37°C', description:'Vessels and glands adjust continuously. Core temperature is usually ~36.5–37.5°C and varies through the day.', duration:'Neutral', color:'#2a8a72' },
   { id:'t-cold-constrict', label:'Too cold — vasoconstriction', description:'Skin vessels narrow, keeping warm blood deep in the core. Skin pales (sometimes a blue tinge) and cools to reduce heat loss.', duration:'Cold', color:'#3b4d8a' },
   { id:'t-cold-shiver', label:'Too cold — shiver + goosebumps', description:'Involuntary muscle contractions generate heat (up to 5× resting metabolism). Tiny muscles raise hairs (piloerection / goosebumps) — a leftover from furrier ancestors, less effective in humans. Brown fat burns to make heat, especially in infants.', duration:'Cold', color:'#6d3f6b' },
 ];
@@ -20,7 +20,7 @@ const thermoSegments = [
       <circle cx="220" cy="250" r="18" fill={s.color} />
     </g>)}
     <g stroke="#7a6a5e"><path d="M231 50H245M231 125H245M231 195H245" /></g>
-    <g class="labels"><text x="15" y="58">HOT</text><text x="15" y="133">37°C</text><text x="15" y="203">COLD</text><text x="15" y="289">Illustrative states</text></g>
+    <g class="labels"><text x="15" y="58">HOT</text><text x="15" y="133">~37°C</text><text x="15" y="203">COLD</text><text x="15" y="289">Illustrative states</text></g>
   </svg>
   <svg slot="anatomy" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" aria-label="Skin changes with heat and cold: vessels, sweat and raised hair">
     <rect x="15" y="85" width="290" height="40" fill="#dfd2ba" />

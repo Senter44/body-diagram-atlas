@@ -30,7 +30,7 @@ const editorial:Record<string,Pick<JourneyStation,'id'|'regions'|'name'|'action'
   'cervix-vagina':{id:'lower',regions:['lower-tract'],name:'Cervix + vagina',action:'Sperm entry / menstrual exit',x:26/320*100,y:380/680*100,labelX:0,
     mechanism:'Sperm enter and menstrual fluid leaves through the vagina and cervix.',labels:['Cervical mucus: thick most days; thin and stretchy around ovulation.','Organ station; the egg / embryo transport arrow ends in the uterus.']},
   testes:{id:'produce',regions:['testicular-tissue'],name:'Testes',action:'Produce sperm',x:26/320*100,y:590/850*100,labelX:0,
-    mechanism:'Spermatogenesis takes about 74 days in the testes; epididymal maturation follows.',labels:['Two testes in the scrotum, outside the body cavity.','2°C cooler than the body.']},
+    mechanism:'Spermatogenesis takes about 74 days in the testes; epididymal maturation follows.',labels:['Two testes in the scrotum, outside the body cavity.','2–4°C cooler than the body.']},
   epididymis:{id:'mature',regions:['epididymal-duct'],name:'Epididymis',action:'Mature + store',x:26/320*100,y:500/850*100,labelX:0,
     mechanism:'A coiled duct on the back of each testis supports further maturation and storage.',labels:['Transit time varies.','Later changes in the female tract prepare sperm for fertilisation.']},
   'vas-deferens':{id:'transport',regions:['deferens'],name:'Vas deferens',action:'Carry sperm',x:26/320*100,y:108/850*100,labelX:0,
@@ -121,7 +121,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
           { label:'Luteal phase', weight:12, color:'#1a6b5a', anchor:'Days 15–28', detail:'Corpus luteum makes progesterone. Endometrium prepares for implantation. If no pregnancy, hormones drop → next cycle.' },
         ]}
         overlays={[
-          { name:'FSH', color:'#c49a3a', description:'Peaks early follicular' },
+          { name:'FSH', color:'#c49a3a', description:'Early rise + mid-cycle surge' },
           { name:'LH', color:'#e07a25', description:'Surge at ovulation' },
           { name:'Oestrogen', color:'#d9605f', description:'Peaks pre-ovulation' },
           { name:'Progesterone', color:'#1a6b5a', description:'Peaks mid-luteal' },
@@ -164,9 +164,9 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         ]}
         items={[
           { name:'Spermatogonium', emoji:'🟦', color:'#3b4d8a', values:{ chr:'46 (2n)', time:'Variable', process:'Stem cell — divides mitotically' }},
-          { name:'Spermatocyte I', emoji:'🟪', color:'#6d3f6b', values:{ chr:'46 (2n)', time:'~22 days', process:'Enters meiosis I' }},
+          { name:'Spermatocyte I', emoji:'🟪', color:'#6d3f6b', values:{ chr:'46 (2n)', time:'~22–24 days', process:'Enters meiosis I' }},
           { name:'Spermatocyte II', emoji:'🟫', color:'#c8681a', values:{ chr:'23 (n)', time:'Hours', process:'Meiosis II' }},
-          { name:'Spermatid', emoji:'🟧', color:'#e07a25', values:{ chr:'23 (n)', time:'~24 days', process:'Reshape — grow tail, lose cytoplasm' }},
+          { name:'Spermatid', emoji:'🟧', color:'#e07a25', values:{ chr:'23 (n)', time:'~23–24 days', process:'Reshape — grow tail, lose cytoplasm' }},
           { name:'Sperm', emoji:'🌊', color:'#c49a3a', values:{ chr:'23 (n)', time:'Variable epididymal transit', process:'Further maturation + storage' }},
         ]}
       />
@@ -181,15 +181,15 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
       <FactTiles layout="stack" facts={[fact('Chromosomes'),fact('Monthly fertility')]} />
       <Timeline
         title="The first week after fertilisation"
-        caption="Roughly 7 days from fertilisation to implantation, about week 3 of pregnancy when counted from the last period. All happens before most people even know."
+        caption="Implantation starts ~6–7 days after fertilisation, around week 3 by last-period dating; completion takes several more days."
         startLabel="Day 0 — fertilisation"
-        totalLabel="Day 7 — implantation"
+        totalLabel="~Day 7 — attachment"
         phases={[
           { label:'Fertilisation', weight:1, color:'#d9605f', anchor:'Day 0', detail:'Sperm + egg fuse in fallopian tube. Now 1 cell, 46 chromosomes.' },
           { label:'Cleavage', weight:2, color:'#c8681a', anchor:'Days 1–3', detail:'Rapid divisions: 2 cells → 4 → 8 → 16. No growth, just division.' },
-          { label:'Morula', weight:1, color:'#c49a3a', anchor:'Day 3–4', detail:'Solid ball of 16–32 cells, still in fallopian tube.' },
-          { label:'Blastocyst', weight:2, color:'#1a6b5a', anchor:'Day 4–6', detail:'Hollow ball with inner cell mass. Enters uterus.' },
-          { label:'Implantation', weight:1, color:'#6d3f6b', anchor:'Day 6–7', detail:'Blastocyst attaches and burrows into endometrium. Pregnancy begins.' },
+          { label:'Morula', weight:1, color:'#c49a3a', anchor:'Day 3–4', detail:'Solid ball of ~16–32 cells, reaching the uterus.' },
+          { label:'Blastocyst', weight:2, color:'#1a6b5a', anchor:'Day 4–6', detail:'Hollow ball with inner cell mass, forming in the uterus.' },
+          { label:'Implantation', weight:1, color:'#6d3f6b', anchor:'Day 6–7', detail:'Blastocyst starts attaching to and entering endometrium. Pregnancy begins.' },
         ]}
       />
     </div>
@@ -218,7 +218,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         <h4>Methods by category</h4>
         <ul>
           <li><strong>Barrier</strong> — condom, diaphragm, cervical cap. Physical block. Latex/synthetic condoms also reduce STI risk with correct, consistent use.</li>
-          <li><strong>Hormonal</strong> — pill, patch, ring, injection, implant. Suppress ovulation and thicken cervical mucus.</li>
+          <li><strong>Hormonal</strong> — pill, patch, ring, injection, implant. Alter ovulation and/or thicken cervical mucus.</li>
           <li><strong>IUD</strong> — small device in uterus. Hormonal or copper. Lasts years.</li>
           <li><strong>Sterilisation</strong> — vasectomy (male), tubal ligation (female). Permanent.</li>
           <li><strong>Fertility awareness</strong> — track cycle/symptoms to avoid fertile days. Requires discipline.</li>
@@ -238,16 +238,16 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         title="40 weeks · Three trimesters"
         caption="Each trimester brings different changes for the fetus and the pregnant person."
         startLabel="Week 0"
-        totalLabel="Week 40 (birth)"
+        totalLabel="~Week 40 (due date)"
         phases={[
-          { label:'First trimester', weight:13, color:'#c8681a', anchor:'Weeks 1–13', detail:'All major organs form (organogenesis). Heartbeat detectable ~week 6. Highest miscarriage risk. Morning sickness common.' },
-          { label:'Second trimester', weight:14, color:'#1a6b5a', anchor:'Weeks 14–27', detail:'Fetus grows from ~15 cm to ~36 cm. Movement felt ~week 18–20. Anatomy scan ~week 20. Often the most comfortable trimester.' },
-          { label:'Third trimester', weight:13, color:'#6d3f6b', anchor:'Weeks 28–40', detail:'Fetus gains most weight + lung maturity. Viable from ~24 weeks (NICU). Labor signals appear in the final weeks.' },
+          { label:'First trimester', weight:13, color:'#c8681a', anchor:'Weeks 1–13', detail:'Major organs begin forming. Cardiac activity seen on ultrasound ~week 6. Highest miscarriage risk. Morning sickness common.' },
+          { label:'Second trimester', weight:14, color:'#1a6b5a', anchor:'Weeks 14–27', detail:'By week 27: ~37 cm head to heel. Movement felt ~weeks 16–24; anatomy scan ~week 20. Symptoms vary.' },
+          { label:'Third trimester', weight:13, color:'#6d3f6b', anchor:'Weeks 28–40', detail:'Rapid weight gain and lung development continue. Survival is possible earlier, ~22–24 weeks with intensive care; outcomes vary.' },
         ]}
         overlays={[
-          { name:'Heartbeat detected', color:'#c24e4e', description:'~Week 6' },
-          { name:'Viability (NICU)', color:'#c49a3a', description:'~Week 24' },
-          { name:'Lung maturity', color:'#1a6b5a', description:'~Week 37' },
+          { name:'Cardiac activity (ultrasound)', color:'#c24e4e', description:'~Week 6' },
+          { name:'Survival possible (NICU)', color:'#c49a3a', description:'~Weeks 22–24; varies' },
+          { name:'Lungs still developing', color:'#1a6b5a', description:'~Week 37 and beyond' },
         ]}
       />
     </div>
@@ -270,7 +270,7 @@ const fact=(label:string)=>{const f=facts.find(f=>f.label===label);if(!f)throw n
         tagline="Test Yourself"
         title="Active Recall — Quiz & Flashcards"
         highlight="Active Recall"
-        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+        body="Retrieval practice and spaced review help retain anatomy. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
       />
       <QuizDeck
         systemName={meta.navLabel}

@@ -24,7 +24,7 @@ const { meta, navAnchors, hero, journeys, organs, facts, tips } = entry.data;
 // Three layers and two structures: neither station order nor depth implies flow.
 const editorial: Record<string, Pick<JourneyStation,'id'|'regions'|'name'|'action'|'kind'|'mechanism'|'labels'|'x'|'y'|'labelX'|'links'>> = {
   epidermis:{id:'barrier',regions:['outer-barrier'],name:'Epidermis',action:'Barrier',kind:'layer',x:9,y:204/960*100,labelX:0,
-    mechanism:'The outer barrier has no blood vessels: 4 strata in thin skin, 5 in thick skin.',labels:['Keratinocytes: 95%.','Melanocytes: pigment · Langerhans cells: immunity · Merkel cells: touch.'],links:[{href:'#epidermal-layers',label:'Deeper view: body → skin patch → epidermis'}]},
+    mechanism:'The outer barrier has no blood vessels: 4 strata in thin skin, 5 in thick skin.',labels:['Keratinocytes: ~90–95%.','Melanocytes: pigment · Langerhans cells: immunity · Merkel cells: touch.'],links:[{href:'#epidermal-layers',label:'Deeper view: body → skin patch → epidermis'}]},
   dermis:{id:'support',regions:['support-layer'],name:'Dermis',action:'Strength + sensation',kind:'layer',x:9,y:401/960*100,labelX:0,
     mechanism:'Collagen + elastin give strength and elasticity around vessels, nerves, follicles and glands.',labels:['Hair shaft: dead keratin; grows from the follicle.','Capillaries supply nutrients, remove waste and regulate temperature.','Touch glyph is schematic: Meissner in superficial dermis; Pacinian/Ruffini deeper; Merkel in basal epidermis.','Free nerve endings: temperature, pain, light touch.']},
   hypodermis:{id:'padding',regions:['fat-layer'],name:'Hypodermis',action:'Insulation + padding',kind:'layer',x:9,y:821/960*100,labelX:0,
@@ -32,7 +32,7 @@ const editorial: Record<string, Pick<JourneyStation,'id'|'regions'|'name'|'actio
   'sweat-glands':{id:'sweat',regions:['sweat-unit'],name:'Sweat glands',action:'Cooling',kind:'structure',x:9,y:675/960*100,labelX:0,
     mechanism:'The drawn eccrine coil sits in deep dermis / upper hypodermis; its duct opens at a skin pore.',labels:['Eccrine: watery sweat for temperature regulation.','Apocrine: armpits + groin; thicker, odor-prone sweat.'],links:[{href:'#thermo',label:'See sweat and vessels regulate temperature'}]},
   'sebaceous-glands':{id:'oil',regions:['oil-gland'],name:'Sebaceous glands',action:'Lubrication',kind:'structure',x:9,y:499/960*100,labelX:0,
-    mechanism:'Sebaceous glands in the dermis open into hair follicles, oiling hair and the skin surface.',labels:['Sebum is an oily mixture.','Puberty activity can accompany acne.']},
+    mechanism:'Most sebaceous glands open into hair follicles, oiling hair and the skin surface.',labels:['Sebum is an oily mixture.','Puberty activity can accompany acne.']},
 };
 const stations: JourneyStation[] = journeys.flatMap(g=>g.steps.map(step=>({...step,...editorial[step.id],stepIds:[step.id]})));
 const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) throw new Error('Missing fact: '+label); return f; };
@@ -85,7 +85,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
   <section id="how">
     <div class="wrap">
       <span id="thermo" class="anchor-alias" aria-hidden="true"></span>
-      <SectionHeader tagline="Living Thermostat" title="How Skin Keeps You at 37°C" highlight="37°C" />
+      <SectionHeader tagline="Living Thermostat" title="How Skin Keeps You near 37°C" highlight="37°C" />
       <IntegumentaryThermo />
       <FactTiles layout="stack" facts={[fact('Sweat / day')]} />
     </div>
@@ -95,7 +95,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
   <section id="epidermal-layers">
     <div class="wrap">
       <SectionHeader chapter="03" tagline="Layers of Thick Skin" title="From Surface to Base" highlight="Surface to Base"
-        body="Thick skin has five epidermal layers; thin skin has four. Skin cells are born at the bottom and migrate up, dying and flattening as they reach the surface." />
+        body="Thick skin has five epidermal layers; thin skin has four. Keratinocytes form at the base and migrate up, dying and flattening as they reach the surface." />
       <ScaleLocator locator={integumentaryEpidermisLocator} />
       <LayerStack
         title="Epidermal layers (thick skin)"
@@ -103,11 +103,11 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
         topLabel="Surface"
         bottomLabel="Deep"
         layers={[
-          { name:'Stratum Corneum', sublabel:'corneocytes — dead, flattened', thickness:'~15–30 layers', description:'Dead, flattened cells full of keratin. Sheds constantly — ~1 g per day. Forms the actual waterproof barrier.', color:'#d4c4a8' },
+          { name:'Stratum Corneum', sublabel:'corneocytes — dead, flattened', thickness:'~15–30 layers', description:'Dead, keratin-filled cells form a water-resistant barrier. Shedding: textbook ~1.5 g/day whole-body estimate.', color:'#d4c4a8' },
           { name:'Stratum Lucidum', sublabel:'clear cells (thick skin only)', thickness:'~3 layers', description:'Thin transparent layer found only in palms and soles. Cells contain eleidin (a precursor to keratin).', color:'#c4b89c' },
-          { name:'Stratum Granulosum', sublabel:'granular cells', thickness:'~3–5 layers', description:'Cells start dying and filling with keratin granules. Also releases lipids that seal the layers above.', color:'#a89880' },
+          { name:'Stratum Granulosum', sublabel:'granular cells', thickness:'~3–5 layers', description:'Cells flatten and accumulate keratohyalin granules. Released lipids help seal the layers above.', color:'#a89880' },
           { name:'Stratum Spinosum', sublabel:'prickle cells', thickness:'~8–10 layers', description:'Spiny-looking cells linked by desmosomes. Langerhans (immune) cells live here.', color:'#8b7d65' },
-          { name:'Stratum Basale', sublabel:'germinal layer', thickness:'1 cell layer', description:'Where new skin cells are born by mitosis. Melanocytes and Merkel cells also live here.', color:'#5b7a3a' },
+          { name:'Stratum Basale', sublabel:'germinal layer', thickness:'1 cell layer', description:'New keratinocytes form here by mitosis. Melanocytes and Merkel cells also live here.', color:'#5b7a3a' },
         ]}
       />
       <p class="figure-note">Thick skin on palms and soles has stratum lucidum and lacks hair follicles and sebaceous glands. This deeper view compares sites; it is not a magnification of the hair-bearing patch into thick skin.</p>
@@ -119,22 +119,22 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
   <section id="wound">
     <div class="wrap">
       <SectionHeader chapter="06" tagline="Self-Repair" title="The Wound Healing Timeline" highlight="Wound Healing"
-        body="A cut to your skin starts a 4-stage repair process that can take weeks to months for full remodelling." />
+        body="Skin repair has 4 overlapping phases; remodelling can continue for ~1–2 years." />
       <Timeline
         title="A wound from cut to scar"
-        caption="The first three phases happen in days. Remodelling continues for up to a year."
+        caption="Early phases span days to weeks; remodelling can last ~1–2 years. Timing depends on the wound."
         startLabel="Hour 0"
-        totalLabel="Up to 1 year"
+        totalLabel="~1–2 years"
         phases={[
-          { label:'Haemostasis', weight:1, color:'#c24e4e', anchor:'Min 0–10', detail:'Vessels constrict, platelets aggregate, fibrin clot forms. Bleeding stops.' },
-          { label:'Inflammation', weight:3, color:'#c8681a', anchor:'Day 0–3', detail:'Neutrophils + macrophages clear bacteria and debris. Redness, swelling, warmth, pain.' },
-          { label:'Proliferation', weight:6, color:'#1a6b5a', anchor:'Day 3–21', detail:'New blood vessels (angiogenesis), collagen lay-down, re-epithelialisation. Wound closes.' },
-          { label:'Remodelling', weight:20, color:'#6d3f6b', anchor:'Day 21 — 1 year', detail:'Collagen reorganises along stress lines. Scar matures and fades. Final tensile strength: ~80% of original.' },
+          { label:'Haemostasis', weight:1, color:'#c24e4e', anchor:'~Min 0–10', detail:'Vessels constrict, platelets aggregate, fibrin clot forms. Bleeding stops.' },
+          { label:'Inflammation', weight:3, color:'#c8681a', anchor:'~Day 0–5', detail:'Neutrophils + macrophages clear bacteria and debris. Redness, swelling, warmth, pain.' },
+          { label:'Proliferation', weight:6, color:'#1a6b5a', anchor:'~Day 3–21', detail:'New blood vessels (angiogenesis), collagen lay-down, re-epithelialisation. Wound closes.' },
+          { label:'Remodelling', weight:20, color:'#6d3f6b', anchor:'~Day 21 — 1–2 years', detail:'Collagen reorganises along stress lines. Scar matures and fades. Final tensile strength: ~80% of original.' },
         ]}
         overlays={[
-          { name:'Scab', color:'#c24e4e', description:'Forms by day 1' },
-          { name:'New skin', color:'#1a6b5a', description:'Re-epithelialised by ~day 14' },
-          { name:'Mature scar', color:'#6d3f6b', description:'Final form ~12 months' },
+          { name:'Scab', color:'#c24e4e', description:'May form by day 1' },
+          { name:'New skin', color:'#1a6b5a', description:'~2–3 weeks; wound-dependent' },
+          { name:'Mature scar', color:'#6d3f6b', description:'~12–24 months; varies' },
         ]}
       />
     </div>
@@ -150,7 +150,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
   <section id="tips">
     <div class="wrap">
       <SectionHeader chapter="09" tagline="Care & Curiosities" title="Caring for Your Skin" highlight="Your Skin"
-        body="Skin reflects total-body health, and many skin conditions respond strongly to sleep, sun protection, hydration, and gentle care." />
+        body="Sun protection, moisture and gentle care support the skin barrier; effects vary with the condition." />
       <HabitList system="integumentary" tips={tips} />
     </div>
   </section>
@@ -164,7 +164,7 @@ const fact = (label:string) => { const f=facts.find(f=>f.label===label); if(!f) 
         tagline="Test Yourself"
         title="Active Recall — Quiz & Flashcards"
         highlight="Active Recall"
-        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+        body="Retrieval practice and spaced review help retain anatomy. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
       />
       <QuizDeck
         systemName={meta.navLabel}

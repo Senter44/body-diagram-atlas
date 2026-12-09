@@ -55,7 +55,7 @@ const urinaryStages: Record<string, Pick<JourneyStation, 'id' | 'regions' | 'nam
     id:'drain', regions:['collecting-system'], name:'Ureter → bladder → urethra', action:'Store + void',
     x:160/440*100, y:1080/1120*100, labelX:0,
     mechanism:'Collecting duct → calyces → renal pelvis → ureter → bladder → urethra.',
-    labels:['25 cm ureters · peristalsis pushes urine.', 'Voluntary voiding through the urethra.'],
+    labels:['~25 cm ureters · peristalsis pushes urine.', 'Voluntary voiding through the urethra.'],
   },
 };
 const stations: JourneyStation[] = journeys.flatMap(group => group.steps.map(step => ({
@@ -104,7 +104,7 @@ const fact = (label: string) => {
         caption="Blood keeps circulating; water and small solutes cross into a separate tubule and are modified into urine.">
         <UrinaryRoute />
       </JourneyMap>
-      <FactTiles layout="stack" facts={[fact('Filtrate / day'),fact('Urine / day'),fact('GFR (normal)'),fact('Bladder capacity')]} />
+      <FactTiles layout="stack" facts={[fact('Filtrate / day'),fact('Urine / day'),fact('GFR (young adult)'),fact('Bladder capacity')]} />
     </div>
   </section>
 
@@ -129,7 +129,7 @@ const fact = (label: string) => {
         caption="A kidney has an outer cortex and inner medulla (with pyramids). Urine collects in the central renal pelvis before draining to the ureter."
         callouts={[
           { side:'left', x:151, y:29, label:'Renal capsule', description:'Tough fibrous outer covering', color:'#7a6a5e' },
-          { side:'left', x:66, y:175, label:'Cortex', description:'Outer layer — contains most of each nephron', color:'#c8681a' },
+          { side:'left', x:66, y:175, label:'Cortex', description:'Outer layer — contains glomeruli + convoluted tubules', color:'#c8681a' },
           { side:'left', x:124, y:100, label:'Medullary pyramids', description:'Cone-shaped inner structures; tips drain into calyces', color:'#e07a25' },
           { side:'right', x:237, y:140, label:'Renal artery', description:'Brings blood in (20–25% goes to both kidneys)', color:'#c24e4e' },
           { side:'right', x:180, y:175, label:'Renal pelvis', description:'Funnel that collects urine before the ureter', color:'#c49a3a' },
@@ -185,7 +185,7 @@ const fact = (label: string) => {
   <section>
     <div class="wrap">
       <SectionHeader chapter="05" tagline="The Daily Ledger" title="Water In, Water Out" highlight="Water" />
-      <p class="balance-takeaway">Anti-diuretic hormone (ADH) fine-tunes kidney water output to balance intake.</p>
+      <p class="balance-takeaway">Example resting adult balance; amounts vary. ADH fine-tunes kidney water output.</p>
       <div class="balance-grid reveal">
         <div class="balance-card balance-in">
           <h4>Inputs · ~2.5 L / day</h4>
@@ -211,7 +211,7 @@ const fact = (label: string) => {
   <section id="tips">
     <div class="wrap">
       <SectionHeader chapter="06" tagline="Care & Curiosities" title="Caring for Your Kidneys" highlight="Your Kidneys"
-        body="Kidney damage is often silent until late. Prevention pays — these six habits protect kidney function for life." />
+        body="Kidney damage is often silent until late. Prevention pays — these six habits support kidney health." />
       <HabitList system="urinary" tips={tips} />
     </div>
   </section>
@@ -225,7 +225,7 @@ const fact = (label: string) => {
         tagline="Test Yourself"
         title="Active Recall — Quiz & Flashcards"
         highlight="Active Recall"
-        body="The fastest way to learn anatomy is to retrieve it, not re-read it. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
+        body="Retrieval practice and spaced review help retain anatomy. Flip flashcards (your ratings are saved and scheduled for spaced review) or take a quick multiple-choice quiz."
       />
       <QuizDeck
         systemName={meta.navLabel}
