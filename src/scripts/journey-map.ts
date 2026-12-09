@@ -117,7 +117,43 @@ export function initJourneyMaps() {
         branchButtons[next].click();
       });
     });
+    wireStackedDetails(markers, panels);
     root.querySelector<HTMLElement>('.jm-controls')!.hidden = false;
     root.dataset.stageReady = 'true';
+  });
+}
+
+/** Matches the .jm-layout breakpoint where the details stack below the map. */
+const STACKED_LAYOUT = '(max-width: 800px)';
+/** Details whose top is already in the upper part of the screen are left where they are. */
+const IN_VIEW_FRACTION = 0.55;
+
+/**
+ * On phones the map is taller than the screen, so a tapped station's details
+ * start off-screen. Bring them into view on tap, and let the card's
+ * "Back to map" link return to the station that was tapped.
+ */
+function wireStackedDetails(markers: HTMLElement[], panels: HTMLElement[]) {
+  const stacked = window.matchMedia(STACKED_LAYOUT);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const behavior = (): ScrollBehavior => reduce.matches ? 'auto' : 'smooth';
+  const panelFor = (id?: string) => panels.find(panel => panel.dataset.stationPanel === id);
+  markers.forEach(marker => marker.addEventListener('click', event => {
+    // Pointer taps only (detail > 0): keyboard and scripted selection keep the reader's place.
+    if (!stacked.matches || event.detail === 0) return;
+    const panel = panelFor(marker.dataset.segment);
+    if (!panel || panel.hidden) return;
+    const top = panel.getBoundingClientRect().top;
+    if (top >= 0 && top < window.innerHeight * IN_VIEW_FRACTION) return;
+    panel.scrollIntoView({ block: 'start', behavior: behavior() });
+  }));
+  panels.forEach(panel => {
+    panel.querySelector<HTMLAnchorElement>('[data-back-to-map]')?.addEventListener('click', event => {
+      const marker = markers.find(item => item.dataset.segment === panel.dataset.stationPanel);
+      if (!marker) return;
+      event.preventDefault();
+      marker.scrollIntoView({ block: 'center', behavior: behavior() });
+      marker.focus({ preventScroll: true });
+    });
   });
 }

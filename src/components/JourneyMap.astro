@@ -99,6 +99,7 @@ const config = {
     <div class="jm-panels">
       {stations.map(station => (
         <article class="jm-panel" id={`${id}-panel-${station.id}`} data-station-panel={station.id} data-station-kind={station.kind} data-mechanism-id={station.mechanismId}>
+          <a class="jm-back" href={`#${id}-marker-${station.id}`} data-back-to-map>↑ Back to map</a>
           {station.kind && <p class="jm-kind">{station.kind === 'layer' ? 'Depth layer' : 'Structure within the layers'}</p>}
           {station.scaleId && <a class="jm-scale" href={`#${id}-scale-${station.scaleId}`}>Scale: {scale(station)!.label}</a>}
           {station.track && <p class="jm-track">{tracks.find(track => track.id === station.track)?.label ?? station.track}</p>}
@@ -189,7 +190,11 @@ const config = {
   .jm-reference { font-size:.875rem; line-height:1.6; margin-top:.75rem; }
   .jm-reference a { color:var(--accent-text); text-underline-offset:3px; }
   .jm-status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  @media(max-width:800px) { .jm-layout { grid-template-columns:minmax(0,1fr); } }
+  .jm-back { display:none; }
+  @media(max-width:800px) {
+    .jm-layout { grid-template-columns:minmax(0,1fr); }
+    .jm-back { display:flex; width:fit-content; align-items:center; min-height:44px; margin:-.6rem 0 .2rem; font-size:.875rem; color:var(--accent-text); text-underline-offset:3px; }
+  }
   @media(max-width:480px) {
     .journey-map { padding:1rem .6rem; }
     .jm-panel { padding:1rem; }

@@ -1,12 +1,14 @@
 ---
-import DiagramViewport from './DiagramViewport.astro';
-export interface Props { labelWidth?: number; labelHeight?: number }
-const { labelWidth, labelHeight = labelWidth } = Astro.props;
+/**
+ * Frames a reference illustration. Labelled illustrations (labels baked into
+ * the image) show at their readable width when there is room and shrink to
+ * fit narrower screens; AnatomyImage then offers the full-size file to zoom.
+ */
+export interface Props { labelWidth?: number }
+const { labelWidth } = Astro.props;
 ---
 <div class:list={['ai-frame', { 'has-labels':labelWidth }]} style={labelWidth ? `--image-width:${labelWidth}px` : undefined}>
-  {labelWidth ? (
-    <DiagramViewport width={labelWidth} height={labelHeight!}><slot /></DiagramViewport>
-  ) : <slot />}
+  <slot />
 </div>
 <style>
   .ai-frame {
@@ -14,5 +16,5 @@ const { labelWidth, labelHeight = labelWidth } = Astro.props;
     background:var(--cream); border:1px solid var(--border); border-radius:16px;
     padding:1rem; box-shadow:0 12px 36px rgba(0,0,0,.06);
   }
-  .has-labels { width:calc(var(--image-width) + 2rem + 2px); }
+  .has-labels { width:min(100%, calc(var(--image-width) + 2rem + 2px)); padding-block:1.4rem; }
 </style>
