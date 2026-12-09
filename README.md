@@ -25,6 +25,20 @@ npm run preview     # serve the production build locally
 
 Requires Node 18.17+ (you have Node 20).
 
+## Live site
+
+**https://senter44.github.io/body-diagram-atlas/**
+
+Every push to `master` rebuilds and redeploys the site through
+[.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml).
+GitHub Pages serves it under `/body-diagram-atlas/`, so the workflow builds with
+`ATLAS_DEPLOY=github-pages`, which sets Astro's `base`. Local `dev`, `build` and
+`preview` keep the site at `/`.
+
+Write internal links and `public/` asset paths through `withBase()` from
+[src/lib/paths.ts](src/lib/paths.ts), e.g. `href={withBase('/digestive')}`. A bare
+`"/digestive"` works locally but breaks on the live site.
+
 ## Project layout
 
 ```

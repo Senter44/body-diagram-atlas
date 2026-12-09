@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import DiagramViewport from '../components/DiagramViewport.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
@@ -266,7 +267,7 @@ const fact = (label: string) => {
         highlight="Brain × AI"
         body="The brain is also the inspiration for machine learning — but the differences between biological neurons and artificial neural networks are profound. A separate dashboard explores both."
       />
-      <a href="/neuro-ml-complete.html" class="deepdive-card reveal">
+      <a href={withBase("/neuro-ml-complete.html")} class="deepdive-card reveal">
         <div class="dd-left">
           <div class="dd-eyebrow">External companion</div>
           <h3>Neuro × ML — Complete Dashboard</h3>

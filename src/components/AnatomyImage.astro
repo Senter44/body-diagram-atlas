@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../lib/paths';
 import AnatomyImageFrame from './AnatomyImageFrame.astro';
 import { anatomyHotspots } from '../data/anatomy-hotspots';
 /**
@@ -36,7 +37,7 @@ const positioned = hotspots.map(h => {
 
 <figure class:list={["anatomy-image", {"has-labels":labelSize}]}>
   <AnatomyImageFrame labelWidth={labelSize?.[0]} labelHeight={labelSize?.[1]}>
-    <div class="ai-art"><img src={src} alt={alt} loading="lazy" decoding="async" />
+    <div class="ai-art"><img src={withBase(src)} alt={alt} loading="lazy" decoding="async" />
     {positioned.filter(h => h.shown).map(h => (
       <button
         class="ai-dot"
