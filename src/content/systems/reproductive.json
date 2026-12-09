@@ -17,7 +17,7 @@
     "titleMain": "The Human",
     "titleEm": "Reproductive",
     "titleSuffix": "System",
-    "subtitle": "The only body system designed not for the individual, but for the next generation — gonads, gametes, and the hormonal architecture that shapes the body across a lifetime.",
+    "subtitle": "Gonads and gametes support reproduction, while reproductive hormones shape the body across a lifetime.",
     "stats": [
       { "value": "23", "label": "Chromosomes / gamete" },
       { "value": "~28", "label": "Cycle example (days)" },
@@ -42,7 +42,7 @@
           "body": "In an ovulatory cycle, an ovary usually releases one egg (oocyte) during <strong>ovulation</strong>. Day 14 is an example in a 28-day cycle; timing varies. The egg lives ~24 hours.",
           "tags": ["Ovulation", "~24h egg lifespan"],
           "info": [
-            { "label": "Total eggs at birth", "value": "~1 M" },
+            { "label": "Total eggs at birth", "value": "~0.5–2 M" },
             { "label": "Released per cycle", "value": "Usually 1" }
           ]
         },
@@ -65,7 +65,7 @@
           "body": "A muscular organ the size of a pear (non-pregnant), 7 cm long. Its inner lining (endometrium) thickens during the cycle for possible embryo implantation.",
           "tags": ["Endometrium", "7 cm"],
           "info": [
-            { "label": "Capacity (pregnant)", "value": "up to 5 L" }
+            { "label": "Volume at term", "value": "~5 L (typical)" }
           ]
         },
         {
@@ -90,7 +90,7 @@
           "num": "M1",
           "emoji": "🥚",
           "title": "Testes — Sperm Production",
-          "body": "Two testes housed in the scrotum (outside body cavity, 2°C cooler). Produce ~1500 sperm per second through <em>spermatogenesis</em>, which takes about 74 days in the testes.",
+          "body": "Two testes housed in the scrotum (outside body cavity, 2–4°C cooler). Produce ~1500 sperm per second through <em>spermatogenesis</em>, which takes about 74 days in the testes.",
           "tags": ["1500/sec", "~74 days in testes"],
           "info": [
             { "label": "Daily output", "value": "~100 M" },
@@ -105,7 +105,7 @@
           "body": "A 6-metre coiled tube on the back of each testis where sperm continue maturing before storage. Transit time varies; later changes in the female tract prepare sperm for fertilisation.",
           "tags": ["Maturation", "Storage"],
           "info": [
-            { "label": "Length", "value": "~6 m coiled" },
+            { "label": "Length", "value": "~6 m uncoiled" },
             { "label": "Sperm storage", "value": "days–weeks" }
           ]
         },
@@ -114,10 +114,10 @@
           "num": "M3",
           "emoji": "📏",
           "title": "Vas Deferens — The Highway",
-          "body": "A 30 cm muscular tube that transports sperm from epididymis up to the urethra during ejaculation. Cut here for a vasectomy.",
-          "tags": ["Vasectomy site", "30 cm"],
+          "body": "A ~40–45 cm muscular tube that transports sperm from epididymis up to the urethra during ejaculation. Cut here for a vasectomy.",
+          "tags": ["Vasectomy site", "40–45 cm"],
           "info": [
-            { "label": "Length", "value": "~30 cm" }
+            { "label": "Length", "value": "~40–45 cm" }
           ]
         },
         {
@@ -125,7 +125,7 @@
           "num": "M4",
           "emoji": "💧",
           "title": "Glands → Urethra",
-          "body": "Three glands (seminal vesicles, prostate, bulbourethral) add fluids that nourish and protect sperm — making <em>semen</em>. Final exit through the urethra.",
+          "body": "Three gland types (seminal vesicles, prostate, bulbourethral) add fluids that nourish and protect sperm — making <em>semen</em>. Final exit through the urethra.",
           "tags": ["Seminal vesicles", "Prostate"],
           "info": [
             { "label": "Ejaculate vol.", "value": "2–5 mL" },
@@ -144,7 +144,7 @@
       "description": "Pair of almond-sized organs producing eggs and the female sex hormones oestrogen + progesterone.",
       "stats": [
         { "label": "Pair", "value": "Yes" },
-        { "label": "Eggs at birth", "value": "~1 M" }
+        { "label": "Eggs at birth", "value": "~0.5–2 M" }
       ]
     },
     {
@@ -174,7 +174,7 @@
       "icon": "🥚",
       "name": "Testes",
       "latin": "testes",
-      "description": "Pair of sperm- and testosterone-producing organs housed in the scrotum. Need to be 2°C cooler than body temperature.",
+      "description": "Pair of sperm- and testosterone-producing organs housed in the scrotum. Need to be 2–4°C cooler than body temperature.",
       "stats": [
         { "label": "Daily sperm", "value": "~100 M" },
         { "label": "Temp", "value": "~34°C" }
@@ -187,7 +187,7 @@
       "latin": "epididymis",
       "description": "A coiled tube where sperm mature and are stored before being released during ejaculation.",
       "stats": [
-        { "label": "Length", "value": "~6 m coiled" },
+        { "label": "Length", "value": "~6 m uncoiled" },
         { "label": "Maturation", "value": "Variable duration" }
       ]
     },
@@ -196,7 +196,7 @@
       "icon": "🧪",
       "name": "Prostate",
       "latin": "prostata",
-      "description": "A walnut-sized gland surrounding the urethra in males. Produces alkaline fluid that protects sperm.",
+      "description": "A walnut-sized gland surrounding the urethra in males. Adds enzymes and citrate to semen.",
       "stats": [
         { "label": "Size", "value": "Walnut" },
         { "label": "% of semen", "value": "~30%" }
@@ -204,21 +204,21 @@
     }
   ],
   "facts": [
-    { "label": "Sperm / day", "value": "~100 M", "description": "Continuously produced from puberty until death." },
-    { "label": "Eggs at birth", "value": "~1 M", "description": "Drops to ~400k by puberty. Only ~400 ovulate over a lifetime.", "tone": "rose" },
-    { "label": "Sperm lifespan", "value": "3–5 days", "description": "In the female reproductive tract — egg lifespan is just ~24 hours.", "tone": "amber" },
-    { "label": "Cycle length", "value": "21–35 d", "description": "Normal range. 28 is the textbook average, but variation is normal.", "tone": "rose" },
-    { "label": "Spermatogenesis", "value": "~74 days", "description": "Approximate time for sperm production in the testes; epididymal maturation follows.", "tone": "accent2" },
-    { "label": "Pregnancy", "value": "~40 weeks", "description": "From start of last period. 38 weeks from conception.", "tone": "rose" },
-    { "label": "Chromosomes", "value": "23 + 23", "description": "Each gamete is haploid; fertilisation restores 46 (23 pairs).", "tone": "gold" },
-    { "label": "Monthly fertility", "value": "~20%", "description": "A young healthy couple's chance per cycle. Declines with age.", "tone": "accent2" }
+    { "label": "Sperm / day", "value": "~100 M", "description": "Production begins at puberty and can continue into old age; output varies.", "source": "OpenStax · testicular system", "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system" },
+    { "label": "Eggs at birth", "value": "~0.5–2 M", "description": "Birth estimates vary by method; ~400k at puberty and ~400 ovulations are textbook estimates.", "tone": "rose", "source": "Human Reproduction Update · ovarian reserve (2026)", "sourceUrl": "https://doi.org/10.1093/humupd/dmaf031" },
+    { "label": "Sperm lifespan", "value": "3–5 days", "description": "Up to ~3–5 days in favourable tract conditions; an egg lasts ~12–24 hours.", "tone": "amber", "source": "American Society for Reproductive Medicine · natural fertility (2022)", "sourceUrl": "https://www.asrm.org/practice-guidance/practice-committee-documents/optimizing-natural-fertility-a-committee-opinion-2021/" },
+    { "label": "Cycle length", "value": "24–38 d", "description": "FIGO adult reference range; 28 days is an example. Age and cycle timing vary.", "tone": "rose", "source": "StatPearls · menstrual cycle", "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK500020/" },
+    { "label": "Spermatogenesis", "value": "~74 days", "description": "Approximate time for sperm production in the testes; epididymal maturation follows.", "tone": "accent2", "source": "Human Reproduction Update · 2022", "sourceUrl": "https://doi.org/10.1093/humupd/dmac002" },
+    { "label": "Pregnancy", "value": "~40 weeks", "description": "From start of last period. About 38 weeks from conception.", "tone": "rose", "source": "National Health Service · due date", "sourceUrl": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" },
+    { "label": "Chromosomes", "value": "23 + 23", "description": "Each gamete is haploid; fertilisation restores 46 (23 pairs).", "tone": "gold", "source": "OpenStax · gametogenesis", "sourceUrl": "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system" },
+    { "label": "Monthly fertility", "value": "~20%", "description": "Approximate chance per cycle for a young couple having unprotected sex; age and timing matter.", "tone": "accent2", "source": "StatPearls · female infertility", "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK556033/" }
   ],
   "tips": [
     { "emoji": "🛡️", "title": "Safe Sex", "body": "Latex or synthetic condoms reduce STI risk with correct, consistent use, alongside preventing pregnancy; protection is incomplete. Combine methods for higher efficacy. Discuss long-acting reversible options (IUD, implant) for reliability." },
-    { "emoji": "📅", "title": "Screenings", "body": "For average-risk US adults with a cervix (HRSA): ages 21–29: Pap every 3 years; ages 30–65: HPV testing every 5 years (preferred), or Pap every 3 years. STI testing if sexually active. Discuss PSA screening at 50–69 for average prostate-cancer risk (ACS); risk and health affect timing." },
-    { "emoji": "🥦", "title": "Diet & Weight", "body": "Healthy weight supports balanced sex hormones. Both very low and very high body fat disrupt cycles + fertility." },
+    { "emoji": "📅", "title": "Screenings", "body": "For average-risk US adults with a cervix (HRSA): ages 21–29: Pap every 3 years; ages 30–65: HPV testing every 5 years (preferred), or Pap every 3 years. STI testing depends on age and exposure risk. Discuss PSA screening at 50–69 for average prostate-cancer risk (ACS); risk and health affect timing." },
+    { "emoji": "🥦", "title": "Diet & Weight", "body": "Healthy weight supports balanced sex hormones. Very low or very high body fat can disrupt cycles + fertility." },
     { "emoji": "😴", "title": "Sleep", "body": "Sleep influences growth hormone, testosterone and reproductive hormone rhythms in different ways. Chronic deprivation can disrupt these rhythms; it does not uniformly suppress every hormone." },
     { "emoji": "🚭", "title": "No Smoking", "body": "Smoking is linked to lower fertility, earlier menopause, erectile dysfunction, and pregnancy complications." },
-    { "emoji": "🧘", "title": "Stress & Pelvic Health", "body": "Chronic stress can alter cortisol rhythms and reproductive hormone signalling. Pelvic floor exercises (Kegels) support continence and sexual function for all genders." }
+    { "emoji": "🧘", "title": "Stress & Pelvic Health", "body": "Chronic stress can alter cortisol rhythms and reproductive hormone signalling. Pelvic floor exercises (Kegels) can improve continence; sexual-function benefits vary." }
   ]
 }

@@ -5,13 +5,13 @@ const lymphSegments = [
   { id:'l-leak', label:'Fluid leaks from blood', description:'About 3 L/day of excess filtered tissue fluid returns to blood through lymph — a textbook resting estimate, not total capillary filtration. Returning fluid is a core lymphatic job.', duration:'Continuous', color:'#c24e4e' },
   { id:'l-capillary', label:'Enters lymphatic capillaries', description:'Tiny one-way lymphatic capillaries collect the fluid (now called lymph). Flap-like cell junctions let fluid in but not out.', duration:'—', color:'#3eac8f' },
   { id:'l-node', label:'Filtered at a lymph node', description:'Lymph passes through a node, where immune cells scan it for pathogens. This is where infections are detected and fought.', duration:'—', color:'#2a8a72' },
-  { id:'l-vessel', label:'Pumped up larger vessels', description:'No central pump — lymph is squeezed upward by muscle movement and breathing, with one-way valves preventing backflow.', duration:'—', color:'#1a6b5a' },
-  { id:'l-return', label:'Returns to the bloodstream', description:'Lymph empties back into veins near the heart (subclavian veins), completing the loop. Fluid balance restored.', duration:'—', color:'#3b4d8a' },
+  { id:'l-vessel', label:'Pumped up larger vessels', description:'Vessel-wall contractions, muscle movement and breathing propel lymph; one-way valves prevent backflow.', duration:'—', color:'#1a6b5a' },
+  { id:'l-return', label:'Returns to the bloodstream', description:'Lymph returns near the jugular–subclavian vein junctions, helping maintain fluid balance.', duration:'—', color:'#3b4d8a' },
 ];
 ---
 <SyncedDiagram mode="regions"
   title="The lymphatic loop"
-  caption="Unlike blood, lymph flows in only one direction — from tissues back toward the heart — driven by your own muscle movement."
+  caption="Lymph returns from tissues to blood, propelled by vessel contractions, body movement and breathing."
   segments={lymphSegments}
   cycleMs={6000}
   traceLabel="THE FIVE STEPS"
@@ -37,7 +37,7 @@ const lymphSegments = [
     <g data-segment="l-leak">
       <path d="M95,278 Q110,283 125,278" stroke="#c24e4e" stroke-width="3" fill="none"/>
       <g fill="#c24e4e"><circle cx="100" cy="267" r="2"/><circle cx="110" cy="263" r="2"/><circle cx="120" cy="267" r="2"/></g>
-      <text x="155" y="282" font-size="17" font-family="sans-serif" style="fill:var(--text)">plasma leaks</text>
+      <text x="155" y="282" font-size="17" font-family="sans-serif" style="fill:var(--text)">fluid filters</text>
     </g>
     <g data-segment="l-capillary">
       <path d="M110,255 V194" stroke="#3eac8f" stroke-width="4" stroke-linecap="round"/>

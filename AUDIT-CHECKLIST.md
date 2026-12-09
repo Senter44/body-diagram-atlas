@@ -20,10 +20,10 @@ corrections, and adding citations. Pattern proven on digestive + nervous; repeat
 - [x] **Skeletal (05)** — full audit (2 passes, markitdown PDF routing) · 5 corrections · citations rendering
 - [x] **Muscular (06)** — full audit (markitdown PDF routing) · 7 corrections · citations rendering
 - [x] **Endocrine (07)** — full audit (markitdown PDF routing) · 4 corrections + 2 citations · page was largely accurate
-- [ ] **Lymphatic / Immune (08)**
-- [ ] **Urinary (09)**
-- [ ] **Reproductive (10)**
-- [ ] **Integumentary (11)**
+- [x] **Lymphatic / Immune (08)** — full audit (2026-12) · 154 claim records · all 8 facts cited
+- [x] **Urinary (09)** — full audit (2026-12) · 163 claim records · all 8 facts cited
+- [x] **Reproductive (10)** — full audit (2026-12) · 211 claim records · all 8 facts cited
+- [x] **Integumentary (11)** — full audit (2026-12) · 155 claim records · all 8 facts cited
 
 ---
 
@@ -140,3 +140,50 @@ The owner authorized content edits limited to the 39 recorded rollout/pilot prob
 - **2026-12-01 follow-up:** Rechecked and corrected only U6–U11 and N4–N7 (4 imprecise, 4 incorrect, 2 unsupported measurements replaced cautiously); proportional urinary chart is opt-in. Exact sources, ledger resolutions, N8–N10 deferred issues and validation are in [content-fixes.md](docs/rollout/content-fixes.md#u6). Full-system audit status is unchanged.
 
 - **2026-12-02 — Round 5:** Resolved [R4-new-01](docs/rollout/content-fixes.md#round5-r4-new-01): clarified typical/perfect use using WHO and CDC; chart values unchanged.
+
+## Full audit (2026-12) — Lymphatic / Immune
+
+2026-12-08 · **154 records: 128 Correct, 16 Imprecise, 0 Outdated, 9 Incorrect, 1 Unresolvable.** Includes 43 re-checked records overlapping earlier rounds. Every occurrence, source and reason is in [audit-lymphatic-immune.md](docs/rollout/audit-lymphatic-immune.md).
+
+| System | Correction |
+|---|---|
+| Lymphatic / Immune | **600 → about 600**; **1.8 T adult → reference adult man**; stomach **pH 1.5 → fasting ~1–3**; axillary **~30 → ~20–30 per side**. [OpenStax](https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems), [Sender 2023](https://doi.org/10.1073/pnas.2308511120); numerical cross-checks in the log. |
+| Lymphatic / Immune | **Unique antigen → antigens can be shared**; **one-antigen-only specificity → cross-reactions possible** (new repeat missed by L8); neutralisation **destroys virus → can prevent entry without destruction**; pus **successful battle → infection may persist**. [Specificity review](https://pubmed.ncbi.nlm.nih.gov/30723137/), [OpenStax antibodies](https://openstax.org/books/anatomy-and-physiology-2e/pages/21-4-the-adaptive-immune-response-b-lymphocytes-and-antibodies). |
+| Lymphatic / Immune | Thymus **childhood peak → puberty**; lymph propulsion **only movement/breathing → also intrinsic vessel contractions**; return site **heart/veins → jugular–subclavian junctions**; **plasma leaks → fluid filters**. Unsupported whole-network **hundreds of km → named thoracic duct ~36–45 cm**; total length remains unresolvable. [Lymphatic pumping review](https://pubmed.ncbi.nlm.nih.gov/15109561/); sources for duct anatomy are in the log. |
+| Lymphatic / Immune | Neutrophil **6-hour lifespan → ~6–19 h blood half-life**; monocytes **become → can become macrophages**; eosinophil **8–12 days → in tissue**. **14-day vaccine response → flu-specific ~2 weeks**; variable fever timing; vaccine schedules depend on age/risk/product/location; deficiency correction distinguished from unsupported immune-boosting claims. [CDC flu](https://www.cdc.gov/flu/vaccine-types/). Earlier NK, marrow and antibody-repertoire fixes retained. |
+
+## Full audit (2026-12) — Urinary
+
+2026-12-08 · **163 records: 139 Correct, 23 Imprecise, 0 Outdated, 1 Incorrect, 0 Unresolvable.** Includes 67 re-checked records; U1–U11 remain intact except explicitly logged new qualifications. Details: [audit-urinary.md](docs/rollout/audit-urinary.md).
+
+| System | Correction |
+|---|---|
+| Urinary | **1.5 L/day → ~1.5 L/day**; **4× concentration → up to ~4× final urine/plasma**; **25 cm → ~25 cm** where stated as fixed; **150 mL urge → first sensation ~150–250 mL**; glomerular **50 mmHg → capillary ~50–55 mmHg**. [OpenStax reabsorption](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption), [StatPearls urination](https://www.ncbi.nlm.nih.gov/books/NBK562181/). |
+| Urinary | **99% → about 99%**; nephron count qualified for variation/age; **125 mL/min normal → approximate young-adult GFR**; cortex **most of nephron → glomeruli + convoluted tubules**. [GFR](https://www.ncbi.nlm.nih.gov/books/NBK500032/), [Denic 2017](https://pubmed.ncbi.nlm.nih.gov/28614683/). |
+| Urinary | Urine colour **proves hydration → often reflects dilution/concentration**; dark-urine kidney stress **→ low volume concentrates stone-forming salts**; **2,300 mg sodium → US guidance**; **annual screening → risk-dependent intervals**; short urethra **the reason → one reason for UTI risk**; habits **protect for life → support kidney health**. Daily water ledger labelled an example. Hub **60% → typical adult ~50–60%**, with citation. [NIDDK](https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/prevention), [OpenStax fluid compartments](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-1-body-fluids-and-fluid-compartments). |
+
+## Full audit (2026-12) — Reproductive
+
+2026-12-08 · **211 records: 168 Correct, 32 Imprecise, 1 Outdated, 6 Incorrect, 4 Unresolvable.** Includes 89 re-checked records. Earlier R1–R7, fertile-window, phase and contraception corrections retained; exact new issues are distinguished in [audit-reproductive.md](docs/rollout/audit-reproductive.md).
+
+| System | Correction |
+|---|---|
+| Reproductive | Purpose-only subtitle **→ reproductive + hormone functions**; birth eggs **~1 M → method-dependent ~0.5–2 M** (three occurrences, unresolvable universal count); uterus **5 L maximum → typical term ~5 L**; testes **2°C → 2–4°C cooler**; epididymis **6 m coiled → ~6 m uncoiled**; vas **30 → ~40–45 cm**; **3 glands → 3 gland types**. [OpenStax testicular anatomy](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system), [2026 ovarian-reserve review](https://doi.org/10.1093/humupd/dmaf031). |
+| Reproductive | Prostate **alkaline protection → enzymes + citrate**: measured pH and textbook descriptions conflict, so no categorical pH assertion remains. **Puberty until death → can continue into old age**; sperm **3–5 days → favourable tract conditions**; egg **24 h → ~12–24 h** where presenting a range. **21–35 d → FIGO adult 24–38 d**, naming the convention; 28-day illustration retained. [Menstrual cycle](https://www.ncbi.nlm.nih.gov/books/NBK500020/), [ASRM fertility](https://www.asrm.org/practice-guidance/practice-committee-documents/optimizing-natural-fertility-a-committee-opinion-2022/). |
+| Reproductive | FSH **early peak → early rise + mid-cycle surge**; primary spermatocyte **~22 → ~22–24 days**, spermatid **~24 → ~23–24 days**; implantation **complete at day 7 → begins ~6–7 days**; morula reaches uterus, blastocyst forms there; hormonal contraception **always stops ovulation → ovulation and/or cervical mucus**. Published typical-use chart rates retained. [OpenStax embryonic development](https://openstax.org/books/anatomy-and-physiology-2e/pages/28-2-embryonic-development), [WHO 2025](https://www.ncbi.nlm.nih.gov/books/NBK619457/table/ch1.tab1/). |
+| Reproductive | **Week 40 birth → approximate due date**; **heartbeat → ultrasound cardiac activity ~week 6**; ambiguous second-trimester lengths **→ week 27 ~37 cm head-to-heel (NHS)**; movement **~18 → ~16–24 weeks**; fixed viability **24 → survival sometimes possible ~22–24 weeks with intensive care**; mature lungs **37 → development continues**. Fertility chance qualified by age/timing, STI screening by risk, body-fat effect by “can”, and pelvic-floor benefits by evidence. [NHS week 27](https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/2nd-trimester/week-27/); all pregnancy cross-checks and the single-source size limitation are logged. |
+
+## Full audit (2026-12) — Integumentary
+
+2026-12-08 · **155 records: 108 Correct, 42 Imprecise, 0 Outdated, 5 Incorrect, 0 Unresolvable.** Includes 44 re-checked records. Earlier turnover/shedding fixes retained, with a missed 1 g/day diagram repeat corrected and measurement uncertainty made explicit. Details: [audit-integumentary.md](docs/rollout/audit-integumentary.md).
+
+| System | Correction |
+|---|---|
+| Integumentary | Area **2 → about 2 m²**; **waterproof → water-resistant** throughout; keratinocytes **95 → ~90–95%**; epidermis **5 layers → 4 thin / 5 thick** in the missed organ stat; collagen **70% → ~70–75% of dry skin mass**; melanocytes **1,500 → ~900–1,500/mm²**, site-dependent; **same counts across races → similar counts, pigment varies**. [OpenStax skin](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin), [epidermal morphology review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5685878/). |
+| Integumentary | Eccrine glands **everywhere → most skin**; **2 types → 2 main types**; sweat **0.5–1 → resting ~0.1–0.2 L/day**, distinct from insensible loss; **10 L maximum → can reach ~10 L in extreme heat**. Sebaceous glands **all open into follicles → most**; activity **peaks → rises at puberty**. Hair **only three hairless sites → examples**, **2–7-year cycle → scalp growth phase**; **nails 3 mm/month → fingernails**. [Sweat review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7125257/), [OpenStax appendages](https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin). |
+| Integumentary | Basal production **all skin cells → keratinocytes**; granulosum **keratin → keratohyalin granules**; missed shedding repeat **1 → textbook ~1.5 g/day**, with measured variability in page/hub. Skin **fixed 37°C → near ~37°C / usual ~36.5–37.5°C**; vasodilation heat loss conditional on cooler surroundings; tanning **prevents further DNA damage → partial defence, UV damage still occurs**. [Gilbert epidermis](https://www.ncbi.nlm.nih.gov/books/NBK10037/), [CDC UV guidance](https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/sun-exposure-in-travelers.html). |
+| Integumentary | Wound phases **sequential/fixed → overlapping, approximate**; early repair **3 days → days to weeks**, remodelling **1 → ~1–2 years**, inflammation **0–3 → ~0–5 days**, scab **certain → may form**, new skin/scar timing qualified. Sleep **night-only repair/causal ageing → daily rhythms/observed association**; sun-protection timing qualified and measures combined. [Wound biology](https://www.ncbi.nlm.nih.gov/books/NBK3938/), [sleep study](https://pubmed.ncbi.nlm.nih.gov/25266053/). |
+
+All four pages: unsupported “fastest way to learn” **→ retrieval practice and spaced review help retention**. All **32 FactTiles** now have `source`/`sourceUrl`; the two checked hub facts are cited. Only expected text in `tests/ui-audit/batch7-contracts.mjs` changed (18 string literals; no assertion logic weakened). Per-system logs contain exact strings, full verification results, source-access limitations and screenshot references. The other seven systems remain outside this edit scope.
+
+**Verification (2026-12-08):** final build and diagram validation passed; all 12 routes at 1440/390 px returned **0 UI issues**; all 13 requested suites passed sequentially (**3,830 reported checks**). Changed diagram/label screenshots were inspected at both widths. Baseline comparison covered all 24 views, repeated every nonzero pair, and isolated a skeletal crop artifact: the final skeletal diagrams matched exactly. Remaining significant differences are on the four audited pages and hub; unchanged pages show at most 1–2 one-level navigation pixels. Build exit was 0 despite nonfatal Vite dependency-optimiser diagnostics from sandbox access restrictions. Full reports and the preserved artifact/recheck evidence are linked in each audit log. Branch remains `audit/four-systems`; no dependencies, commit or push.

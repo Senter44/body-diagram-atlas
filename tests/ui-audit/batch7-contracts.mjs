@@ -36,26 +36,26 @@ export const conditions = {
     ['over refined carbs','reproductive hormones'], ['after sunset','1 hour before bed','night mode'], ['cardio + resistance'],
   ],
   'lymphatic-immune': [
-    ['consistent','<7h','~3× cold odds vs ≥8h'], ['annual flu','scheduled boosters','travel-specific','COVID','discuss with your doctor'],
+    ['consistent','<7h','~3× cold odds vs ≥8h'], ['build immune memory','far less risk','schedules depend','age, risk','vaccine and location'],
     ['seconds with soap','respiratory + GI'], ['per week','fermented foods'],
     ['daily','avoid overtraining','extreme endurance','temporarily'], ['linked','if levels are low'],
   ],
   urinary: [
-    ['baseline','fluids/day','pale-yellow'], ['mg/day','long-term'], ['annual screening','treat early'],
+    ['baseline','fluids/day','pale-yellow'], ['mg/day','long-term'], ['screening depends on risk','catch and treat risks early'],
     ['possible','long-term','especially when dehydrated','sparingly','alternatives'],
     ['for females','front to back','after sex','don’t hold urine','cranberry may help some recurrent UTIs','neither treats an infection'],
     ['avoid extreme dehydration','long endurance events'],
   ],
   reproductive: [
     ['correct, consistent use; incomplete protection','combine','discuss','long-acting'],
-    ['Pap every 3 years','ages 21–29; ages 30–65','if sexually active','PSA discussion 50–69 (ACS)'],
+    ['Pap every 3 years','ages 21–29; ages 30–65','STI tests depend on age/exposure risk','PSA discussion 50–69 (ACS)'],
     ['very low','very high','cycles/fertility'], ['Growth hormone, testosterone','respond differently','chronic sleep loss','not all hormones are suppressed'],
-    ['linked','earlier menopause','erectile dysfunction','pregnancy complications'], ['chronic stress','for all genders','Kegels'],
+    ['linked','earlier menopause','erectile dysfunction','pregnancy complications'], ['chronic stress','Kegels can improve continence','sexual-function benefits vary'],
   ],
   integumentary: [
     ['daily broad-spectrum','even on cloudy days','every 2 hours in direct sun'], ['topical moisturisers','adequate water'],
-    ['night-time','chronic deprivation'], ['lukewarm','pH-balanced','pat dry'],
-    ['strongest UV','sunscreen alone','tanning beds entirely'],
+    ['daily skin rhythms','poor sleep is linked to slower barrier recovery'], ['lukewarm','pH-balanced','pat dry'],
+    ['timing varies','clothing + shade complement sunscreen','avoid tanning beds'],
     ['regular full-skin self-exams; frequency depends on risk','ABCDE','asymmetry','border irregularity','color variation','diameter often >6mm (can be smaller)','evolution','if anything changes'],
   ],
 };
@@ -66,7 +66,7 @@ export const hubFacts = [
   {label:'Breaths / day',value:'~20k',description:'You take around 20,000 breaths daily, moving roughly 10,000 litres of air in and out of your lungs; not all of it reaches the alveoli.',href:'/respiratory#journey'},
   {label:'DNA length',value:'2 m',description:'Unspooled, the nuclear DNA in one typical cell is about 2 metres long (mature red blood cells have none). Total body DNA would reach the Sun and back many times.'},
   // Vessel length and its source are supplied directly from circulatory.json in the suite.
-  {label:'Epidermal turnover',value:'~28 d',description:'An often-cited estimate that varies with age and body site. We shed roughly 1.5 g of skin cells a day, about 0.5 kg a year.',href:'/integumentary#journey'},
+  {label:'Epidermal turnover',value:'~28 d',description:'Epidermal turnover varies with age and site. Textbook shedding estimate: ~1.5 g/day, ~0.5 kg/year; measurements vary.',href:'/integumentary#journey'},
   {label:'Brain neurons',value:'86 B',description:'86 billion neurons, each connecting to thousands of others — roughly 100 trillion synapses in total.',href:'/nervous#journey'},
-  {label:'Body water',value:'60 %',description:'About 60% of an adult human is water — more in infants, less with age. Blood plasma is ~92% water; whole blood is ~80% water overall.',href:'/urinary#journey'},
+  {label:'Body water',value:'~50–60%',description:'Adult body water is typically ~50–60% by mass, varying with age, sex and body fat. Blood plasma is ~92% water; whole blood is ~80% water overall.',href:'/urinary#journey'},
 ];
