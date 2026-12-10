@@ -2,6 +2,10 @@
 import { existsSync } from 'node:fs';
 import { launchBrowser, closeBrowser } from './browser-process.mjs';
 
+const SCROLL_IDLE_SAMPLES = 3;
+const SCROLL_IDLE_SAMPLE_MS = 20;
+const SCROLL_IDLE_TIMEOUT_MS = 5000;
+
 export const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 export async function openBrowser(base, { hideScrollbars = true } = {}) {
   if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname)) throw new Error('Local preview only');
@@ -73,7 +77,29 @@ export async function openBrowser(base, { hideScrollbars = true } = {}) {
       finally { cancelLoad(); }
       await evaluate('document.fonts.ready.then(() => true)');
     };
+    // Focus moves and anchor jumps start smooth scrolls (the site sets scroll-behavior: smooth).
+    // Edge keeps such an animation running after an instant scroll, shifting the target under
+    // the pointer, so coordinates are taken only once the window and every scrolling ancestor
+    // of the element have held still. Sampling runs here rather than in a page callback so it
+    // also works while page scripts are disabled for the no-JS checks.
+    const waitForScrollIdle = async selector => {
+      const readOffsets = () => evaluate(`(() => {
+        const parts=[scrollX,scrollY];
+        for(let e=document.querySelector(${JSON.stringify(selector)})?.parentElement;e;e=e.parentElement) parts.push(e.scrollLeft,e.scrollTop);
+        return parts.join();
+      })()`);
+      const deadline = Date.now() + SCROLL_IDLE_TIMEOUT_MS;
+      let last = await readOffsets(), stillSamples = 0;
+      while (stillSamples < SCROLL_IDLE_SAMPLES) {
+        if (Date.now() > deadline) throw new Error(`Page kept scrolling for ${SCROLL_IDLE_TIMEOUT_MS} ms around ${selector}`);
+        await delay(SCROLL_IDLE_SAMPLE_MS);
+        const now = await readOffsets();
+        stillSamples = now === last ? stillSamples + 1 : 0;
+        last = now;
+      }
+    };
     const point = async selector => {
+      await waitForScrollIdle(selector);
       await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center',behavior:'instant'})`);
       // Wait for the real reveal animation before sending coordinates to Edge.
       await waitFor(`(() => {
@@ -82,6 +108,7 @@ export async function openBrowser(base, { hideScrollbars = true } = {}) {
         const s=getComputedStyle(e);
         return Number(s.opacity)>.99 && (s.transform==='none' || Math.abs(new DOMMatrix(s.transform).m42)<.1);
       })()`);
+      await waitForScrollIdle(selector);
       return evaluate(`(() => { const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2}; })()`);
     };
     const click = async selector => {
