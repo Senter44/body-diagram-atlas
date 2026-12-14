@@ -6,8 +6,8 @@
 
 ## Capture contract and evidence
 
-- Old: `193204d` (`fix/ui-ux`), http://127.0.0.1:4325. Read-only reference; its source worktree was not edited.
-- New: `2b9b6c4` plus Step 0 working-tree changes, http://127.0.0.1:4323.
+- Old: `a7bbb48` (`fix/ui-ux`), http://127.0.0.1:4325. Read-only reference; its source worktree was not edited.
+- New: `2b6f950` plus Step 0 working-tree changes, http://127.0.0.1:4323.
 - Edge, device scale 1, 1440 × 900 and 390 × 844; mobile/touch flags match `run.mjs`. Both builds use the same scroll/reveal handling and settling delays. Fonts/images are awaited, decorative infinite animations are pinned to t=0, storage is cleared, first source flashcard stays on its front, stations retain their initial state and disclosures are closed.
 - `compare.mjs` captures both origins sequentially in the same fresh Edge session per route/width. PNGs are decoded and compared through Edge canvas, without added npm dependencies. Raw pixel differences are retained; there is no masking of diagrams or text.
 - Final evidence: `tests/ui-audit/out/compare/summary.json`, **24 full-page pairs + 104 diagram pairs = 128 pairs / 256 source PNGs**, plus difference images and old/new/diff review crops. `out/` is gitignored.

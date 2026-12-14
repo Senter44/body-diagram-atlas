@@ -1,10 +1,10 @@
 # Circulatory rollout content ledger
 
-Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b9b6c4.
+Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b6f950.
 
 Scope: **journey + Pulmonary vs Systemic Circulation**, as agreed in Phase 2 · Round 3 and its accepted merge table. ECG, heart cross-section, vessel hierarchy, blood composition, organs, facts and tips remain separate.
 
-The original inventory below is a historical snapshot. Batch 4 keeps the current `381caa8` JSON unchanged and records its new presentation destinations. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **New destination is completed for Batch 4.** Resolved Step 0 claims use the corrected `381caa8` content; historical wording is not reintroduced. HTML emphasis is removed below; wording is otherwise preserved.
+The original inventory below is a historical snapshot. Batch 4 keeps the current `5cae56b` JSON unchanged and records its new presentation destinations. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **New destination is completed for Batch 4.** Resolved Step 0 claims use the corrected `5cae56b` content; historical wording is not reintroduced. HTML emphasis is removed below; wording is otherwise preserved.
 
 ## A. Journey inventory (src/content/systems/circulatory.json)
 
@@ -116,7 +116,7 @@ Inventoried 1 journey group(s), 6 stations (48 journey rows), every body paragra
 
 ## Batch 4 implementation · 2026-12-01
 
-Baseline: `381caa8`. Source JSON, numbers and citations are unchanged. All source steps have exactly one station mapping; stats are big values, tags are chips, paragraph-only mechanisms have short labels, and every full paragraph remains verbatim in native Read more. No JavaScript leaves all station articles readable. Legacy public section anchors remain available.
+Baseline: `5cae56b`. Source JSON, numbers and citations are unchanged. All source steps have exactly one station mapping; stats are big values, tags are chips, paragraph-only mechanisms have short labels, and every full paragraph remains verbatim in native Read more. No JavaScript leaves all station articles readable. Legacy public section anchors remain available.
 
 The journey and former pulmonary/systemic diagram are one `CirculatoryRoute` inside JourneyMap. Its two loops connect through one heart; dashed O₂-poor blood and solid O₂-rich blood remain distinct without colour. Four dotted O₂/CO₂ arrows cross the two capillary beds, separate from the blood path. Valve symbols encode one-way flow; the separate four-chamber cross-section supplies the detailed valve anatomy. `closeLoop` explicitly completes one lap and returns to station 01 before stopping. The original about-60-seconds approximation and shared illustrative-step note remain.
 

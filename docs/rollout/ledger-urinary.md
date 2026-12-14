@@ -1,6 +1,6 @@
 # Urinary rollout content ledger
 
-Created 2026-12-01 for Step 0. Batch 1 completed the New destination cells below against the corrected content at 2771ede. Source JSON remains unchanged during this batch. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
+Created 2026-12-01 for Step 0. Batch 1 completed the New destination cells below against the corrected content at 7221d1b. Source JSON remains unchanged during this batch. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
 
 Scope: Journey + Filtration · Reabsorption · Secretion + A nephron, end to end. The kidney cross-section remains separate; its blood/filtrate caption is reviewed below because it conflicts with this merge. Composition, water balance, organ cards, tips and quiz remain separate. Surrounding figure prose is consolidated; all eight facts move to nearby FactTiles.
 
@@ -227,7 +227,7 @@ These inherited claims remain unchanged, as requested. They need a separate cont
 
 ## Batch 1 validation and handoff
 
-Implemented on `feat/visual-journey`, HEAD `2771ede`. No commit or push. No source JSON, other system page, dependency, stage controller, SyncedDiagram or build-validator edits.
+Implemented on `feat/visual-journey`, HEAD `7221d1b`. No commit or push. No source JSON, other system page, dependency, stage controller, SyncedDiagram or build-validator edits.
 
 | Check | Result |
 |---|---|
@@ -237,7 +237,7 @@ Implemented on `feat/visual-journey`, HEAD `2771ede`. No commit or push. No sour
 | Digestive pilot | 84/84 pass, including nine remaining SyncedDiagram routes, urinary replacement smoke checks, body map, hub and quiz. Digestive visible words remain 1,339 / 1,340. |
 | Urinary batch | 106/106 pass. Six stations checked by mouse, keyboard and touch; native disclosures; one-pass playback and stopping; Reset/focus; reduced motion; JS-off station content/links; old anchors; source paragraphs/tags/stats/facts; static paths, arrow directions, distinct dash patterns, readable labels, locator and collecting output. The fixture explicitly starts with normal motion and waits for Play's state before checking its note. |
 | All-route audit | 24 route/width cases, 12 routes at 1440 and 390 px: 0 issues. |
-| Words | Step 0 reference 1,510 / 1,523; live 2771ede baseline 1,537 / 1,550; final 1,059 / 1,057. See [word-baseline.md](word-baseline.md). |
+| Words | Step 0 reference 1,510 / 1,523; live 7221d1b baseline 1,537 / 1,550; final 1,059 / 1,057. See [word-baseline.md](word-baseline.md). |
 | Manual visual review | Journey at both widths, all six expanded phone station panels, kidney/composition figures and fact rows at both widths, plus water balance. New route labels fit, both paths and exchange directions remain visible, facts retain full units/qualifications, phone figure precedes its panel without clipping. |
 | Full-page comparison | 24 cases / 128 full-page and diagram pairs. Only urinary has substantive full-page changes; the other 22 full pages retain identical heights and words, with at most 1–2 nav-icon pixels differing by one colour-channel level. Urinary rerun at both widths gives the same changed-pixel counts, heights and words. |
 | Separate crop exception | The reproductive 390px anatomy crop has 89,751 changed pixels (background), also on repeat, despite its full page matching apart from 2 nav pixels. A direct on-screen viewport comparison and inspected DOM/styles match; only those 2 nav pixels remain (0 significant pixels). This is evidence of an offscreen capture artifact, not a pixel-identical raw crop result. No reproductive source was changed. |

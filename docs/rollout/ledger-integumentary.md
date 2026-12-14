@@ -1,10 +1,10 @@
 # Integumentary rollout content ledger
 
-Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b9b6c4.
+Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b6f950.
 
 Scope: **journey + Skin Cross-Section; hot/cold cards + existing thermoregulation figure**, as agreed in Phase 2 · Round 3 and its accepted merge table. The epidermal enlargement stays separate; its thick/thin-skin qualification is inventoried as a linked-view obligation. Wound healing, UV/melanin, organs, facts and tips remain separate. Depth stations and glands must not become five successive layers.
 
-Source JSON is unchanged in Batch 5; page presentation is merged as recorded below. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **Batch 5 destinations are complete below.** Historical source wording stays as the Step 0 record; implementation uses corrected content at 58b1f78. HTML emphasis is removed below; wording is otherwise preserved.
+Source JSON is unchanged in Batch 5; page presentation is merged as recorded below. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **Batch 5 destinations are complete below.** Historical source wording stays as the Step 0 record; implementation uses corrected content at 66253cc. HTML emphasis is removed below; wording is otherwise preserved.
 
 ## A. Journey inventory (src/content/systems/integumentary.json)
 
@@ -177,4 +177,4 @@ Batch 5 review, 2026-12-01. Recorded only; the claims and their numbers remain u
 
 ## Batch 5 completeness
 
-Inventoried 1 journey group(s), 5 stations (35 journey rows), every body paragraph, every tag and every info label/value; 67 page-local text rows. Page coverage: Journey header; Thermoregulation station content; Thermoregulation teaching figure; Retained epidermal enlargement; Skin Cross-Section; Hot/cold cards. All 105 destination cells are filled for Batch 5; the historical source column is not a direction to revert f5723f2 corrections.
+Inventoried 1 journey group(s), 5 stations (35 journey rows), every body paragraph, every tag and every info label/value; 67 page-local text rows. Page coverage: Journey header; Thermoregulation station content; Thermoregulation teaching figure; Retained epidermal enlargement; Skin Cross-Section; Hot/cold cards. All 105 destination cells are filled for Batch 5; the historical source column is not a direction to revert 8750ac9 corrections.

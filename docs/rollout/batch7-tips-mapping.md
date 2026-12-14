@@ -2,7 +2,7 @@
 
 Round 3 update (2026-12-01): the 27 changed tip rows below now quote the corrected source and visible mapping. All unchanged rows retain the rollout wording. Sources, qualifiers and decisions: [Round 3 content fixes](content-fixes.md#round-3-rollout-issues-2026-12-01).
 
-Baseline: 6c741b519fcddfd1ed0d308207a178fe44db068a. Reviewed 2026-12-01. All 66 titles and full bodies come from unchanged src/content/systems/*.json. Editorial mappings live in src/data/habit-rows.ts, keyed by system and original title. Each title maps once; missing mappings fail the build.
+Baseline: 9b74407aa5176a85467274ba76d0f478dffbaa2d. Reviewed 2026-12-01. All 66 titles and full bodies come from unchanged src/content/systems/*.json. Editorial mappings live in src/data/habit-rows.ts, keyed by system and original title. Each title maps once; missing mappings fail the build.
 
 Each row below was checked against its own source text. The complete supporting sentence is quoted to retain the context for review. This checks fidelity to existing content, not independent medical validity; doubtful source claims are listed in [batch7-issues.md](batch7-issues.md) without correcting the source. Full original wording remains verbatim in native Why? details. The last column is always visible.
 

@@ -1,6 +1,6 @@
 # Reproductive rollout content ledger
 
-Created 2026-12-01 for Step 0; Batch 6 destinations completed against **bb2a065**. Source JSON remains unchanged by this batch. The inventory is the historical Step 0 snapshot: corrections in f5723f2 / 2771ede and the content-fixes log supersede obsolete wording. Current corrected paragraphs, tags and stats are preserved. All 82 destination cells are filled.
+Created 2026-12-01 for Step 0; Batch 6 destinations completed against **e2b50af**. Source JSON remains unchanged by this batch. The inventory is the historical Step 0 snapshot: corrections in 8750ac9 / 7221d1b and the content-fixes log supersede obsolete wording. Current corrected paragraphs, tags and stats are preserved. All 82 destination cells are filled.
 
 Scope: Two Anatomies + Two Paths, preserving two independent panels/tracks. The menstrual anatomy cycle and hormone timeline, HPG axis, spermatogenesis, fertilisation/implantation, contraception and pregnancy views remain separate; selected cycle/fertility conflicts are reviewed below without expanding the merge.
 

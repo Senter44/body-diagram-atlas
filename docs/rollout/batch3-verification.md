@@ -1,6 +1,6 @@
 # Batch 3 verification — muscular and endocrine
 
-2026-12-01. Working branch **feat/visual-journey**, unchanged HEAD **11a090f**. Changes remain in the working tree; no commit or push. Astro 4, plain CSS and vanilla JavaScript; no package or lockfile changes.
+2026-12-01. Working branch **feat/visual-journey**, unchanged HEAD **11d5710**. Changes remain in the working tree; no commit or push. Astro 4, plain CSS and vanilla JavaScript; no package or lockfile changes.
 
 ## Delivery
 
@@ -19,7 +19,7 @@ All old public anchors remain, including endocrine `#loop` as an alias at the un
 
 ## Verification results
 
-Current preview: `http://127.0.0.1:4323`; baseline commit 11a090f: `http://127.0.0.1:4325`. Edge tests use `ATLAS_EDGE_RESTRICTED=1` in this restricted Windows environment.
+Current preview: `http://127.0.0.1:4323`; baseline commit 11d5710: `http://127.0.0.1:4325`. Edge tests use `ATLAS_EDGE_RESTRICTED=1` in this restricted Windows environment.
 
 | Check | Result |
 |---|---|

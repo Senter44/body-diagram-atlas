@@ -1,10 +1,10 @@
 # Respiratory rollout content ledger
 
-Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b9b6c4.
+Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b6f950.
 
 Scope: **journey + Bronchial Tree, with the linked alveolus enlargement**, as agreed in Phase 2 · Round 3 and its accepted merge table. Breathing mechanics, lung capacities, gas transport, disruptions, organs, facts and tips remain separate. The alveolus enlargement remains a linked teaching view.
 
-The original inventory below is a historical snapshot. Batch 4 keeps the current `381caa8` JSON unchanged and records its new presentation destinations. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **New destination is completed for Batch 4.** Resolved Step 0 claims use the corrected `381caa8` content; historical wording is not reintroduced. HTML emphasis is removed below; wording is otherwise preserved.
+The original inventory below is a historical snapshot. Batch 4 keeps the current `5cae56b` JSON unchanged and records its new presentation destinations. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **New destination is completed for Batch 4.** Resolved Step 0 claims use the corrected `5cae56b` content; historical wording is not reintroduced. HTML emphasis is removed below; wording is otherwise preserved.
 
 ## A. Journey inventory (src/content/systems/respiratory.json)
 
@@ -120,7 +120,7 @@ Inventoried 1 journey group(s), 5 stations (38 journey rows), every body paragra
 
 ## Batch 4 implementation · 2026-12-01
 
-Baseline: `381caa8`. Source JSON, numbers and citations are unchanged. All source steps have exactly one station mapping; stats are big values, tags are chips, paragraph-only mechanisms have short labels, and every full paragraph remains verbatim in native Read more. No JavaScript leaves all station articles readable. Legacy public section anchors remain available.
+Baseline: `5cae56b`. Source JSON, numbers and citations are unchanged. All source steps have exactly one station mapping; stats are big values, tags are chips, paragraph-only mechanisms have short labels, and every full paragraph remains verbatim in native Read more. No JavaScript leaves all station articles readable. Legacy public section anchors remain available.
 
 The journey and Bronchial Tree are one `RespiratoryRoute` inside JourneyMap. Bronchi/bronchioles select several anatomical regions at once; no branch is misrepresented as a separate temporal path. All seven corrected fine labels and their complete descriptions survive in permanent artwork labels plus Branch anatomy notes. Three lobar branches are drawn on the patient's right (viewer left), two on the patient's left. Respiratory bronchioles already bear alveoli. Solid double-ended arrows stay in the airways; dotted gas arrows alone cross the barrier into/out of a separate blood capillary.
 

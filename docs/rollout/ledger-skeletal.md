@@ -1,31 +1,31 @@
 # Skeletal rollout content ledger
 
-Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b9b6c4.
+Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b6f950.
 
 Scope: **journey + Axial & Appendicular**, as agreed in Phase 2 · Round 3 and its accepted merge table. Fracture healing, bone cross-section, joints, remodelling, organs, facts and tips remain separate. This is a spatial tour; regional counts are distinct from adult fused-bone totals.
 
-Source JSON is unchanged in Batch 5; page presentation is merged as recorded below. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **Batch 5 destinations are complete below.** Historical source wording stays as the Step 0 record; implementation uses corrected content at 58b1f78. HTML emphasis is removed below; wording is otherwise preserved.
+Source JSON is unchanged in Batch 5; page presentation is merged as recorded below. Every row is a content obligation, not an endorsement of factual accuracy. Preserve all numbers, qualifiers, mechanisms and citations. **Batch 5 destinations are complete below.** Historical source wording stays as the Step 0 record; implementation uses corrected content at 66253cc. HTML emphasis is removed below; wording is otherwise preserved.
 
 ## A. Journey inventory (src/content/systems/skeletal.json)
 
 | Source field / identity | Original content, in full | New destination |
 |---|---|---|
-| journeys[0].steps[0] · identity | 01 · skull · Skull — The Brain's Helmet · 💀 | `#skeletal-journey-panel-head` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].body | 22 fused bones (8 cranial + 14 facial). The cranium protects the brain; sutures fuse in infancy. The mandible is the only movable skull bone. | `#skeletal-journey-panel-head` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].tags[0] | 22 bones | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].tags[1] | Sutures | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].tags[2] | Mandible movable | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].info[0] | Cranial bones: 8 | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].info[1] | Facial bones: 14 | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[0].info[2] | Weight: ~1 kg | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1] · identity | 02 · spine · Spine — 33 Stacked Vertebrae · 🦴 | `#skeletal-journey-panel-column` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].body | Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility. | `#skeletal-journey-panel-column` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].tags[0] | 33 vertebrae | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].tags[1] | 5 regions | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].tags[2] | Disks absorb shock | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].info[0] | Length: ~70 cm | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].info[1] | Curves: 4 natural | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[1].info[2] | Discs: 23 | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0] · identity | 01 · skull · Skull — The Brain's Helmet · 💀 | `#skeletal-journey-panel-head` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].body | 22 fused bones (8 cranial + 14 facial). The cranium protects the brain; sutures fuse in infancy. The mandible is the only movable skull bone. | `#skeletal-journey-panel-head` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].tags[0] | 22 bones | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].tags[1] | Sutures | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].tags[2] | Mandible movable | `#skeletal-journey-panel-head` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].info[0] | Cranial bones: 8 | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].info[1] | Facial bones: 14 | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[0].info[2] | Weight: ~1 kg | `#skeletal-journey-panel-head` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1] · identity | 02 · spine · Spine — 33 Stacked Vertebrae · 🦴 | `#skeletal-journey-panel-column` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].body | Cervical (7) → Thoracic (12) → Lumbar (5) → Sacrum (5 fused) → Coccyx (4 fused). Disks of cartilage between vertebrae absorb shock and allow flexibility. | `#skeletal-journey-panel-column` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].tags[0] | 33 vertebrae | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].tags[1] | 5 regions | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].tags[2] | Disks absorb shock | `#skeletal-journey-panel-column` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].info[0] | Length: ~70 cm | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].info[1] | Curves: 4 natural | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[1].info[2] | Discs: 23 | `#skeletal-journey-panel-column` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
 | journeys[0].steps[2] · identity | 03 · ribcage · Ribcage — Lung & Heart Shield · 🛡️ | `#skeletal-journey-panel-chest` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. |
 | journeys[0].steps[2].body | 12 pairs of ribs articulating with the thoracic spine. Top 7 connect directly to the sternum; next 3 share cartilage; last 2 are "floating". | `#skeletal-journey-panel-chest` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. |
 | journeys[0].steps[2].tags[0] | 12 pairs | `#skeletal-journey-panel-chest` — unchanged chip. |
@@ -34,21 +34,21 @@ Source JSON is unchanged in Batch 5; page presentation is merged as recorded bel
 | journeys[0].steps[2].info[0] | True ribs: 7 pairs | `#skeletal-journey-panel-chest` — unchanged stat label and value. |
 | journeys[0].steps[2].info[1] | False ribs: 3 pairs | `#skeletal-journey-panel-chest` — unchanged stat label and value. |
 | journeys[0].steps[2].info[2] | Floating: 2 pairs | `#skeletal-journey-panel-chest` — unchanged stat label and value. |
-| journeys[0].steps[3] · identity | 04 · pelvis · Pelvis — The Bowl · 🦵 | `#skeletal-journey-panel-hips` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].body | Three fused bones each side (ilium, ischium, pubis) form the pelvic girdle. Transfers weight from spine to legs; differs significantly between sexes for childbirth. | `#skeletal-journey-panel-hips` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].tags[0] | 3 fused bones | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].tags[1] | Weight transfer | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].tags[2] | Sex differences | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].info[0] | Diameter: ~25–35 cm | `#skeletal-journey-panel-hips` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[3].info[1] | Articulates with: Spine + femur | `#skeletal-journey-panel-hips` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4] · identity | 05 · limbs · Limbs — Movers & Reachers · 🏃 | `#skeletal-journey-panel-limb-tour` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].body | Each leg = femur + patella + tibia/fibula + 26 foot bones. Each arm = humerus + radius/ulna + 27 hand bones. The femur is the body's longest and strongest bone. | `#skeletal-journey-panel-limb-tour` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].tags[0] | Long bones | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].tags[1] | Humerus + femur | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].tags[2] | 120+ small bones | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].info[0] | Hand bones: 27 each | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].info[1] | Foot bones: 26 each | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
-| journeys[0].steps[4].info[2] | Femur length: ~46 cm | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 58b1f78 content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3] · identity | 04 · pelvis · Pelvis — The Bowl · 🦵 | `#skeletal-journey-panel-hips` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].body | Three fused bones each side (ilium, ischium, pubis) form the pelvic girdle. Transfers weight from spine to legs; differs significantly between sexes for childbirth. | `#skeletal-journey-panel-hips` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].tags[0] | 3 fused bones | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].tags[1] | Weight transfer | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].tags[2] | Sex differences | `#skeletal-journey-panel-hips` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].info[0] | Diameter: ~25–35 cm | `#skeletal-journey-panel-hips` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[3].info[1] | Articulates with: Spine + femur | `#skeletal-journey-panel-hips` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4] · identity | 05 · limbs · Limbs — Movers & Reachers · 🏃 | `#skeletal-journey-panel-limb-tour` — station number/title; step ID explicitly mapped once. Decorative emoji replaced by anatomical region. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].body | Each leg = femur + patella + tibia/fibula + 26 foot bones. Each arm = humerus + radius/ulna + 27 hand bones. The femur is the body's longest and strongest bone. | `#skeletal-journey-panel-limb-tour` — full current paragraph verbatim in native Read more; unique facts also in short mechanism/labels. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].tags[0] | Long bones | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].tags[1] | Humerus + femur | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].tags[2] | 120+ small bones | `#skeletal-journey-panel-limb-tour` — unchanged chip. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].info[0] | Hand bones: 27 each | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].info[1] | Foot bones: 26 each | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
+| journeys[0].steps[4].info[2] | Femur length: ~46 cm | `#skeletal-journey-panel-limb-tour` — unchanged stat label and value. Uses the corrected 66253cc content (S1/S2/S4), not this historical pre-fix wording. |
 
 ## B. Page-local inventory
 
@@ -106,4 +106,4 @@ Batch 5 review, 2026-12-01. Recorded only; the claims and their numbers remain u
 
 ## Batch 5 completeness
 
-Inventoried 1 journey group(s), 5 stations (39 journey rows), every body paragraph, every tag and every info label/value; 13 page-local text rows. Page coverage: Journey header; Axial & Appendicular. All 54 destination cells are filled for Batch 5; the historical source column is not a direction to revert f5723f2 corrections.
+Inventoried 1 journey group(s), 5 stations (39 journey rows), every body paragraph, every tag and every info label/value; 13 page-local text rows. Page coverage: Journey header; Axial & Appendicular. All 54 destination cells are filled for Batch 5; the historical source column is not a direction to revert 8750ac9 corrections.

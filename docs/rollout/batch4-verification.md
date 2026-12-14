@@ -1,6 +1,6 @@
 # Batch 4 verification — 2026-12-01
 
-Working tree on feat/visual-journey, based on 381caa82ada8404730d56c38952efe1e66068b5d. No commit or push. No dependencies added. Source content JSON is byte-for-byte unchanged in Git, including the f5723f2 corrections. No other system page was edited.
+Working tree on feat/visual-journey, based on 5cae56bf9635155d5b39cfabb0f0872dc7db498e. No commit or push. No dependencies added. Source content JSON is byte-for-byte unchanged in Git, including the 8750ac9 corrections. No other system page was edited.
 
 ## Delivery status
 
@@ -48,7 +48,7 @@ Build output contains the previously observed restricted-Windows Vite dependency
 
 ## Baseline comparison and words
 
-Baseline 381caa8: http://127.0.0.1:4325. Current dist: http://127.0.0.1:4323. Fixed state uses the unchanged Step 0 counter, source-first flashcard, empty storage, initial stations, stopped playback, closed disclosures, settled reveal/images/fonts and decorative animations at t=0.
+Baseline 5cae56b: http://127.0.0.1:4325. Current dist: http://127.0.0.1:4323. Fixed state uses the unchanged Step 0 counter, source-first flashcard, empty storage, initial stations, stopped playback, closed disclosures, settled reveal/images/fonts and decorative animations at t=0.
 
 | Page | Width | Before | After | Saved |
 |---|---:|---:|---:|---:|

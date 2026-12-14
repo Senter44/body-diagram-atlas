@@ -1,6 +1,6 @@
 # Batch 5 verification — skeletal and integumentary
 
-2026-12-01. Working tree on `feat/visual-journey`, based on `58b1f78deaf1ed0613ff98c7c348d8e3e1cbe756`. No commit or push. Baseline is that detached commit at http://127.0.0.1:4325; current `dist/` is served at http://127.0.0.1:4323.
+2026-12-01. Working tree on `feat/visual-journey`, based on `66253cc2c3b32378123f9ce3890cab697cac9c94`. No commit or push. Baseline is that detached commit at http://127.0.0.1:4325; current `dist/` is served at http://127.0.0.1:4323.
 
 ## Delivery
 
@@ -9,7 +9,7 @@
 | Skeletal | Done: five stations on seven skeletal regions, axial/appendicular distinction, retained anchors and independent healing/bone/joint/remodelling figures | Done: journey and division-map prose consolidated into panels; repeated remodelling introduction/caption combined | Done: all eight FactTiles beside the tour, bone, joints or remodelling | Done: `SkeletalRoute`; responsive `SkeletalHealing` |
 | Integumentary | Done: three depth layers plus two structures, attached ducts, retained anchors and thick-skin deeper view; wound/UV remain separate | Done: journey/cross-section merged; hot/cold cards absorbed into five thermoregulation states without losing their unique details | Done: all eight FactTiles beside the tour, appendages, thermoregulation or epidermis | Done: `IntegumentaryRoute`; responsive `IntegumentaryThermo` and `IntegumentaryMelanin` |
 
-All five JSON steps on each page map exactly once. Original titles, stats, tags and complete paragraphs are preserved; native Read more disclosures work without JavaScript. All fact values, qualifications and citations remain intact. Both JSON files and the f5723f2 corrections are unchanged. The destination columns contain 54 skeletal and 105 integumentary entries with no empty cells.
+All five JSON steps on each page map exactly once. Original titles, stats, tags and complete paragraphs are preserved; native Read more disclosures work without JavaScript. All fact values, qualifications and citations remain intact. Both JSON files and the 8750ac9 corrections are unchanged. The destination columns contain 54 skeletal and 105 integumentary entries with no empty cells.
 
 The existing JourneyMap `select-only` mode is used with an empty playback order: numbered links/tabs, arrow-key navigation and Reset, with no automatic movement or Play. Regions are independent of stations; skeletal limbs select three regions, while skin's numerical tour order differs from vertical position. The captions explicitly reject flow semantics and both route SVGs have zero flow-arrow markers. Shared additions are optional layer/structure badges and deeper-view links, plus “Selection key” as the accessible legend name in selection mode. Existing controllers and validation are unchanged.
 

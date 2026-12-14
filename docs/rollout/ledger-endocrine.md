@@ -1,6 +1,6 @@
 # Endocrine rollout content ledger
 
-Created 2026-12-01 for Step 0. Source JSON is unchanged. Batch 3 fills every New destination cell. The obligation column remains the historical Step 0 snapshot; destinations preserve the corrections made in f5723f2. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
+Created 2026-12-01 for Step 0. Source JSON is unchanged. Batch 3 fills every New destination cell. The obligation column remains the historical Step 0 snapshot; destinations preserve the corrections made in 8750ac9. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
 
 Scope: Journey + Negative Feedback in Action, with the thyroid axis explicitly an example. Gland map, hormone reference table, daily rhythm, insulin/glucagon figure, facts, tips and quiz remain separate.
 
@@ -98,7 +98,7 @@ Rows include headings, introductions, figure captions, selected-stage explanatio
 | src/pages/endocrine.astro:140 / label | Tissues | Station 04 tissues: permanent body-tissue and Metabolism ↑ labels. |
 | src/pages/endocrine.astro:140 / sub | metabolism ↑ | Station 04 tissues: permanent body-tissue and Metabolism ↑ labels. |
 | src/pages/endocrine.astro:141 / label | Feedback | Stations 01–05, solid blood arrows, two dashed flat-ended inhibition paths and a permanent inhibition legend. |
-| src/pages/endocrine.astro:141 / sub | shut down | Already superseded under E2 in f5723f2; station 05 and permanent SVG labels say reduce TRH/TSH release. |
+| src/pages/endocrine.astro:141 / sub | shut down | Already superseded under E2 in 8750ac9; station 05 and permanent SVG labels say reduce TRH/TSH release. |
 | src/pages/endocrine.astro:150 / SVG label | hypothalamus | Station 01 release: hypothalamus in head, TRH arrow in portal blood. |
 | src/pages/endocrine.astro:154 / SVG label | pituitary | Station 02 relay: anterior pituitary in head and TSH arrow; all original lobe facts retained. |
 | src/pages/endocrine.astro:160 / SVG label | thyroid | Station 03 thyroid in neck; T3/T4 blood arrow to station 04 tissues. |
@@ -147,7 +147,7 @@ Resolution update, 2026-12-01: the owner-authorized content review is complete f
 
 ## Batch 3 destinations and retained content
 
-All **73/73 historical inventory rows** have destinations. The source at `11a090f` is rendered verbatim in five station disclosures; tags and info pairs stay in their panels. No JSON facts, numbers or citations were edited. Known M1–M3 / E1–E3 resolutions remain in force.
+All **73/73 historical inventory rows** have destinations. The source at `11d5710` is rendered verbatim in five station disclosures; tags and info pairs stay in their panels. No JSON facts, numbers or citations were edited. Known M1–M3 / E1–E3 resolutions remain in force.
 
 | Source fact | New destination | Preservation |
 |---|---|---|

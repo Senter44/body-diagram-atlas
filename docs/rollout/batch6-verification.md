@@ -1,6 +1,6 @@
 # Batch 6 verification — lymphatic–immune and reproductive
 
-2026-12-01. Working tree on **feat/visual-journey**, unchanged HEAD **bb2a0657d21398275efae2f23f3832cad512dcdf**. Baseline bb2a065 serves port 4325; the final built working tree serves port 4323. Nothing committed or pushed. No dependencies added.
+2026-12-01. Working tree on **feat/visual-journey**, unchanged HEAD **e2b50afa8ccf5faad5582e3330a0837fe533ff9a**. Baseline e2b50af serves port 4325; the final built working tree serves port 4323. Nothing committed or pushed. No dependencies added.
 
 ## Delivery
 
@@ -35,7 +35,7 @@ The final comparison covers **24 route/width pairs**. **Only lymphatic–immune 
 
 An early skeletal phone diagram crop differed despite a matching full-page image; it was rerun as requested. Both its repeat and final full comparison are pixel-identical. The early hub antialiasing noise also cleared. Final evidence: `tests/ui-audit/out/batch6-compare-final/summary.json`; repeat: `batch6-compare-repeat/summary.json`.
 
-| Page | Width | Baseline bb2a065 | Batch 6 | Visible words saved |
+| Page | Width | Baseline e2b50af | Batch 6 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Lymphatic–immune | 1440 px | 1,706 | **1,419** | **287 (16.82%)** |
 | Reproductive | 1440 px | 1,996 | **1,687** | **309 (15.48%)** |

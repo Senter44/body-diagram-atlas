@@ -1,6 +1,6 @@
 # Step 0 content fixes
 
-Reviewed 2026-12-01 on `feat/visual-journey`, starting at `dd2ff76`. Scope is exactly the 39 recorded Known problems. This is an educational content correction, not clinical advice or a full-site recertification.
+Reviewed 2026-12-01 on `feat/visual-journey`, starting at `ba491d8`. Scope is exactly the 39 recorded Known problems. This is an educational content correction, not clinical advice or a full-site recertification.
 
 **Verdicts:** 1 correct as is · 16 imprecise · 17 incorrect · 5 unresolvable. **38 problems changed; S3 unchanged.**
 
@@ -91,11 +91,11 @@ Checked 2026-12-01 against the final source content. The preview at http://127.0
 | Requested historical comparison: 4325 → 4323 | Completed twice: 24 route/viewport pairs and 128 full/diagram image pairs per run. First run: 20 identical / 108 differing; repeat: 25 identical / 103 differing. No missing/error pairs. Baseline qualification below. |
 | Saved step-0 comparison: 4326 → 4323 | Completed twice: 24 route/viewport pairs and 128 image pairs per run. First run: 31 identical / 97 differing; repeat: 36 identical / 92 differing. No missing/error pairs. Differences include the approved wording, resulting wrapping/page-height changes, and capture/raster variation. |
 | Source, structure and styles | All 11 JSON files parse, have no BOM, retain schema/key shapes and line counts. All 12 built routes retain element counts and structure; attribute changes are display text/configuration and generated IDs. All 6 built CSS assets are byte-identical. Three hoisted JS filenames change only because import ordering changes; their remaining code is identical. SVG coordinates, component source, schema, test assertions and dependencies are unchanged. |
-| Git scope | Still feat/visual-journey at dd2ff76; 35 changed/new tracked-scope files: 22 source files and 13 documentation files. git diff --check passes. No commit or push. |
+| Git scope | Still feat/visual-journey at ba491d8; 35 changed/new tracked-scope files: 22 source files and 13 documentation files. git diff --check passes. No commit or push. |
 
 ### Comparison interpretation
 
-Port 4325 is the older pre-pilot build (193204d), already identified in [step0-regression.md](step0-regression.md). Its large digestive difference includes the previously approved digestive pilot; it cannot isolate this task. Before the first new build, the exact starting dist was copied to tests/ui-audit/out/content-fixes-before-dist and served at port 4326. The additional 4326 comparison isolates these content corrections. In that comparison, the closed digestive page keeps the same word count and height within each run; its visible difference is the scale-note summary label. The expanded correction was separately captured and inspected.
+Port 4325 is the older pre-pilot build (a7bbb48), already identified in [step0-regression.md](step0-regression.md). Its large digestive difference includes the previously approved digestive pilot; it cannot isolate this task. Before the first new build, the exact starting dist was copied to tests/ui-audit/out/content-fixes-before-dist and served at port 4326. The additional 4326 comparison isolates these content corrections. In that comparison, the closed digestive page keeps the same word count and height within each run; its visible difference is the scale-note summary label. The expanded correction was separately captured and inspected.
 
 Every large difference was rerun by repeating both complete comparison suites. Pixel counts are not stable across captures: unchanged figures can acquire raster/background differences, and text reflow shifts all subsequent full-page pixels. No pixel-identical claim is made. Manual review, unchanged source layout, matching built element/geometry attributes and identical CSS provide the narrower evidence that no layout/component edits were introduced. The baseline Timeline clipping is explicitly retained and reported rather than hidden by the automated zero-issue result.
 
@@ -135,7 +135,7 @@ The ten step durations set to "Varies" in the nervous reflex and muscular cascad
 
 ## 2026-12-01 — Urinary U6–U11 and nervous N4–N7 follow-up
 
-Rechecked online on `feat/visual-journey`, starting at `ceff246`. Owner-approved scope: these 10 ledger items only. Earlier tables and batch inventories above remain historical. **Verdicts: 0 correct as is · 4 imprecise · 4 incorrect · 2 unresolvable. All 10 changed.** “Unresolvable” refers to the original unsupported measurement; its replacement is cautious, sourced wording.
+Rechecked online on `feat/visual-journey`, starting at `1db03dc`. Owner-approved scope: these 10 ledger items only. Earlier tables and batch inventories above remain historical. **Verdicts: 0 correct as is · 4 imprecise · 4 incorrect · 2 unresolvable. All 10 changed.** “Unresolvable” refers to the original unsupported measurement; its replacement is cautious, sourced wording.
 
 Numbered old/new fragments correspond one-to-one, including citations and component code where relevant. File:line references are to this final working tree. JSON key shapes and formatting are retained; no schema or dependency changes. Facts with existing `source`/`sourceUrl` were not changed. Page-local references were updated where their claims changed; citations for fields without citation slots are recorded here. Quiz cards inherit the collection data.
 
@@ -180,7 +180,7 @@ Three additional nervous claims are recorded as N8–N10 in the nervous ledger: 
 | U10 scale | Actual DOM bar widths match 50/120, 120/120, 10/120 and 0.7/120 at both widths (within 0.1 px of browser rounding). Separately exercised the original 60/140 pair, fractional maxima, zero, and the unchanged default clamp. Other pages' BarChart HTML is byte-identical. |
 | JSON and scope | All 11 system JSON files parse as strict UTF-8 without BOM; key shapes/types, line counts and indentation match the starting tree. `src/content/config.ts` is byte-identical. Six generated CSS assets are byte-identical; all ten other routes' generated HTML matches after normalizing only bundle hashes and existing random component IDs. |
 | Comparison | Ran the supplied comparison against `4325` → `4323` across all **24 route/width cases / 126 full-page and diagram pairs**, then repeated all 24 cases. Only urinary/nervous have substantive differences in the completed repeat. All ten other routes retain identical words/heights and **0 significant changed pixels**, including their diagram crops. Raw capture noise remains; details below. |
-| Working tree | 11 tracked files changed: six source files, one test expectation, four documentation files. `git diff --check` passes; branch remains `feat/visual-journey`, HEAD `ceff246`. No commit or push. |
+| Working tree | 11 tracked files changed: six source files, one test expectation, four documentation files. `git diff --check` passes; branch remains `feat/visual-journey`, HEAD `1db03dc`. No commit or push. |
 
 Evidence is local and ignored under `tests/ui-audit/out/`: `followup-audit/report.json`, `digestive-pilot.json`, `urinary-batch/report.json`, `nervous-batch/report.json`, `followup-visual/report.json` and its 26 reviewed images, plus the comparison directories below. Supplemental scope/scale/screenshot checks are in `followup-work/verify-followup.mjs`. The browser commands used `ATLAS_EDGE_RESTRICTED=1`; no dependency was installed.
 
@@ -204,7 +204,7 @@ Each source was added to that station's reference list (`timingReferences` in `s
 
 ## Round 3: rollout issues (2026-12-01)
 
-Reviewed on `fix/doubtful-claims`, base/HEAD `9568207`. Scope: exactly the 26 named ledger items and B7-01–B7-26. **52 IDs resolved: 0 Correct as is · 27 Imprecise · 25 Incorrect · 0 Unresolvable; 52 item records require a change.** B7-14 includes one unchanged, already-qualified immune Vitamin D tip. C5/resp-R6 share one gas-equilibration finding; I5/B7-24 share epidermal turnover (B7-24 also has its own annual-mass correction). These are not counted as separate discoveries.
+Reviewed on `fix/doubtful-claims`, base/HEAD `c2fa200`. Scope: exactly the 26 named ledger items and B7-01–B7-26. **52 IDs resolved: 0 Correct as is · 27 Imprecise · 25 Incorrect · 0 Unresolvable; 52 item records require a change.** B7-14 includes one unchanged, already-qualified immune Vitamin D tip. C5/resp-R6 share one gas-equilibration finding; I5/B7-24 share epidermal turnover (B7-24 also has its own annual-mass correction). These are not counted as separate discoveries.
 
 Numbers remain numeric where an authoritative value can be supported. The unsupported general 5–15% lung-capacity increase is removed (B7-11); ratios/equivalences that were themselves false are corrected, with supported quantities retained. Study estimates are identified as study estimates, not universal values. No JSON fields, shared component structure, CSS, dependencies or content schema changed. The respiratory capacities chart uses the existing proportional-scale option; that is the specific R5 display correction. Source and test expected-string edits are separate below.
 
@@ -306,7 +306,7 @@ Recorded 2026-12-01; initially **not fixed** because they were outside the 52 ap
 
 ## Round 3: validation (2026-12-01)
 
-Final content remains uncommitted on `fix/doubtful-claims`, HEAD `9568207`. **37 tracked files changed: 23 source files, 13 documentation files and one test fixture.** All 52 issue rows have resolutions; the 27 changed tip bodies are mirrored in the habit rows and tips mapping. Four additional issues are recorded above without fixes.
+Final content remains uncommitted on `fix/doubtful-claims`, HEAD `c2fa200`. **37 tracked files changed: 23 source files, 13 documentation files and one test fixture.** All 52 issue rows have resolutions; the 27 changed tip bodies are mirrored in the habit rows and tips mapping. Four additional issues are recorded above without fixes.
 
 | Check | Final result |
 |---|---|
@@ -319,7 +319,7 @@ Final content remains uncommitted on `fix/doubtful-claims`, HEAD `9568207`. **37
 | Test edits | **19 expected-text replacements in `tests/ui-audit/batch7-contracts.mjs`**, listed above. No assertion, selector, numeric-token check, condition check or threshold was weakened. Other tracked test files are unchanged. |
 | Visual review | **140 screenshots reviewed** at 1440 and 390 px: 54 changed tip rows with their explanations open, 20 station panels, and 66 changed diagram/hero/organ/fact/hub views. No clipping or new label/outline collisions observed. The changed respiratory SVG scale text renders at a minimum of **18.19 px** at 390 px; the existing suites also passed their label-size checks. |
 | Respiratory capacities | All six bar widths match their actual volume divided by 5,900 mL within 0.1 px at both widths; displayed numeric values are retained. This uses the existing chart option, without changing the component or its styling. |
-| Baseline comparison | Compared master `9568207` on port 4325 with the new build on port 4323: **24 route/width pairs, 132 image comparisons**. Repeated the complete comparison, including every large difference. Substantive differences are the approved wording/data, corrected respiratory bar proportions, and resulting text reflow. Details below distinguish raster/capture differences from content changes. |
+| Baseline comparison | Compared master `c2fa200` on port 4325 with the new build on port 4323: **24 route/width pairs, 132 image comparisons**. Repeated the complete comparison, including every large difference. Substantive differences are the approved wording/data, corrected respiratory bar proportions, and resulting text reflow. Details below distinguish raster/capture differences from content changes. |
 | Working-tree hygiene | `git diff --check` passes. No commit, push, dependency installation or layout/style change. Verification helpers and screenshots remain in the ignored `tests/ui-audit/out/` directory. |
 
 | Suite | Passed checks |
@@ -355,7 +355,7 @@ The full corrected sentences remain under "Why?" / "Read more".
 
 ## Round 4: Round-3 new issues (2026-12-02)
 
-Scope: only R3-new-01 through R3-new-04, on `fix/round3-new-issues`, base `master`/HEAD `6db0a2f`. **4 resolved: 2 Incorrect, 1 Imprecise, 1 Unresolvable.** Short wording and existing supported numbers are retained, following "Numbers restored by Claude" and "Round 3 trim by Claude". No layout, styling, component, schema or dependency changes.
+Scope: only R3-new-01 through R3-new-04, on `fix/round3-new-issues`, base `master`/HEAD `4f1529f`. **4 resolved: 2 Incorrect, 1 Imprecise, 1 Unresolvable.** Short wording and existing supported numbers are retained, following "Numbers restored by Claude" and "Round 3 trim by Claude". No layout, styling, component, schema or dependency changes.
 
 | ID | Page | Old wording (exact source) | Verdict | New wording (exact source) | Every file:line changed | Sources used | Reason |
 |---|---|---|---|---|---|---|---|
@@ -391,9 +391,9 @@ Recorded 2026-12-02; initially **not fixed** because it was outside the four app
 | General UI audit | **0 issues**, all 12 routes at 1440 and 390 px (**24 route/width pairs**), using `run.mjs --base http://127.0.0.1:4323`. |
 | Interaction suites | **12/12 pass, 3,530 checks** with `ATLAS_EDGE_RESTRICTED=1`, against port 4323. Final counts are below. |
 | Visual review | Reviewed all **6** changed chart/description screenshots at both widths. No clipping or label/value overlap. All **16** rendered bars match the declared percentages within 0.02 percentage points (pixel rounding); IUD and FAB range bars show their lower ends. Visible words across the three pages decreased by **20 at each width**. |
-| Baseline comparison | Master `6db0a2f` on port 4325 versus current build on port 4323: **24 route/width pairs, 132 image comparisons**. Repeated all three changed routes at both widths (**6 pairs, 34 comparisons**), including every large difference. Only the three approved routes have meaningful differences; raw pixel-noise details are below. |
+| Baseline comparison | Master `4f1529f` on port 4325 versus current build on port 4323: **24 route/width pairs, 132 image comparisons**. Repeated all three changed routes at both widths (**6 pairs, 34 comparisons**), including every large difference. Only the three approved routes have meaningful differences; raw pixel-noise details are below. |
 | Scope and encoding | Only the three authorized content files and these two audit documents changed. Both JSON files parse as UTF-8 without BOM, retaining formatting. Old target claims have no remaining source occurrence. Unrelated `78%` air-composition and `76%` hotspot-coordinate matches are unchanged. No test strings changed; no assertions or thresholds changed. |
-| Working tree | `git diff --check` passes. Still on `fix/round3-new-issues` at `6db0a2f`; no commit, push, layout/style change, schema edit or dependency installation. |
+| Working tree | `git diff --check` passes. Still on `fix/round3-new-issues` at `4f1529f`; no commit, push, layout/style change, schema edit or dependency installation. |
 
 | Suite | Passed checks |
 |---|---:|
@@ -419,7 +419,7 @@ Evidence: `tests/ui-audit/out/round4-work/build.log`, `test-summary.json`, `comp
 
 ## Round 5: R4-new-01 (2026-12-02)
 
-Scope: only the approved contraception definition, on `fix/perfect-use` at base `master`/HEAD `fd637d0`. Searching all of `src/` for `perfect use` and `theoretical` found this single occurrence. Chart values and all other page content are unchanged.
+Scope: only the approved contraception definition, on `fix/perfect-use` at base `master`/HEAD `5c486cc`. Searching all of `src/` for `perfect use` and `theoretical` found this single occurrence. Chart values and all other page content are unchanged.
 
 | ID | Page | Old wording (exact) | Verdict | New wording (exact) | File:line | Sources | Reason |
 |---|---|---|---|---|---|---|---|
@@ -429,7 +429,7 @@ Verification: read WHO's 2025 *Medical eligibility criteria* section 1.7 and Tab
 
 ### Round 5 validation (2026-12-02)
 
-Suites ran sequentially against the rebuilt preview on port 4323, with `ATLAS_EDGE_RESTRICTED=1` for local Edge checks. Baseline: `master` `fd637d0` on port 4325.
+Suites ran sequentially against the rebuilt preview on port 4323, with `ATLAS_EDGE_RESTRICTED=1` for local Edge checks. Baseline: `master` `5c486cc` on port 4325.
 
 | Check | Result |
 |---|---|

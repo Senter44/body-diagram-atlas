@@ -2,7 +2,7 @@
 
 Round 3 update (2026-12-01): all 26 B7 items have dated resolutions below; the original rollout observations remain as history. See [content-fixes.md](content-fixes.md#round-3-rollout-issues-2026-12-01).
 
-Reviewed 2026-12-01 against baseline `6c741b5`. **No source JSON, existing fact value, citation or full tip sentence was corrected.** The rows faithfully condense the source; this is not endorsement of every inherited claim. These questions need a separate content review. Sources below were consulted during this batch. A concern about scope or an absent derivation is not a finding that the whole tip is false.
+Reviewed 2026-12-01 against baseline `9b74407`. **No source JSON, existing fact value, citation or full tip sentence was corrected.** The rows faithfully condense the source; this is not endorsement of every inherited claim. These questions need a separate content review. Sources below were consulted during this batch. A concern about scope or an absent derivation is not a finding that the whole tip is false.
 
 | ID | Location / inherited claim | Concern and source |
 |---|---|---|

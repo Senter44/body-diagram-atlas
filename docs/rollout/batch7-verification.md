@@ -1,6 +1,6 @@
 # Batch 7 verification: habits and hub
 
-2026-12-01. Working tree on **feat/visual-journey**, unchanged HEAD **6c741b519fcddfd1ed0d308207a178fe44db068a**. The baseline worktree at that commit serves port 4325; this repository's built `dist/` serves port 4323. Nothing committed or pushed. No dependency added.
+2026-12-01. Working tree on **feat/visual-journey**, unchanged HEAD **9b74407aa5176a85467274ba76d0f478dffbaa2d**. The baseline worktree at that commit serves port 4325; this repository's built `dist/` serves port 4323. Nothing committed or pushed. No dependency added.
 
 ## Delivery
 
@@ -34,7 +34,7 @@ The supplemental `batch7-scope.mjs` compares baseline/current DOM and dimensions
 
 ## Visual and word comparison
 
-The final pixel comparison covers **24 route/width pairs** against `6c741b5`. The **106 existing diagram crops have 0 significant differences**: 105 are pixel-identical; the phone hub hero has 50 changed pixels with maximum channel delta 2, unchanged on repeat. The only added diagram crops are the hub system-thumbnail grid at each width. All **266 untouched sections across 24 cases** match in DOM and width/height after the narrowly documented normalisation. Full-page changes are the allowed tips/hub content plus vertical reflow below resized tips; no other section's content or dimensions changed.
+The final pixel comparison covers **24 route/width pairs** against `9b74407`. The **106 existing diagram crops have 0 significant differences**: 105 are pixel-identical; the phone hub hero has 50 changed pixels with maximum channel delta 2, unchanged on repeat. The only added diagram crops are the hub system-thumbnail grid at each width. All **266 untouched sections across 24 cases** match in DOM and width/height after the narrowly documented normalisation. Full-page changes are the allowed tips/hub content plus vertical reflow below resized tips; no other section's content or dimensions changed.
 
 Every large full-page difference was captured again after the initial 24-case run. The hub, muscle and reproductive pages also have a final six-case repeat following their last refinements. Both final runs agree on words and page heights for repeated cases. The initial font-loaded comparison and final fallback-font comparison both show 0 significant differences in retained diagrams. Evidence: `tests/ui-audit/out/batch7-compare/summary.json`, `batch7-compare-final/summary.json`, `batch7-compare-repeat/summary.json`, and `batch7-scope/report.json`.
 

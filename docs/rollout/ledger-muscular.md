@@ -1,6 +1,6 @@
 # Muscular rollout content ledger
 
-Created 2026-12-01 for Step 0. Source JSON is unchanged. Batch 3 fills every New destination cell. The obligation column remains the historical Step 0 snapshot; destinations preserve the corrections made in f5723f2. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
+Created 2026-12-01 for Step 0. Source JSON is unchanged. Batch 3 fills every New destination cell. The obligation column remains the historical Step 0 snapshot; destinations preserve the corrections made in 8750ac9. Every source number, qualifier, tag and mechanism remains an obligation even when repeated elsewhere.
 
 Scope: Journey + Action Potential × Contraction. The related Inside a Sarcomere comparison is inventoried as a retained linked figure, not an instruction to merge it. Muscle map, tissue comparison, disruptions, facts, tips and quiz remain separate.
 
@@ -129,19 +129,19 @@ Rows include headings, introductions, figure captions, selected-stage explanatio
 |---|---|---|
 | src/pages/muscular.astro:24 / label | 1. Nerve signal arrives | Station 1 (signal): number, panel mechanism, unique-fact labels and permanent artwork. |
 | src/pages/muscular.astro:24 / description | A motor neuron fires; the action potential reaches the axon terminal at the neuromuscular junction (NMJ). | Station 1 (signal): number, panel mechanism, unique-fact labels and permanent artwork. |
-| src/pages/muscular.astro:24 / duration | ~0 ms | Segment clock already removed under M2 in f5723f2; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
+| src/pages/muscular.astro:24 / duration | ~0 ms | Segment clock already removed under M2 in 8750ac9; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
 | src/pages/muscular.astro:25 / label | 2. ACh crosses the cleft | Station 2 (junction): number, panel mechanism, unique-fact labels and permanent artwork. |
 | src/pages/muscular.astro:25 / description | Acetylcholine (ACh) floods the synaptic cleft and binds nicotinic receptors on the muscle fibre, triggering its own action potential. | Station 2 (junction): number, panel mechanism, unique-fact labels and permanent artwork. |
-| src/pages/muscular.astro:25 / duration | ~0.5 ms | Segment clock already removed under M2 in f5723f2; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
+| src/pages/muscular.astro:25 / duration | ~0.5 ms | Segment clock already removed under M2 in 8750ac9; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
 | src/pages/muscular.astro:26 / label | 3. Ca²⁺ released | Station 3 (calcium): number, panel mechanism, unique-fact labels and permanent artwork. |
 | src/pages/muscular.astro:26 / description | The muscle AP travels down the T-tubules and triggers RyR receptors on the sarcoplasmic reticulum to release a flood of Ca²⁺ into the cytoplasm. | Station 3 (calcium): number, panel mechanism, unique-fact labels and permanent artwork. |
-| src/pages/muscular.astro:26 / duration | ~2 ms | Segment clock already removed under M2 in f5723f2; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
+| src/pages/muscular.astro:26 / duration | ~2 ms | Segment clock already removed under M2 in 8750ac9; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
 | src/pages/muscular.astro:27 / label | 4. Cross-bridges form | Station 4 (bridges): number, panel mechanism, unique-fact labels and permanent artwork. |
 | src/pages/muscular.astro:27 / description | Ca²⁺ binds Troponin C, shifting Tropomyosin off actin's binding sites. Myosin heads (powered by ATP → ADP + Pi) attach to actin. | Station 4 (bridges): number, panel mechanism, unique-fact labels and permanent artwork. |
-| src/pages/muscular.astro:27 / duration | ~5 ms | Segment clock already removed under M2 in f5723f2; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
+| src/pages/muscular.astro:27 / duration | ~5 ms | Segment clock already removed under M2 in 8750ac9; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
 | src/pages/muscular.astro:28 / label | 5. Power stroke → shorten | Station 5 (pull): number, panel mechanism, unique-fact labels and permanent artwork. |
 | src/pages/muscular.astro:28 / description | Myosin heads pivot — the power stroke — dragging thin filaments inward and pulling the Z-discs together. The sarcomere (and whole muscle) shortens. | Station 5 (pull): number, panel mechanism, unique-fact labels and permanent artwork. |
-| src/pages/muscular.astro:28 / duration | ~50 ms | Segment clock already removed under M2 in f5723f2; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
+| src/pages/muscular.astro:28 / duration | ~50 ms | Segment clock already removed under M2 in 8750ac9; not reinstated. Playback explicitly has illustrative timing; the separate JSON NMJ delay stays ~0.5 ms. |
 
 ### Relationships and retained anchors
 
@@ -169,7 +169,7 @@ Resolution update, 2026-12-01: the owner-authorized content review is complete f
 
 ## Batch 3 destinations and retained content
 
-All **90/90 historical inventory rows** have destinations. The source at `11a090f` is rendered verbatim in five station disclosures; tags and info pairs stay in their panels. No JSON facts, numbers or citations were edited. Known M1–M3 / E1–E3 resolutions remain in force.
+All **90/90 historical inventory rows** have destinations. The source at `11d5710` is rendered verbatim in five station disclosures; tags and info pairs stay in their panels. No JSON facts, numbers or citations were edited. Known M1–M3 / E1–E3 resolutions remain in force.
 
 | Source fact | New destination | Preservation |
 |---|---|---|

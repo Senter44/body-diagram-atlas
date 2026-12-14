@@ -1,6 +1,6 @@
 # Fair visible-word baseline
 
-Step 0 · 2026-12-01. Pre-pilot: commit `193204d`, port 4325. Current: digestive pilot `2b9b6c4` plus Step 0 working-tree preparation, port 4323. This table is the baseline for every later batch.
+Step 0 · 2026-12-01. Pre-pilot: commit `a7bbb48`, port 4325. Current: digestive pilot `2b6f950` plus Step 0 working-tree preparation, port 4323. This table is the baseline for every later batch.
 
 **Digestive saves 620 visible words at each width:** 1,959 → 1,339 at 1440 px (**31.65%**); 1,960 → 1,340 at 390 px (**31.63%**). The former 1,881 → 1,339 comparison used different counters and is superseded. Other systems have no imposed percentage target.
 
@@ -55,20 +55,20 @@ For later batches retain this table, archive each capture directory, and run the
 
 Measured with the unchanged counter and the exact state helper above (`installInitialState` + `prepareCapture`). Initial station `arrive`, source-first flashcard, empty storage, closed disclosures, stopped playback, fonts/images settled. All eight facts remain visible. The other five complete station paragraphs remain available in their native Read more disclosures, including without JavaScript.
 
-| Width | Requested Step 0 reference | Live pre-batch 2771ede (4325) | Batch 1 (4323) | Saved vs Step 0 | Saved vs 2771ede |
+| Width | Requested Step 0 reference | Live pre-batch 7221d1b (4325) | Batch 1 (4323) | Saved vs Step 0 | Saved vs 7221d1b |
 |---|---:|---:|---:|---:|---:|
 | 1440 px | 1,510 | 1,537 | **1,059** | 451 (29.9%) | 478 (31.1%) |
 | 390 px | 1,523 | 1,550 | **1,057** | 466 (30.6%) | 493 (31.8%) |
 
-The historical table is preserved. Its 1,510 / 1,523 values predate the approved content corrections; the current 2771ede baseline has 27 more visible words at each width. Do not attribute that intervening change to Batch 1. The urinary interaction suite and two historical comparison runs agree on the new counts.
+The historical table is preserved. Its 1,510 / 1,523 values predate the approved content corrections; the current 7221d1b baseline has 27 more visible words at each width. Do not attribute that intervening change to Batch 1. The urinary interaction suite and two historical comparison runs agree on the new counts.
 
 Evidence: `tests/ui-audit/out/urinary-batch/report.json`, `urinary-compare/summary.json` and `urinary-compare-repeat/summary.json` (ignored local artifacts). Full-page height changes from 14,090 to 10,015 px at 1440 px, and 20,104 to 14,469 px at 390 px. Only urinary has a substantive full-page difference; other route counts and heights remain identical. The reproductive phone **offscreen diagram crop** has a background-paint difference that persists on repeat (`urinary-reproductive-repeat/summary.json`). Its corresponding full page, inspected DOM/styles and direct visible-viewport capture match: the viewport has only the same 2 nav-icon pixels, maximum channel delta 1, as other unchanged pages. This bounds the anomaly to offscreen capture; the raw crop comparison is not claimed pixel-identical. See `urinary-reproductive-investigation/viewport-diff.json` and paired viewport PNGs.
 
 ## Batch 2 — nervous only, 2026-12-01
 
-Baseline: `cca0080` at port 4325; working tree `dist/` at port 4323. The unchanged Step 0 counter (`visible-words.js`) and fixed-state helpers (`installInitialState` + `prepareCapture`) measure both builds. Source-first flashcard, empty storage, closed disclosures, stopped playback, initial **Reflex / stimulus** station, settled fonts/images, 1440 × 900 desktop and 390 × 844 touch viewport. The historical Step 0 table is retained; it predates the N1–N3 corrections and is not the comparator for this batch.
+Baseline: `e62d6e8` at port 4325; working tree `dist/` at port 4323. The unchanged Step 0 counter (`visible-words.js`) and fixed-state helpers (`installInitialState` + `prepareCapture`) measure both builds. Source-first flashcard, empty storage, closed disclosures, stopped playback, initial **Reflex / stimulus** station, settled fonts/images, 1440 × 900 desktop and 390 × 844 touch viewport. The historical Step 0 table is retained; it predates the N1–N3 corrections and is not the comparator for this batch.
 
-| Width | Baseline cca0080 | Batch 2 | Visible words saved |
+| Width | Baseline e62d6e8 | Batch 2 | Visible words saved |
 |---|---:|---:|---:|
 | 1440 px | 1,780 | **1,507** | **273 (15.34%)** |
 | 390 px | 1,793 | **1,504** | **289 (16.12%)** |
@@ -81,18 +81,18 @@ The final full comparison covers all 24 route/width pairs. The other 22 cases re
 
 ## Batch 3 — muscular and endocrine, 2026-12-01
 
-Baseline: **`11a090f`** at `http://127.0.0.1:4325`; current working-tree `dist/` at `http://127.0.0.1:4323`. The baseline worktree HEAD was verified as `11a090facd3ce706bd855da4f2ac925fb9872d4f`. The historical Step 0 and earlier batch tables above are preserved, including their different reference commits.
+Baseline: **`11d5710`** at `http://127.0.0.1:4325`; current working-tree `dist/` at `http://127.0.0.1:4323`. The baseline worktree HEAD was verified as `11d5710ef2dd4e1bddf298e3108ef3aa7c4d317f`. The historical Step 0 and earlier batch tables above are preserved, including their different reference commits.
 
 The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, initial station, settled fonts/images/reveals and decorative loops pinned to t=0. Initial new stations are muscular **signal** and endocrine **release**. Legacy baseline diagrams use the same helper's original initial-state rules.
 
-| Page | Width | Baseline 11a090f | Batch 3 | Visible words saved |
+| Page | Width | Baseline 11d5710 | Batch 3 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Muscular | 1440 px | 1,580 | **1,351** | **229 (14.49%)** |
 | Muscular | 390 px | 1,587 | **1,344** | **243 (15.31%)** |
 | Endocrine | 1440 px | 1,470 | **1,230** | **240 (16.33%)** |
 | Endocrine | 390 px | 1,470 | **1,222** | **248 (16.87%)** |
 
-All five complete source paragraphs per page remain verbatim in native Read more disclosures, including without JavaScript. All tags, numeric stats and eight fact tiles per page retain their source wording and citations. The current f5723f2 content corrections are preserved. No percentage target or replacement of numbers with words was used.
+All five complete source paragraphs per page remain verbatim in native Read more disclosures, including without JavaScript. All tags, numeric stats and eight fact tiles per page retain their source wording and citations. The current 8750ac9 content corrections are preserved. No percentage target or replacement of numbers with words was used.
 
 The dedicated suites agree with the comparison counts. Evidence: `tests/ui-audit/out/{muscular-batch,endocrine-batch}/report.json` and `batch3-compare/summary.json` (ignored local artifacts). Page heights change from 14,065 → 11,826 px (muscular desktop), 20,725 → 18,082 px (muscular phone), 14,237 → 11,814 px (endocrine desktop) and 21,166 → 17,632 px (endocrine phone).
 
@@ -101,11 +101,11 @@ The full comparison covers all 24 route/width pairs. Only muscular and endocrine
 
 ## Batch 4 — circulatory and respiratory, 2026-12-01
 
-Baseline: **381caa8** (full HEAD 381caa82ada8404730d56c38952efe1e66068b5d) at http://127.0.0.1:4325. Current working-tree dist at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
+Baseline: **5cae56b** (full HEAD 5cae56bf9635155d5b39cfabb0f0872dc7db498e) at http://127.0.0.1:4325. Current working-tree dist at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
 
 The unchanged Step 0 visible-words.js counter and installInitialState / prepareCapture helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, initial station, settled fonts/images/reveals and decorative loops pinned to t=0. New initial stations are circulatory **receive-right** and respiratory **condition**. Baseline legacy figures use the same helper's original initial-state rules.
 
-| Page | Width | Baseline 381caa8 | Batch 4 | Visible words saved |
+| Page | Width | Baseline 5cae56b | Batch 4 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Circulatory | 1440 px | 1,819 | **1,476** | **343 (18.86%)** |
 | Circulatory | 390 px | 1,849 | **1,482** | **367 (19.85%)** |
@@ -120,11 +120,11 @@ The final comparison covers all 24 cases. Both intended pages reproduce their co
 
 ## Batch 5 — skeletal and integumentary, 2026-12-01
 
-Baseline: **58b1f78** (full HEAD `58b1f78deaf1ed0613ff98c7c348d8e3e1cbe756`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
+Baseline: **66253cc** (full HEAD `66253cc2c3b32378123f9ce3890cab697cac9c94`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original baseline commits.
 
 The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch viewport, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, settled fonts/images/reveals and decorative loops pinned to t=0. Initial stations are skeletal **head** and integumentary **barrier**. Retained fracture/thermoregulation figures use the same original initial-state rules on both builds. No forced content expansion is counted.
 
-| Page | Width | Baseline 58b1f78 | Batch 5 | Visible words saved |
+| Page | Width | Baseline 66253cc | Batch 5 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Skeletal | 1440 px | 1,710 | **1,422** | **288 (16.84%)** |
 | Skeletal | 390 px | 1,708 | **1,420** | **288 (16.86%)** |
@@ -140,11 +140,11 @@ The full comparison covers all 24 route/width pairs. Only these two pages have s
 
 ## Batch 6 — lymphatic–immune and reproductive, 2026-12-01
 
-Baseline: **bb2a065** (full HEAD `bb2a0657d21398275efae2f23f3832cad512dcdf`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original commits.
+Baseline: **e2b50af** (full HEAD `e2b50afa8ccf5faad5582e3330a0837fe533ff9a`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables retain their original commits.
 
 The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers run on both builds: 1440 × 900 desktop and 390 × 844 touch, device scale 1, empty storage, source-first front flashcard, closed disclosures, stopped playback, settled fonts / images / reveals, and decorative loops pinned to t=0. Initial selections are immune **barriers** and reproductive **female / release**. Retained SyncedDiagrams use their original initial-state rules.
 
-| Page | Width | Baseline bb2a065 | Batch 6 | Visible words saved |
+| Page | Width | Baseline e2b50af | Batch 6 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Lymphatic–immune | 1440 px | 1,706 | **1,419** | **287 (16.82%)** |
 | Reproductive | 1440 px | 1,996 | **1,687** | **309 (15.48%)** |
@@ -160,11 +160,11 @@ The final 24-case comparison changes only the two intended pages. The other 20 f
 
 ## Batch 7 — all tips and hub, 2026-12-01
 
-Baseline: **6c741b5** (full HEAD `6c741b519fcddfd1ed0d308207a178fe44db068a`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables keep their original baselines.
+Baseline: **9b74407** (full HEAD `9b74407aa5176a85467274ba76d0f478dffbaa2d`) at http://127.0.0.1:4325. Current working-tree `dist/` at http://127.0.0.1:4323. Earlier tables keep their original baselines.
 
 The unchanged Step 0 `visible-words.js` counter and `installInitialState` / `prepareCapture` helpers use 1440 × 900 desktop and 390 × 844 touch, device scale 1, empty storage, source-first front flashcard, initial stopped stations, closed native disclosures, settled fonts/images/reveals, and decorative loops pinned to t=0. The hub starts at depth 2 with all systems and no selected organ.
 
-| Route | Width | Baseline 6c741b5 | Batch 7 | Visible words saved |
+| Route | Width | Baseline 9b74407 | Batch 7 | Visible words saved |
 |---|---:|---:|---:|---:|
 | Hub (`/`) | 1440 px | 791 | **637** | **154 (19.47%)** |
 | Hub (`/`) | 390 px | 786 | **632** | **154 (19.59%)** |
@@ -197,7 +197,7 @@ Evidence: `tests/ui-audit/out/batch7-tips-hub/report.json`, `batch7-compare-fina
 
 ## Round 3 content fixes + trim (2026-12-01)
 
-Visible words at 1440 px, same counter and fixed state. Master = 9568207 (after batch 7); Round 3 = 52 fact-check fixes; Trimmed = after Claude's caveat trim.
+Visible words at 1440 px, same counter and fixed state. Master = c2fa200 (after batch 7); Round 3 = 52 fact-check fixes; Trimmed = after Claude's caveat trim.
 
 | Route | Master | Round 3 | Trimmed |
 |---|---:|---:|---:|

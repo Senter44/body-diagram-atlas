@@ -27,11 +27,11 @@ Source: `src/content/systems/nervous.json`. Body paragraphs retain the complete 
 
 | Source / field | Complete wording or content obligation | New destination |
 |---|---|---|
-| journeys[0].steps[0] (stimulus).body | Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors. | Complete current JSON paragraph in #nervous-journey-panel-stimulus / Read more; N2-N3 corrected wording from cca0080 retained verbatim. |
-| journeys[0].steps[1] (sensory-neuron).body | The receptor depolarises, triggering an action potential — a self-propagating voltage spike that races toward the spinal cord at up to 120 m/s in myelinated fibres. | Complete current JSON paragraph in #nervous-journey-panel-sensory / Read more; N2-N3 corrected wording from cca0080 retained verbatim. |
-| journeys[0].steps[2] (spinal-cord).body | Signals enter the spinal cord through the dorsal root. Some trigger an immediate reflex via interneurons + motor neurons (no brain required). Most ascend toward the brain via the spinothalamic or dorsal column tracts. | Complete current JSON paragraph in #nervous-journey-panel-spinal / Read more; N2-N3 corrected wording from cca0080 retained verbatim. |
-| journeys[0].steps[3] (brain).body | Signals reach the thalamus (the brain's switchboard), are routed to the relevant cortex (somatosensory, visual, auditory), become conscious perception, and integrate with memory and emotion before triggering a motor response. | Complete current JSON paragraph in #nervous-journey-panel-brain / Read more; N2-N3 corrected wording from cca0080 retained verbatim. |
-| journeys[0].steps[4] (motor-output).body | The motor cortex sends a command back down through the corticospinal tract. The signal exits the spinal cord via the ventral root, reaches the neuromuscular junction, and triggers muscle contraction. | Complete current JSON paragraph in #nervous-journey-panel-command / Read more; N2-N3 corrected wording from cca0080 retained verbatim. |
+| journeys[0].steps[0] (stimulus).body | Touch a hot pan, hear a sound, smell coffee. Every signal begins as a physical event detected by a sensory receptor — mechanoreceptors, thermoreceptors, chemoreceptors, photoreceptors, nociceptors. | Complete current JSON paragraph in #nervous-journey-panel-stimulus / Read more; N2-N3 corrected wording from e62d6e8 retained verbatim. |
+| journeys[0].steps[1] (sensory-neuron).body | The receptor depolarises, triggering an action potential — a self-propagating voltage spike that races toward the spinal cord at up to 120 m/s in myelinated fibres. | Complete current JSON paragraph in #nervous-journey-panel-sensory / Read more; N2-N3 corrected wording from e62d6e8 retained verbatim. |
+| journeys[0].steps[2] (spinal-cord).body | Signals enter the spinal cord through the dorsal root. Some trigger an immediate reflex via interneurons + motor neurons (no brain required). Most ascend toward the brain via the spinothalamic or dorsal column tracts. | Complete current JSON paragraph in #nervous-journey-panel-spinal / Read more; N2-N3 corrected wording from e62d6e8 retained verbatim. |
+| journeys[0].steps[3] (brain).body | Signals reach the thalamus (the brain's switchboard), are routed to the relevant cortex (somatosensory, visual, auditory), become conscious perception, and integrate with memory and emotion before triggering a motor response. | Complete current JSON paragraph in #nervous-journey-panel-brain / Read more; N2-N3 corrected wording from e62d6e8 retained verbatim. |
+| journeys[0].steps[4] (motor-output).body | The motor cortex sends a command back down through the corticospinal tract. The signal exits the spinal cord via the ventral root, reaches the neuromuscular junction, and triggers muscle contraction. | Complete current JSON paragraph in #nervous-journey-panel-command / Read more; N2-N3 corrected wording from e62d6e8 retained verbatim. |
 
 ### Tags (one row per tag)
 
@@ -120,19 +120,19 @@ Rows include headings, introductions, figure captions, selected-stage explanatio
 |---|---|---|
 | src/pages/nervous.astro:24 / label | 1. Stimulus | #nervous-journey-panel-stimulus / heading, marker and permanent anatomy label. |
 | src/pages/nervous.astro:24 / description | Skin contacts hot surface — nociceptors fire. | #nervous-journey-panel-stimulus / mechanism / Read more; current corrected reflex wording is retained. |
-| src/pages/nervous.astro:24 / duration | 0 ms | Retired by approved N1 correction f5723f2; no stage duration is reintroduced. |
+| src/pages/nervous.astro:24 / duration | 0 ms | Retired by approved N1 correction 8750ac9; no stage duration is reintroduced. |
 | src/pages/nervous.astro:25 / label | 2. Sensory neuron | #nervous-journey-panel-sensory / heading, marker and permanent anatomy label. |
 | src/pages/nervous.astro:25 / description | Action potential races along sensory fibre toward spinal cord. | #nervous-journey-panel-sensory / mechanism / Read more; current corrected reflex wording is retained. |
-| src/pages/nervous.astro:25 / duration | ~5 ms | Retired by approved N1 correction f5723f2; no stage duration is reintroduced. |
+| src/pages/nervous.astro:25 / duration | ~5 ms | Retired by approved N1 correction 8750ac9; no stage duration is reintroduced. |
 | src/pages/nervous.astro:26 / label | 3. Spinal interneuron | #nervous-journey-panel-interneuron / heading, marker and permanent anatomy label. |
 | src/pages/nervous.astro:26 / description | Signal crosses to motor neuron WITHOUT going to brain — fast loop. | #nervous-journey-panel-interneuron / mechanism / Read more; current corrected reflex wording is retained (N1-N2). |
-| src/pages/nervous.astro:26 / duration | ~1 ms | Retired by approved N1 correction f5723f2; no stage duration is reintroduced. |
+| src/pages/nervous.astro:26 / duration | ~1 ms | Retired by approved N1 correction 8750ac9; no stage duration is reintroduced. |
 | src/pages/nervous.astro:27 / label | 4. Motor neuron | #nervous-journey-panel-motor / heading, marker and permanent anatomy label. |
 | src/pages/nervous.astro:27 / description | Command travels back down to flexor muscle. | #nervous-journey-panel-motor / mechanism / Read more; current corrected reflex wording is retained. |
-| src/pages/nervous.astro:27 / duration | ~5 ms | Retired by approved N1 correction f5723f2; no stage duration is reintroduced. |
+| src/pages/nervous.astro:27 / duration | ~5 ms | Retired by approved N1 correction 8750ac9; no stage duration is reintroduced. |
 | src/pages/nervous.astro:28 / label | 5. Muscle contracts | #nervous-journey-panel-muscle / heading, marker and permanent anatomy label. |
 | src/pages/nervous.astro:28 / description | Arm jerks away from heat — only ~20 ms after contact, faster than conscious thought. | #nervous-journey-panel-muscle / mechanism / Read more; current corrected reflex wording is retained (N1-N2). |
-| src/pages/nervous.astro:28 / duration | ~3 ms | Retired by approved N1 correction f5723f2; no stage duration is reintroduced. |
+| src/pages/nervous.astro:28 / duration | ~3 ms | Retired by approved N1 correction 8750ac9; no stage duration is reintroduced. |
 
 ### Relationships and retained anchors
 
@@ -159,7 +159,7 @@ Resolution update, 2026-12-01: the owner-authorized content review is complete f
 
 ## Batch 2 placement and preservation
 
-The historical inventory above is intentionally retained; its destinations point to the corrected `cca0080` content, not to the superseded N1–N3 statements. The five current JSON bodies, 15 tags and 15 stats are rendered verbatim. JSON and its citations are unchanged. The five original reflex mechanisms map to stimulus, sensory, interneuron, motor and muscle; the two paths additionally share the spinal-entry station.
+The historical inventory above is intentionally retained; its destinations point to the corrected `e62d6e8` content, not to the superseded N1–N3 statements. The five current JSON bodies, 15 tags and 15 stats are rendered verbatim. JSON and its citations are unchanged. The five original reflex mechanisms map to stimulus, sensory, interneuron, motor and muscle; the two paths additionally share the spinal-entry station.
 
 | Content outside the merge inventory | Batch 2 destination |
 |---|---|
@@ -200,7 +200,7 @@ The drawing is a conceptual somatic hand example. The cervical cord is enlarged,
 - TypeScript (`tsc --noEmit`): passed. `git diff --check`: passed.
 - Full audit: 24 route/width cases, zero issues (12 routes × 1440/390 px).
 - Nervous: 173 checks; digestive: 88; urinary: 106; shared preparation: 21; build-validator unit tests: 18. The digestive suite replaces nervous's five legacy checks with nine branch-aware checks; no other assertions were removed.
-- All 85 inventory rows have destinations. Current JSON bodies/tags/stats and all eight fact values/descriptions are checked against the rendered page. `nervous.json`, `package.json` and the lockfile match `cca0080`; existing brain and neuron SVGs match after whitespace normalization.
+- All 85 inventory rows have destinations. Current JSON bodies/tags/stats and all eight fact values/descriptions are checked against the rendered page. `nervous.json`, `package.json` and the lockfile match `e62d6e8`; existing brain and neuron SVGs match after whitespace normalization.
 - Both branch sequences pass pointer, keyboard, Play/Stop/Reset, touch and reduced-motion checks. JavaScript-off panels and disclosures, old public anchors, body/nav locators, quiz and flashcards pass. Static SVG edge sampling checks the brain bypass, ascending parallel route, directions and shared endpoints; label bounds, marker collisions and minimum rendered font size are checked.
 - Final screenshot review covered the route and the two separate teaching views at both widths. Word counts are recorded in [word-baseline.md](word-baseline.md#batch-2--nervous-only-2026-12-01).
 - Final comparison: all 24 route/width pairs captured, with nervous repeated at both widths. Only nervous has a substantive full-page difference. The other 22 cases have identical words/heights and at most five changed pixels, maximum channel delta 1. A reproductive phone offscreen-crop anomaly in the full run disappeared on its required repeat (all anatomy crops identical); its directly visible viewport has only two nav-icon pixels at delta 1, with identical anatomy DOM/computed styles and no browser errors. Evidence: `out/nervous-compare-final/summary.json`, `out/nervous-compare-repeat/summary.json`, `out/nervous-reproductive-repeat/summary.json` and `out/nervous-reproductive-investigation/viewport-diff.json`, under `tests/ui-audit/`.

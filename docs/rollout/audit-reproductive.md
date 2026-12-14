@@ -1,6 +1,6 @@
 # Full accuracy audit — reproductive
 
-2026-12-08 · branch `audit/four-systems` · baseline `master 6269be3`.
+2026-12-08 · branch `audit/four-systems` · baseline `master 69aa690`.
 
 Full audit of reproductive content, including every JSON display field, page record, cycle/embryo/pregnancy timelines, contraception rows, teaching components, habits and relevant hub/body-map content.
 
@@ -266,7 +266,7 @@ For the 2026 ovarian-reserve review, automated full-text access was blocked. Its
 
 ### Baseline comparison
 
-Compared `master 6269be3` on port 4325 with the built `dist/` on port 4323: all 24 route/width pairs, followed by a second capture of **every nonzero pair (18)**, including every large difference. The repeat uses the final ureter label. [Initial summary](../../tests/ui-audit/out/full-audit-compare/summary.json) · [repeat summary](../../tests/ui-audit/out/full-audit-compare-repeat/summary.json).
+Compared `master 69aa690` on port 4325 with the built `dist/` on port 4323: all 24 route/width pairs, followed by a second capture of **every nonzero pair (18)**, including every large difference. The repeat uses the final ureter label. [Initial summary](../../tests/ui-audit/out/full-audit-compare/summary.json) · [repeat summary](../../tests/ui-audit/out/full-audit-compare-repeat/summary.json).
 
 After resolving the capture artifact below, significant content/layout differences are confined to the four audited pages and the two hub facts. The other seven pages retain identical content and dimensions; some captures have 1–2 navigation pixels differing by one colour level (**0 significant pixels**), including on repeated capture. Large full-page differences follow text/citation-height reflow; changed figures were also inspected directly.
 

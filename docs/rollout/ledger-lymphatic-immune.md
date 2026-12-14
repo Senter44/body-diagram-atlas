@@ -1,10 +1,10 @@
 # Lymphatic–immune rollout content ledger
 
-Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b9b6c4.
+Step 0 inventory · 2026-12-01 · source baseline: digestive pilot commit 2b6f950.
 
 Scope: **journey + Immune Response Timeline**, as agreed in Phase 2 · Round 3 and its accepted merge table. Lymph drainage/circulation, node distribution, white-cell comparison, innate/adaptive comparison, antibody drawing, organs, facts and tips remain separate. The journey is immune response, not a route taken by lymph.
 
-Batch 6 destinations completed 2026-12-01 against **bb2a065**. Source JSON remains unchanged by this batch. The Original content column is the historical Step 0 snapshot: corrections in f5723f2 / 2771ede and the content-fixes log supersede its obsolete claims. Current corrected paragraphs, stats and tags are preserved, rather than restoring historical errors. HTML emphasis is omitted only in this ledger.
+Batch 6 destinations completed 2026-12-01 against **e2b50af**. Source JSON remains unchanged by this batch. The Original content column is the historical Step 0 snapshot: corrections in 8750ac9 / 7221d1b and the content-fixes log supersede its obsolete claims. Current corrected paragraphs, stats and tags are preserved, rather than restoring historical errors. HTML emphasis is omitted only in this ledger.
 
 ## A. Journey inventory (src/content/systems/lymphatic-immune.json)
 
@@ -67,7 +67,7 @@ All locations below refer to src/pages/lymphatic-immune.astro. Textual labels an
 |---|---|---|
 | src/pages/lymphatic-immune.astro:271 · tagline | Day by Day | `#lymphatic-immune-journey` title and schematic Days axis; Day by Day is consolidated into the axis. |
 | src/pages/lymphatic-immune.astro:271 · title | Immune Response Timeline | `#lymphatic-immune-journey` title and schematic Days axis; Day by Day is consolidated into the axis. |
-| src/pages/lymphatic-immune.astro:272 · body | A typical primary infection — say flu. Innate peaks first; adaptive takes ~7 days to ramp up; memory persists for years. | Unified caption + activate / remember panels. Use corrected bb2a065 wording; obsolete fixed days stay resolved under L3. |
+| src/pages/lymphatic-immune.astro:272 · body | A typical primary infection — say flu. Innate peaks first; adaptive takes ~7 days to ramp up; memory persists for years. | Unified caption + activate / remember panels. Use corrected e2b50af wording; obsolete fixed days stay resolved under L3. |
 | src/pages/lymphatic-immune.astro:274 · title | Primary infection — 21 days | Unified title: “Immune Response Timeline · Primary response — schematic”; the historical 21-day assertion was already removed under L3. |
 | src/pages/lymphatic-immune.astro:275 · caption | Innate response is immediate but capped. Adaptive arrives late but precisely. Memory forms in the final week. | Unified overlap caption + remember panel. Memory develops during the response (L3/L4 corrections retained). |
 | src/pages/lymphatic-immune.astro:276 · startLabel | Day 0 — exposure | `ImmuneRoute` shared axis start label “Exposure”; no invented day number. |
