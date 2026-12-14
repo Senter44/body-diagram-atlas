@@ -1,0 +1,163 @@
+---
+// Real recorded MIT-BIH beats, replayed with each model's call. Data is exported by the
+// ECG pattern lab (recorded/replay.py) and carries its own ODC-By attribution.
+import replayData from '../data/ecg-replay.json';
+
+type Pred = { label: 'N' | 'V'; score: number; correct: boolean };
+type Strip = {
+  id: string; record: string; reference: 'N' | 'V'; note: string;
+  beat_sample: number; predictions: Record<'logistic' | 'cnn', Pred>; mv: number[];
+};
+type Replay = {
+  notice: string; source: string; attribution: string;
+  license: { name: string; url: string };
+  labels: Record<'N' | 'V', string>; models: ('logistic' | 'cnn')[];
+  window_samples: number; beat_index: number; strips: Strip[];
+};
+
+const replay = replayData as unknown as Replay;
+const modelName: Record<'logistic' | 'cnn', string> = { logistic: 'Logistic', cnn: 'Small CNN' };
+
+const W = 700;
+const H = 150;
+const PAD = 12;
+
+function tracePath(mv: number[]): string {
+  const lo = Math.min(...mv);
+  const hi = Math.max(...mv);
+  const span = hi - lo || 1;
+  const toX = (i: number) => (W * i) / (mv.length - 1);
+  const toY = (v: number) => PAD + (H - 2 * PAD) * (1 - (v - lo) / span);
+  return mv.map((v, i) => `${i ? 'L' : 'M'}${toX(i).toFixed(1)} ${toY(v).toFixed(1)}`).join(' ');
+}
+
+const beatX = ((W * replay.beat_index) / (replay.window_samples - 1)).toFixed(1);
+const strips = replay.strips.map((s) => ({ ...s, d: tracePath(s.mv) }));
+---
+<section class="ecg-replay" aria-labelledby="ecg-replay-title">
+  <div class="er-intro">
+    <h3 id="ecg-replay-title">Real recorded beats, read by two models</h3>
+    <p>
+      Four one-second strips from real heart recordings the models had never seen. Each shows the
+      doctor-reviewed label and what each model called it — including the beats they get wrong.
+      <strong>Educational only. This is not a medical device and cannot diagnose anything.</strong>
+    </p>
+  </div>
+
+  <div class="er-grid">
+    {strips.map((s) => (
+      <figure class="er-card">
+        <figcaption class="er-top">
+          <span class="er-record">Record {s.record}</span>
+          <span class={`er-ref er-ref-${s.reference}`}>
+            Really: {replay.labels[s.reference]}
+          </span>
+        </figcaption>
+
+        <svg class="er-trace" viewBox={`0 0 ${W} ${H}`} role="img"
+             aria-label={`One-second ECG strip from record ${s.record}, a ${replay.labels[s.reference].toLowerCase()}.`}>
+          <defs>
+            <pattern id={`er-grid-${s.id}`} width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#1f3b32" stroke-width=".6" />
+            </pattern>
+          </defs>
+          <rect width={W} height={H} fill="#07160f" />
+          <rect width={W} height={H} fill={`url(#er-grid-${s.id})`} />
+          <line x1={beatX} y1="0" x2={beatX} y2={H} stroke="#3a6450" stroke-width="1"
+                stroke-dasharray="3 4" />
+          <path d={s.d} fill="none" stroke="#7ef9ad" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <p class="er-note">{s.note}</p>
+
+        <ul class="er-pred">
+          {replay.models.map((m) => {
+            const p = s.predictions[m];
+            return (
+              <li class={p.correct ? 'er-ok' : 'er-bad'}>
+                <span class="er-model">{modelName[m]}</span>
+                <span class="er-call">said {replay.labels[p.label]}</span>
+                <span class="er-mark">{p.correct ? '✓ right' : '✗ wrong'}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </figure>
+    ))}
+  </div>
+
+  <p class="er-legend">
+    <strong>N</strong> = normal beat &middot; <strong>V</strong> = premature ventricular beat (PVC,
+    an early beat from the lower heart). The dashed line marks the beat each model is judging.
+  </p>
+
+  <p class="er-credit">
+    Contains information from the
+    <a href={replay.source} target="_blank" rel="noopener">MIT-BIH Arrhythmia Database</a>
+    (Moody &amp; Mark, PhysioNet;
+    <a href="https://doi.org/10.13026/C2F305" target="_blank" rel="noopener">DOI 10.13026/C2F305</a>),
+    made available under the
+    <a href={replay.license.url} target="_blank" rel="noopener">{replay.license.name}</a>.
+    Educational, not diagnostic.
+  </p>
+</section>
+
+<style>
+  .ecg-replay { margin-top: 1.75rem; }
+  .er-intro h3 { margin: 0 0 .4rem; font-size: clamp(1.15rem, 1rem + 1vw, 1.5rem); color: #0b3d2c; }
+  .er-intro p { margin: 0 0 1.25rem; max-width: 62ch; line-height: 1.55; color: #28453b; }
+  .er-intro strong { color: #0b3d2c; }
+
+  .er-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+  .er-card {
+    margin: 0; padding: .85rem; background: #071a16; border: 1px solid #355248;
+    border-radius: 14px; display: flex; flex-direction: column; gap: .6rem;
+  }
+  .er-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+    font: 14px var(--mono, ui-monospace, monospace); color: #b8d7c9;
+  }
+  .er-record { letter-spacing: .03em; }
+  .er-ref { font-weight: 600; padding: .1rem .5rem; border-radius: 999px; }
+  .er-ref-N { color: #9fe8c0; background: #123528; }
+  .er-ref-V { color: #ffd8a1; background: #3a2a12; }
+
+  .er-trace { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+  .er-note {
+    margin: 0; font-size: .92rem; line-height: 1.45; color: #d2f0e0; min-height: 2.6em;
+  }
+
+  .er-pred { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  .er-pred li {
+    display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: .5rem;
+    padding: .35rem .55rem; border-radius: 8px; font: 13px var(--mono, ui-monospace, monospace);
+    border: 1px solid transparent;
+  }
+  .er-model { color: #cfe9dc; }
+  .er-call { color: #e7f7ee; }
+  .er-mark { font-weight: 700; }
+  .er-ok { background: #0f2e22; border-color: #1f5a3f; }
+  .er-ok .er-mark { color: #86f7b4; }
+  .er-bad { background: #35201a; border-color: #7a3b2c; }
+  .er-bad .er-mark { color: #ff9f8a; }
+
+  .er-legend { margin: 1rem 0 .25rem; font-size: .85rem; color: #41604f; line-height: 1.5; }
+  .er-legend strong { color: #0b3d2c; }
+  .er-credit { margin: .25rem 0 0; font-size: .78rem; color: #5a7568; line-height: 1.5; }
+  .er-credit a { color: #0b7d53; }
+
+  @media (max-width: 640px) {
+    .er-grid { grid-template-columns: 1fr; }
+    .er-note { min-height: 0; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .er-intro h3, .er-intro strong, .er-legend strong { color: #a7f0cc; }
+    .er-intro p { color: #c4ddd2; }
+    .er-legend { color: #8fb0a2; }
+    .er-credit { color: #8fb0a2; }
+    .er-credit a { color: #6fe0a6; }
+  }
+</style>

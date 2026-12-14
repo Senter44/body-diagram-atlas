@@ -1,5 +1,6 @@
 ---
 import CirculatoryECG from '../components/CirculatoryECG.astro';
+import EcgReplay from '../components/EcgReplay.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -103,6 +104,7 @@ const fact = (label:string) => { const item=facts.find(f=>f.label===label); if(!
         highlight="× Heart Anatomy"
       />
       <CirculatoryECG />
+      <EcgReplay />
       <FactTiles layout="stack" facts={[fact('Heart rate (rest)')]} />
     </div>
   </section>
